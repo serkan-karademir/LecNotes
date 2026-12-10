@@ -162,8 +162,8 @@ def write_index(out_dir, materials: list[dict[str, str]]) -> None:
       <article class="rules-panel" id="exam-rules">
         <h3>Exam Rules and Logistics</h3>
         <div class="exam-links">
-          <a href="https://drive.google.com/drive/folders/1lBk-nkijAt-NmUNPKRCRrjcnFEYesslV?usp=sharing">Past materials folder</a>
-          <a href="https://drive.google.com/file/d/1BVAv_DWxnuDrXaWAa9oJNAEggA63F-IT/view?usp=drive_link">Instructor cheat sheet PDF</a>
+          <a href="https://drive.google.com/drive/folders/1lBk-nkijAt-NmUNPKRCRrjcnFEYesslV">Past materials folder</a>
+          <a href="https://drive.google.com/file/d/1BVAv_DWxnuDrXaWAa9oJNAEggA63F-IT/view">Instructor cheat sheet PDF</a>
         </div>
         <ol class="exam-list">
           {exam_html}

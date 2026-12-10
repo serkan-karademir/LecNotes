@@ -73,7 +73,7 @@ def page_shell(title: str, body: str, prefix: str = "") -> str:
         const cookie = document.cookie.match(/(?:^|;\\s*)lecnotes-theme=(dark|light)/);
         const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
         document.documentElement.dataset.theme = theme;
-        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        const sidebar = window.matchMedia("(max-width: 860px)").matches ? "closed" : (localStorage.getItem("lecnotes-sidebar-v2") || "open");
         document.documentElement.dataset.sidebar = sidebar;
       }} catch (error) {{
         document.documentElement.dataset.theme = "light";

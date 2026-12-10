@@ -10,7 +10,7 @@
         const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
         const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
         document.documentElement.dataset.theme = theme;
-        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        const sidebar = window.matchMedia("(max-width: 860px)").matches ? "closed" : (localStorage.getItem("lecnotes-sidebar-v2") || "open");
         document.documentElement.dataset.sidebar = sidebar;
       } catch (error) {
         document.documentElement.dataset.theme = "light";
@@ -171,8 +171,8 @@
       <article class="rules-panel" id="exam-rules">
         <h3>Exam Rules and Logistics</h3>
         <div class="exam-links">
-          <a href="https://drive.google.com/drive/folders/1lBk-nkijAt-NmUNPKRCRrjcnFEYesslV?usp=sharing">Past materials folder</a>
-          <a href="https://drive.google.com/file/d/1BVAv_DWxnuDrXaWAa9oJNAEggA63F-IT/view?usp=drive_link">Instructor cheat sheet PDF</a>
+          <a href="https://drive.google.com/drive/folders/1lBk-nkijAt-NmUNPKRCRrjcnFEYesslV">Past materials folder</a>
+          <a href="https://drive.google.com/file/d/1BVAv_DWxnuDrXaWAa9oJNAEggA63F-IT/view">Instructor cheat sheet PDF</a>
         </div>
         <ol class="exam-list">
           <li><span class="student-keyword">STUDENTS</span> are responsible for everything covered in class and recitations up to and including the last lecture/recitation.</li>
