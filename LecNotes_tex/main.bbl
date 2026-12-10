@@ -1,0 +1,47 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Brooks(2002)]{brooks2002introductory}
+Chris Brooks.
+\newblock \emph{Introductory Econometrics for Finance}.
+\newblock Cambridge University Press, Cambridge, 1st edition, 2002.
+\newblock ISBN 9780521793674.
+
+\bibitem[Gujarati(2003)]{gujarati2003basic}
+Damodar~N. Gujarati.
+\newblock \emph{Basic Econometrics}.
+\newblock McGraw-Hill, Boston, MA, 4th edition, 2003.
+\newblock ISBN 0072335424.
+
+\bibitem[Hill et~al.(2011)Hill, Griffiths, and Lim]{hill2011principles}
+R.~Carter Hill, William~E. Griffiths, and Guay~C. Lim.
+\newblock \emph{Principles of Econometrics}.
+\newblock John Wiley \& Sons, Hoboken, NJ, 4th edition, 2011.
+\newblock ISBN 9780470626733.
+
+\bibitem[McClave et~al.(2018)McClave, Benson, and
+  Sincich]{mcclave2018statistics}
+James~T. McClave, P.~George Benson, and Terry Sincich.
+\newblock \emph{Statistics for Business and Economics}.
+\newblock Pearson, Boston, MA, 13th edition, 2018.
+\newblock ISBN 9780134506593.
+
+\bibitem[Newbold et~al.(2013)Newbold, Carlson, and
+  Thorne]{newbold2013statistics}
+Paul Newbold, William~L. Carlson, and Betty Thorne.
+\newblock \emph{Statistics for Business and Economics}.
+\newblock Pearson, Boston, MA, 8th edition, 2013.
+\newblock ISBN 9780132745659.
+
+\bibitem[Spiegel and Stephens(2008)]{spiegel2008schaum}
+Murray~R. Spiegel and Larry~J. Stephens.
+\newblock \emph{Schaum's Outline of Statistics}.
+\newblock Schaum's Outline Series. McGraw-Hill, New York, NY, 4th edition,
+  2008.
+\newblock ISBN 9780071485845.
+
+\end{thebibliography}

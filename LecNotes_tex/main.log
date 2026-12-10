@@ -1,0 +1,3285 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.8.4)  4 AUG 2026 15:53
+entering extended mode
+ restricted \write18 enabled.
+ %&-line parsing enabled.
+**./main.tex
+(main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tufte-latex\tufte-book.
+cls
+Document Class: tufte-book 2015/06/21 v3.5.2 Tufte-book class
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tufte-latex\tufte-commo
+n.def
+File: tufte-common.def 2015/06/21 v3.5.2 Common code for the Tufte-LaTeX styles
+
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/xkeyval\xkeyval.sty
+Package: xkeyval 2022/06/16 v2.9 package option processing (HA)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkeyval.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\xkvutils.tex
+\XKV@toks=\toks17
+\XKV@tempa@toks=\toks18
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/xkeyval\keyval.tex))
+\XKV@depth=\count275
+File: xkeyval.tex 2014/12/03 v2.7a key=value parser (HA)
+)) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/xifthen\xifthen.sty
+Package: xifthen 2015/11/05 v1.4.0 Extended ifthen features
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tools\calc.sty
+Package: calc 2025/03/01 v4.3b Infix arithmetic (KKT,FJ)
+\calc@Acount=\count276
+\calc@Bcount=\count277
+\calc@Adimen=\dimen148
+\calc@Bdimen=\dimen149
+\calc@Askip=\skip49
+\calc@Bskip=\skip50
+LaTeX Info: Redefining \setlength on input line 86.
+LaTeX Info: Redefining \addtolength on input line 87.
+\calc@Ccount=\count278
+\calc@Cskip=\skip51
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/ifmtarg\ifmtarg.sty
+Package: ifmtarg 2018/04/16 v1.2b check for an empty argument
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hardwrap\hardwrap.sty
+Package: hardwrap 2011/02/12 v0.2 Hard wrap messages
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/ifplatform\ifplatform.s
+ty
+Package: ifplatform 2017/10/13 v0.4a Testing for the operating system
+ (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tools\shellesc.sty
+Package: shellesc 2023/07/08 v1.0d unified shell escape interface for LaTeX
+Package shellesc Info: Restricted shell escape enabled on input line 77.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds
+.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO
+)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.s
+ty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/catchfile\catchfile.s
+ty
+Package: catchfile 2019/12/09 v1.8 Catch the contents of a file (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/etexcmds\etexcmds.sty
+Package: etexcmds 2019/12/15 v1.7 Avoid name clashes with e-TeX commands (HO)
+)) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifluatex.sty
+Package: ifluatex 2019/10/25 v1.5 ifluatex legacy package. Use iftex instead.
+)
+
+Package ifplatform Warning: 
+    shell escape is disabled, so I can only detect \ifwindows.
+
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifxetex.sty
+Package: ifxetex 2019/10/25 v0.7 ifxetex legacy package. Use iftex instead.
+)
+\hw@charcount=\count279
+\hw@wordcount=\count280
+\hw@maxprintline=\count281
+)
+Class tufte-book Info: Loading the base class `book'
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\book.cls
+Document Class: book 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\bk10.clo
+File: bk10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count282
+\c@chapter=\count283
+\c@section=\count284
+\c@subsection=\count285
+\c@subsubsection=\count286
+\c@paragraph=\count287
+\c@subparagraph=\count288
+\c@figure=\count289
+\c@table=\count290
+\abovecaptionskip=\skip52
+\belowcaptionskip=\skip53
+\bibindent=\dimen150
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifpdf.sty
+Package: ifpdf 2019/10/25 v3.4 ifpdf legacy package. Use iftex instead.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titlesec.sty
+Package: titlesec 2025/01/04 v2.17 Sectioning titles
+\ttl@box=\box53
+\beforetitleunit=\skip54
+\aftertitleunit=\skip55
+\ttl@plus=\dimen151
+\ttl@minus=\dimen152
+\ttl@toksa=\toks19
+\titlewidth=\dimen153
+\titlewidthlast=\dimen154
+\titlewidthfirst=\dimen155
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/titlesec\titletoc.sty
+Package: titletoc 2025/01/04 v2.17 TOC entries
+\ttl@leftsep=\dimen156
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefine
+keys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.s
+ty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettit
+lestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count291
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count292
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.s
+ty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO
+)
+)
+\@linkdim=\dimen157
+\Hy@linkcounter=\count293
+\Hy@pagecounter=\count294
+ (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count295
+ (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Option `unicode' set `true' on input line 4066.
+Package hyperref Info: Option `hyperfootnotes' set `false' on input line 4066.
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count296
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip17
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen158
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc
+.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO
+)
+))
+\Fld@menulength=\count297
+\Field@Width=\dimen159
+\Fld@charsize=\dimen160
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count298
+\c@Item=\count299
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count300
+\c@bookmark@seq@number=\count301
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfil
+echeck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquec
+ounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 2
+84.
+)
+\Hy@SectionHShift=\skip56
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/ragged2e\ragged2e.sty
+Package: ragged2e 2023/06/22 v3.6 ragged2e Package
+\CenteringLeftskip=\skip57
+\RaggedLeftLeftskip=\skip58
+\RaggedRightLeftskip=\skip59
+\CenteringRightskip=\skip60
+\RaggedLeftRightskip=\skip61
+\RaggedRightRightskip=\skip62
+\CenteringParfillskip=\skip63
+\RaggedLeftParfillskip=\skip64
+\RaggedRightParfillskip=\skip65
+\JustifyingParfillskip=\skip66
+\CenteringParindent=\skip67
+\RaggedLeftParindent=\skip68
+\RaggedRightParindent=\skip69
+\JustifyingParindent=\skip70
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+)
+\Gm@cnth=\count302
+\Gm@cntv=\count303
+\c@Gm@tempcnt=\count304
+\Gm@bindingoffset=\dimen161
+\Gm@wd@mp=\dimen162
+\Gm@odd@mp=\dimen163
+\Gm@even@mp=\dimen164
+\Gm@layoutwidth=\dimen165
+\Gm@layoutheight=\dimen166
+\Gm@layouthoffset=\dimen167
+\Gm@layoutvoffset=\dimen168
+\Gm@dimlist=\toks20
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg))
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/changepage\changepage.s
+ty
+Package: changepage 2009/10/20 v1.0c check page and change page layout
+\c@cp@cntr=\count305
+\cp@tempcnt=\count306
+)
+\@tufte@overhang=\skip71
+\@tufte@fullwidth=\skip72
+\@tufte@caption@fill=\skip73
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/paralist\paralist.sty
+Package: paralist 2017/01/22 v2.7 Extended list environments
+\pltopsep=\skip74
+\plpartopsep=\skip75
+\plitemsep=\skip76
+\plparsep=\skip77
+\pl@lab=\toks21
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/textcase\textcase.sty
+Package: textcase 2025/02/16 v1.05 Text only upper/lower case changing (DPC)
+Package textcase Info: Defining Legacy names on input line 20.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\letterspace.s
+ty
+Package: letterspace 2026/03/01 v3.2d Robust letterspacing (RS)
+LaTeX Info: Redefining \lsstyle on input line 343.
+LaTeX Info: Redefining \lslig on input line 344.
+LaTeX Info: Redefining \textls on input line 372.
+\MT@outer@kern=\dimen169
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+
+Package xcolor Warning: Package option `usenames' is obsolete and ignored on in
+put line 265.
+
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics\dvipsnam.def
+File: dvipsnam.def 2016/06/17 v3.0m Driver-dependent file (DPC,SPQR)
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\svgnam.def
+File: svgnam.def 2024/09/29 v3.02 Predefined colors according to SVG 1.1 (UK)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/natbib\natbib.sty
+Package: natbib 2010/09/13 8.31b (PWD, AO)
+\bibhang=\skip78
+\bibsep=\skip79
+LaTeX Info: Redefining \cite on input line 694.
+\c@NAT@ctr=\count307
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/natbib\bibentry.sty
+Package: bibentry 2007/10/30 1.5 (PWD)
+)
+(main.bbl)
+\c@@tufte@num@bibkeys=\count308
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/sauerj\optparams.sty
+Package: optparams 2004/08/14 v0.9 multiple optional parameters in macros
+)
+\@tufte@sidenote@vertical@offset=\skip80
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/placeins\placeins.sty
+Package: placeins 2005/04/18  v 2.2
+)
+\@tufte@margin@floatbox=\box54
+\@tufte@figure@box=\box55
+\@tufte@caption@box=\box56
+\@tufte@caption@vertical@offset=\skip81
+\@tufte@float@contents@width=\skip82
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\mathpazo.sty
+Package: mathpazo 2020/03/25 PSNFSS-v9.3 Palatino w/ Pazo Math (D.Puga, WaS) 
+\symupright=\mathgroup4
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\helvet.sty
+Package: helvet 2020/03/25 PSNFSS-v9.3 (WaS) 
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/bera\beramono.sty
+Package: beramono 2004/01/31 (WaS)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+LaTeX Font Info:    Trying to load font information for T1+pplj on input line 1
+16.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1pplj.fd
+File: t1pplj.fd 2004/09/06 font definitions for T1/pplj.
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\textcomp.sty
+Package: textcomp 2024/04/24 v2.1b Standard LaTeX package
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+
+\f@nch@headwidth=\skip83
+\f@nch@offset@elh=\skip84
+\f@nch@offset@erh=\skip85
+\f@nch@offset@olh=\skip86
+\f@nch@offset@orh=\skip87
+\f@nch@offset@elf=\skip88
+\f@nch@offset@erf=\skip89
+\f@nch@offset@olf=\skip90
+\f@nch@offset@orf=\skip91
+\f@nch@height=\skip92
+\f@nch@footalignment=\skip93
+\f@nch@widthL=\skip94
+\f@nch@widthC=\skip95
+\f@nch@widthR=\skip96
+\@temptokenb=\toks22
+)
+\tufteskipamount=\skip97
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count309
+\mult@box=\box57
+\multicol@leftmargin=\dimen170
+\c@unbalance=\count310
+\c@collectmore=\count311
+\doublecol@number=\count312
+\multicoltolerance=\count313
+\multicolpretolerance=\count314
+\full@width=\dimen171
+\page@free=\dimen172
+\premulticols=\dimen173
+\postmulticols=\dimen174
+\multicolsep=\skip98
+\multicolbaselineskip=\skip99
+\partial@page=\box58
+\last@line=\box59
+\mc@boxedresult=\box60
+\maxbalancingoverflow=\dimen175
+\mult@rightbox=\box61
+\mult@grightbox=\box62
+\mult@firstbox=\box63
+\mult@gfirstbox=\box64
+\@tempa=\box65
+\@tempa=\box66
+\@tempa=\box67
+\@tempa=\box68
+\@tempa=\box69
+\@tempa=\box70
+\@tempa=\box71
+\@tempa=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\@tempa=\box99
+\@tempa=\box100
+\c@minrows=\count315
+\c@columnbadness=\count316
+\c@finalcolumnbadness=\count317
+\last@try=\dimen176
+\multicolovershoot=\dimen177
+\multicolundershoot=\dimen178
+\mult@nat@firstbox=\box101
+\colbreak@box=\box102
+\mc@col@check@num=\count318
+\g__mc_curr_col_int=\count319
+)))
+(preamble/packages.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks23
+\inpenc@posthook=\toks24
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 7.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/datetime\datetime.sty
+Package: datetime 2015/03/20 v2.60 Date Time Package
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fmtcount.sty
+Package: fmtcount 2025/12/02 v3.12 Displaying the values of LaTeX counters (NT,
+VB,NE)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fcprefix.sty
+Package: fcprefix 2012/09/28
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fcnumparser.st
+y
+Package: fcnumparser 2017/06/15
+\fc@digit@counter=\count320
+)) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks25
+\ex@=\dimen179
+)
+\c@padzeroesN=\count321
+\fc@tmpcatcode=\count322
+\@DT@modctr=\count323
+\@ordinalctr=\count324
+\@orgargctr=\count325
+\@strctr=\count326
+\@tmpstrctr=\count327
+\@DT@loopN=\count328
+\@DT@X=\count329
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/datetime\datetime-defau
+lts.sty
+Package: datetime-defaults 2013/09/10
+)
+\@day=\count330
+\@month=\count331
+\@year=\count332
+\c@HOUR=\count333
+\c@HOURXII=\count334
+\c@MINUTE=\count335
+\c@TOHOUR=\count336
+\c@TOMINUTE=\count337
+\c@SECOND=\count338
+\currenthour=\count339
+\currentminute=\count340
+\currentsecond=\count341
+Package datetime Info: No datetime.cfg file found, using default settings on in
+put line 308.
+\@dtctr=\count342
+\dayofyear=\count343
+\dayofweek=\count344
+LaTeX Info: Redefining \today on input line 736.
+\dt@a=\toks26
+\dt@b=\toks27
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.sty
+Package: microtype 2026/03/01 v3.2d Micro-typographical refinements (RS)
+\MT@toks=\toks28
+\MT@tempbox=\box103
+\MT@count=\count345
+LaTeX Info: Redefining \noprotrusionifhmode on input line 1084.
+LaTeX Info: Redefining \leftprotrusion on input line 1085.
+\MT@prot@toks=\toks29
+LaTeX Info: Redefining \rightprotrusion on input line 1104.
+LaTeX Info: Redefining \textls on input line 1449.
+\MT@outer@kern=\dimen180
+LaTeX Info: Redefining \microtypecontext on input line 2053.
+LaTeX Info: Redefining \textmicrotypecontext on input line 2070.
+\MT@listname@count=\count346
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype-pdf
+tex.def
+File: microtype-pdftex.def 2026/03/01 v3.2d Definitions specific to pdftex (RS)
+
+LaTeX Info: Redefining \lsstyle on input line 944.
+LaTeX Info: Redefining \lslig on input line 944.
+\MT@outer@space=\skip100
+)
+Package microtype Info: Loading configuration file microtype.cfg.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\microtype.cfg
+File: microtype.cfg 2026/03/01 v3.2d microtype main configuration file (RS)
+)
+LaTeX Info: Redefining \microtypesetup on input line 3065.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen181
+\lightrulewidth=\dimen182
+\cmidrulewidth=\dimen183
+\belowrulesep=\dimen184
+\belowbottomsep=\dimen185
+\aboverulesep=\dimen186
+\abovetopsep=\dimen187
+\cmidrulesep=\dimen188
+\cmidrulekern=\dimen189
+\defaultaddspace=\dimen190
+\@cmidla=\count347
+\@cmidlb=\count348
+\@aboverulesep=\dimen191
+\@belowrulesep=\dimen192
+\@thisruleclass=\count349
+\@lastruleclass=\count350
+\@thisrulewidth=\dimen193
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mathtools.sty
+Package: mathtools 2024/10/04 v1.31 mathematical typesetting tools
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/mathtools\mhsetup.sty
+Package: mhsetup 2021/03/18 v1.4 programming setup (MH)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip101
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen194
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count351
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count352
+\leftroot@=\count353
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count354
+\DOTSCASE@=\count355
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box104
+\strutbox@=\box105
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen195
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count356
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count357
+\dotsspace@=\muskip18
+\c@parentequation=\count358
+\dspbrk@lvl=\count359
+\tag@help=\toks30
+\row@=\count360
+\column@=\count361
+\maxfields@=\count362
+\andhelp@=\toks31
+\eqnshift@=\dimen196
+\alignsep@=\dimen197
+\tagshift@=\dimen198
+\tagwidth@=\dimen199
+\totwidth@=\dimen256
+\lineht@=\dimen257
+\@envbody=\toks32
+\multlinegap=\skip102
+\multlinetaggap=\skip103
+\mathdisplay@stack=\toks33
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+)
+\g_MT_multlinerow_int=\count363
+\l_MT_multwidth_dim=\dimen258
+\origjot=\skip104
+\l_MT_shortvdotswithinadjustabove_dim=\dimen259
+\l_MT_shortvdotswithinadjustbelow_dim=\dimen260
+\l_MT_above_intertext_sep=\dimen261
+\l_MT_below_intertext_sep=\dimen262
+\l_MT_above_shortintertext_sep=\dimen263
+\l_MT_below_shortintertext_sep=\dimen264
+\xmathstrut@box=\box106
+\xmathstrut@dim=\dimen265
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/verbatimbox\verbatimbox
+.sty
+Package: verbatimbox 2023/08/08 v3.2\ Routines for placing verbatim text into b
+oxes, useful in places where the verbatim environment is inaccessible. Secondar
+ily, for adding vertical buffer around an object.
+ (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tools\verbatim.sty
+Package: verbatim 2024-01-22 v1.5x LaTeX2e package for verbatim enhancements
+\every@verbatim=\toks34
+\verbatim@line=\toks35
+\verbatim@in@stream=\read2
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/readarray\readarray.sty
+Package: readarray 2021/09/17\ 3.1\ Routines for inputting 2D and 3D array data
+ and recalling it on an element-by-element basis.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/forloop\forloop.sty
+Package: forloop 2023/05/03 v3.0 For Loops for LaTeX
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/listofitems\listofitems
+.sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/listofitems\listofite
+ms.tex
+\loi_cnt_foreach_nest=\count364
+\loi_nestcnt=\count365
+)
+Package: listofitems 2024/03/09 v1.65 Grab items in lists using user-specified 
+sep char (CT)
+)
+\c@@index=\count366
+\c@@plane=\count367
+\c@@row=\count368
+\c@@col=\count369
+\c@use@args=\count370
+\c@@record=\count371
+\c@index@count=\count372
+\Arg@toks=\toks36
+\@arrayident@toks=\toks37
+\rdar@file=\read3
+\readarrayendlinechar=\count373
+
+readarray: bounds checking OFF
+)
+\savedverbbox=\box107
+\c@VerbboxLineNo=\count374
+\boxtopsep=\dimen266
+\boxbottomsep=\dimen267
+\ps@tempdima=\dimen268
+\ps@tempboxa=\box108
+\boxtop@sep=\skip105
+\boxbottom@sep=\skip106
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.c
+fg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+)
+\Gin@req@height=\dimen269
+\Gin@req@width=\dimen270
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/animate\animate.sty
+Package: animate 2024/10/14 PDF & SVG animations from files and inline graphics
+
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/oberdiek\ifdraft.sty
+Package: ifdraft 2016/05/16 v1.4 Detect class options draft and final (HO)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/media9\pdfbase.sty
+Package: pdfbase 2024/09/16 v0.59 driver independent access to low-level PDF fe
+atures
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdf
+tex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count375
+)
+\g_pbs_page_int=\count376
+\g_pbs_oc_int=\count377
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-abspage.sty
+Package: zref-abspage 2026-03-07 v2.37 Module abspage for zref (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/zref\zref-base.sty
+Package: zref-base 2026-03-07 v2.37 Module base for zref (HO)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/auxhook\auxhook.sty
+Package: auxhook 2019-12-17 v1.6 Hooks for auxiliary files (HO)
+)
+Package zref Info: New property list: main on input line 767.
+Package zref Info: New property: default on input line 768.
+Package zref Info: New property: page on input line 769.
+)
+\c@abspage=\count378
+Package zref Info: New property: abspage on input line 67.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/ocgx2\ocgbase.sty
+Package: ocgbase 2024/09/15 v0.24 support package for ocgx2.sty
+)
+\@anim@box=\box109
+\@anim@measbox=\box110
+\@anim@tmpdima=\dimen271
+\@anim@tmpdimb=\dimen272
+\@anim@num=\count379
+\@anim@curframe=\count380
+\@anim@curframe@zb=\count381
+\@anim@resizeflags=\count382
+\@anim@skipfram=\count383
+\@anim@mulframecnt=\count384
+\@anim@@tmlnfile=\read4
+\@anim@tmpcnt=\count385
+\c@@anim@ltxcnt=\count386
+\@anim@curlayer=\count387
+\@anim@lineno=\count388
+\@anim@curfield=\count389
+\@anim@@resizeflags=\count390
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\enitkv@toks@=\toks38
+\labelindent=\skip107
+\enit@outerparindent=\dimen273
+\enit@toks=\toks39
+\enit@inbox=\box111
+\enit@count@id=\count391
+\enitdp@description=\count392
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.
+sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.st
+y
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-common.tex
+\pgfutil@everybye=\toks40
+\pgfutil@tempdima=\dimen274
+\pgfutil@tempdimb=\dimen275
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil
+-latex.def
+\pgfutil@abb=\box112
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.
+code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.
+sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.
+sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex
+\pgfkeys@pathtoks=\toks41
+\pgfkeys@temptoks=\toks42
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+libraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks43
+))
+\pgf@x=\dimen276
+\pgf@y=\dimen277
+\pgf@xa=\dimen278
+\pgf@ya=\dimen279
+\pgf@xb=\dimen280
+\pgf@yb=\dimen281
+\pgf@xc=\dimen282
+\pgf@yc=\dimen283
+\pgf@xd=\dimen284
+\pgf@yd=\dimen285
+\w@pgf@writea=\write3
+\r@pgf@reada=\read5
+\c@pgf@counta=\count393
+\c@pgf@countb=\count394
+\c@pgf@countc=\count395
+\c@pgf@countd=\count396
+\t@pgf@toka=\toks44
+\t@pgf@tokb=\toks45
+\t@pgf@tokc=\toks46
+\pgf@sys@id@count=\count397
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.c
+fg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+s-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+ssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count398
+\pgfsyssoftpath@bigbuffer@items=\count399
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsy
+sprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+e.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.
+code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparse
+r.code.tex
+\pgfmath@dimen=\dimen286
+\pgfmath@count=\count400
+\pgfmath@box=\box113
+\pgfmath@toks=\toks47
+\pgfmath@stack@operand=\toks48
+\pgfmath@stack@operation=\toks49
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.basic.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.trigonometric.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.random.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.comparison.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.base.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.round.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.misc.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunct
+ions.integerarithmetics.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.
+code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat
+.code.tex
+\c@pgfmathroundto@lastzeros=\count401
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.
+tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen287
+\pgf@picmaxx=\dimen288
+\pgf@picminy=\dimen289
+\pgf@picmaxy=\dimen290
+\pgf@pathminx=\dimen291
+\pgf@pathmaxx=\dimen292
+\pgf@pathminy=\dimen293
+\pgf@pathmaxy=\dimen294
+\pgf@xx=\dimen295
+\pgf@xy=\dimen296
+\pgf@yx=\dimen297
+\pgf@yy=\dimen298
+\pgf@zx=\dimen299
+\pgf@zy=\dimen300
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen301
+\pgf@path@lasty=\dimen302
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen303
+\pgf@shorten@start@additional=\dimen304
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+escopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box114
+\pgf@hbox=\box115
+\pgf@layerbox@main=\box116
+\pgf@picture@serial@count=\count402
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+egraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen305
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen306
+\pgf@pt@y=\dimen307
+\pgf@pt@temp=\dimen308
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+equick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+earrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen309
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen310
+\pgf@sys@shading@range@num=\count403
+\pgf@shadingcount=\count404
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+eexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box117
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+elayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+etransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+epatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcor
+erdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+shapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box118
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+plot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen311
+\pgf@nodesepend=\dimen312
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfco
+mp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.st
+y
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.s
+ty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys
+.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code
+.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.
+code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen313
+\pgffor@skip=\dimen314
+\pgffor@stack=\toks50
+\pgffor@toks=\toks51
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count405
+\pgfplotmarksize=\dimen315
+)
+\tikz@lastx=\dimen316
+\tikz@lasty=\dimen317
+\tikz@lastxsaved=\dimen318
+\tikz@lastysaved=\dimen319
+\tikz@lastmovetox=\dimen320
+\tikz@lastmovetoy=\dimen321
+\tikzleveldistance=\dimen322
+\tikzsiblingdistance=\dimen323
+\tikz@figbox=\box119
+\tikz@figbox@bg=\box120
+\tikz@tempbox=\box121
+\tikz@tempbox@bg=\box122
+\tikztreelevel=\count406
+\tikznumberofchildren=\count407
+\tikznumberofcurrentchild=\count408
+\tikz@fig@count=\count409
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+matrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count410
+\pgfmatrixcurrentcolumn=\count411
+\pgf@matrix@numberofcolumns=\count412
+)
+\tikz@expandcount=\count413
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/pgfplots\pgfplots.sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.rev
+ision.tex)
+Package: pgfplots 2021/05/15 v1.18.1 Data Visualization (1.18.1)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.cod
+e.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscore
+.code.tex
+\t@pgfplots@toka=\toks52
+\t@pgfplots@tokb=\toks53
+\t@pgfplots@tokc=\toks54
+\pgfplots@tmpa=\dimen324
+\c@pgfplots@coordindex=\count414
+\c@pgfplots@scanlineindex=\count415
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgfplots
+sysgeneric.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgfplot
+slibrary.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompat
+ib\pgfplotsoldpgfsupp_loader.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryfpu.code.tex)
+Package pgfplots: loading complementary utilities for your pgf version...
+\t@pgf@toka=\toks55
+\t@pgf@tokb=\toks56
+\t@pgf@tokc=\toks57
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/oldpgfcompat
+ib\pgfplotsoldpgfsupp_pgfutil-common-lists.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+sutil.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructur
+e\pgfplotsliststructure.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructur
+e\pgfplotsliststructureext.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructur
+e\pgfplotsarray.code.tex
+\c@pgfplotsarray@tmp=\count416
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructur
+e\pgfplotsmatrix.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/numtable\pgf
+plotstableshared.code.tex
+\c@pgfplotstable@counta=\count417
+\t@pgfplotstable@a=\toks58
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/liststructur
+e\pgfplotsdeque.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+sbinary.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+sbinary.data.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+sutil.verb.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\pgflibr
+arypgfplots.surfshading.code.tex
+\c@pgfplotslibrarysurf@no=\count418
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/sys\pgflibra
+rypgfplots.surfshading.pgfsys-pdftex.def)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+scolormap.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/util\pgfplot
+scolor.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsstac
+kedplots.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsplot
+handlers.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmesh
+plothandler.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotsmesh
+plotimage.code.tex)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.sca
+ling.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotscoor
+dprocessing.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.err
+orbars.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.mar
+kers.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplotstick
+s.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots\pgfplots.pat
+hs.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodule
+decorations.code.tex
+\pgfdecoratedcompleteddistance=\dimen325
+\pgfdecoratedremainingdistance=\dimen326
+\pgfdecoratedinputsegmentcompleteddistance=\dimen327
+\pgfdecoratedinputsegmentremainingdistance=\dimen328
+\pgf@decorate@distancetomove=\dimen329
+\pgf@decorate@repeatstate=\count419
+\pgfdecorationsegmentamplitude=\dimen330
+\pgfdecorationsegmentlength=\dimen331
+)
+\tikz@lib@dec@box=\box123
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.pathmorphing.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.pathmorphing.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.pathreplacing.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.pathreplacing.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlib
+rarypgfplots.contourlua.code.tex)
+\pgfplots@numplots=\count420
+\pgfplots@xmin@reg=\dimen332
+\pgfplots@xmax@reg=\dimen333
+\pgfplots@ymin@reg=\dimen334
+\pgfplots@ymax@reg=\dimen335
+\pgfplots@zmin@reg=\dimen336
+\pgfplots@zmax@reg=\dimen337
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryplotmarks.code.tex
+File: tikzlibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryplotmarks.code.tex
+File: pgflibraryplotmarks.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\symAMSa=\mathgroup5
+\symAMSb=\mathgroup6
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/contour\contour.sty
+Package: contour 2004/11/18 v2.14 Print contoured text (HH, MH)
+\con@length=\skip108
+
+Loading configuration file `contour.cfg'.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/contour\contour.cfg
+File: contour.cfg 2004/11/18 v2.14 Print contoured text (HH, MH)
+)
+contour: Using driver file `pdftex.cnt'.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/contour\pdftex.cnt
+File: pdftex.cnt 2004/11/18 v2.14 Print contoured text (HH, MH)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/chngcntr\chngcntr.sty
+Package: chngcntr 2018/04/09 v1.1a change counter resetting
+Package chngcntr Info: \counterwithout already defined.
+(chngcntr)             Quitting chngcntr on input line 21.
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/stackengine\stackengine
+.sty
+Package: stackengine 2021/07/22 v4.11\ Stacking text and objects in convenient 
+ways
+\c@@stackindex=\count421
+\@boxshift=\skip109
+\stack@tmplength=\skip110
+\temp@stkl=\skip111
+\@stackedboxwidth=\skip112
+\@addedbox=\box124
+\@anchorbox=\box125
+\@insetbox=\box126
+\se@backgroundbox=\box127
+\stackedbox=\box128
+\@centerbox=\box129
+\c@ROWcellindex@=\count422
+) (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tasks\tasks.sty
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/l3kernel\expl3.sty
+Package: expl3 2025-12-24 L3 programming layer (loader) 
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xparse\xpars
+e.sty
+Package: xparse 2025-10-09 L3 Experimental document command parser
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/l3packages/xtemplate\xt
+emplate.sty
+Package: xtemplate 2025-10-09 L3 Experimental prototype document functions
+)
+Package: tasks 2022/01/08 v1.4a lists with columns filled horizontally
+\g__tasks_total_items_int=\count423
+\l__tasks_columns_int=\count424
+\g__tasks_rows_int=\count425
+\g__tasks_current_col_num_int=\count426
+\g__tasks_current_row_num_int=\count427
+\l__tasks_item_columns_int=\count428
+\g__tasks_env_int=\count429
+\l__tasks_start_int=\count430
+\l__tasks_item_indent_dim=\dimen338
+\l__tasks_item_default_indent_dim=\dimen339
+\l__tasks_item_width_dim=\dimen340
+\l__tasks_label_width_dim=\dimen341
+\l__tasks_label_default_width_dim=\dimen342
+\l__tasks_label_offset_dim=\dimen343
+\l__tasks_label_default_offset_dim=\dimen344
+\l__tasks_column_sep_dim=\dimen345
+\l__tasks_correction_dim=\dimen346
+\l__tasks_full_width_dim=\dimen347
+\l__tasks_after_item_skip=\skip113
+\l__tasks_custom_after_item_skip=\skip114
+\l__tasks_before_list_skip=\skip115
+\l__tasks_after_list_skip=\skip116
+\l__tasks_item_coffin=\box130
+\l__tasks_label_coffin=\box131
+\c@task=\count431
+\l__tasks_tmpa_int=\count432
+\l__tasks_tmpb_int=\count433
+\l__tasks_tmpa_coffin=\box132
+\l__tasks_tmpa_box=\box133
+
+LaTeX template Info: Declaring template type 'tasks' taking 3 argument(s) on
+(template)           line 450.
+
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tasks\tasks.cfg))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/exercise\exercise.sty
+Package: exercise 2014/10/20 v1.6 Exercise package (P.Pichaureau)
+\ExerciseSkipBefore=\skip117
+\ExerciseSkipAfter=\skip118
+\AnswerSkipBefore=\skip119
+\AnswerSkipAfter=\skip120
+\Exesep=\skip121
+\Exetopsep=\skip122
+\Exeparsep=\skip123
+\Exepartopsep=\skip124
+\Exeleftmargin=\skip125
+\Exerightmargin=\skip126
+\Exelabelwidth=\skip127
+\Exelabelsep=\skip128
+\ExerciseBefore=\skip129
+\QuestionBefore=\skip130
+\subQuestionBefore=\skip131
+\subsubQuestionBefore=\skip132
+\QuestionIndent=\skip133
+\subQuestionIndent=\skip134
+\subsubQuestionIndent=\skip135
+\c@Exercise=\count434
+\c@Answer=\count435
+\c@ExePart=\count436
+\c@Question=\count437
+\c@subQuestion=\count438
+\c@subsubQuestion=\count439
+\c@savedQuestion=\count440
+\c@savedsubQuestion=\count441
+\c@savedsubsubQuestion=\count442
+\@QuestionLevel=\count443
+\@Exercisebox=\box134
+\all@Exercisebox=\box135
+\temp@Exercisebox=\box136
+\all@Answerbox=\box137
+\temp@Answerbox=\box138
+\ExerciseDifficulty=\count444
+\QuestionDifficulty=\count445
+\subQuestionDifficulty=\count446
+\subsubQuestionDifficulty=\count447
+\ExePartDifficulty=\count448
+\@Answerbox=\box139
+\colonnesLevel=\count449
+\tempskipa=\skip136
+\tempskipb=\skip137
+\@savedmathindent=\skip138
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fancyvrb\fancyvrb.sty
+Package: fancyvrb 2026/04/16 4.6a verbatim text (tvz,hv)
+\FV@CodeLineNo=\count450
+\FV@InFile=\read6
+\FV@TabBox=\box140
+\c@FancyVerbLine=\count451
+\FV@StepNumber=\count452
+\FV@OutFile=\write4
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/units\units.sty
+Package: units 1998/08/04 v0.9b Typesetting units
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/units\nicefrac.sty
+Package: nicefrac 1998/08/04 v0.9b Nice fractions
+\L@UnitsRaiseDisplaystyle=\skip139
+\L@UnitsRaiseTextstyle=\skip140
+\L@UnitsRaiseScriptstyle=\skip141
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/base\makeidx.sty
+Package: makeidx 2021/10/04 v1.0m Standard LaTeX package
+)
+(preamble/tikz-pgfplots.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.code.tex
+File: tikzlibraryshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.misc.code.tex
+File: tikzlibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.misc.code.tex
+File: pgflibraryshapes.misc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.symbols.code.tex
+File: tikzlibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.symbols.code.tex
+File: pgflibraryshapes.symbols.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.arrows.code.tex
+File: tikzlibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.arrows.code.tex
+File: pgflibraryshapes.arrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.callouts.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.callouts.code.tex))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\
+pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodepartlowerbox=\box141
+\pgfnodeparttwobox=\box142
+\pgfnodepartthreebox=\box143
+\pgfnodepartfourbox=\box144
+\pgfnodeparttwentybox=\box145
+\pgfnodepartnineteenbox=\box146
+\pgfnodeparteighteenbox=\box147
+\pgfnodepartseventeenbox=\box148
+\pgfnodepartsixteenbox=\box149
+\pgfnodepartfifteenbox=\box150
+\pgfnodepartfourteenbox=\box151
+\pgfnodepartthirteenbox=\box152
+\pgfnodeparttwelvebox=\box153
+\pgfnodepartelevenbox=\box154
+\pgfnodeparttenbox=\box155
+\pgfnodepartninebox=\box156
+\pgfnodeparteightbox=\box157
+\pgfnodepartsevenbox=\box158
+\pgfnodepartsixbox=\box159
+\pgfnodepartfivebox=\box160
+)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarysnakes.code.tex
+File: tikzlibrarysnakes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+
+Package pgf Warning: Snakes have been superseded by decorations. Please use the
+ decoration libraries instead of the snakes library on input line 14.
+
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarydecorations.shapes.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/decorat
+ions\pgflibrarydecorations.shapes.code.tex)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarymindmap.code.tex
+File: tikzlibrarymindmap.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarytrees.code.tex
+File: tikzlibrarytrees.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box161
+\pgf@layerboxsaved@background=\box162
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibrarypatterns.code.tex
+File: tikzlibrarypatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+arypatterns.code.tex
+File: pgflibrarypatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlib
+rarypgfplots.statistics.code.tex)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlib
+rarypgfplots.fillbetween.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/pgfcontrib\t
+ikzlibraryfillbetween.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tik
+z/libraries\tikzlibraryintersections.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibr
+aryintersections.code.tex
+\pgf@intersect@solutions=\count453
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/pgfcontrib\t
+ikzlibrarydecorations.softclip.code.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/pgfcontrib\p
+gflibraryfillbetween.code.tex)))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/generic/pgfplots/libs\tikzlib
+rarypgfplots.decorations.softclip.code.tex))) (preamble/colors.tex)
+(preamble/layout.tex) (preamble/exercises.tex
+\longestlabel=\skip142
+LaTeX Font Info:    Font shape `T1/pplj/bx/n' in size <10> not available
+(Font)              Font shape `T1/pplj/b/n' tried instead on input line 7.
+) (preamble/macros.tex
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/xcomment\xcomment.sty
+Package: xcomment 2024/11/03\ 1.40(Timothy van Zandt, Herbert Voss) Supports en
+vironments as comment.
+\tokout=\write5
+\tokin=\read7
+)) (preamble/metadata.tex)
+\@indexfile=\write6
+\openout6 = `main.idx'.
+
+
+Writing index file main.idx
+(main.aux (chapters/ch01-describing-data.aux)
+(chapters/ch02-probability-basics.aux) (chapters/ch03-random-variables.aux)
+(chapters/ch04-more-on-distributions.aux)
+(chapters/ch05-sampling-distributions.aux) (chapters/ch06-point-estimators.aux)
+(chapters/ch07-confidence-intervals.aux) (chapters/ch08-hypothesis-testing.aux)
+(chapters/ch09-linear-regression.aux))
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+Package hyperref Info: Link coloring ON on input line 20.
+ (main.out) (main.out)
+\@outlinefile=\write7
+\openout7 = `main.out'.
+
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: letterpaper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: twoside asymmetric 
+* h-part:(L,W,R)=(72.26999pt, 312.0pt, 230.02501pt)
+* v-part:(T,H,B)=(72.26999pt, 616.0pt, 106.7pt)
+* \paperwidth=614.295pt
+* \paperheight=794.96999pt
+* \textwidth=312.0pt
+* \textheight=616.0pt
+* \oddsidemargin=0.0pt
+* \evensidemargin=0.0pt
+* \topmargin=-42.0pt
+* \headheight=14.0pt
+* \headsep=28.0pt
+* \topskip=10.0pt
+* \footskip=25.29494pt
+* \marginparwidth=144.0pt
+* \marginparsep=24.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidetrue
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\langwohyphens=\language79
+LaTeX Info: Redefining \microtypecontext on input line 20.
+Package microtype Info: Applying patch `item' on input line 20.
+Package microtype Info: Applying patch `toc' on input line 20.
+Package microtype Info: Applying patch `eqnum' on input line 20.
+
+Package microtype Warning: Unable to apply patch `footnote' on input line 20.
+
+Package microtype Info: Applying patch `verbatim' on input line 20.
+LaTeX Info: Redefining \microtypesetup on input line 20.
+Package microtype Info: Generating PDF output.
+Package microtype Info: Character protrusion enabled (level 2).
+Package microtype Info: Using default protrusion set `alltext'.
+Package microtype Info: Automatic font expansion enabled (level 2),
+(microtype)             stretch: 20, shrink: 20, step: 1, non-selected.
+Package microtype Info: Using default expansion set `alltext-nott'.
+Package microtype Info: Patching command `\showhyphens'.
+Package microtype Info: No adjustment of tracking.
+Package microtype Info: No adjustment of interword spacing.
+Package microtype Info: No adjustment of character kerning.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-ppl.cfg
+File: mt-ppl.cfg 2005/11/16 v1.6 microtype config. file: Palatino (RS)
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mk
+ii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count454
+\scratchdimen=\dimen348
+\scratchbox=\box163
+\nofMPsegments=\count455
+\nofMParguments=\count456
+\everyMPshowfont=\toks59
+\MPscratchCnt=\count457
+\MPscratchDim=\dimen349
+\MPnumerator=\count458
+\makeMPintoPDFobject=\count459
+\everyMPtoPDFconversion=\toks60
+)
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-b
+ase.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
+85.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.c
+fg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/fmtcount\fc-english.def
+File: fc-english.def 2016/01/12
+)
+Package pgfplots notification 'compat/show suggested version=true': you might b
+enefit from \pgfplotsset{compat=1.18} (current compat level: 1.12).
+
+(frontmatter/epigraph.tex
+LaTeX Font Info:    Trying to load font information for T1+phv on input line 11
+.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\t1phv.fd
+File: t1phv.fd 2020/03/25 scalable font definitions for T1/phv.
+)
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 8.99994pt on input line 11.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `phv' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 9.85492pt on input line 11.
+LaTeX Font Info:    Trying to load font information for OT1+pplx on input line 
+11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1pplx.fd
+File: ot1pplx.fd 2004/09/06 font definitions for OT1/pplx.
+)
+LaTeX Font Info:    Trying to load font information for OML+zplm on input line 
+11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omlzplm.fd
+File: omlzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OML/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMS+zplm on input line 
+11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omszplm.fd
+File: omszplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMS/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OMX+zplm on input line 
+11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\omxzplm.fd
+File: omxzplm.fd 2002/09/08 Fontinst v1.914 font definitions for OMX/zplm.
+)
+LaTeX Font Info:    Trying to load font information for OT1+zplm on input line 
+11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ot1zplm.fd
+File: ot1zplm.fd 2002/09/08 Fontinst v1.914 font definitions for OT1/zplm.
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `zplm' (encoding: OT1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msa.cfg
+File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
+)
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 11.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 11.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 11.40997pt on input line 11.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/microtype\mt-msb.cfg
+File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
+)
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 8.33606pt on input line 11.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 6.25204pt on input line 11.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 9.85492pt on input line 11.
+LaTeX Font Info:    Font shape `T1/phv/b/n' will be
+(Font)              scaled to size 7.19995pt on input line 11.
+)
+[1
+
+
+{C:/Users/sence/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/senc
+e/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}] [2
+
+]
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 16.19989pt on input line 24.
+LaTeX Font Info:    Calculating math sizes for size <18> on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 18.75613pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 14.25455pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 11.25378pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 18.75613pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 14.25455pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 11.25378pt on input line 24.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 32.39978pt on input line 24.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 17.09988pt on input line 24.
+LaTeX Font Info:    Calculating math sizes for size <36> on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 37.51227pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 28.50911pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 22.50758pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 37.51227pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 28.50911pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 22.50758pt on input line 24.
+LaTeX Font Info:    Font shape `T1/phv/m/n' will be
+(Font)              scaled to size 12.59991pt on input line 24.
+LaTeX Font Info:    Calculating math sizes for size <14> on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 14.5881pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 11.08687pt on input line 24.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 8.75294pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 14.5881pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 11.08687pt on input line 24.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 8.75294pt on input line 24.
+ [3]
+(frontmatter/copyright-page.tex
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 10.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 10.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 10.42007pt on input line 10.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.91925pt on input line 10.
+LaTeX Font Info:    Trying to load font information for TS1+pplj on input line 
+12.
+
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ts1pplj.fd
+File: ts1pplj.fd 2004/09/06 font definitions for TS1/pplj.
+))
+[4
+
+] (main.toc)
+\tf@toc=\write8
+\openout8 = `main.toc'.
+
+ [5
+
+] [6
+
+] (frontmatter/essence.tex) [7
+
+]
+\openout2 = `chapters/ch01-describing-data.aux'.
+
+
+(chapters/ch01-describing-data.tex [8
+
+
+]
+Chapter 1.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 21.61124pt on input line 1.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 15.0049pt on input line 1.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 12.50409pt on input line 1.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 21.61124pt on input line 1.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 15.0049pt on input line 1.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 12.50409pt on input line 1.
+[9]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [10]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 71--72
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 90--91
+ [] 
+ []
+
+
+Underfull \vbox (badness 2409) has occurred while \output is active []
+
+ [11]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 124--125
+ [] 
+ []
+
+[12] [13]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 245--246
+ [] 
+ []
+
+[14]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 280--281
+ [] 
+ []
+
+[15] [16]
+Package hyperref Info: bookmark level for unknown exercise defaults to 0 on inp
+ut line 352.
+
+Underfull \hbox (badness 10000) in paragraph at lines 352--353
+
+ []
+
+
+Overfull \hbox (12.87656pt too wide) in paragraph at lines 354--363
+ [] 
+ []
+
+
+Overfull \hbox (12.87656pt too wide) in paragraph at lines 368--377
+ [] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 439.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 490.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [17]
+[18] [19] [20] [21]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 638--639
+ [][] 
+ []
+
+
+Underfull \hbox (badness 1552) in paragraph at lines 657--659
+\T1/pplj/m/n/10 (+20) Given sam-ple data of n ob-ser-va-tions grouped into $\OM
+L/zplm/m/it/10 K$ \T1/pplj/m/n/10 (+20) classes,
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 671--672
+ [] 
+ []
+
+[22]
+Overfull \hbox (27.2772pt too wide) detected at line 702
+[]
+ []
+
+[23]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 724--725
+ [] 
+ []
+
+
+Overfull \hbox (45.01988pt too wide) in paragraph at lines 739--754
+ [] 
+ []
+
+[24]
+Underfull \hbox (badness 10000) in paragraph at lines 806--807
+
+ []
+
+[25]
+Underfull \hbox (badness 10000) in paragraph at lines 823--824
+
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 845--846
+ [] 
+ []
+
+
+Underfull \vbox (badness 2384) has occurred while \output is active []
+
+ [26]
+Underfull \hbox (badness 10000) in paragraph at lines 874--876
+
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [27]
+[28] [29]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1042--1043
+ [][] 
+ []
+
+
+Overfull \hbox (88.79802pt too wide) detected at line 1059
+[]
+ []
+
+
+Underfull \vbox (badness 3919) has occurred while \output is active []
+
+ [30]
+Underfull \vbox (badness 1874) has occurred while \output is active []
+
+ [31]
+Underfull \hbox (badness 1565) in paragraph at lines 1178--1180
+\T1/pplj/m/n/10 (+20) Given sam-ple data of $\OML/zplm/m/it/10 n$ \T1/pplj/m/n/
+10 (+20) ob-ser-va-tions grouped into $\OML/zplm/m/it/10 K$ \T1/pplj/m/n/10 (+2
+0) classes,
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1193--1194
+ [] 
+ []
+
+[32] [33] [34]
+Underfull \hbox (badness 10000) in paragraph at lines 1298--1299
+
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1310--1311
+
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1346.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1435.
+(tasks)                Please set it at least to 20.05pt.
+
+[35]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [36]
+[37] [38]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [39]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1539--1540
+ [][] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1579.
+(tasks)                Please set it at least to 20.05pt.
+
+[40] [41] [42] [43] [44] [45])
+\openout2 = `chapters/ch02-probability-basics.aux'.
+
+ (chapters/ch02-probability-basics.tex [46
+
+
+
+
+]
+Chapter 2.
+[47]
+Overfull \hbox (69.88652pt too wide) detected at line 50
+[]
+ []
+
+[48]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 137--138
+ [][] 
+ []
+
+[49]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 195--196
+ [][] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 236.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 368.
+(tasks)                Please set it at least to 20.05pt.
+
+[50] [51] [52] [53]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 459--460
+ [] 
+ []
+
+
+Underfull \vbox (badness 4518) has occurred while \output is active []
+
+ [54]
+[55] [56]
+
+Package tasks Warning: The width of `item-indent' is too small on line 589.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 601.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 631.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 643.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (11.74721pt too wide) detected at line 704
+\OML/zplm/m/it/10 S \OT1/zplm/m/n/10 = []
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 738.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 827.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (8.66476pt too wide) in paragraph at lines 877--878
+[]\T1/pplj/m/n/10 (-20) To ver-ify, con-sider $\OML/zplm/m/it/10 S$ \T1/pplj/m/
+n/10 (-20) that con-sists of $[]$, $[]$, $[]$,
+ []
+
+
+Overfull \hbox (12.43944pt too wide) in paragraph at lines 877--878
+[]$\T1/pplj/m/n/10 (-20) , $[]$, $[]$, $[]$, $[]$, $[]$,
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 915.
+(tasks)                Please set it at least to 20.05pt.
+
+[57] [58]
+Underfull \vbox (badness 2158) has occurred while \output is active []
+
+ [59]
+[60] [61] [62] [63] [64] [65] [66] [67] [68]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1245--1246
+ [] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1281.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1303.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1342.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1355.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (16.55252pt too wide) in paragraph at lines 1355--1355
+|\T1/pplj/m/n/10 (-20) Are the events of choos-ing a white ball and choos-ing b
+ox $\OT1/pplx/m/n/10 1$ \T1/pplj/m/n/10 (-20) independent?| 
+ []
+
+
+Overfull \hbox (16.55252pt too wide) in paragraph at lines 1355--1355
+|\T1/pplj/m/n/10 (-20) Are the events of choos-ing a white ball and choos-ing b
+ox $\OT1/pplx/m/n/10 2$ \T1/pplj/m/n/10 (-20) independent?| 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1366.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1409.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1421.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1432.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1444.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1455.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1482.
+(tasks)                Please set it at least to 20.05pt.
+
+[69] [70] [71] [72] [73] [74] [75]
+Overfull \hbox (25.58975pt too wide) in paragraph at lines 1580--1587
+ [] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1591.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (25.58975pt too wide) in paragraph at lines 1595--1602
+ [] 
+ []
+
+[76] [77])
+\openout2 = `chapters/ch03-random-variables.aux'.
+
+ (chapters/ch03-random-variables.tex [78
+
+
+
+
+]
+Chapter 3.
+LaTeX Font Info:    Trying to load font information for U+fplmbb on input line 
+9.
+(C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/psnfss\ufplmbb.fd
+File: ufplmbb.fd 2003/10/30 Fontinst v1.914 font definitions for U/fplmbb.
+)
+[79] [80]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 85--86
+ [][] 
+ []
+
+[81]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 148--149
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 164--165
+ [][] 
+ []
+
+[82]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 197--198
+ [] 
+ []
+
+[83]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 267--268
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [84]
+[85]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 359--360
+ [] 
+ []
+
+[86]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 376--377
+ [][] 
+ []
+
+[87]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 431--432
+ [] 
+ []
+
+
+Overfull \hbox (12.78523pt too wide) in paragraph at lines 434--435
+[]\T1/pplj/m/n/10 (-20) Regarding the same $\OML/zplm/m/it/10 X$ \T1/pplj/m/n/1
+0 (-20) and $\OML/zplm/m/it/10 Y$ \T1/pplj/m/n/10 (-20) de-fined above, we can 
+now study/compute
+ []
+
+[88]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [89]
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 550.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 550.
+LaTeX Font Info:    Font shape `U/msa/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 550.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 9.37807pt on input line 550.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 7.29405pt on input line 550.
+LaTeX Font Info:    Font shape `U/msb/m/n' will be
+(Font)              scaled to size 5.21004pt on input line 550.
+
+Overfull \hbox (53.17293pt too wide) in paragraph at lines 555--556
+ [] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 566.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 591.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 637.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 672.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 713.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 744.
+(tasks)                Please set it at least to 20.05pt.
+
+[90] [91] [92] [93] [94] [95] [96] [97]
+Overfull \hbox (16.24055pt too wide) in paragraph at lines 979--980
+ [] 
+ []
+
+[98]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1030--1031
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [99]
+Overfull \hbox (16.21826pt too wide) in paragraph at lines 1063--1064
+ [] 
+ []
+
+
+Underfull \vbox (badness 6016) has occurred while \output is active []
+
+ [100]
+Overfull \hbox (16.21826pt too wide) in paragraph at lines 1084--1085
+ [] 
+ []
+
+
+Overfull \hbox (16.21826pt too wide) in paragraph at lines 1105--1106
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [101]
+[102]
+Overfull \hbox (16.23198pt too wide) in paragraph at lines 1176--1177
+ [] 
+ []
+
+
+Overfull \hbox (36.4067pt too wide) in paragraph at lines 1197--1198
+ [] 
+ []
+
+
+Overfull \hbox (36.4112pt too wide) in paragraph at lines 1218--1219
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [103]
+[104]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1273--1274
+ [] 
+ []
+
+[105]
+Underfull \vbox (badness 2057) has occurred while \output is active []
+
+ [106]
+[107]
+Underfull \vbox (badness 2126) has occurred while \output is active []
+
+ [108]
+Overfull \hbox (16.24117pt too wide) in paragraph at lines 1444--1445
+ [] 
+ []
+
+[109]
+Overfull \hbox (16.241pt too wide) in paragraph at lines 1466--1467
+ [] 
+ []
+
+
+Overfull \hbox (16.23198pt too wide) in paragraph at lines 1488--1489
+ [] 
+ []
+
+
+Overfull \hbox (16.23198pt too wide) in paragraph at lines 1510--1511
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1539--1540
+ [] 
+ []
+
+
+Underfull \vbox (badness 6691) has occurred while \output is active []
+
+ [110]
+[111]
+Overfull \hbox (16.22748pt too wide) in paragraph at lines 1609--1610
+ [] 
+ []
+
+
+Overfull \hbox (16.22748pt too wide) in paragraph at lines 1631--1632
+ [] 
+ []
+
+[112]
+Overfull \hbox (36.4067pt too wide) in paragraph at lines 1653--1654
+ [] 
+ []
+
+
+Overfull \hbox (36.4112pt too wide) in paragraph at lines 1675--1676
+ [] 
+ []
+
+
+Overfull \hbox (10.10246pt too wide) in paragraph at lines 1697--1698
+ [] 
+ []
+
+
+Underfull \vbox (badness 6691) has occurred while \output is active []
+
+ [113]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1714--1715
+ [][] 
+ []
+
+
+Underfull \vbox (badness 6575) has occurred while \output is active []
+
+ [114]
+[115]
+Overfull \hbox (21.22893pt too wide) in paragraph at lines 1809--1810
+ [] 
+ []
+
+[116] [117]
+Overfull \hbox (10.08136pt too wide) in paragraph at lines 1892--1893
+ [] 
+ []
+
+[118] [119]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 2023--2024
+ [] 
+ []
+
+[120]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 2061--2062
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [121]
+Overfull \hbox (10.07521pt too wide) in paragraph at lines 2094--2095
+ [] 
+ []
+
+[122]
+Overfull \hbox (10.07521pt too wide) in paragraph at lines 2116--2117
+ [] 
+ []
+
+
+Overfull \hbox (10.07521pt too wide) in paragraph at lines 2140--2141
+ [] 
+ []
+
+
+Overfull \hbox (23.53317pt too wide) in paragraph at lines 2143--2144
+[]\T1/pplj/m/n/10 (-20) Displaying the PDFs of $[]\OT1/zplm/m/n/10 (\OT1/pplx/m
+/n/10 4, 1\OT1/zplm/m/n/10 )$\T1/pplj/m/n/10 (-20) , $[]\OT1/zplm/m/n/10 (\OT1/
+pplx/m/n/10 4, 0.25\OT1/zplm/m/n/10 )$ \T1/pplj/m/n/10 (-20) and $[]\OT1/zplm/m
+/n/10 (\OT1/pplx/m/n/10 4, 0.09\OT1/zplm/m/n/10 )$
+ []
+
+
+Overfull \hbox (10.09671pt too wide) in paragraph at lines 2164--2165
+ [] 
+ []
+
+[123]
+Overfull \hbox (10.09343pt too wide) in paragraph at lines 2188--2189
+ [] 
+ []
+
+Package pgfplots info on input line 2230: fill between: activating layered grap
+hics
+\pgf@layerbox@axis background=\box164
+\pgf@layerboxsaved@axis background=\box165
+\pgf@layerbox@axis grid=\box166
+\pgf@layerboxsaved@axis grid=\box167
+\pgf@layerbox@axis ticks=\box168
+\pgf@layerboxsaved@axis ticks=\box169
+\pgf@layerbox@axis lines=\box170
+\pgf@layerboxsaved@axis lines=\box171
+\pgf@layerbox@axis tick labels=\box172
+\pgf@layerboxsaved@axis tick labels=\box173
+\pgf@layerbox@pre main=\box174
+\pgf@layerboxsaved@pre main=\box175
+\pgf@layerbox@axis descriptions=\box176
+\pgf@layerboxsaved@axis descriptions=\box177
+\pgf@layerbox@axis foreground=\box178
+\pgf@layerboxsaved@axis foreground=\box179
+Package pgfplots info on input line 2230: Setting layers 'axis background,axis 
+grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axi
+s foreground'...
+[124]
+Overfull \hbox (24.71933pt too wide) detected at line 2271
+[]
+ []
+
+[125] [126]
+Overfull \hbox (7.88837pt too wide) in paragraph at lines 2339--2340
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 2362--2363
+ [] 
+ []
+
+
+Overfull \hbox (36.39297pt too wide) in paragraph at lines 2387--2388
+ [] 
+ []
+
+[127]
+Overfull \hbox (36.4112pt too wide) in paragraph at lines 2408--2409
+ [] 
+ []
+
+[128]
+
+Package tasks Warning: The width of `item-indent' is too small on line 2480.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2535.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2573.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2585.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2598.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2634.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2665.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2699.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (32.69366pt too wide) in paragraph at lines 2703--2705
+[]$ \OML/zplm/m/it/10 X \OMS/zplm/m/n/10 ^^X$ \T1/pplj/m/n/10 (-20) Pois-son (6
+) $[]  [] \OT1/zplm/m/n/10 = \OT1/pplx/m/n/10 1 \OMS/zplm/m/n/10 ^^@ []  []$
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2719.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2835.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2902.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (20.41385pt too wide) in paragraph at lines 2902--2902
+|\T1/pplj/m/n/10 (-20) Find the ex-pected value of $\OML/zplm/m/it/10 Y$ \T1/pp
+lj/m/n/10 (-20) and show that it is equal to $[] [] \OML/zplm/m/it/10 f[]  []$\
+T1/pplj/m/n/10 (-20) ,
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2915.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2967.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 2996.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 3057.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 3074.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 3110.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 3197.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (85.90002pt too wide) in paragraph at lines 3222--3224
+\T1/pplj/b/n/10 (-20) Solution:  $[][]  [] \OT1/zplm/m/n/10 = []  [] \OMS/zplm/
+m/n/10 ^^B []  []$\T1/pplj/m/n/10 (-20) .
+ []
+
+[129] [130] [131] [132] [133] [134] [135] [136] [137] [138] [139] [140]
+[141] [142] [143] [144] [145] [146] [147]
+
+Package tasks Warning: The width of `item-indent' is too small on line 3436.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 3443.
+(tasks)                Please set it at least to 20.05pt.
+
+[148]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 3466--3467
+ [][] 
+ []
+
+[149] [150])
+\openout2 = `chapters/ch04-more-on-distributions.aux'.
+
+ (chapters/ch04-more-on-distributions.tex
+Chapter 4.
+<a0,fr0> <a0,fr1> <a0,fr2> <a0,fr3> <a0,fr4> <a0,fr5> <a0,fr6> <a0,fr7>
+<a0,fr8> <a0,fr9> <a1,fr0> <a1,fr1> <a1,fr2> <a1,fr3> <a1,fr4> <a1,fr5>
+<a1,fr6> <a1,fr7> <a1,fr8> <a1,fr9> <a1,fr10> <a1,fr11> <a1,fr12> <a1,fr13>
+<a1,fr14> <a1,fr15> <a1,fr16> <a1,fr17> <a1,fr18>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [151
+
+
+
+
+]
+<a2,fr0> <a2,fr1> <a2,fr2> <a2,fr3> <a2,fr4> <a2,fr5> <a3,fr0> <a3,fr1>
+<a3,fr2> <a3,fr3> <a3,fr4> <a3,fr5> <a3,fr6> <a3,fr7> <a3,fr8> <a3,fr9>
+<a3,fr10> <a3,fr11>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [152]
+<a4,fr0> <a4,fr1> <a4,fr2> <a4,fr3> <a4,fr4> <a4,fr5> <a4,fr6> <a4,fr7>
+<a4,fr8> <a4,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [153]
+<a5,fr0> <a5,fr1> <a5,fr2> <a5,fr3> <a5,fr4> <a5,fr5>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [154]
+<a6,fr0> <a6,fr1> <a6,fr2> <a6,fr3> <a6,fr4> <a6,fr5> <a7,fr0> <a7,fr1>
+<a7,fr2> <a7,fr3> <a7,fr4> <a7,fr5> <a7,fr6> <a7,fr7> <a7,fr8> <a7,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [155]
+<a8,fr0> <a8,fr1> <a8,fr2> <a8,fr3> <a8,fr4> <a8,fr5> <a8,fr6> <a8,fr7>
+<a8,fr8> <a8,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [156]
+<a9,fr0> <a9,fr1> <a9,fr2> <a9,fr3>
+Overfull \hbox (15.8139pt too wide) in paragraph at lines 4600--4600
+ [][] 
+ []
+
+<a9,fr4>
+Overfull \hbox (53.0774pt too wide) in paragraph at lines 4650--4650
+ [][] 
+ []
+
+<a9,fr5> <a10,fr0> <a10,fr1> <a10,fr2> <a10,fr3> <a10,fr4> <a10,fr5> <a10,fr6>
+<a10,fr7> <a10,fr8> <a10,fr9>
+Underfull \vbox (badness 2635) has occurred while \output is active []
+
+ [157]
+<a11,fr0> <a11,fr1> <a11,fr2> <a11,fr3> <a11,fr4> <a11,fr5> <a11,fr6>
+<a11,fr7> <a11,fr8> <a11,fr9> <a12,fr0> <a12,fr1> <a12,fr2> <a12,fr3>
+<a12,fr4> <a12,fr5> <a12,fr6> <a12,fr7> <a12,fr8> <a12,fr9>
+Underfull \vbox (badness 2635) has occurred while \output is active []
+
+ [158]
+<a13,fr0> <a13,fr1> <a13,fr2> <a13,fr3> <a13,fr4> <a13,fr5> <a13,fr6>
+<a13,fr7> <a13,fr8> <a13,fr9> <a14,fr0> <a14,fr1> <a14,fr2> <a14,fr3>
+<a14,fr4> <a14,fr5> <a14,fr6> <a14,fr7> <a14,fr8> <a14,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [159]
+<a15,fr0> <a15,fr1> <a15,fr2> <a15,fr3> <a15,fr4> <a15,fr5> <a16,fr0>
+<a16,fr1> <a16,fr2> <a16,fr3> <a16,fr4> <a16,fr5>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [160]
+<a17,fr0> <a17,fr1> <a17,fr2> <a17,fr3> <a17,fr4> <a17,fr5> <a17,fr6>
+<a17,fr7> <a17,fr8> <a17,fr9> <a18,fr0> <a18,fr1> <a18,fr2> <a18,fr3>
+<a18,fr4> <a18,fr5> <a18,fr6> <a18,fr7> <a18,fr8> <a18,fr9>
+Underfull \vbox (badness 2753) has occurred while \output is active []
+
+ [161]
+<a19,fr0> <a19,fr1> <a19,fr2> <a19,fr3> <a19,fr4> <a19,fr5> <a19,fr6>
+<a20,fr0> <a20,fr1> <a20,fr2> <a20,fr3> <a20,fr4> <a20,fr5> <a20,fr6>
+<a20,fr7> <a20,fr8> <a20,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [162]
+<a21,fr0> <a21,fr1> <a21,fr2> <a21,fr3> <a21,fr4> <a21,fr5> <a21,fr6>
+<a21,fr7> <a21,fr8> <a21,fr9>
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [163])
+[164]
+\openout2 = `chapters/ch05-sampling-distributions.aux'.
+
+ (chapters/ch05-sampling-distributions.tex
+Chapter 5.
+[165
+
+
+
+
+] [166] [167]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 172--173
+ [] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 185.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (7.97153pt too wide) in paragraph at lines 185--185
+[]|\T1/pplj/m/n/10 (-20) Find all val-ues in the new data set and their cor-re-
+spond-ing frequencies| 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 221.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (7.10468pt too wide) in paragraph at lines 227--228
+[]\T1/pplj/m/n/10 (-20) Calculate $[]  []$. Re-mem-ber that $[]  [] \OT1/zplm/m
+/n/10 = \OML/zplm/m/it/10 ^^V$ \T1/pplj/m/n/10 (-20) and $[] [] \OT1/zplm/m/n/1
+0 =
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 236.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (18.38051pt too wide) in paragraph at lines 251--252
+[]\T1/pplj/m/n/10 (-20) Using the pa-ram-e-ters in part (i), cal-cu-late $[]  [
+]$, i.e., $[]  []$.
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 279.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 299.
+(tasks)                Please set it at least to 20.05pt.
+
+[168] [169] [170] [171] [172]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 414--415
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [173]
+[174]
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 453--461
+ [][] 
+ []
+
+
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 462--469
+ [][] 
+ []
+
+
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 470--477
+ [][] 
+ []
+
+
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 478--485
+ [][] 
+ []
+
+
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 486--493
+ [][] 
+ []
+
+
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 494--501
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [175]
+Overfull \hbox (140.28705pt too wide) in paragraph at lines 502--509
+ [][] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 530--531
+ [][] 
+ []
+
+) [176]
+\openout2 = `chapters/ch06-point-estimators.aux'.
+
+ (chapters/ch06-point-estimators.tex
+Chapter 6.
+[177
+
+
+
+
+]
+Overfull \hbox (13.15596pt too wide) in paragraph at lines 50--54
+\T1/pplj/m/n/10 (-20) then $[]$ is a \T1/pplj/b/n/10 (-20) more ef-fi-cient \T1
+/pplj/m/n/10 (-20) es-ti-ma-tor than $[]$. No-tice that $[] [] \OML/zplm/m/it/1
+0 <
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 111.
+(tasks)                Please set it at least to 20.05pt.
+
+[178] [179] [180] [181] [182]
+
+Package tasks Warning: The width of `item-indent' is too small on line 384.
+(tasks)                Please set it at least to 20.05pt.
+
+[183] [184] [185]) [186]
+\openout2 = `chapters/ch07-confidence-intervals.aux'.
+
+ (chapters/ch07-confidence-intervals.tex
+Chapter 7.
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 36--37
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [187
+
+
+
+
+]
+[188] [189]
+Overfull \hbox (5.61107pt too wide) in paragraph at lines 127--128
+\T1/pplj/m/n/10 (-20) Consider $[][]$, a ran-dom sam-ple of $\OML/zplm/m/it/10 
+n$ \T1/pplj/m/n/10 (-20) ob-ser-va-tions from a $[]\OT1/zplm/m/n/10 (\OML/zplm/
+m/it/10 P\OT1/zplm/m/n/10 )$
+ []
+
+[190] [191]
+
+Package tasks Warning: The width of `item-indent' is too small on line 227.
+(tasks)                Please set it at least to 20.05pt.
+
+[192] [193] [194] [195] [196] [197]
+
+Package tasks Warning: The width of `item-indent' is too small on line 499.
+(tasks)                Please set it at least to 20.05pt.
+
+[198] [199]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 557--558
+ [][] 
+ []
+
+) [200]
+\openout2 = `chapters/ch08-hypothesis-testing.aux'.
+
+ (chapters/ch08-hypothesis-testing.tex
+Chapter 8.
+
+Underfull \hbox (badness 10000) in paragraph at lines 36--38
+
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 47--48
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [201
+
+
+
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 55--57
+
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 70--71
+ [][] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 83.
+(tasks)                Please set it at least to 20.05pt.
+
+[202] [203] [204] [205] [206] [207] [208] [209] [210] [211] [212] [213]
+[214] [215] [216] [217] [218] [219] [220] [221] [222]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1114--1115
+ [][] 
+ []
+
+[223] p-value
+Package pgfplots info on input line 1205: fill between: activating layered grap
+hics
+Package pgfplots info on input line 1205: Setting layers 'axis background,axis 
+grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axi
+s foreground'...
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [224]
+Confidence level
+Package pgfplots info on input line 1370: fill between: activating layered grap
+hics
+Package pgfplots info on input line 1370: Setting layers 'axis background,axis 
+grid,axis ticks,axis lines,axis tick labels,pre main,main,axis descriptions,axi
+s foreground'...
+
+Overfull \hbox (121.1795pt too wide) in paragraph at lines 1371--1372
+[][] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1388--1389
+ [][] 
+ []
+
+[225]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1409--1410
+ [][] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1429--1430
+ [][] 
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1448.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 1468.
+(tasks)                Please set it at least to 20.05pt.
+
+
+Overfull \hbox (37.19998pt too wide) in paragraph at lines 1506--1507
+ [] 
+ []
+
+
+Overfull \hbox (20.07556pt too wide) in paragraph at lines 1531--1532
+\T1/pplj/m/n/10 (-20) on the sci-en-tific/technical dis-ci-pline. Re-fer-ring t
+o an economist/financial
+ []
+
+[226] [227] [228]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1572--1573
+ [][] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1600--1601
+ [] 
+ []
+
+[229]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1624--1625
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [230])
+[231]
+\openout2 = `chapters/ch09-linear-regression.aux'.
+
+ (chapters/ch09-linear-regression.tex [232
+
+
+
+
+]
+Chapter 9.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [233]
+Underfull \hbox (badness 10000) in paragraph at lines 81--82
+
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [234]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [235]
+Overfull \hbox (27.19118pt too wide) in paragraph at lines 100--101
+\T1/pplj/m/n/10 (-20) to the best ex-pla-na-tion via a for-mal se-quence of es-
+ti-ma-tions/tests/calculations.
+ []
+
+
+Package tasks Warning: The width of `item-indent' is too small on line 115.
+(tasks)                Please set it at least to 20.05pt.
+
+[236] [237] [238]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 288--289
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 314--315
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 343--344
+ [] 
+ []
+
+[239]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 371--372
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 400--401
+ [] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [240]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 429--430
+ [] 
+ []
+
+[241]
+Underfull \hbox (badness 10000) in paragraph at lines 466--467
+
+ []
+
+[242]
+Underfull \hbox (badness 10000) in paragraph at lines 531--532
+
+ []
+
+[243] [244] [245] [246] [247] [248]
+Overfull \hbox (44.99677pt too wide) detected at line 846
+[]
+ []
+
+[249]
+Underfull \hbox (badness 10000) in paragraph at lines 897--898
+
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1000--1001
+ [] 
+ []
+
+[250]
+Overfull \hbox (1.80571pt too wide) in paragraph at lines 1005--1005
+|[]\T1/pplj/m/it/12 (-20) Building and es-ti-mat-ing a Mul-ti-ple Lin-ear Re-gr
+es-sion model:
+ []
+
+[251] [252] [253]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1198--1199
+ [] 
+ []
+
+
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1239--1240
+ [] 
+ []
+
+[254] [255] [256] [257]
+Overfull \hbox (1.26213pt too wide) in paragraph at lines 1343--1344
+[]\T1/pplj/m/n/10 (-20) Intuitively, the mean of $\OML/zplm/m/it/10 y[]$ \T1/pp
+lj/m/n/10 (-20) de-pends on (is con-di-tional on) $\OML/zplm/m/it/10 x[]\OT1/pp
+lx/m/n/10 , \OML/zplm/m/it/10 x[]\OT1/pplx/m/n/10 , [] , \OML/zplm/m/it/10 x[]$
+
+ []
+
+[258]
+Overfull \hbox (65.63522pt too wide) detected at line 1418
+[]
+ []
+
+[259] [260]
+Overfull \hbox (4.45049pt too wide) in paragraph at lines 1500--1501
+[]\T1/pplj/m/n/10 (-20) Is $\OML/zplm/m/it/10 ^^L[]$ \T1/pplj/m/n/10 (-20) equa
+l zero or not; how do we know $\OML/zplm/m/it/10 x[]$ \T1/pplj/m/n/10 (-20) is 
+an im-por-tant/significant
+ []
+
+
+Overfull \hbox (27.71608pt too wide) detected at line 1518
+[]  [] \OT1/zplm/m/n/10 = \OT1/pplx/m/n/10 1 \OMS/zplm/m/n/10 ^^@ \OML/zplm/m/i
+t/10 
+ []
+
+[261]
+Overfull \hbox (24.8925pt too wide) in paragraph at lines 1551--1554
+$[] []$ \T1/pplj/m/n/10 (-20) will be treated as out-lined above for the case o
+f $[] []$.
+ []
+
+[262] [263]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1660--1661
+ [][] 
+ []
+
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [264]
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [265]
+[266]
+Underfull \vbox (badness 7832) has occurred while \output is active []
+
+ [267]
+[268] [269]
+Overfull \hbox (21.19998pt too wide) in paragraph at lines 1870--1871
+ [] 
+ []
+
+[270] [271] [272]
+Underfull \hbox (badness 10000) in paragraph at lines 2003--2004
+
+ []
+
+
+Overfull \hbox (120.9182pt too wide) in paragraph at lines 2005--2006
+\T1/pplj/b/n/10 (-20) avail-able through the ``Hand-outs'' link un-der https://
+sites.google.com/view/erayyucel/probability-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 2005--2006
+
+ []
+
+[273]
+LaTeX Font Info:    Trying to load font information for T1+fvm on input line 20
+40.
+ (C:\Users\sence\AppData\Local\Programs\MiKTeX\tex/latex/bera\t1fvm.fd
+File: t1fvm.fd 2004/09/07 scalable font definitions for T1/fvm.
+)
+LaTeX Font Info:    Font shape `T1/fvm/m/n' will be
+(Font)              scaled to size 8.50006pt on input line 2040.
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `fvm' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+)
+[274] (backmatter/bibliography.tex (main.bbl)) (backmatter/index.tex [275
+
+
+
+
+]
+[276
+
+] (main.ind [277
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 241--242
+[]\T1/pplj/m/n/9 (+20) independent and iden-ti-cally dis-
+ []
+
+[278] [279])) [280] (main.aux (chapters/ch01-describing-data.aux)
+(chapters/ch02-probability-basics.aux) (chapters/ch03-random-variables.aux)
+(chapters/ch04-more-on-distributions.aux)
+(chapters/ch05-sampling-distributions.aux) (chapters/ch06-point-estimators.aux)
+(chapters/ch07-confidence-intervals.aux) (chapters/ch08-hypothesis-testing.aux)
+(chapters/ch09-linear-regression.aux))
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 8D7BCC633EDA5396BDFFD6E5F80AC2A9;16579.
+ ) 
+Here is how much of TeX's memory you used:
+ 50555 strings out of 467871
+ 1130134 string characters out of 5418377
+ 1987223 words of memory out of 5000000
+ 76190 multiletter control sequences out of 15000+600000
+ 853968 words of font info for 1075 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 97i,22n,413p,2737b,2324s stack positions out of 10000i,1000n,20000p,200000b,200000s
+<C:/Users/sence/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
+cmex10.pfb><C:/Users/sence/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
+fonts/cm/cmmi10.pfb><C:/Users/sence/AppData/Local/Programs/MiKTeX/fonts/type1/p
+ublic/amsfonts/cm/cmr10.pfb><C:/Users/sence/AppData/Local/Programs/MiKTeX/fonts
+/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/sence/AppData/Local/Programs/MiK
+TeX/fonts/type1/public/fpl/fplbj8a.pfb><C:/Users/sence/AppData/Local/Programs/M
+iKTeX/fonts/type1/public/mathpazo/fplmbb.pfb><C:/Users/sence/AppData/Local/Prog
+rams/MiKTeX/fonts/type1/public/mathpazo/fplmr.pfb><C:/Users/sence/AppData/Local
+/Programs/MiKTeX/fonts/type1/public/mathpazo/fplmri.pfb><C:/Users/sence/AppData
+/Local/Programs/MiKTeX/fonts/type1/public/fpl/fplrc8a.pfb><C:/Users/sence/AppDa
+ta/Local/Programs/MiKTeX/fonts/type1/public/fpl/fplrij8a.pfb><C:/Users/sence/Ap
+pData/Local/Programs/MiKTeX/fonts/type1/bera/fvmr8a.pfb><C:/Users/sence/AppData
+/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvb8a.pfb><C:/Users/sence/AppD
+ata/Local/Programs/MiKTeX/fonts/type1/urw/helvetic/uhvr8a.pfb><C:/Users/sence/A
+ppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplb8a.pfb><C:/Users/senc
+e/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplr8a.pfb><C:/Users/s
+ence/AppData/Local/Programs/MiKTeX/fonts/type1/urw/palatino/uplri8a.pfb>
+Output written on main.pdf (280 pages, 2317431 bytes).
+PDF statistics:
+ 4301 PDF objects out of 5155 (max. 8388607)
+ 1092 named destinations out of 1200 (max. 500000)
+ 261649 words of extra memory for PDF output out of 266212 (max. 10000000)
+

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Soda promotions - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="regression-case">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero regression-case-hero">
+      <div>
+        <p class="eyebrow">Regression Analysis</p>
+        <h1>Soda promotions</h1>
+        <p class="regression-reference"><strong>Reference:</strong> 2. Regresyon Analizi Uygulamalari Semineri</p>
+      </div>
+      
+      <aside class="hero-side-stack">
+        <div class="hero-panel">
+          <a class="button button-primary" href="../../course/files/cases/case05.xlsx" download>Download the workbook</a>
+        </div>
+        
+        <article class="table-card regression-variable-card">
+          <div class="table-wrap regression-variable-wrap">
+            <table class="regression-variable-table">
+              <thead><tr><th>Variable</th><th>Description</th></tr></thead>
+              <tbody>
+          <tr>
+            <td><code>F</code></td>
+            <td>(0:male, 1:female)</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>INCOME2</code></td>
+            <td>Income of the agent</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>U</code></td>
+            <td>(0:rural, 1: urban)</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>W</code></td>
+            <td>(0: non-working, 1:working)</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>SODA</code></td>
+            <td>Monthly soda consumption (bottles)</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>SODA20</code></td>
+            <td>(0:soda is less than 20, 1: soda is at least 20)</td>
+          </tr>
+        </tbody>
+            </table>
+          </div>
+        </article>
+    
+      </aside>
+    
+    </section>
+    <script>window.PG_REGRESSION_BASICS = {"rows": [{"F": 1.0, "INCOME2": 3656.0, "U": 1.0, "W": 1.0, "SODA": 12.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1774.0, "U": 1.0, "W": 0.0, "SODA": 7.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3541.0, "U": 1.0, "W": 1.0, "SODA": 20.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 2114.0, "U": 1.0, "W": 0.0, "SODA": 10.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3747.0, "U": 1.0, "W": 1.0, "SODA": 8.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2245.0, "U": 1.0, "W": 0.0, "SODA": 21.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 4652.0, "U": 1.0, "W": 1.0, "SODA": 4.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2278.0, "U": 1.0, "W": 0.0, "SODA": 19.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 4522.0, "U": 1.0, "W": 1.0, "SODA": 22.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 1860.0, "U": 1.0, "W": 0.0, "SODA": 5.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3203.0, "U": 1.0, "W": 1.0, "SODA": 2.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2201.0, "U": 1.0, "W": 0.0, "SODA": 2.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3699.0, "U": 1.0, "W": 1.0, "SODA": 3.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2241.0, "U": 1.0, "W": 0.0, "SODA": 4.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3305.0, "U": 1.0, "W": 1.0, "SODA": 23.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 1269.0, "U": 0.0, "W": 0.0, "SODA": 10.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2190.0, "U": 0.0, "W": 1.0, "SODA": 9.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1414.0, "U": 0.0, "W": 0.0, "SODA": 15.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2684.0, "U": 0.0, "W": 1.0, "SODA": 4.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1350.0, "U": 0.0, "W": 0.0, "SODA": 5.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2641.0, "U": 0.0, "W": 1.0, "SODA": 8.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1024.0, "U": 0.0, "W": 0.0, "SODA": 5.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1909.0, "U": 0.0, "W": 1.0, "SODA": 19.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1051.0, "U": 0.0, "W": 0.0, "SODA": 3.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2408.0, "U": 0.0, "W": 1.0, "SODA": 20.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 1538.0, "U": 0.0, "W": 0.0, "SODA": 16.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 1742.0, "U": 1.0, "W": 0.0, "SODA": 7.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 3691.0, "U": 1.0, "W": 1.0, "SODA": 21.0, "SODA20": 1.0, "constant": 1}, {"F": 1.0, "INCOME2": 2208.0, "U": 1.0, "W": 0.0, "SODA": 11.0, "SODA20": 0.0, "constant": 1}, {"F": 1.0, "INCOME2": 2320.0, "U": 1.0, "W": 0.0, "SODA": 13.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 3153.0, "U": 1.0, "W": 1.0, "SODA": 38.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2542.0, "U": 1.0, "W": 0.0, "SODA": 28.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2266.0, "U": 1.0, "W": 0.0, "SODA": 24.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 3151.0, "U": 1.0, "W": 1.0, "SODA": 17.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 2823.0, "U": 1.0, "W": 0.0, "SODA": 21.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2318.0, "U": 1.0, "W": 0.0, "SODA": 37.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 3018.0, "U": 1.0, "W": 1.0, "SODA": 23.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2048.0, "U": 1.0, "W": 0.0, "SODA": 21.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2261.0, "U": 1.0, "W": 0.0, "SODA": 30.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 3750.0, "U": 1.0, "W": 1.0, "SODA": 56.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2395.0, "U": 1.0, "W": 0.0, "SODA": 26.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 1117.0, "U": 0.0, "W": 0.0, "SODA": 22.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2415.0, "U": 0.0, "W": 1.0, "SODA": 14.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 1433.0, "U": 0.0, "W": 0.0, "SODA": 15.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 1168.0, "U": 0.0, "W": 0.0, "SODA": 17.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 2346.0, "U": 0.0, "W": 1.0, "SODA": 15.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 921.0, "U": 0.0, "W": 0.0, "SODA": 15.0, "SODA20": 0.0, "constant": 1}, {"F": 0.0, "INCOME2": 1066.0, "U": 0.0, "W": 0.0, "SODA": 22.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 2515.0, "U": 0.0, "W": 1.0, "SODA": 35.0, "SODA20": 1.0, "constant": 1}, {"F": 0.0, "INCOME2": 1163.0, "U": 0.0, "W": 0.0, "SODA": 19.0, "SODA20": 0.0, "constant": 1}], "columns": [{"key": "F", "label": "F", "latex": "\\mathrm{F}", "numeric": true, "model": true, "dummy": true, "description": "(0:male, 1:female)"}, {"key": "INCOME2", "label": "INCOME2", "latex": "\\mathrm{INCOME2}", "numeric": true, "model": true, "dummy": false, "description": "Income of the agent"}, {"key": "U", "label": "U", "latex": "\\mathrm{U}", "numeric": true, "model": true, "dummy": true, "description": "(0:rural, 1: urban)"}, {"key": "W", "label": "W", "latex": "\\mathrm{W}", "numeric": true, "model": true, "dummy": true, "description": "(0: non-working, 1:working)"}, {"key": "SODA", "label": "SODA", "latex": "\\mathrm{SODA}", "numeric": true, "model": true, "dummy": false, "description": "Monthly soda consumption (bottles)"}, {"key": "SODA20", "label": "SODA20", "latex": "\\mathrm{SODA20}", "numeric": true, "model": true, "dummy": true, "description": "(0:soda is less than 20, 1: soda is at least 20)"}], "modelColumns": [{"key": "constant", "label": "constant", "pickerLabel": "constant", "latex": "\\mathrm{constant}", "numeric": true}, {"key": "F", "label": "F", "latex": "\\mathrm{F}", "numeric": true, "model": true, "dummy": true, "description": "(0:male, 1:female)"}, {"key": "INCOME2", "label": "INCOME2", "latex": "\\mathrm{INCOME2}", "numeric": true, "model": true, "dummy": false, "description": "Income of the agent"}, {"key": "U", "label": "U", "latex": "\\mathrm{U}", "numeric": true, "model": true, "dummy": true, "description": "(0:rural, 1: urban)"}, {"key": "W", "label": "W", "latex": "\\mathrm{W}", "numeric": true, "model": true, "dummy": true, "description": "(0: non-working, 1:working)"}, {"key": "SODA", "label": "SODA", "latex": "\\mathrm{SODA}", "numeric": true, "model": true, "dummy": false, "description": "Monthly soda consumption (bottles)"}, {"key": "SODA20", "label": "SODA20", "latex": "\\mathrm{SODA20}", "numeric": true, "model": true, "dummy": true, "description": "(0:soda is less than 20, 1: soda is at least 20)"}], "dependentOptions": ["F", "INCOME2", "U", "W", "SODA", "SODA20"], "defaultDependent": "SODA", "fixedDependent": false, "defaultX": "INCOME2", "defaultY": "SODA", "metadata": {"datafileName": "Soda promotions", "description": "", "reference": "2. Regresyon Analizi Uygulamalari Semineri", "variables": {"income2": "Income of the agent", "u": "(0:rural, 1: urban)", "f": "(0:male, 1:female)", "w": "(0: non-working, 1:working)", "soda": "Monthly soda consumption (bottles)", "soda20": "(0:soda is less than 20, 1: soda is at least 20)"}}};</script>
+    <div class="modebar regression-tabs" role="group" aria-label="Regression workspace tabs">
+      <button class="ghost-button is-active" type="button" data-reg-tab="data">Data</button>
+      <button class="ghost-button" type="button" data-reg-tab="model">Model</button>
+      <button class="ghost-button" type="button" data-reg-tab="diagnostics">Distributions</button>
+      <button class="ghost-button" type="button" data-reg-tab="ols">OLS Results</button>
+    </div>
+    
+    <section class="regression-tab-panel" data-reg-panel="data">
+      <div class="regression-data-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Data</h2></div>
+          <div id="regression-data-table"></div>
+        </article>
+        <article class="plot-card">
+          <div class="regression-plot-controls">
+            <label>x-axis <select id="regression-x-axis"></select></label>
+            <label>y-axis <select id="regression-y-axis"></select></label>
+          </div>
+          <canvas class="regression-canvas" id="regression-scatter" width="900" height="460"></canvas>
+        </article>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="model" hidden>
+      <article class="control-card regression-equation-card">
+        <div class="plot-card__head"><h2>Model</h2></div>
+        <div class="regression-equation" id="regression-equation"></div>
+        <div class="regression-error" id="regression-model-error" role="status"></div>
+        <div id="regression-model-calculator"></div>
+      </article>
+      <div class="regression-output-buttons" id="regression-output-buttons"></div>
+      <div class="regression-block-grid" id="regression-model-blocks"></div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="diagnostics" hidden>
+      <div class="regression-diagnostic-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Summary</h2></div>
+          <div id="regression-diagnostic-summary"></div>
+        </article>
+        <div class="regression-chart-stack">
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(\hat{y}\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-yhat-chart" width="900" height="360"></canvas>
+          </article>
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(e\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-e-chart" width="900" height="360"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="ols" hidden>
+      <article class="plot-card">
+        <div class="plot-card__head">
+          <h2>OLS Results</h2>
+          <div class="regression-ols-head-controls">
+            <div class="regression-ols-hold-controls" id="regression-ols-hold-controls" hidden></div>
+            <label>x-axis <select id="regression-ols-x-axis"></select></label>
+          </div>
+        </div>
+        <div class="regression-ols-summary" id="regression-ols-summary"></div>
+        <div class="regression-error" id="regression-ols-message" role="status"></div>
+        <canvas class="regression-canvas" id="regression-ols-canvas" width="900" height="460"></canvas>
+      </article>
+    </section>
+    
+    
+    </main>
+  </div>
+</body>
+</html>

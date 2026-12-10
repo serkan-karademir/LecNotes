@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheddar cheese taste - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="regression-case">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero regression-case-hero">
+      <div>
+        <p class="eyebrow">Regression Analysis</p>
+        <h1>Cheddar cheese taste</h1>
+        <p>As cheese ages, various chemical processes take place that determine the taste of the final product. This dataset contains concentrations of various chemicals in 30 samples of mature cheddar cheese, and a subjective measure of taste for each sample. The variables &quot;Acetic&quot; and &quot;H2S&quot; are the natural logarithm of the concentration of acetic asid and hydrogen sulfide respectively. The variable &quot;Lactic&quot; has not been transformed.</p>
+        <p class="regression-reference"><strong>Reference:</strong> Moore, David S., and George P. McCabe (1989). Introduction to the Practice of Statistics.</p>
+      </div>
+      
+      <aside class="hero-side-stack">
+        <div class="hero-panel">
+          <a class="button button-primary" href="../../course/files/cases/case03.xlsx" download>Download the workbook</a>
+        </div>
+        
+        <article class="table-card regression-variable-card">
+          <div class="table-wrap regression-variable-wrap">
+            <table class="regression-variable-table">
+              <thead><tr><th>Variable</th><th>Description</th></tr></thead>
+              <tbody>
+          <tr>
+            <td><code>Case</code></td>
+            <td>Sample number</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>Taste</code></td>
+            <td>Subjective taste test score, obtained by combining the scores of several tasters</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>Acetic</code></td>
+            <td>Natural log of concentration of acetic acid</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>H2S</code></td>
+            <td>Natural log of concentration of hydrogen sulfide</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>Lactic</code></td>
+            <td>Concentration of lactic acid</td>
+          </tr>
+        </tbody>
+            </table>
+          </div>
+        </article>
+    
+      </aside>
+    
+    </section>
+    <script>window.PG_REGRESSION_BASICS = {"rows": [{"Case": 1.0, "Taste": 12.3, "Acetic": 4.543, "H2S": 3.135, "Lactic": 0.86, "constant": 1}, {"Case": 2.0, "Taste": 20.9, "Acetic": 5.159, "H2S": 5.043, "Lactic": 1.53, "constant": 1}, {"Case": 3.0, "Taste": 39.0, "Acetic": 5.366, "H2S": 5.438, "Lactic": 1.57, "constant": 1}, {"Case": 4.0, "Taste": 47.9, "Acetic": 5.759, "H2S": 7.496, "Lactic": 1.81, "constant": 1}, {"Case": 5.0, "Taste": 5.6, "Acetic": 4.663, "H2S": 3.807, "Lactic": 0.99, "constant": 1}, {"Case": 6.0, "Taste": 25.9, "Acetic": 5.697, "H2S": 7.601, "Lactic": 1.09, "constant": 1}, {"Case": 7.0, "Taste": 37.3, "Acetic": 5.892, "H2S": 8.726, "Lactic": 1.29, "constant": 1}, {"Case": 8.0, "Taste": 21.9, "Acetic": 6.078, "H2S": 7.966, "Lactic": 1.78, "constant": 1}, {"Case": 9.0, "Taste": 18.1, "Acetic": 4.898, "H2S": 3.85, "Lactic": 1.29, "constant": 1}, {"Case": 10.0, "Taste": 21.0, "Acetic": 5.242, "H2S": 4.174, "Lactic": 1.58, "constant": 1}, {"Case": 11.0, "Taste": 34.9, "Acetic": 5.74, "H2S": 6.142, "Lactic": 1.68, "constant": 1}, {"Case": 12.0, "Taste": 57.2, "Acetic": 6.446, "H2S": 7.908, "Lactic": 1.9, "constant": 1}, {"Case": 13.0, "Taste": 0.7, "Acetic": 4.477, "H2S": 2.996, "Lactic": 1.06, "constant": 1}, {"Case": 14.0, "Taste": 25.9, "Acetic": 5.236, "H2S": 4.942, "Lactic": 1.3, "constant": 1}, {"Case": 15.0, "Taste": 54.9, "Acetic": 6.151, "H2S": 6.752, "Lactic": 1.52, "constant": 1}, {"Case": 16.0, "Taste": 40.9, "Acetic": 6.365, "H2S": 9.588, "Lactic": 1.74, "constant": 1}, {"Case": 17.0, "Taste": 15.9, "Acetic": 4.787, "H2S": 3.912, "Lactic": 1.16, "constant": 1}, {"Case": 18.0, "Taste": 6.4, "Acetic": 5.412, "H2S": 4.7, "Lactic": 1.49, "constant": 1}, {"Case": 19.0, "Taste": 18.0, "Acetic": 5.247, "H2S": 6.174, "Lactic": 1.63, "constant": 1}, {"Case": 20.0, "Taste": 38.9, "Acetic": 5.438, "H2S": 9.064, "Lactic": 1.99, "constant": 1}, {"Case": 21.0, "Taste": 14.0, "Acetic": 4.564, "H2S": 4.949, "Lactic": 1.15, "constant": 1}, {"Case": 22.0, "Taste": 15.2, "Acetic": 5.298, "H2S": 5.22, "Lactic": 1.33, "constant": 1}, {"Case": 23.0, "Taste": 32.0, "Acetic": 5.455, "H2S": 9.242, "Lactic": 1.44, "constant": 1}, {"Case": 24.0, "Taste": 56.7, "Acetic": 5.855, "H2S": 10.199, "Lactic": 2.01, "constant": 1}, {"Case": 25.0, "Taste": 16.8, "Acetic": 5.366, "H2S": 3.664, "Lactic": 1.31, "constant": 1}, {"Case": 26.0, "Taste": 11.6, "Acetic": 6.043, "H2S": 3.219, "Lactic": 1.46, "constant": 1}, {"Case": 27.0, "Taste": 26.5, "Acetic": 6.458, "H2S": 6.962, "Lactic": 1.72, "constant": 1}, {"Case": 28.0, "Taste": 0.7, "Acetic": 5.328, "H2S": 3.912, "Lactic": 1.25, "constant": 1}, {"Case": 29.0, "Taste": 13.4, "Acetic": 5.802, "H2S": 6.685, "Lactic": 1.08, "constant": 1}, {"Case": 30.0, "Taste": 5.5, "Acetic": 6.176, "H2S": 4.787, "Lactic": 1.25, "constant": 1}], "columns": [{"key": "Case", "label": "Case", "latex": "Case", "numeric": false, "model": false, "dummy": false, "description": "Sample number"}, {"key": "Taste", "label": "Taste", "latex": "Taste", "numeric": true, "model": true, "dummy": false, "description": "Subjective taste test score, obtained by combining the scores of several tasters"}, {"key": "Acetic", "label": "Acetic", "latex": "Acetic", "numeric": true, "model": true, "dummy": false, "description": "Natural log of concentration of acetic acid"}, {"key": "H2S", "label": "H2S", "latex": "\\mathrm{H}_{2}\\mathrm{S}", "numeric": true, "model": true, "dummy": false, "description": "Natural log of concentration of hydrogen sulfide"}, {"key": "Lactic", "label": "Lactic", "latex": "Lactic", "numeric": true, "model": true, "dummy": false, "description": "Concentration of lactic acid"}], "modelColumns": [{"key": "constant", "label": "constant", "pickerLabel": "constant", "latex": "\\mathrm{constant}", "numeric": true}, {"key": "Taste", "label": "Taste", "latex": "Taste", "numeric": true, "model": true, "dummy": false, "description": "Subjective taste test score, obtained by combining the scores of several tasters"}, {"key": "Acetic", "label": "Acetic", "latex": "Acetic", "numeric": true, "model": true, "dummy": false, "description": "Natural log of concentration of acetic acid"}, {"key": "H2S", "label": "H2S", "latex": "\\mathrm{H}_{2}\\mathrm{S}", "numeric": true, "model": true, "dummy": false, "description": "Natural log of concentration of hydrogen sulfide"}, {"key": "Lactic", "label": "Lactic", "latex": "Lactic", "numeric": true, "model": true, "dummy": false, "description": "Concentration of lactic acid"}], "dependentOptions": ["Taste", "Acetic", "H2S", "Lactic"], "defaultDependent": "Taste", "fixedDependent": false, "defaultX": "H2S", "defaultY": "Taste", "metadata": {"datafileName": "Cheddar Cheese Taste", "description": "As cheese ages, various chemical processes take place that determine the taste of the final product. This dataset contains concentrations of various chemicals in 30 samples of mature cheddar cheese, and a subjective measure of taste for each sample. The variables \"Acetic\" and \"H2S\" are the natural logarithm of the concentration of acetic asid and hydrogen sulfide respectively. The variable \"Lactic\" has not been transformed.", "reference": "Moore, David S., and George P. McCabe (1989). Introduction to the Practice of Statistics.", "variables": {"case": "Sample number", "taste": "Subjective taste test score, obtained by combining the scores of several tasters", "acetic": "Natural log of concentration of acetic acid", "h2s": "Natural log of concentration of hydrogen sulfide", "lactic": "Concentration of lactic acid"}}};</script>
+    <div class="modebar regression-tabs" role="group" aria-label="Regression workspace tabs">
+      <button class="ghost-button is-active" type="button" data-reg-tab="data">Data</button>
+      <button class="ghost-button" type="button" data-reg-tab="model">Model</button>
+      <button class="ghost-button" type="button" data-reg-tab="diagnostics">Distributions</button>
+      <button class="ghost-button" type="button" data-reg-tab="ols">OLS Results</button>
+    </div>
+    
+    <section class="regression-tab-panel" data-reg-panel="data">
+      <div class="regression-data-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Data</h2></div>
+          <div id="regression-data-table"></div>
+        </article>
+        <article class="plot-card">
+          <div class="regression-plot-controls">
+            <label>x-axis <select id="regression-x-axis"></select></label>
+            <label>y-axis <select id="regression-y-axis"></select></label>
+          </div>
+          <canvas class="regression-canvas" id="regression-scatter" width="900" height="460"></canvas>
+        </article>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="model" hidden>
+      <article class="control-card regression-equation-card">
+        <div class="plot-card__head"><h2>Model</h2></div>
+        <div class="regression-equation" id="regression-equation"></div>
+        <div class="regression-error" id="regression-model-error" role="status"></div>
+        <div id="regression-model-calculator"></div>
+      </article>
+      <div class="regression-output-buttons" id="regression-output-buttons"></div>
+      <div class="regression-block-grid" id="regression-model-blocks"></div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="diagnostics" hidden>
+      <div class="regression-diagnostic-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Summary</h2></div>
+          <div id="regression-diagnostic-summary"></div>
+        </article>
+        <div class="regression-chart-stack">
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(\hat{y}\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-yhat-chart" width="900" height="360"></canvas>
+          </article>
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(e\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-e-chart" width="900" height="360"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="ols" hidden>
+      <article class="plot-card">
+        <div class="plot-card__head">
+          <h2>OLS Results</h2>
+          <div class="regression-ols-head-controls">
+            <div class="regression-ols-hold-controls" id="regression-ols-hold-controls" hidden></div>
+            <label>x-axis <select id="regression-ols-x-axis"></select></label>
+          </div>
+        </div>
+        <div class="regression-ols-summary" id="regression-ols-summary"></div>
+        <div class="regression-error" id="regression-ols-message" role="status"></div>
+        <canvas class="regression-canvas" id="regression-ols-canvas" width="900" height="460"></canvas>
+      </article>
+    </section>
+    
+    
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,165 @@
+\contentsline {chapter}{\numberline {1}Describing data}{9}{chapter.1}%
+\contentsline {section}{\numberline {1.1}A taxonomy of data types}{9}{section.1.1}%
+\contentsline {section}{\numberline {1.2}What is a ``data set''?}{11}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Frequency}{11}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Frequency distribution}{12}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Relative frequency distribution}{15}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Cumulative frequency distribution}{15}{subsection.1.3.3}%
+\contentsline {subsection}{\numberline {1.3.4}Relative cumulative frequency distribution}{15}{subsection.1.3.4}%
+\contentsline {section}{\numberline {1.4}Representation of distributions}{16}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Histogram and relative frequency polygon}{16}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Symmetry and skewness}{16}{subsection.1.4.2}%
+\contentsline {subsection}{\numberline {1.4.3}O-give}{17}{subsection.1.4.3}%
+\contentsline {section}{\numberline {1.5}Measures of central tendency}{21}{section.1.5}%
+\contentsline {subsection}{\numberline {1.5.1}Measures of central tendency: Mode}{21}{subsection.1.5.1}%
+\contentsline {subsection}{\numberline {1.5.2}Measures of central tendency: Mean (Arithmetic mean)}{21}{subsection.1.5.2}%
+\contentsline {subsection}{\numberline {1.5.3}Measures of central tendency: Percentiles, Deciles and Quartiles}{24}{subsection.1.5.3}%
+\contentsline {subsection}{\numberline {1.5.4}Measures of central tendency: Median}{25}{subsection.1.5.4}%
+\contentsline {subsection}{\numberline {1.5.5}Where is my data? Five-number summary}{26}{subsection.1.5.5}%
+\contentsline {section}{\numberline {1.6}Measures of dispersion}{29}{section.1.6}%
+\contentsline {subsection}{\numberline {1.6.1}Measures of dispersion: Range}{29}{subsection.1.6.1}%
+\contentsline {subsection}{\numberline {1.6.2}Measures of dispersion: Interquartile range}{29}{subsection.1.6.2}%
+\contentsline {subsection}{\numberline {1.6.3}Measures of dispersion: Box-Whisker plots}{29}{subsection.1.6.3}%
+\contentsline {subsection}{\numberline {1.6.4}Measures of dispersion: Variance}{30}{subsection.1.6.4}%
+\contentsline {subsection}{\numberline {1.6.5}Measures of dispersion: Standard deviation}{31}{subsection.1.6.5}%
+\contentsline {subsection}{\numberline {1.6.6}Measures of dispersion: Coefficient of variation}{33}{subsection.1.6.6}%
+\contentsline {section}{\numberline {1.7}Measures of association for bivariate data}{33}{section.1.7}%
+\contentsline {subsection}{\numberline {1.7.1}Measures of association for bivariate data: Covariance}{34}{subsection.1.7.1}%
+\contentsline {subsection}{\numberline {1.7.2}Measures of association for bivariate data: Correlation}{34}{subsection.1.7.2}%
+\contentsline {section}{\numberline {1.8}Issues of unit and scale}{34}{section.1.8}%
+\contentsline {section}{\numberline {1.9}Chebyshev's theorem (Chebyshev's inequality)}{40}{section.1.9}%
+\contentsline {section}{\numberline {1.10}Adding and multiplying terms over an index}{42}{section.1.10}%
+\contentsline {chapter}{\numberline {2}Probability basics}{47}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Modeling a Random Experiment}{47}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Mutually exclusive events}{49}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Collectively exhaustive events}{50}{subsection.2.1.2}%
+\contentsline {section}{\numberline {2.2}Properties of a probability measure: Probability postulates}{50}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Probability versus possibility}{53}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Methods of assigning probability}{53}{section.2.4}%
+\contentsline {subsection}{\numberline {2.4.1}Classical probability}{53}{subsection.2.4.1}%
+\contentsline {subsection}{\numberline {2.4.2}Relative frequency probability}{54}{subsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.4.3}Subjective probability}{54}{subsection.2.4.3}%
+\contentsline {section}{\numberline {2.5}Counting}{54}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Multiplication rule}{55}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Permutations}{55}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Circular Permutations}{56}{subsection.2.5.3}%
+\contentsline {subsection}{\numberline {2.5.4}Combinations}{57}{subsection.2.5.4}%
+\contentsline {subsection}{\numberline {2.5.5}Pigeonhole principle (Dirichlet drawer principle)}{57}{subsection.2.5.5}%
+\contentsline {section}{\numberline {2.6}Conditional probability}{66}{section.2.6}%
+\contentsline {section}{\numberline {2.7}Bayes' Theorem}{67}{section.2.7}%
+\contentsline {section}{\numberline {2.8}Independence of events}{69}{section.2.8}%
+\contentsline {section}{\numberline {2.9}Bivariate probabilities}{75}{section.2.9}%
+\contentsline {section}{\numberline {2.10}Joint, marginal and conditional probabilities}{76}{section.2.10}%
+\contentsline {section}{\numberline {2.11}Independence of Events}{76}{section.2.11}%
+\contentsline {chapter}{\numberline {3}Random variables}{79}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Random Variables}{79}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Cumulative distribution function: CDF}{81}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Continuous and discrete random variables}{82}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Probability distribution functions}{82}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Probability distribution function: Case of discrete random variables}{82}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Probability distribution function: Case of continuous random variables}{82}{subsection.3.4.2}%
+\contentsline {subsection}{\numberline {3.4.3}Connection between CDF and PDF}{83}{subsection.3.4.3}%
+\contentsline {section}{\numberline {3.5}Expected Value}{86}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Variance and standard deviation}{87}{section.3.6}%
+\contentsline {section}{\numberline {3.7}Random variables and distributions: Discrete probability laws}{98}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Bernoulli distribution}{98}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Binomial distribution}{100}{subsection.3.7.2}%
+\contentsline {subsection}{\numberline {3.7.3}Poisson distribution}{102}{subsection.3.7.3}%
+\contentsline {subsection}{\numberline {3.7.4}How to derive Poisson distribution from Binomial distribution?}{105}{subsection.3.7.4}%
+\contentsline {subsection}{\numberline {3.7.5}Hypergeometric distribution}{106}{subsection.3.7.5}%
+\contentsline {subsection}{\numberline {3.7.6}Geometric distribution}{109}{subsection.3.7.6}%
+\contentsline {subsection}{\numberline {3.7.7}Negative Binomial distribution}{112}{subsection.3.7.7}%
+\contentsline {subsection}{\numberline {3.7.8}Discrete Uniform distribution}{114}{subsection.3.7.8}%
+\contentsline {section}{\numberline {3.8}Random variables and distributions: Continuous probability laws}{116}{section.3.8}%
+\contentsline {subsection}{\numberline {3.8.1}Uniform distribution}{116}{subsection.3.8.1}%
+\contentsline {subsection}{\numberline {3.8.2}Triangular distribution}{117}{subsection.3.8.2}%
+\contentsline {subsection}{\numberline {3.8.3}Exponential distribution}{117}{subsection.3.8.3}%
+\contentsline {subsection}{\numberline {3.8.4}Normal distribution}{122}{subsection.3.8.4}%
+\contentsline {subsection}{\numberline {3.8.5}Standard normal distribution}{126}{subsection.3.8.5}%
+\contentsline {section}{\numberline {3.9}Random variables and distributions: Moments of distributions [Optional material]}{128}{section.3.9}%
+\contentsline {section}{\numberline {3.10}Moment generating functions [Optional material]}{129}{section.3.10}%
+\contentsline {subsection}{\numberline {3.10.1}Moment generating functions for selected distributions [Optional material]}{129}{subsection.3.10.1}%
+\contentsline {section}{\numberline {3.11}Random vectors [Optional material]}{146}{section.3.11}%
+\contentsline {subsection}{\numberline {3.11.1}Joint Distributions}{146}{subsection.3.11.1}%
+\contentsline {subsection}{\numberline {3.11.2}Marginal distributions}{147}{subsection.3.11.2}%
+\contentsline {subsection}{\numberline {3.11.3}Conditional distributions}{147}{subsection.3.11.3}%
+\contentsline {subsection}{\numberline {3.11.4}Independence of random variables}{147}{subsection.3.11.4}%
+\contentsline {subsection}{\numberline {3.11.5}Covariance and correlation}{148}{subsection.3.11.5}%
+\contentsline {chapter}{\numberline {4}More on Distributions}{151}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Discrete distributions}{151}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Bernoulli distribution}{151}{subsection.4.1.1}%
+\contentsline {subsection}{\numberline {4.1.2}Binomial distribution}{152}{subsection.4.1.2}%
+\contentsline {subsection}{\numberline {4.1.3}Poisson distribution}{153}{subsection.4.1.3}%
+\contentsline {subsection}{\numberline {4.1.4}Hypergeometric distribution}{154}{subsection.4.1.4}%
+\contentsline {subsection}{\numberline {4.1.5}Geometric distribution}{156}{subsection.4.1.5}%
+\contentsline {subsection}{\numberline {4.1.6}Negative binomial distribution}{157}{subsection.4.1.6}%
+\contentsline {subsection}{\numberline {4.1.7}Discrete uniform distribution}{158}{subsection.4.1.7}%
+\contentsline {section}{\numberline {4.2}Continuous distributions}{159}{section.4.2}%
+\contentsline {subsection}{\numberline {4.2.1}Uniform distribution}{159}{subsection.4.2.1}%
+\contentsline {subsection}{\numberline {4.2.2}Triangular distribution}{160}{subsection.4.2.2}%
+\contentsline {subsection}{\numberline {4.2.3}Exponential distribution}{161}{subsection.4.2.3}%
+\contentsline {subsection}{\numberline {4.2.4}Normal distribution}{162}{subsection.4.2.4}%
+\contentsline {subsection}{\numberline {4.2.5}Chi-square distribution}{163}{subsection.4.2.5}%
+\contentsline {subsection}{\numberline {4.2.6}F distribution}{164}{subsection.4.2.6}%
+\contentsline {chapter}{\numberline {5}Sampling distributions}{165}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Chebyshev's theorem}{165}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Law of large numbers theorem}{165}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Central limit theorem}{166}{section.5.3}%
+\contentsline {section}{\numberline {5.4}Distribution of sample means}{166}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Essence of sampling distributions}{167}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Distribution of sample proportions}{167}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Distribution of sample variances}{167}{subsection.5.4.3}%
+\contentsline {chapter}{\numberline {6}Point estimators}{177}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Point estimation}{177}{section.6.1}%
+\contentsline {subsection}{\numberline {6.1.1}Unbiasedness}{178}{subsection.6.1.1}%
+\contentsline {subsection}{\numberline {6.1.2}Efficiency}{178}{subsection.6.1.2}%
+\contentsline {subsection}{\numberline {6.1.3}Consistency}{178}{subsection.6.1.3}%
+\contentsline {section}{\numberline {6.2}Least squares technique: LS}{181}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Maximum likelihood technique: ML}{182}{section.6.3}%
+\contentsline {section}{\numberline {6.4}Method of moments technique: MM}{183}{section.6.4}%
+\contentsline {chapter}{\numberline {7}Confidence intervals}{187}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Confidence interval estimation: One population}{187}{section.7.1}%
+\contentsline {subsection}{\numberline {7.1.1}Confidence interval estimation \\ Mean of a normal population \\ Case: Known population variance}{188}{subsection.7.1.1}%
+\contentsline {subsection}{\numberline {7.1.2}Confidence interval estimation \\ Mean of a normal population \\ Case: Unknown population variance}{189}{subsection.7.1.2}%
+\contentsline {subsection}{\numberline {7.1.3}Confidence interval estimation \\ Population proportion}{190}{subsection.7.1.3}%
+\contentsline {subsection}{\numberline {7.1.4}Confidence interval estimation \\ Variance of a normal population}{191}{subsection.7.1.4}%
+\contentsline {section}{\numberline {7.2}Finite populations and correction}{192}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Sample size determination}{192}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Confidence interval estimation: Two populations}{193}{section.7.4}%
+\contentsline {subsection}{\numberline {7.4.1}Confidence interval estimation \\ Difference between two normal population means \\ Case: Dependent (matched) samples}{194}{subsection.7.4.1}%
+\contentsline {subsection}{\numberline {7.4.2}Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Known population variances}{195}{subsection.7.4.2}%
+\contentsline {subsection}{\numberline {7.4.3}Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Unknown yet equal population variances}{195}{subsection.7.4.3}%
+\contentsline {subsection}{\numberline {7.4.4}Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Unknown and unequal population variances}{196}{subsection.7.4.4}%
+\contentsline {subsection}{\numberline {7.4.5}Confidence interval estimation \\ Difference between two population proportions}{198}{subsection.7.4.5}%
+\contentsline {chapter}{\numberline {8}Hypothesis testing}{201}{chapter.8}%
+\contentsline {section}{\numberline {8.1}Hypothesis testing: One population}{201}{section.8.1}%
+\contentsline {subsection}{\numberline {8.1.1}Hypothesis testing \\ Mean of a normal population \\ Case: Known population variance}{203}{subsection.8.1.1}%
+\contentsline {subsection}{\numberline {8.1.2}Hypothesis testing \\ Mean of a normal population \\ Case: Unknown population variance}{205}{subsection.8.1.2}%
+\contentsline {subsection}{\numberline {8.1.3}Hypothesis testing \\ Population proportion}{207}{subsection.8.1.3}%
+\contentsline {subsection}{\numberline {8.1.4}Hypothesis testing \\ Variance of a normal population}{209}{subsection.8.1.4}%
+\contentsline {section}{\numberline {8.2}Hypothesis testing: Two populations}{213}{section.8.2}%
+\contentsline {subsection}{\numberline {8.2.1}Hypothesis testing \\ Difference between two normal population means \\ Case: Dependent (matched) samples}{213}{subsection.8.2.1}%
+\contentsline {subsection}{\numberline {8.2.2}Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Known population variances}{214}{subsection.8.2.2}%
+\contentsline {subsection}{\numberline {8.2.3}Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Unknown yet equal population variances}{216}{subsection.8.2.3}%
+\contentsline {subsection}{\numberline {8.2.4}Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Unknown and unequal population variances}{218}{subsection.8.2.4}%
+\contentsline {subsection}{\numberline {8.2.5}Hypothesis testing \\ Difference between two population proportions}{219}{subsection.8.2.5}%
+\contentsline {subsection}{\numberline {8.2.6}Hypothesis testing \\ Equality of variances of two normal populations}{221}{subsection.8.2.6}%
+\contentsline {section}{\numberline {8.3}\textit {p-value}}{223}{section.8.3}%
+\contentsline {section}{\numberline {8.4}Type I and Type II errors and the Power of a hypothesis test}{224}{section.8.4}%
+\contentsline {chapter}{\numberline {9}Linear regression analysis}{233}{chapter.9}%
+\contentsline {section}{\numberline {9.1}Overview of linear models}{236}{section.9.1}%
+\contentsline {section}{\numberline {9.2}Transformations and functional forms}{238}{section.9.2}%
+\contentsline {section}{\numberline {9.3}Our approach to teaching/learning}{241}{section.9.3}%
+\contentsline {section}{\numberline {9.4}Building and estimating an Unconditional Model of Mean: A model which is a non-model}{243}{section.9.4}%
+\contentsline {section}{\numberline {9.5}Building and estimating a Simple Linear Regression model}{246}{section.9.5}%
+\contentsline {section}{\numberline {9.6}Building and estimating a Multiple Linear Regression model: An increase in dimensionality}{251}{section.9.6}%
+\contentsline {section}{\numberline {9.7}Goodness of fit}{255}{section.9.7}%
+\contentsline {section}{\numberline {9.8}Handling statistical uncertainty: calculation of variances and covariances associated with a Multiple Linear Regression model}{257}{section.9.8}%
+\contentsline {section}{\numberline {9.9}Statistical inference}{259}{section.9.9}%
+\contentsline {section}{\numberline {9.10}Essence of the Gauss-Markov assumptions}{264}{section.9.10}%
+\contentsline {section}{\numberline {9.11}Model Specification}{269}{section.9.11}%
+\contentsline {section}{\numberline {9.12}Regression analysis at work}{270}{section.9.12}%
+\contentsline {section}{\numberline {9.13}Frisch-Waugh-Lovell theorem (FWL theorem)}{273}{section.9.13}%
+\contentsline {chapter}{References}{275}{chapter*.3}%
+\contentsline {chapter}{Index}{277}{chapter*.5}%
+\contentsfinish 

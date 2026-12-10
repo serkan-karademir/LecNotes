@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-active-page="ch07-confidence-intervals">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Confidence intervals - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 7</p>
+        <h1>Confidence intervals</h1>
+      </header>
+      <div class="content">
+        <h2 id="confidence-interval-estimation-one-population">Confidence interval estimation: One population</h2>
+<p>At the surface, the problem of interval estimation seems to be a straightforward one. Despite this true from a computational viewpoint, not true from a more philosophical angle. We’ll be discussing these issues in our lectures. The problem of interval estimation is to find a real number interval to contain an unknown population parameter of interest with a given or chosen value of probability.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Interval estimation of <span class="math inline">\(\mu\)</span>: Construction of the problem</strong> <span class="math display">\[\begin{align*}
+                    \operatorname{P}\!\left(L \leq \mu \leq U\right)=&amp;1-\alpha\\
+                    \operatorname{P}\!\left(\mu-K \leq \mu \leq \mu+K\right)=&amp;1-\alpha\\
+\end{align*}\]</span></p>
+<p>where <span class="math inline">\(L=\mu-K\)</span> and <span class="math inline">\(U=\mu+K\)</span>.</p>
+<p><span class="math display">\[\begin{align*}
+                    \operatorname{P}\!\left(-\mu-K \leq -\mu \leq -\mu+K\right)=&amp;1-\alpha\\
+                    \operatorname{P}\!\left(\bar{x}_{n}-\mu-K \leq \bar{x}_{n}-\mu \leq \bar{x}_{n}-\mu+K\right)=&amp;1-\alpha\\
+                    \operatorname{P}\!\left(\underbrace{\frac{\bar{x}_{n}-\mu-K}{\sigma/\sqrt{n}}}_{-z_c\text{  (1)}} \leq \underbrace{\frac{\bar{x}_{n}-\mu}{\sigma/\sqrt{n}}}_{z}
+                        \leq\underbrace{\frac{\bar{x}_{n}-\mu+K}{\sigma/\sqrt{n}}}_{z_c\text{  (2)}}\right)=&amp;1-\alpha
+\end{align*}\]</span></p>
+<p>Considering <span class="math inline">\((1)\)</span> and <span class="math inline">\((2)\)</span> simultaneously <span class="math inline">\(\rightarrow\)</span> <span class="math inline">\(K=z_c\frac{\sigma}{\sqrt{n}}\)</span>. Then, <span class="math display">\[\begin{align*}
+                    \operatorname{P}\!\left(\underbrace{\mu}_{\text{Subs.}\bar{x}}-z_c\frac{\sigma}{\sqrt{n}}\leq\mu\leq\underbrace{\mu}_{\text{Subs.}\bar{x}}+z_c\frac{\sigma}{\sqrt{n}}\right)=&amp;1-\alpha\\
+                    \operatorname{P}\!\left(\bar{x}-z_c\frac{\sigma}{\sqrt{n}}\leq\mu\leq\bar{x}+z_c\frac{\sigma}{\sqrt{n}}\right)=&amp;1-\alpha
+\end{align*}\]</span></p></div></aside>
+<p>Often enough, but not always, a confidence interval is symmetric around a mean. We’ll formalize our discussion after our introductory exercise. Before that exercise, note that: <strong>A confidence interval estimator for a population parameter is a rule for determining based on sample information, an interval that is likely to include the parameter. The corresponding estimate is called a confidence interval estimate.</strong></p>
+<h3 id="confidence-interval-estimation-mean-of-a-normal-population-case-known-population-variance">Confidence interval estimation<br />
+Mean of a normal population<br />
+Case: Known population variance</h3>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^2)\)</span>. If the sample mean is <span class="math inline">\(\bar{x}\)</span>, then a <span class="math inline">\(\left(1-\alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu\)</span> with known <span class="math inline">\(\sigma^2\)</span> is: <span class="math display">\[\bar{x} \pm z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\]</span> Here, <span class="math display">\[\operatorname{ME} = z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\]</span> is called the margin or error (or sampling error), <span class="math display">\[w = 2ME\]</span> is called the width. <span class="math display">\[\operatorname{UCL} = \bar{x} + z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\]</span> is called <strong>the upper confidence limit</strong>, and <span class="math display">\[\operatorname{LCL} = \bar{x} - z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}}\]</span> is called <strong>the lower confidence limit</strong>.</p>
+<p>Note that, definitions of <span class="math inline">\(\operatorname{ME}\)</span>, <span class="math inline">\(w\)</span>, <span class="math inline">\(\operatorname{UCL}\)</span> and <span class="math inline">\(\operatorname{LCL}\)</span> will not be repeated in the other cases to save some space. Think about the ways to reduce the margin of error. Is everything under your control?</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wants to estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the mean wage rate of workers in Ankara, for which the population variance is known to be <span class="math inline">\(1000000\)</span> . She uses a sample of <span class="math inline">\(64\)</span> workers and measures their mean wage rate as <span class="math inline">\(7000\)</span>. Calculate/estimate the confidence interval requested.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The population variance is known; so, the relevant distribution is <span class="math inline">\(z\)</span> &amp; the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu\)</span> is: <span class="math display">\[\bar{x} \pm z_{1-\frac{\alpha}{2}}\frac{\sigma}{\sqrt{n}} \rightarrow 7000 \pm 1.96 \frac{1000}{\sqrt{64}}\]</span> <span class="math display">\[\rightarrow [6755.005,7244.995]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-mean-of-a-normal-population-case-unknown-population-variance">Confidence interval estimation<br />
+Mean of a normal population<br />
+Case: Unknown population variance</h3>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^2)\)</span>. If the sample mean is <span class="math inline">\(\bar{x}\)</span>, then a <span class="math inline">\(\left(1-\alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu\)</span> with unknown <span class="math inline">\(\sigma^2\)</span> is: <span class="math display">\[\bar{x} \pm t_{n-1,1-\frac{\alpha}{2}}\frac{s}{\sqrt{n}}\]</span> where, <span class="math display">\[s = \sqrt{s^2} = \sqrt{\frac{\sum_{i=1}^{n}\left(x_{i} - \bar{x}\right)^2}{n-1}}\]</span> is the sample standard deviation.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wants to estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the mean wage rate of workers in Ankara, for which the population variance is unknown. She uses a sample of <span class="math inline">\(64\)</span> workers and measures their mean wage rate as <span class="math inline">\(7000\)</span> , ’sample variance’ being calculated as <span class="math inline">\(640000\)</span>. Calculate/estimate the confidence interval requested.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The population variance is unknown; so, the relevant distribution is <span class="math inline">\(t\)</span>, the degrees of freedom is <span class="math inline">\(63\)</span> &amp; the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu\)</span> is: <span class="math display">\[\bar{x} \pm t_{n-1,1-\frac{\alpha}{2}}\frac{s}{\sqrt{n}} \rightarrow 7000 \pm 1.998 \frac{800}{\sqrt{64}}\]</span> <span class="math display">\[\rightarrow [6800.166,7199.834]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-population-proportion">Confidence interval estimation<br />
+Population proportion</h3>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a <span class="math inline">\(\operatorname{Bernoulli}(P)\)</span> population. Notice that each <span class="math inline">\(x_{i}\)</span> is either <span class="math inline">\(1\left(success\right)\)</span> or <span class="math inline">\(0\left(failure\right)\)</span>. <span class="math inline">\(\bar{x}\)</span> in this case is nothing but the <strong>observed</strong> proportion of successed, denoted as <span class="math inline">\(\hat{p}\)</span>. Then, if <span class="math inline">\(n\hat{p}\left(1 - \hat{p}\right)\)</span> is greater than 5, a <span class="math inline">\(\left(1 - \alpha\right)100\%\)</span>confidence interval for <span class="math inline">\(p\)</span> is: <span class="math display">\[\hat{p} \pm z_{1-\frac{\alpha}{2}}\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wants to know her nationwide support rate. Among a sample of <span class="math inline">\(64\)</span> people, we know <span class="math inline">\(35\)</span> support the political candidate. Calculate/estimate a <span class="math inline">\(95\%\)</span> confidence interval for the candidate’s nation-wide support rate.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The relevant distribution is <span class="math inline">\(z\)</span>. <span class="math display">\[\hat{p}=\frac{35}{64}=0.547\]</span> The <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(P\)</span> is: <span class="math display">\[\hat{p} \pm z_{1-\frac{\alpha}{2}}\sqrt{\frac{\hat{p}\left(1-\hat{p}\right)}{n}} \rightarrow 0.547 \pm 1.96 \sqrt{\frac{0.547\left(1-0.547 \right)}{64}}\]</span> <span class="math display">\[\rightarrow [0.425,0.669]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-variance-of-a-normal-population">Confidence interval estimation<br />
+Variance of a normal population</h3>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^2)\)</span>. If the observed sample variance is <span class="math inline">\(s^{2}\)</span>, then a <span class="math inline">\(\left(1-\alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\sigma^{2}\)</span> is: <span class="math display">\[\left[\frac{\left(n-1\right)s^{2}}{\chi^2_{n-1,1-\frac{\alpha}{2}}}, \frac{\left(n-1\right)s^{2}}{\chi^2_{n-1,\frac{\alpha}{2}}}\right]\]</span> where <span class="math display">\[s^{2} = \frac{\sum_{i=1}^{n}\left(x_{i} - \bar{x}\right)^{2}}{n-1}\]</span> is the sample variance.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A process engineer is concerned with the variation of temperature in an industrial furnace. She collects a random sample of temperatures as: <span class="math display">\[\begin{array}{cccc}
+        975 &amp; 1075 &amp; 1050 &amp; 900 \\
+        1000 &amp; 950 &amp; 1025 &amp; 1050 \\
+        975^{\circ} \mathrm{C} &amp; &amp; &amp;
+    \end{array}\]</span> Calculate/estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the (population) variance of temperatures in this furnace.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(s^2\)</span> for the <span class="math inline">\(9\)</span> temperature readings is <span class="math inline">\(3125\)</span>, the relevant distribution is <span class="math inline">\(\chi^2\)</span> and the degrees of freedom is <span class="math inline">\(8\)</span>. The <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\sigma^2\)</span> is: <span class="math display">\[\left[\frac{\left(n-1\right)s^{2}}{\chi^2_{n-1,1-\frac{\alpha}{2}}}, \frac{\left(n-1\right)s^{2}}{\chi^2_{n-1,\frac{\alpha}{2}}}\right] \rightarrow \left[\frac{\left(9-1\right)3125}{17.535}, \frac{\left(9-1\right)3125}{2.180}\right]\]</span> <span class="math display">\[\rightarrow [1425.757,11469.306]\]</span></p>
+</blockquote>
+</blockquote>
+<h2 id="finite-populations-and-correction">Finite populations and correction</h2>
+<p>When <span class="math inline">\(n&lt;&lt;N\)</span>, our procedures work seamlessly. However, when <span class="math inline">\(n\)</span> is considerably high, <em>i.e.</em> <span class="math display">\[n &gt; \frac{1}{20}N\]</span> we need to use a factor of <span class="math display">\[\frac{N-n}{N-1}\]</span> to correct the relevant variances involved. This factor is called the <strong>finite population correction <span class="math inline">\(\operatorname{fpc}\)</span></strong> factor. Observe that <span class="math inline">\(\operatorname{fpc} = 1\)</span> for <span class="math inline">\(n=1\)</span> and <span class="math inline">\(\operatorname{fpc} = 0\)</span> for <span class="math inline">\(n=N\)</span> in a very intuitive manner.</p>
+<h2 id="sample-size-determination">Sample size determination</h2>
+<p>Mean of a normally distributed population, known population variance: <span class="math display">\[n = \frac{z_{1-\frac{\alpha}{2}}^{2} \sigma^{2}}{\operatorname{ME}^2}\]</span> Population proportion: <span class="math display">\[n = \frac{0.25 z_{1-\frac{\alpha}{2}}^{2}}{\operatorname{ME}^{2}}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A random sample, of size <span class="math inline">\(9\)</span>, from a normally distributed population, with variance <span class="math inline">\(9\)</span>, yielded as sample mean of <span class="math inline">\(7\)</span> and a sample variance of <span class="math inline">\(4\)</span>.</p>
+<div class="enumerate">
+<p>Construct a <span class="math inline">\(90\%\)</span> confidence interval for the population mean of the population that the sample is taken from. What is the probability of a random sample of size <span class="math inline">\(9\)</span> yielding a sample variance of <span class="math inline">\(4\)</span> or less, given that the population variance is <span class="math inline">\(9\)</span>? What is the minimum sample size required if we would like the <span class="math inline">\(90\%\)</span> confidence interval to be at most of length <span class="math inline">\(2\)</span>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is under maintenance.</p>
+</blockquote>
+<p>A random sample <span class="math inline">\(100\)</span> consumers where asked if they made their purchasing decisions based on price or based on quality. <span class="math inline">\(64\%\)</span> of the consumers in the sample stated that they mainly base their buying decisions on price. Based on this information, construct a <span class="math inline">\(95\%\)</span> confidence interval for the percentage of consumers in the population who base their buying decision on price.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(n=100\)</span>, <span class="math inline">\(\hat{p}=0.64\)</span> are given. A <span class="math inline">\(95\%\)</span> confidence interval for <span class="math inline">\(P\)</span> is: <span class="math display">\[\begin{align*}
+            &amp; \hat{p} \pm z_{c} \sqrt{\frac{\hat{p}(1-\hat{p})}{n}} \\
+            \rightarrow &amp; 0.64 \pm 1.96 \sqrt{\frac{0.64 \cdot 0.36}{100}} \\
+            \rightarrow &amp; 0.64 \pm 1.96 \cdot 0.048 \\
+            \rightarrow &amp; 0.64 \pm 0.0941 .
+\end{align*}\]</span> So, <span class="math inline">\(\operatorname{P}\!\left(P \in[0.5459,0.7341]\right)=0.95\)</span>.</p>
+</blockquote>
+<p>Two statisticians, using the same sample data reported the following different confidence intervals for the population mean: <span class="math inline">\(\left[3, 5\right]\)</span> and <span class="math inline">\(\left[2, 6\right]\)</span>. Given that they used the same sample and based their confidence interval on same estimators (the sample mean and sample variance), what is the source of the difference in the confidence interval?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A researcher has a strange habit of using a sample size of <span class="math inline">\(\sqrt{N}\)</span> where <span class="math inline">\(N\)</span> is the size of the population of interest. Under which value of <span class="math inline">\(N\)</span> does the researcher need to use a correction factor for the standard deviation of the sampling distribution while estimating a CI for <span class="math inline">\(\mu\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<h2 id="confidence-interval-estimation-two-populations">Confidence interval estimation: Two populations</h2>
+<p>In scientific research, we often need to compare selected parameters of two populations, rather than only comparing to a single population parameter to a given value. Despite the problem gets slightly complicated, essence of the problem is unchanged. So, while considering the confidence interval estimation and hypothesis testing problems involving two populations, we’ll first maintain a mechanical approach in what follows. Through the following pages, notice</p>
+<ul>
+<li><p>That we use a more shorthand notation</p></li>
+<li><p>That we use two samples every time:</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}}\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}}\)</span></p>
+<p>where <span class="math inline">\(n_{x}\)</span> and <span class="math inline">\(n_{y}\)</span> are their respective sample sizes.</p></li>
+</ul>
+<h3 id="confidence-interval-estimation-difference-between-two-normal-population-means-case-dependent-matched-samples">Confidence interval estimation<br />
+Difference between two normal population means<br />
+Case: Dependent (matched) samples</h3>
+<p>Let <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> and <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n}\)</span> be two matched samples. We can then create: <span class="math display">\[\left\{d_{i}\right\}_{i=1}^{n} where d_{i} = x_{i} - y_{i}, \forall i\]</span> Then, a <span class="math inline">\(\left(1 - \alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu_{d} = \mu_{x} - \mu_{y}\)</span> is: <span class="math display">\[\bar{d} \pm t_{n-1,1-\frac{\alpha}{2}}\frac{s_{d}}{\sqrt{n}}\]</span> where <span class="math display">\[s_{d} = \sqrt{s_{d}^{2}} = \sqrt{\frac{\sum_{i=1}^{n}\left(d_{i} - \bar{d}\right)^{2}}{n-1}}\]</span> and, <span class="math display">\[\bar{d} = \frac{\sum_{i=1}^{n} d_{i}}{n}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A company is about to release a new drug to assist weight loss, and we are in charge of assessing how effective the drug is. We pick a random sample of <span class="math inline">\(8\)</span> people with the following pre-drug body weights: <span class="math display">\[90, 95, 105, 95, 110, 85, 100, 90\]</span> After using the drug for the designated test duration, the post-drug body weights are measured as: <span class="math display">\[85, 80, 110, 90, 110, 80, 95, 90\]</span> Calculate/estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the pre-drug minus post-drug difference of mean body weights. Is the drug effective?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The difference series (pre-drug minus post-drug) is: <span class="math display">\[+5, +15, -5, +5, 0, +5, +5, 0\]</span> The relevant distribution is <span class="math inline">\(t\)</span>, the degrees of freedom is <span class="math inline">\(7\)</span> and the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu_x-\mu_y\)</span> is: <span class="math display">\[\bar{d} \pm t_{n-1,1-\frac{\alpha}{2}}\frac{s_{d}}{\sqrt{n}} \rightarrow 3.750 \pm 2.365\frac{5.824}{\sqrt{8}}\]</span> <span class="math display">\[\rightarrow [-1.120,8.620]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-difference-between-two-normal-population-means-case-independent-samples-known-population-variances">Confidence interval estimation<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Known population variances</h3>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are known. Then a <span class="math inline">\(\left(1 - \alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu_{x} - \mu_{y}\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm z_{1-\frac{\alpha}{2}}\sqrt{\frac{\sigma_{x}^{2}}{n_{x}} + \frac{\sigma_{y}^{2}}{n_{y}}}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variance of wages in Ankara and Istanbul are known to be <span class="math inline">\(640000\)</span> and <span class="math inline">\(810000\)</span>, respectively. Calculate/ estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the difference of (population) means of wages in Ankara and Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The relevant distribution is <span class="math inline">\(z\)</span> and the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu_x-\mu_y\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm z_{1-\frac{\alpha}{2}}\sqrt{\frac{\sigma_{x}^{2}}{n_{x}} + \frac{\sigma_{y}^{2}}{n_{y}}} \rightarrow 6000 -7000 \pm 1.96\sqrt{\frac{640000}{49} + \frac{810000}{81}}\]</span> <span class="math display">\[\rightarrow [-1297.639,-702.361]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-difference-between-two-normal-population-means-case-independent-samples-unknown-yet-equal-population-variances">Confidence interval estimation<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Unknown yet equal population variances</h3>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are unknown but assumed to be equal. Then a <span class="math inline">\(\left(1 - \alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu_{x} - \mu_{y}\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm t_{n_{x} + n_{y} - 2, 1-\frac{\alpha}{2}}\sqrt{\frac{s_{p}^{2}}{n_{x}} + \frac{s_{p}^{2}}{n_{y}}}\]</span> In our formulation: <span class="math display">\[s_{p}^{2} = \frac{\left(n_{x} - 1\right) s_{x}^{2} +\left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} - 2}\]</span> and <span class="math display">\[s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}}\left(x_{i} - \bar{x}\right)^{2}}{n_{x} - 1}\]</span> <span class="math display">\[s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}}\left(y_{i} - \bar{y}\right)^{2}}{n_{y} - 1}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variances of wages in Ankara and Istanbul are unknown but they are assumed to be equal. Sample variance of wages in Ankara and Istanbul are calculated as <span class="math inline">\(490000\)</span> and <span class="math inline">\(640000\)</span>, respectively. Calculate/ estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the difference of (population) means of wages in Ankara and Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math display">\[s_{p}^{2} = \frac{\left(n_{x} - 1\right) s_{x}^{2} +\left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} - 2}\]</span> <span class="math display">\[s_{p}^{2} = \frac{\left(49 - 1\right) 490000 +\left(81 - 1\right) 640000}{49 + 81 - 2} \rightarrow s_{p}^{2}=583750\]</span> The relevant distribution is <span class="math inline">\(t\)</span>, the degrees of freedom is <span class="math inline">\(128\)</span> and the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu_x-\mu_y\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm t_{n_{x} + n_{y} - 2, 1-\frac{\alpha}{2}}\sqrt{\frac{s_{p}^{2}}{n_{x}} + \frac{s_{p}^{2}}{n_{y}}}\]</span> <span class="math display">\[\rightarrow 6000 - 7000 \pm 1.979 \sqrt{\frac{583750}{49} + \frac{583750}{81}}\]</span> <span class="math display">\[\rightarrow [-1273.601,-726.399]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-difference-between-two-normal-population-means-case-independent-samples-unknown-and-unequal-population-variances">Confidence interval estimation<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Unknown and unequal population variances</h3>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are unknown and assumed not to be equal. Then a <span class="math inline">\(\left(1 - \alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(\mu_{x} - \mu_{y}\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm t_{v,1-\frac{\alpha}{2}}\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}\]</span> In our formulation: <span class="math display">\[v = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) +\left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}\]</span></p>
+<p>Notice that, if <span class="math inline">\(n_{x} = n_{y} = n\)</span> <span class="math display">\[v =\left(1 + \frac{2}{\frac{s_{x}^{2}}{s_{y}^{2}} + \frac{s_{y}^{2}}{s_{x}^{2}}}\right)\left(n-1\right)\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variances of wages in Ankara and Istanbul are unknown and they are assumed to be unequal. Sample variance of wages in Ankara and Istanbul are calculated as <span class="math inline">\(490000\)</span> and <span class="math inline">\(640000\)</span>, respectively. Calculate/ estimate a <span class="math inline">\(95 \%\)</span> confidence interval for the difference of (population) means of wages in Ankara and Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(\nu\)</span>: <span class="math display">\[v = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) +\left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}\]</span> <span class="math display">\[\rightarrow v = \frac{\left(\left(\frac{490000}{49}\right) +\left(\frac{640000}{81}\right)\right)^{2}}{\frac{\left(\frac{490000}{49}\right)^{2}}{49 - 1} + \frac{\left(\frac{640000}{81}\right)^{2}}{81 - 1}} \rightarrow 112\]</span> The <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(\mu_x-\mu_y\)</span> is: <span class="math display">\[\bar{x} - \bar{y} \pm t_{v,1-\frac{\alpha}{2}}\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}} \rightarrow 6000 - 7000 \pm 1.982 \sqrt{\frac{490000}{49} + \frac{640000}{81}}\]</span> <span class="math display">\[\rightarrow [-1265.125,-734.875]\]</span></p>
+</blockquote>
+</blockquote>
+<h3 id="confidence-interval-estimation-difference-between-two-population-proportions">Confidence interval estimation<br />
+Difference between two population proportions</h3>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Bernoulli}(P_{x})\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Bernoulli}(P_{y})\)</span></p>
+<p>Then, a <span class="math inline">\(\left(1-\alpha\right)100\%\)</span> confidence interval for <span class="math inline">\(p_{x} - p_{y}\)</span> is: <span class="math display">\[\hat{p}_{x} - \hat{p}_{y} \pm z_{1-\frac{\alpha}{2}} \sqrt{\frac{\hat{p}_{x}\left(1-\hat{p}_{x}\right)}{n_{x}} + \frac{\hat{p}_{y}\left(1-\hat{p}_{y}\right)}{n_{y}}}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wonders how her support rate in Ankara and Istanbul compares. We know that among <span class="math inline">\(64\)</span> people from Ankara <span class="math inline">\(35\)</span> supports the candidate and among <span class="math inline">\(81\)</span> people from Istanbul <span class="math inline">\(45\)</span> supports the candidate. Calculate/estimate a <span class="math inline">\(95\%\)</span> confidence interval for the difference of population support rates in Ankara and Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\hat{p}_{x}=35/64=0.547\)</span> and <span class="math inline">\(\hat{p}_{y}=45/81=0.556\)</span> and the <span class="math inline">\(95 \%\)</span> confidence interval for <span class="math inline">\(P_x-P_y\)</span> is: <span class="math display">\[\hat{p}_{x} - \hat{p}_{y} \pm z_{1-\frac{\alpha}{2}} \sqrt{\frac{\hat{p}_{x}\left(1-\hat{p}_{x}\right)}{n_{x}} + \frac{\hat{p}_{y}\left(1-\hat{p}_{y}\right)}{n_{y}}}\]</span> <span class="math display">\[\rightarrow 0.547 - 0.556 \pm 1.96 \sqrt{\frac{0.547\left(1-0.547 \right)}{64} + \frac{0.556\left(1-0.556 \right)}{81}}\]</span> <span class="math display">\[\rightarrow [-0.172,0.154]\]</span></p>
+</blockquote>
+</blockquote>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Journal A of city <span class="math inline">\(X\)</span> reports a <span class="math inline">\(90\%\)</span> CI for the population mean income in city <span class="math inline">\(X\left(\mu_{x}\right)\)</span> as <span class="math inline">\(\left[3400,6400\right]\)</span> and Journal B in city <span class="math inline">\(Y\left(\mu_{y}\right)\)</span> as <span class="math inline">\(\left[3800,6800\right]\)</span>. Each journal notes that the population is distributed normally with a <strong>known</strong> variance. The journals report the odds for the approval of Mr. Doe, a political candidate, in their respective cities of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as <span class="math inline">\(750/500\)</span> and <span class="math inline">\(80/60\)</span> where the fractions are the (sample count of approvals/sample count of disapprovals).</p>
+<div class="enumerate">
+<p>Estimate a <span class="math inline">\(95\%\)</span> CI for <span class="math inline">\(\mu_{x}\)</span> Estimate a <span class="math inline">\(99\%\)</span> CI for <span class="math inline">\(\mu_{x} - \mu_{y}\)</span> Test: <span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} = 0\)</span> against <span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span> at <span class="math inline">\(\alpha = 0.05\)</span> Estimate a <span class="math inline">\(90\%\)</span> CI for the popularity (share of approvals) of Mr. Doe in city <span class="math inline">\(X\left(p_{x}\right)\)</span> Estimate a <span class="math inline">\(95\%\)</span> CI for <span class="math inline">\(p_{x} - p_{y}\)</span></p>
+</div>
+<p>Interpret your result clearly in each case.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> To come up with solutions to parts (i) to (v), we need to find/ calculate <span class="math inline">\(\bar{x}, \bar{y}, \hat{p}_{x}, \hat{p}_{y}, n_{x}\)</span> and <span class="math inline">\(n_{y}\)</span> from the given information. In that, <span class="math display">\[\begin{align*}
+            &amp;\bar{x}=\frac{3400+6400}{2}=4900 \\
+            &amp;\bar{y}=\frac{3800+6800}{2}=5300 \\
+            &amp;\frac{\sigma_{x}}{\sqrt{n_{x}}}=\frac{4900-3400}{1.65}=909.1 \\
+            &amp;\frac{\sigma_{y}}{\sqrt{n_{y}}}=\frac{5300-3800}{1.65}=909.1
+\end{align*}\]</span> These are sufficient to solve parts (i), (ii) and (iii). To solve (iv) and (v), we need the following: <span class="math display">\[\begin{align*}
+            &amp;\hat{p}_{x}=\frac{750}{750+500}=0.60, n_{x}=1250 \\
+            &amp;\hat{p}_{y}=\frac{80}{80+60}=0.57, \quad n_{y}=140
+\end{align*}\]</span> Notice that, <span class="math inline">\(n_{x}\)</span> and <span class="math inline">\(n_{y}\)</span> are not to be necessarily and explicitly known while solving parts (i), (ii) and (iii).</p>
+</blockquote>
+<p>A researcher wants to test whether three populations’ means are equal to each other; <em>i.e.</em> whether (A) <span class="math inline">\(H_0: \mu_{1} = \mu_{2} = \mu_{3}\)</span>. She picks <span class="math inline">\(\alpha\)</span> as <span class="math inline">\(0.10\)</span> and collects data from each population. She, then, tests separately (one at a time):</p>
+<p>(B) <span class="math inline">\(H_0:\mu_{1}= \mu_{2}\)</span> (C) <span class="math inline">\(H_0:\mu_{1}= \mu_{3}\)</span> (D) <span class="math inline">\(H_0:\mu_{2}= \mu_{3}\)</span></p>
+<p>against their two-sided alternatives. She fails to reject <span class="math inline">\(H_0\)</span> every time at <span class="math inline">\(\alpha = 0.10\)</span>. So, she concludes: <em>Failure to reject <span class="math inline">\(H_0\)</span> in all <span class="math inline">\(B\)</span>, <span class="math inline">\(C\)</span> and <span class="math inline">\(D\)</span> at <span class="math inline">\(\alpha = 0.10\)</span> is equivalent to failure to reject <span class="math inline">\(H_0\)</span> in <span class="math inline">\(A\)</span> at <span class="math inline">\(\alpha = 0.10\)</span>; so, all three means are equal with a confidence of <span class="math inline">\(90\%\)</span>.</em></p>
+<p>Explain why her conclusion is wrong.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question requires the execution of (1) obtaining the confidence levels for the tests <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span>, (2) noticing that these confidence levels are nothing but simple probabilities, (3) multiplying the individual confidence levels to obtain the joint confidence level, (4) subtracting the joint confidence level from <span class="math inline">\(1\)</span> to find the joint significance level (call it <span class="math inline">\(\alpha^{\prime}\)</span> ). In that, <span class="math display">\[\alpha^{\prime}=1-(1-\alpha)^{3}\]</span> and for <span class="math inline">\(\alpha=0.10, \alpha^{\prime}\)</span> becomes <span class="math inline">\(0.271\)</span>, so ’straightforwardly joining/merging the conclusions of separate tests of hypotheses’ is not allowed in our professional practice.</p>
+</blockquote>
+</blockquote>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>A <span class="math inline">\(t\)</span> random variable with <span class="math inline">\(m\)</span> degrees of freedom, denoted <span class="math inline">\(t_{\left(m\right)}\)</span> is found by: <span class="math display">\[t = \frac{Z}{\sqrt{\frac{\chi^2_{\left(m\right)}}{m}}} \sim t_{\left(m\right)}\]</span> if the numerator and denominator are independent random variables. Here, consider the meaning of:</p>
+<p><span class="math inline">\(\frac{\chi^2_{\left(m\right)}}{m}\)</span></p>
+<p>Previously we said <span class="math inline">\(\chi^{2}\)</span> should be something related to variance. Based on the definition of <span class="math inline">\(\chi^2_{\left(m\right)}\)</span>, do you think the fraction above is the variance of <strong>something</strong>?</p></div></aside>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch06-point-estimators.html"><span>Previous</span><strong>Point estimators</strong></a><a class="pager-link pager-link-next" href="ch08-hypothesis-testing.html"><span>Next</span><strong>Hypothesis testing</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,563 @@
+	\chapter{Confidence intervals}
+
+\section{Confidence interval estimation: One population}
+
+At the surface, the problem of interval estimation seems to be a straightforward one. Despite this true from a computational viewpoint, not true from a more philosophical angle. We'll be discussing these issues in our lectures. The problem of interval estimation is to find a real number interval to contain an unknown population parameter of interest with a given or chosen value of probability.
+\index{interval estimation}
+\index{confidence level}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Interval estimation of \(\mu\): Construction of the problem}
+				\begin{align*}
+					\prob{L \leq \mu \leq U}=&1-\alpha\\
+					\prob{\mu-K \leq \mu \leq \mu+K}=&1-\alpha\\
+				\end{align*}
+				
+				where \(L=\mu-K\) and \(U=\mu+K\).
+				
+				\begin{align*}
+					\prob{-\mu-K \leq -\mu \leq -\mu+K}=&1-\alpha\\
+					\prob{\barx_{n}-\mu-K \leq \barx_{n}-\mu \leq \barx_{n}-\mu+K}=&1-\alpha\\
+					\prob{\underbrace{\frac{\barx_{n}-\mu-K}{\sigma/\sqrt{n}}}_{-z_c\text{  (1)}} \leq \underbrace{\frac{\barx_{n}-\mu}{\sigma/\sqrt{n}}}_{z}
+						\leq\underbrace{\frac{\barx_{n}-\mu+K}{\sigma/\sqrt{n}}}_{z_c\text{  (2)}}}=&1-\alpha
+				\end{align*}
+				
+				Considering \((1)\) and \((2)\) simultaneously \(\rightarrow\) \(K=z_c\frac{\sigma}{\sqrt{n}}\). Then,
+				\begin{align*}
+					\prob{\underbrace{\mu}_{\text{Subs.}\barx}-z_c\frac{\sigma}{\sqrt{n}}\leq\mu\leq\underbrace{\mu}_{\text{Subs.}\barx}+z_c\frac{\sigma}{\sqrt{n}}}=&1-\alpha\\
+					\prob{\barx-z_c\frac{\sigma}{\sqrt{n}}\leq\mu\leq\barx+z_c\frac{\sigma}{\sqrt{n}}}=&1-\alpha
+				\end{align*}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+Often enough, but not always, a confidence interval is symmetric around a mean. We'll formalize our discussion after our introductory exercise. Before that exercise, note that: \textbf{A confidence interval estimator for a population parameter is a rule for determining based on sample information, an interval that is likely to include the parameter. The corresponding estimate is called a confidence interval estimate.}
+\index{confidence interval}
+\index{confidence interval!one population}
+
+\subsection{Confidence interval estimation \\ Mean of a normal population \\ Case: Known population variance}
+
+Consider \(\seq{x_{i}}{i=1}{n}\) a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^2)\). If the sample mean is \(\barx\), then a \(\left(1-\alpha\right)100\%\) confidence interval for \(\mu\) with known \(\sigma^2\) is:
+\[
+\barx \pm \zcrit{\alpha}\frac{\sigma}{\sqrt{n}}
+\]
+Here,
+\[
+\ME = \zcrit{\alpha}\frac{\sigma}{\sqrt{n}}
+\]
+is called the margin or error (or sampling error),
+\[
+w = 2ME
+\]
+is called the width.
+\[
+\UCL = \barx + \zcrit{\alpha}\frac{\sigma}{\sqrt{n}}
+\]
+is called \textbf{the upper confidence limit}, and
+\[
+\LCL = \barx - \zcrit{\alpha}\frac{\sigma}{\sqrt{n}}
+\]
+is called \textbf{the lower confidence limit}.
+\index{confidence interval!mean, known variance}
+\index{population mean}
+\index{known variance}
+\index{upper confidence limit}
+\index{lower confidence limit}
+
+Note that, definitions of \(\ME\), \(w\), \(\UCL\) and \(\LCL\) will not be repeated in the other cases to save some space. Think about the ways to reduce the margin of error. Is everything under your control?
+\index{margin of error}
+
+
+\begin{Exercise}
+	\Question A researcher wants to estimate a \(95 \%\) confidence interval for the mean wage rate of workers in Ankara, for which the population variance is known to be \(1000000\) . She uses a sample of \(64\) workers and measures their mean wage rate as \(7000\). Calculate/estimate the confidence interval requested.
+	
+	\begin{solution}
+		The population variance is known; so, the relevant distribution is \(z\) \& the \(95 \%\) confidence interval for \(\mu\) is:
+		\[
+		\barx \pm \zcrit{\alpha}\frac{\sigma}{\sqrt{n}} \rightarrow 7000 \pm 1.96 \frac{1000}{\sqrt{64}} 
+		\]
+		\[
+		\rightarrow [6755.005,7244.995] 
+		\]
+	\end{solution}
+\index{z distribution}
+	
+\end{Exercise}
+
+
+\subsection{Confidence interval estimation \\ Mean of a normal population \\ Case: Unknown population variance}
+
+Consider \(\seq{x_{i}}{i=1}{n}\) a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^2)\). If the sample mean is \(\barx\), then a \(\left(1-\alpha\right)100\%\) confidence interval for \(\mu\) with unknown \(\sigma^2\) is:
+\[
+\barx \pm \tcrit{n-1}{\alpha}\frac{s}{\sqrt{n}}
+\]
+where,
+\[
+s = \sqrt{s^2} = \sqrt{\frac{\sum_{i=1}^{n}\left(x_{i} - \barx\right)^2}{n-1}}
+\]
+is the sample standard deviation.
+\index{confidence interval!mean, unknown variance}
+\index{unknown variance}
+\index{t distribution}
+\index{degrees of freedom}
+
+\begin{Exercise}
+	\Question A researcher wants to estimate a \(95 \%\) confidence interval for the mean wage rate of workers in Ankara, for which the population variance is unknown. She uses a sample of \(64\) workers and measures their mean wage rate as \(7000\) , 'sample variance' being calculated as \(640000\). Calculate/estimate the confidence interval requested.
+	
+	\begin{solution}
+		The population variance is unknown; so, the relevant distribution is \(t\), the degrees of freedom is \(63\) \& the \(95 \%\) confidence interval for \(\mu\) is:
+		\[
+		\barx \pm \tcrit{n-1}{\alpha}\frac{s}{\sqrt{n}} \rightarrow 7000 \pm 1.998 \frac{800}{\sqrt{64}} 
+		\]
+		\[
+		\rightarrow [6800.166,7199.834] 
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+\subsection{Confidence interval estimation \\ Population proportion}
+
+Consider \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a \(\Bern(P)\) population. Notice that each \(x_{i}\) is either \(1\left(success\right)\) or \(0\left(failure\right)\). \(\barx\) in this case is nothing but the \textbf{observed} proportion of successed, denoted as \(\est{p}\). Then, if \(n\est{p}\left(1 - \est{p}\right)\) is greater than 5, a \(\left(1 - \alpha\right)100\%\)confidence interval for \(p\) is:
+\[
+\est{p} \pm \zcrit{\alpha}\sqrt{\frac{\est{p}\left(1-\est{p}\right)}{n}}
+\]
+\index{confidence interval!population proportion}
+\index{population proportion}
+\index{sample proportion}
+
+\begin{Exercise}
+	\Question A political candidate wants to know her nationwide support rate. Among a sample of \(64\) people, we know \(35\) support the political candidate. Calculate/estimate a \(95\%\) confidence interval for the candidate's nation-wide support rate.
+	
+	\begin{solution}
+		The relevant distribution is \(z\).
+		\[
+		\est{p}=\frac{35}{64}=0.547
+		\]
+		The \(95 \%\) confidence interval for \(P\) is:
+		\[
+		\est{p} \pm \zcrit{\alpha}\sqrt{\frac{\est{p}\left(1-\est{p}\right)}{n}} \rightarrow 0.547 \pm 1.96 \sqrt{\frac{0.547\left(1-0.547 \right)}{64}}
+		\]
+		\[
+		\rightarrow [0.425,0.669] 
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Confidence interval estimation \\ Variance of a normal population}
+
+Consider \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^2)\). If the observed sample variance is \(s^{2}\), then a \(\left(1-\alpha\right)100\%\) confidence interval for \(\sigma^{2}\) is:
+\[
+\left[\frac{\left(n-1\right)s^{2}}{\chicrit{n-1}{1-\frac{\alpha}{2}}}, \frac{\left(n-1\right)s^{2}}{\chicrit{n-1}{\frac{\alpha}{2}}}\right]
+\]
+where
+\[
+s^{2} = \frac{\sum_{i=1}^{n}\left(x_{i} - \barx\right)^{2}}{n-1}
+\]
+is the sample variance.
+\index{confidence interval!variance}
+\index{chi-squared distribution}
+
+\begin{Exercise}
+	\Question A process engineer is concerned with the variation of temperature in an industrial furnace. She collects a random sample of temperatures as:
+	\[
+	\begin{array}{cccc}
+		975 & 1075 & 1050 & 900 \\
+		1000 & 950 & 1025 & 1050 \\
+		975^{\circ} \mathrm{C} & & &
+	\end{array}
+	\]
+	Calculate/estimate a \(95 \%\) confidence interval for the (population) variance of temperatures in this furnace.
+\index{population variance}
+	
+	\begin{solution}
+		\(s^2\) for the \(9\) temperature readings is \(3125\), the relevant distribution is \(\chi^2\) and the degrees of freedom is \(8\). The \(95 \%\) confidence interval for \(\sigma^2\) is:
+		\[
+		\left[\frac{\left(n-1\right)s^{2}}{\chicrit{n-1}{1-\frac{\alpha}{2}}}, \frac{\left(n-1\right)s^{2}}{\chicrit{n-1}{\frac{\alpha}{2}}}\right] \rightarrow \left[\frac{\left(9-1\right)3125}{17.535}, \frac{\left(9-1\right)3125}{2.180}\right]
+		\]
+		\[
+		\rightarrow [1425.757,11469.306]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{Finite populations and correction}
+
+When \(n<<N\), our procedures work seamlessly. However, when \(n\) is considerably high, \ie 
+\[
+n > \frac{1}{20}N
+\]
+we need to use a factor of
+\[
+\frac{N-n}{N-1}
+\]
+to correct the relevant variances involved. This factor is called the \textbf{finite population correction \(\fpc\)} factor. Observe that \(\fpc = 1\) for \(n=1\) and \(\fpc = 0\) for \(n=N\) in a very intuitive manner.
+\index{finite population correction}
+\index{FPC|see{finite population correction}}
+
+\section{Sample size determination}
+
+Mean of a normally distributed population, known population variance:
+\[
+n = \frac{\zcrit{\alpha}^{2} \sigma^{2}}{\ME^2}
+\]
+Population proportion:
+\[
+n = \frac{0.25 \zcrit{\alpha}^{2}}{\ME^{2}}
+\]
+\index{sample size determination}
+\index{margin of error}
+
+\begin{Exercise}
+	\Question A random sample, of size \(9\), from a normally distributed population, with variance \(9\), yielded as sample mean of \(7\) and a sample variance of \(4\).
+	\begin{tasks}
+		\task Construct a \(90\%\) confidence interval for the population mean of the population that the sample is taken from.
+		\task What is the probability of a random sample of size \(9\) yielding a sample variance of \(4\) or less, given that the population variance is \(9\)?
+		\task What is the minimum sample size required if we would like the \(90\%\) confidence interval to be at most of length \(2\)?
+	\end{tasks}
+	
+	\begin{solution}
+		This question is under maintenance.
+		
+		
+	\end{solution}
+	
+	\Question A random sample \(100\) consumers where asked if they made their purchasing decisions based on price or based on quality. \(64\%\) of the consumers in the sample stated that they mainly base their buying decisions on price. Based on this information, construct a \(95\%\) confidence interval for the percentage of consumers in the population who base their buying decision on price.
+	
+	\begin{solution}
+		\(n=100\), \(\est{p}=0.64\) are given. A \(95\%\) confidence interval for \(P\) is:
+		\begin{align*}
+			& \est{p} \pm z_{c} \sqrt{\frac{\est{p}(1-\est{p})}{n}} \\
+			\rightarrow & 0.64 \pm 1.96 \sqrt{\frac{0.64 \cdot 0.36}{100}} \\
+			\rightarrow & 0.64 \pm 1.96 \cdot 0.048 \\
+			\rightarrow & 0.64 \pm 0.0941 .
+		\end{align*}
+		So, \(\prob{P \in[0.5459,0.7341]}=0.95\).
+		
+	\end{solution}
+	
+	\Question Two statisticians, using the same sample data reported the following different confidence intervals for the population mean: \(\left[3, 5\right]\) and \(\left[2, 6\right]\). Given that they used the same sample and based their confidence interval on same estimators (the sample mean and sample variance), what is the source of the difference in the confidence interval?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A researcher has a strange habit of using a sample size of \(\sqrt{N}\) where \(N\) is the size of the population of interest. Under which value of \(N\) does the researcher need to use a correction factor for the standard deviation of the sampling distribution while estimating a CI for \(\mu\)?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+	\end{solution}
+	
+\end{Exercise}
+
+\section{Confidence interval estimation: Two populations}
+
+In scientific research, we often need to compare selected parameters of two populations, rather than only comparing to a single population parameter to a given value. Despite the problem gets slightly complicated, essence of the problem is unchanged. So, while considering the confidence interval estimation and hypothesis testing problems involving two populations, we'll first maintain a mechanical approach in what follows.
+Through the following pages, notice
+\begin{itemize}
+	\item That we use a more shorthand notation
+	\item That we use two samples every time:
+	\begin{center}
+		\(\set{x_{i}}_{i=1}^{n_{x}} \subset \set{x_{i}}_{i=1}^{N_{x}}\)\\
+		\(\set{y_{i}}_{i=1}^{n_{y}} \subset \set{y_{i}}_{i=1}^{N_{y}}\)
+	\end{center}
+	where \(n_{x}\) and \(n_{y}\) are their respective sample sizes.	
+\end{itemize}
+\index{confidence interval!two populations}
+\index{two-population inference}
+
+
+\subsection{Confidence interval estimation \\ Difference between two normal population means \\ Case: Dependent (matched) samples}
+
+Let \(\seq{x_{i}}{i=1}{n}\) and \(\seq{y_{i}}{i=1}{n}\) be two matched samples. We can then create:
+\[
+\seq{d_{i}}{i=1}{n} where d_{i} = x_{i} - y_{i}, \forall i
+\]
+Then, a \(\left(1 - \alpha\right)100\%\) confidence interval for \(\mu_{d} = \mu_{x} - \mu_{y}\) is: 
+\[
+\bard \pm \tcrit{n-1}{\alpha}\frac{s_{d}}{\sqrt{n}}
+\]
+where
+\[
+s_{d} = \sqrt{s_{d}^{2}} = \sqrt{\frac{\sum_{i=1}^{n}\left(d_{i} - \bard\right)^{2}}{n-1}}
+\]
+and,
+\[
+\bard = \frac{\sum_{i=1}^{n} d_{i}}{n}
+\]
+\index{confidence interval!difference between means}
+\index{dependent samples}
+\index{matched samples}
+\index{paired samples|see{matched samples}}
+
+\begin{Exercise}
+	\Question A company is about to release a new drug to assist weight loss, and we are in charge of assessing how effective the drug is. We pick a random sample of \(8\) people with the following pre-drug body weights:
+	\[
+	90, 95, 105, 95, 110, 85, 100, 90
+	\]
+	After using the drug for the designated test duration, the post-drug body weights are measured as:
+	\[
+	85, 80, 110, 90, 110, 80, 95, 90
+	\]
+	Calculate/estimate a \(95 \%\) confidence interval for the pre-drug minus post-drug difference of mean body weights. Is the drug effective?	
+	
+	\begin{solution}
+		The difference series (pre-drug minus post-drug) is:
+		\[
+		+5, +15, -5, +5, 0, +5, +5, 0
+		\]
+		The relevant distribution is \(t\), the degrees of freedom is \(7\) and the \(95 \%\) confidence interval for \(\mu_x-\mu_y\) is:
+		\[
+		\bard \pm \tcrit{n-1}{\alpha}\frac{s_{d}}{\sqrt{n}} \rightarrow 3.750 \pm 2.365\frac{5.824}{\sqrt{8}}
+		\]
+		\[
+		\rightarrow [-1.120,8.620]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Known population variances}
+
+Let,
+\begin{center}
+	\(\set{x_{i}}_{i=1}^{n_{x}} \subset \set{x_{i}}_{i=1}^{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)\\
+	\(\set{y_{i}}_{i=1}^{n_{y}} \subset \set{y_{i}}_{i=1}^{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are known. Then a \(\left(1 - \alpha\right)100\%\) confidence interval for \(\mu_{x} - \mu_{y}\) is:
+\[
+\barx - \bary \pm \zcrit{\alpha}\sqrt{\frac{\sigma_{x}^{2}}{n_{x}} + \frac{\sigma_{y}^{2}}{n_{y}}}
+\] 
+\index{confidence interval!difference between means}
+\index{independent samples}
+\index{known variance}
+
+\begin{Exercise}
+	\Question A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variance of wages in Ankara and Istanbul are known to be \(640000\) and \(810000\), respectively. Calculate/ estimate a \(95 \%\) confidence interval for the difference of (population) means of wages in Ankara and Istanbul.
+	
+	\begin{solution}
+		The relevant distribution is \(z\) and the \(95 \%\) confidence interval for \(\mu_x-\mu_y\) is:
+		\[
+		\barx - \bary \pm \zcrit{\alpha}\sqrt{\frac{\sigma_{x}^{2}}{n_{x}} + \frac{\sigma_{y}^{2}}{n_{y}}} \rightarrow 6000 -7000 \pm 1.96\sqrt{\frac{640000}{49} + \frac{810000}{81}}
+		\] 
+		\[
+		\rightarrow [-1297.639,-702.361]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+\subsection{Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Unknown yet equal population variances}
+
+Let,
+\begin{center}
+	\(\set{x_{i}}_{i=1}^{n_{x}} \subset \set{x_{i}}_{i=1}^{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)\\
+	\(\set{y_{i}}_{i=1}^{n_{y}} \subset \set{y_{i}}_{i=1}^{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are unknown but assumed to be equal. Then a \(\left(1 - \alpha\right)100\%\) confidence interval for \(\mu_{x} - \mu_{y}\) is:
+\[
+\barx - \bary \pm t_{n_{x} + n_{y} - 2, 1-\frac{\alpha}{2}}\sqrt{\frac{s_{p}^{2}}{n_{x}} + \frac{s_{p}^{2}}{n_{y}}}
+\] 
+In our formulation:
+\[
+s_{p}^{2} = \frac{\left(n_{x} - 1\right) s_{x}^{2} +\left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} - 2}
+\]
+and
+\[
+s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}}\left(x_{i} - \barx\right)^{2}}{n_{x} - 1}
+\]
+\[
+s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}}\left(y_{i} - \bary\right)^{2}}{n_{y} - 1}
+\]
+\index{confidence interval!difference between means}
+\index{independent samples}
+\index{pooled variance}
+\index{equal variances}
+
+\begin{Exercise}
+	\Question A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variances of wages in Ankara and Istanbul are unknown but they are assumed to be equal. Sample variance of wages in Ankara and Istanbul are calculated as \(490000\) and \(640000\), respectively. Calculate/ estimate a \(95 \%\) confidence interval for the difference of (population) means of wages in Ankara and Istanbul.
+	
+	\begin{solution}
+		\[
+		s_{p}^{2} = \frac{\left(n_{x} - 1\right) s_{x}^{2} +\left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} - 2}
+		\]
+		\[
+		s_{p}^{2} = \frac{\left(49 - 1\right) 490000 +\left(81 - 1\right) 640000}{49 + 81 - 2} \rightarrow s_{p}^{2}=583750
+		\]
+		The relevant distribution is \(t\), the degrees of freedom is \(128\) and the \(95 \%\) confidence interval for \(\mu_x-\mu_y\) is:
+		\[
+		\barx - \bary \pm t_{n_{x} + n_{y} - 2, 1-\frac{\alpha}{2}}\sqrt{\frac{s_{p}^{2}}{n_{x}} + \frac{s_{p}^{2}}{n_{y}}}
+		\] 
+		\[
+		\rightarrow 6000 - 7000 \pm 1.979 \sqrt{\frac{583750}{49} + \frac{583750}{81}}
+		\] 
+		\[
+		\rightarrow [-1273.601,-726.399]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+\subsection{Confidence interval estimation \\ Difference between two normal population means \\ Case: Independent samples \& Unknown and unequal population variances}
+
+\begin{center}
+	\(\set{x_{i}}_{i=1}^{n_{x}} \subset \set{x_{i}}_{i=1}^{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)\\
+	\(\set{y_{i}}_{i=1}^{n_{y}} \subset \set{y_{i}}_{i=1}^{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are unknown and assumed not to be equal. Then a \(\left(1 - \alpha\right)100\%\) confidence interval for \(\mu_{x} - \mu_{y}\) is:
+\[
+\barx - \bary \pm \tcrit{v}{\alpha}\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}
+\] 
+In our formulation:
+\[
+v = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) +\left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}
+\]
+\index{confidence interval!difference between means}
+\index{independent samples}
+\index{unequal variances}
+\index{Welch-Satterthwaite degrees of freedom}
+
+Notice that, if \(n_{x} = n_{y} = n\)
+\[
+v =\left(1 + \frac{2}{\frac{s_{x}^{2}}{s_{y}^{2}} + \frac{s_{y}^{2}}{s_{x}^{2}}}\right)\left(n-1\right)
+\]
+
+\begin{Exercise}
+	\Question A researcher wants to compare the mean wages of workers in Ankara and Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variances of wages in Ankara and Istanbul are unknown and they are assumed to be unequal. Sample variance of wages in Ankara and Istanbul are calculated as \(490000\) and \(640000\), respectively. Calculate/ estimate a \(95 \%\) confidence interval for the difference of (population) means of wages in Ankara and Istanbul.
+	
+	\begin{solution}
+		The relevant distribution is \(t\) and the degrees of freedom is \(\nu\):
+		\[
+		v = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) +\left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}
+		\]
+		\[
+		\rightarrow v = \frac{\left(\left(\frac{490000}{49}\right) +\left(\frac{640000}{81}\right)\right)^{2}}{\frac{\left(\frac{490000}{49}\right)^{2}}{49 - 1} + \frac{\left(\frac{640000}{81}\right)^{2}}{81 - 1}} \rightarrow 112
+		\]
+		The \(95 \%\) confidence interval for \(\mu_x-\mu_y\) is:
+		\[
+		\barx - \bary \pm \tcrit{v}{\alpha}\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}} \rightarrow 6000 - 7000 \pm 1.982 \sqrt{\frac{490000}{49} + \frac{640000}{81}}
+		\] 
+		\[
+		\rightarrow [-1265.125,-734.875]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+\subsection{Confidence interval estimation \\ Difference between two population proportions}
+
+Let,
+\begin{center}
+	\(\set{x_{i}}_{i=1}^{n_{x}} \subset \set{x_{i}}_{i=1}^{N_{x}} \sim \Bern(P_{x})\)\\
+	\(\set{y_{i}}_{i=1}^{n_{y}} \subset \set{y_{i}}_{i=1}^{N_{y}} \sim \Bern(P_{y})\)
+\end{center}
+Then, a \(\left(1-\alpha\right)100\%\) confidence interval for \(p_{x} - p_{y}\) is:
+\[
+\est{p}_{x} - \est{p}_{y} \pm \zcrit{\alpha} \sqrt{\frac{\est{p}_{x}\left(1-\est{p}_{x}\right)}{n_{x}} + \frac{\est{p}_{y}\left(1-\est{p}_{y}\right)}{n_{y}}}
+\]
+\index{confidence interval!difference between proportions}
+\index{difference between proportions}
+
+\begin{Exercise}
+	\Question A political candidate wonders how her support rate in Ankara and Istanbul compares. We know that among \(64\) people from Ankara \(35\) supports the candidate and among \(81\) people from Istanbul \(45\) supports the candidate. Calculate/estimate a \(95\%\) confidence interval for the difference of population support rates in Ankara and Istanbul.
+	
+	\begin{solution}
+		\(\est{p}_{x}=35/64=0.547\) and \(\est{p}_{y}=45/81=0.556\) and the \(95 \%\) confidence interval for \(P_x-P_y\) is:
+		\[
+		\est{p}_{x} - \est{p}_{y} \pm \zcrit{\alpha} \sqrt{\frac{\est{p}_{x}\left(1-\est{p}_{x}\right)}{n_{x}} + \frac{\est{p}_{y}\left(1-\est{p}_{y}\right)}{n_{y}}}
+		\]
+		\[
+		\rightarrow 0.547 - 0.556 \pm 1.96 \sqrt{\frac{0.547\left(1-0.547 \right)}{64} + \frac{0.556\left(1-0.556 \right)}{81}}
+		\]
+		\[
+		\rightarrow [-0.172,0.154]
+		\]
+	\end{solution}
+	
+\end{Exercise}
+
+\begin{Exercise}
+	\Question Journal A of city \(X\) reports a \(90\%\) CI for the population mean income in city \(X\left(\mu_{x}\right)\) as \(\left[3400,6400\right]\) and Journal B in city \(Y\left(\mu_{y}\right)\) as \(\left[3800,6800\right]\). Each journal notes that the population is distributed normally with a \textbf{known} variance. The journals report the odds for the approval of Mr. Doe, a political candidate, in their respective cities of \(X\) and \(Y\) as \(750/500\) and \(80/60\) where the fractions are the (sample count of approvals/sample count of disapprovals).
+	\begin{tasks}
+		\task Estimate a \(95\%\) CI for \(\mu_{x}\)
+		\task Estimate a \(99\%\) CI for \(\mu_{x} - \mu_{y}\)
+		\task Test: \(H_{0}: \mu_{x} - \mu_{y} = 0\) against \(H_{1}: \mu_{x} - \mu_{y} < 0\) at \(\alpha = 0.05\)
+		\task Estimate a \(90\%\) CI for the popularity (share of approvals) of Mr. Doe in city \(X\left(p_{x}\right)\)
+		\task Estimate a \(95\%\) CI for \(p_{x} - p_{y}\)
+	\end{tasks}
+	Interpret your result clearly in each case.
+	
+	\begin{solution}
+		To come up with solutions to parts (i) to (v), we need to find/ calculate \(\barx, \bary, \est{p}_{x}, \est{p}_{y}, n_{x}\) and \(n_{y}\) from the given information. In that,
+		\begin{align*}
+			&\barx=\frac{3400+6400}{2}=4900 \\
+			&\bary=\frac{3800+6800}{2}=5300 \\
+			&\frac{\sigma_{x}}{\sqrt{n_{x}}}=\frac{4900-3400}{1.65}=909.1 \\
+			&\frac{\sigma_{y}}{\sqrt{n_{y}}}=\frac{5300-3800}{1.65}=909.1
+		\end{align*}
+		These are sufficient to solve parts (i), (ii) and (iii).
+		To solve (iv) and (v), we need the following:
+		\begin{align*}
+			&\est{p}_{x}=\frac{750}{750+500}=0.60, n_{x}=1250 \\
+			&\est{p}_{y}=\frac{80}{80+60}=0.57, \quad n_{y}=140
+		\end{align*}
+		Notice that, \(n_{x}\) and \(n_{y}\) are not to be necessarily and explicitly known while solving parts (i), (ii) and (iii).
+		
+	\end{solution}
+	
+	\Question A researcher wants to test whether three populations' means are equal to each other; \ie whether (A) \(H_0: \mu_{1} = \mu_{2} = \mu_{3}\). She picks \(\alpha\) as \(0.10\) and collects data from each population. She, then, tests separately (one at a time):
+	\begin{center}
+		(B) \(H_0:\mu_{1}= \mu_{2}\)
+		(C) \(H_0:\mu_{1}= \mu_{3}\)
+		(D) \(H_0:\mu_{2}= \mu_{3}\)
+	\end{center}
+	against their two-sided alternatives. She fails to reject \(H_0\) every time at \(\alpha = 0.10\). So, she concludes: \textit{Failure to reject \(H_0\) in all \(B\), \(C\) and \(D\) at \(\alpha = 0.10\) is equivalent to failure to reject \(H_0\) in \(A\) at \(\alpha = 0.10\); so, all three means are equal with a confidence of \(90\%\).}
+	
+	Explain why her conclusion is wrong.
+	
+	\begin{solution}
+		This question requires the execution of (1) obtaining the confidence levels for the tests \(A\), \(B\), and \(C\), (2) noticing that these confidence levels are nothing but simple probabilities, (3) multiplying the individual confidence levels to obtain the joint confidence level, (4) subtracting the joint confidence level from \(1\) to find the joint significance level (call it \(\alpha^{\prime}\) ). In that,
+		\[
+		\alpha^{\prime}=1-(1-\alpha)^{3}
+		\]
+		and for \(\alpha=0.10, \alpha^{\prime}\) becomes \(0.271\), so 'straightforwardly joining/merging the conclusions of separate tests of hypotheses' is not allowed in our professional practice.
+	\end{solution}
+	
+\end{Exercise}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				A \(t\) random variable with \(m\) degrees of freedom, denoted \(t_{\left(m\right)}\) is found by:
+				\[
+				t = \frac{Z}{\sqrt{\frac{\chisq{\left(m\right)}}{m}}} \sim t_{\left(m\right)}
+				\]
+				if the numerator and denominator are independent random variables. Here, consider the meaning of:
+				\begin{center}
+					\(\frac{\chisq{\left(m\right)}}{m}\)
+				\end{center}
+				Previously we said \(\chi^{2}\) should be something related to variance. Based on the definition of \(\chisq{\left(m\right)}\), do you think the fraction above is the variance of \textbf{something}?
+				
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+%----------------------------------------------------------------------------------------
+%	CHAPTER
+%----------------------------------------------------------------------------------------

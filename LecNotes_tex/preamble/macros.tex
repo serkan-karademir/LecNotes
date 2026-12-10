@@ -1,0 +1,317 @@
+% \newcommand{\hangp}[1]{\makebox[0pt][r]{(}#1\makebox[0pt][l]{)}} % Parentheses around text in tables which take up no horizontal space
+% \newcommand{\hangstar}{\makebox[0pt][l]{*}} % Asterisks in tables which take up no horizontal space
+
+% \newcommand{\monthyear}{%
+% 	\ifcase\month
+% 	\or January%
+% 	\or February%
+% 	\or March%
+% 	\or April%
+% 	\or May%
+% 	\or June%
+% 	\or July%
+% 	\or August%
+% 	\or September%
+% 	\or October%
+% 	\or November%
+% 	\or December%
+% 	\fi
+% 	\space\number\year
+% } % Print the current month and year
+
+\newcommand{\openepigraph}[2]{%
+	\begin{fullwidth}
+		\sffamily\large
+		\begin{doublespace}
+			\noindent\allcaps{#1}\\
+			\noindent\allcaps{#2}
+		\end{doublespace}
+	\end{fullwidth}
+}
+
+% \newcommand{\blankpage}{\newpage\hbox{}\thispagestyle{empty}\newpage}
+
+% \newcommand{\hlred}[1]{\textcolor{Maroon}{#1}}
+% \newcommand{\hangleft}[1]{\makebox[0pt][r]{#1}}
+\newcommand{\hairsp}{\hspace{1pt}}
+
+\newcommand{\ie}{\textit{i.\hairsp{}e.}\xspace}
+% \newcommand{\eg}{\textit{e.\hairsp{}g.}\xspace}
+% \newcommand{\na}{\quad--}
+
+% \newcommand{\measure}[3]{#1/#2\(\times\)\unit[#3]{pc}}
+% \newcommand{\tuftebs}{\symbol{'134}}
+
+% \providecommand{\XeLaTeX}{%
+% 	X\lower.5ex\hbox{\kern-0.15em\reflectbox{E}}\kern-0.1em\LaTeX
+% }
+
+% \newcommand{\tXeLaTeX}{%
+% 	\XeLaTeX\index{XeLaTeX@\protect\XeLaTeX}
+% }
+
+\newcommand{\ECON}{ECON \ensuremath{221} \& ECON \ensuremath{222}\xspace}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\euler}{\mathrm{e}}
+% \newcommand{\ramuno}{\mathrm{i}}
+
+\usepackage{xcomment}
+
+\newenvironment{solution}{\par\noindent\textbf{Solution:}\ }{\medskip\par}
+%\newxcomment{solution}
+
+\usepackage{xparse}
+
+\NewDocumentCommand{\prob}{o m g}{%
+	\operatorname{P}\IfValueT{#1}{_{#1}}\!\left(#2%
+	\IfNoValueF{#3}{\,\middle|\,#3}%
+	\right)%
+}
+
+\NewDocumentCommand{\ev}{o m}{%
+	\operatorname{E}\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+}
+
+\NewDocumentCommand{\cdf}{o m}{%
+	F\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+}
+
+\NewDocumentCommand{\pdf}{o m}{%
+	f\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+}
+
+% \NewDocumentCommand{\pmf}{o m}{%
+% 	p\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+% }
+
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\card}[1]{\left|#1\right|}
+
+\NewDocumentCommand{\seq}{m m g}{%
+  \left\{#1\right\}_{#2}%
+  \IfValueT{#3}{^{#3}}%
+}
+
+\newcommand{\comb}[2]{\binom{#1}{#2}}
+
+\NewDocumentCommand{\perm}{m m}{%
+	\operatorname{P}\!\left(#1,#2\right)%
+}
+
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+% \DeclareMathOperator{\Corr}{Corr}
+\DeclareMathOperator{\Range}{Range}
+\DeclareMathOperator{\IQR}{IQR}
+\DeclareMathOperator{\CV}{CV}
+
+\newcommand{\ceil}[1]{\left\lceil #1 \right\rceil}
+% \newcommand{\floor}[1]{\left\lfloor #1 \right\rfloor}
+
+\DeclareMathOperator{\Bernoulli}{Bernoulli}
+\DeclareMathOperator{\Binomial}{Binomial}
+\DeclareMathOperator{\Poisson}{Poisson}
+\DeclareMathOperator{\Uniform}{Uniform}
+\DeclareMathOperator{\Exponential}{Exponential}
+\DeclareMathOperator{\Normal}{Normal}
+
+\newcommand{\Bern}{\Bernoulli}
+\newcommand{\Bin}{\Binomial}
+\newcommand{\Pois}{\Poisson}
+\newcommand{\Unif}{\Uniform}
+\newcommand{\Exp}{\Exponential}
+\newcommand{\Norm}{\Normal}
+
+\NewDocumentCommand{\xbar}{o}{%
+	\bar{X}\IfValueT{#1}{_{#1}}%
+}
+
+% \NewDocumentCommand{\se}{m}{%
+% 	\operatorname{se}\!\left(#1\right)%
+% }
+
+% \newcommand{\stdnorm}{\Normal(0,1)}
+
+\NewDocumentCommand{\chisq}{m}{%
+	\chi^{2}_{#1}%
+}
+
+\newcommand{\iid}{\textit{i.i.d.}\xspace}
+
+\NewDocumentCommand{\est}{m}{%
+	\hat{#1}%
+}
+
+% \NewDocumentCommand{\estfun}{m m}{%
+% 	\hat{#1}\!\left(#2\right)%
+% }
+
+% \DeclareMathOperator*{\argmin}{arg\,min}
+% \DeclareMathOperator*{\argmax}{arg\,max}
+
+\newcommand{\FOC}{\text{F.O.C.}}
+
+\NewDocumentCommand{\lik}{o m}{%
+	L\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+}
+
+\NewDocumentCommand{\loglik}{o m}{%
+	\operatorname{LogL}\IfValueT{#1}{_{#1}}\!\left(#2\right)%
+}
+
+\newcommand{\barx}{\bar{x}}
+\newcommand{\bary}{\bar{y}}
+\newcommand{\bard}{\bar{d}}
+
+% \newcommand{\sx}{s_{x}}
+% \newcommand{\sy}{s_{y}}
+% \newcommand{\sd}{s_{d}}
+% \newcommand{\spooled}{s_{p}}
+
+\DeclareMathOperator{\ME}{ME}
+\DeclareMathOperator{\UCL}{UCL}
+\DeclareMathOperator{\LCL}{LCL}
+\DeclareMathOperator{\fpc}{fpc}
+
+% \NewDocumentCommand{\ci}{m m}{%
+% 	\left[#1,#2\right]%
+% }
+
+\NewDocumentCommand{\zcrit}{m}{%
+	z_{1-\frac{#1}{2}}%
+}
+
+\NewDocumentCommand{\tcrit}{m m}{%
+	t_{#1,1-\frac{#2}{2}}%
+}
+
+\NewDocumentCommand{\chicrit}{m m}{%
+	\chi^{2}_{#1,#2}%
+}
+
+\NewDocumentCommand{\yhat}{o}{%
+	\hat{y}\IfValueT{#1}{_{#1}}%
+}
+
+\NewDocumentCommand{\ehat}{o}{%
+	\hat{e}\IfValueT{#1}{_{#1}}%
+}
+
+\NewDocumentCommand{\betahat}{o}{%
+	\hat{\beta}\IfValueT{#1}{_{#1}}%
+}
+
+% \NewDocumentCommand{\alphahat}{}{%
+% 	\hat{\alpha}%
+% }
+
+\NewDocumentCommand{\sigmasqhat}{}{%
+	\hat{\sigma}^{2}%
+}
+
+% \DeclareMathOperator{\SSE}{SSE}
+% \DeclareMathOperator{\SSR}{SSR}
+% \DeclareMathOperator{\SST}{SST}
+% \DeclareMathOperator{\MSE}{MSE}
+% \DeclareMathOperator{\MSR}{MSR}
+% \DeclareMathOperator{\OLS}{OLS}
+
+\NewDocumentCommand{\rsq}{}{%
+	R^{2}%
+}
+
+% \NewDocumentCommand{\adjrsq}{}{%
+% 	\bar{R}^{2}%
+% }
+
+% \NewDocumentCommand{\covmat}{m}{%
+% 	\operatorname{Cov}\!\left(#1\right)%
+% }
+
+% \NewDocumentCommand{\vcovhat}{m}{%
+% 	\widehat{\operatorname{Cov}}\!\left(#1\right)%
+% }
+
+% \NewDocumentCommand{\trans}{m}{%
+% 	#1^{\prime}%
+% }
+
+% \newcommand{\Xmat}{X}
+% \newcommand{\ymat}{y}
+% \newcommand{\emat}{e}
+% \newcommand{\betavec}{\beta}
+
+% \NewDocumentCommand{\olsbetahat}{}{%
+% 	\left(\trans{\Xmat}\Xmat\right)^{-1}\trans{\Xmat}\ymat%
+% }
+
+\NewDocumentCommand{\Hnull}{}{%
+	H_{0}%
+}
+
+\NewDocumentCommand{\Halt}{}{%
+	H_{1}%
+}
+
+% \NewDocumentCommand{\hyp}{m m}{%
+% 	\begin{center}
+% 		\(\Hnull: #1\)\\
+% 		\(\Halt: #2\)
+% 	\end{center}%
+% }
+
+% \NewDocumentCommand{\zstat}{m m m}{%
+% 	\frac{#1-#2}{#3}%
+% }
+
+% \NewDocumentCommand{\tstat}{m m m}{%
+% 	\frac{#1-#2}{#3}%
+% }
+
+% \NewDocumentCommand{\chistat}{m m m}{%
+% 	\frac{\left(#1-1\right)#2}{#3}%
+% }
+
+\NewDocumentCommand{\reject}{}{%
+	\textbf{Reject \(\Hnull\)}%
+}
+
+\NewDocumentCommand{\failreject}{}{%
+	\textbf{Fail to reject \(\Hnull\)}%
+}
+
+% \NewDocumentCommand{\typeI}{}{%
+% 	\text{Type I error}%
+% }
+
+% \NewDocumentCommand{\typeII}{}{%
+% 	\text{Type II error}%
+% }
+
+% \NewDocumentCommand{\power}{}{%
+% 	\operatorname{Power}%
+% }
+
+\NewDocumentCommand{\zcritupper}{m}{%
+	z_{1-#1}%
+}
+
+\NewDocumentCommand{\zcritlower}{m}{%
+	z_{#1}%
+}
+
+\NewDocumentCommand{\tcritupper}{m m}{%
+	t_{#1,1-#2}%
+}
+
+\NewDocumentCommand{\tcritlower}{m m}{%
+	t_{#1,#2}%
+}
+
+\NewDocumentCommand{\chicritupper}{m m}{%
+	\chi^{2}_{#1,1-#2}%
+}
+
+\NewDocumentCommand{\chicritlower}{m m}{%
+	\chi^{2}_{#1,#2}%
+}

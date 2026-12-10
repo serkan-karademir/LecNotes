@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-active-page="index">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="assets/css/lecnotes-04.css">
+  <script defer src="assets/js/mathjax-config.js"></script>
+  <script defer src="assets/js/search-index.js"></script>
+  <script defer src="assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="home">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="index.html" data-page="index">Home</a>
+<a href="chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="course/index.html" data-page="course">Course</a>
+<a href="course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="playground/index.html" data-page="lab">Lab</a>
+<a href="playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <section class="home-hero">
+      <div>
+        <p class="eyebrow">FOR ECON 221 PROBABILITY AND STATISTICAL DISTRIBUTIONS &amp; ECON 222 STATISTICAL ESTIMATION AND INFERENCE</p>
+        <h1>Lecture Notes in Probability and Statistics</h1>
+      </div>
+    </section>
+    <section class="chapter-grid" aria-label="Chapters">
+      
+            <a class="chapter-card" href="chapters/overview.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter0.png')">
+              <span class="chapter-card__label">Chapter 0</span>
+              <strong>Essence of These Lecture Notes</strong>
+              <span class="chapter-card__excerpt">This set of lecture notes was prepared to guide the students through ECON \(221\) &amp; ECON \(222\) at Ihsan Dogramaci Bilkent University; yet, sticking to these notes alone may not result in the best possible outcomes in t...</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch01-describing-data.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter1.png')">
+              <span class="chapter-card__label">Chapter 1</span>
+              <strong>Describing data</strong>
+              <span class="chapter-card__excerpt">As discussed in the opening lectures, an analytical and evidence-based approach to policymaking is a must for the modern &amp; complex societies....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch02-probability-basics.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter2.png')">
+              <span class="chapter-card__label">Chapter 2</span>
+              <strong>Probability basics</strong>
+              <span class="chapter-card__excerpt">We refrain from giving a crystal-clear and simple definition of probability and provide you with three perspectives to obtain/come up with probabilities....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch03-random-variables.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter3.png')">
+              <span class="chapter-card__label">Chapter 3</span>
+              <strong>Random variables</strong>
+              <span class="chapter-card__excerpt">Earlier we entered the world of data and learned a rich collection of descriptive statistics, followed by developing a solid understanding of the probability theory....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch05-sampling-distributions.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter4.png')">
+              <span class="chapter-card__label">Chapter 5</span>
+              <strong>Sampling distributions</strong>
+              <span class="chapter-card__excerpt">This chapter bridges our knowledge of the probability theory to statistical inference....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch06-point-estimators.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter5.png')">
+              <span class="chapter-card__label">Chapter 6</span>
+              <strong>Point estimators</strong>
+              <span class="chapter-card__excerpt">Point estimation Based on our earlier studies and practice, we now move toward the study of estimating population parameters....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch07-confidence-intervals.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter6.png')">
+              <span class="chapter-card__label">Chapter 7</span>
+              <strong>Confidence intervals</strong>
+              <span class="chapter-card__excerpt">Confidence interval estimation: One population At the surface, the problem of interval estimation seems to be a straightforward one....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch08-hypothesis-testing.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter7.png')">
+              <span class="chapter-card__label">Chapter 8</span>
+              <strong>Hypothesis testing</strong>
+              <span class="chapter-card__excerpt">Hypothesis testing: One population A sizable volume of scientific efforts involve questions on a given population parameter....</span>
+            </a>
+            
+            <a class="chapter-card" href="chapters/ch09-linear-regression.html" style="background-image: linear-gradient(180deg, rgba(15, 27, 24, 0.1) 0%, rgba(15, 27, 24, 0.72) 68%, rgba(15, 27, 24, 0.9) 100%), url('assets/images/chapter-cards/chapter8.png')">
+              <span class="chapter-card__label">Chapter 9</span>
+              <strong>Linear regression analysis</strong>
+              <span class="chapter-card__excerpt">In the previous chapters that served the whole ECON 221 and about a half of ECON 222, we studied the fundamentals of Probability theory and the key theory and toolset of Statistical inference....</span>
+            </a>
+            
+    </section>
+    <footer class="home-meta">
+      <span>Serkan Karademir &amp; Mustafa Eray Y&uuml;cel</span>
+      <span>Ihsan Dogramaci Bilkent University</span>
+      <a href="https://sites.google.com/view/erayyucel/probability-and-statistics">Course website</a>
+    </footer>
+    
+    </main>
+  </div>
+</body>
+</html>

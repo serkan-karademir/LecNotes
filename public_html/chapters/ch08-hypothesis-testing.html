@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="en" data-active-page="ch08-hypothesis-testing">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hypothesis testing - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 8</p>
+        <h1>Hypothesis testing</h1>
+      </header>
+      <div class="content">
+        <h2 id="hypothesis-testing-one-population">Hypothesis testing: One population</h2>
+<p>A sizable volume of scientific efforts involve questions on a given population parameter. While we estimate/calculate an interval to contain an unknown population parameter with a probability of <span class="math inline">\(\left(1-\alpha\right)100\%\)</span> under the heading of Confidence interval estimation, here in Hypothesis testing, we question the viability of a given value as the value of our unknown population parameter.</p>
+<p>So, what we do is to check for the validity of a claim about an unknown, in formal terms.</p>
+<p>A statistical <strong>hypothesis</strong> is a statement about the numerical value of a parameter. The <strong>null hypothesis</strong>, denoted <span class="math inline">\(H_{0}\)</span>, represents the hypothesis that is assumed to be true unless the data provide convincing counter evidence. This usually represents the <strong>status quo</strong> or some claim about the parameter that the researcher states.</p>
+<p>The <strong>alternative hypothesis</strong>, denoted <span class="math inline">\(H_{1}\)</span>, represents the hypothesis that will be maintained only if the data provide convincing evidence for its truth.</p>
+<p>The <strong>test statistic</strong> is a sample statistic, computed from information provided in the sample, that the researcher uses to decide between the <strong>null</strong> and <strong>alternative</strong> hypotheses.</p>
+<p>A <strong>Type I error</strong> occurs if the researcher rejects the null hypothesis in favor of the alternative hypothesis when, in fact, the null hypothesis is true. The probability of Type I error is denoted as <span class="math inline">\(\alpha\)</span>.</p>
+<p>The <strong>rejection region</strong> of a statistical test is the set of possible values of the test statistic for which the researcher will reject the null hypothesis in favor of the alternative.</p>
+<p>A <strong>Type II error</strong> occurs if the researcher fails to reject the null hypothesis when, in fact, the null hypothesis is false. The probability of Type II error is denoted as <span class="math inline">\(\beta\)</span>.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>A step-by-step description of Hypothesis testing:<br />
+</p>
+<ol>
+<li><p>Establish <span class="math inline">\(H_{0}\)</span> and <span class="math inline">\(H_{1}\)</span></p></li>
+<li><p>Determine test statistic (test score) and its statistical distribution</p></li>
+<li><p>Set <span class="math inline">\(\alpha\)</span></p></li>
+<li><p>Experiment/collect data and calculate test statistic</p></li>
+<li><p>If the value of the test statistic falls in the rejection region conclude <strong>Reject</strong> H_<span>0</span>, otherwise conclude <strong>Fail to reject</strong> H_<span>0</span></p></li>
+</ol></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Two deadly sins of Hypothesis testing:<br />
+</p>
+<ol>
+<li><p>Never say <strong>Accept <span class="math inline">\(H_{0}\)</span></strong> instead of <strong>Fail to reject</strong> H_<span>0</span>. When <span class="math inline">\(H_{1}\)</span> is not supported enough by the data, say:</p>
+<ul>
+<li><p>Fail to reject <span class="math inline">\(H_{0}\)</span></p></li>
+<li><p>Insufficient evidence to reject <span class="math inline">\(H_{0}\)</span></p></li>
+</ul></li>
+<li><p>Never include <span class="math inline">\(H_{1}\)</span> in your concluding statement. Don’t try to be creative when writing/speaking technical statements as such. Keep your appetite for the interpretation and discussion of findings.</p></li>
+</ol>
+<p>Some perspective:<br />
+Note that confidence intervals are the back side of the coin for hypothesis tests. In testing <span class="math inline">\(H_{0}:\mu=2\)</span> versus <span class="math inline">\(H_{1}:\mu \neq 2\)</span>, if <span class="math inline">\(\mu=2\)</span> lies in a <span class="math inline">\(95 \%\)</span> confidence interval, then we cannot reject <span class="math inline">\(Ho:\mu=2\)</span> at <span class="math inline">\(\alpha=0.05\)</span>; otherwise we reject <span class="math inline">\(H_{0}\)</span>. This highlights the fact that any value of <span class="math inline">\(\mu\)</span> that lies in this <span class="math inline">\(95 \%\)</span> confidence interval (assuming it was our null hypothesis) cannot be rejected at the <span class="math inline">\(5 \%\)</span> significance level by this sample. This is why we do not say ’accept <span class="math inline">\(H_{0}\)</span> ’, but we rather say ’do not reject <span class="math inline">\(H_{0}\)</span>’.</p></div></aside>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> For each of the situations below write the null and alternative hypotheses, corresponding to the test, in plain English; then write the null and alternative hypotheses using only mathematical symbols; then state what the symbols you used above represents:</p>
+<div class="enumerate">
+<p>We would like to test if the income share held by the highest earning <span class="math inline">\(20\%\)</span> is less than <span class="math inline">\(46\%\)</span>. We would like to test if the average income of males is greater than the average income of females. It is claimed that, among the people who drinks at least <span class="math inline">\(2\)</span> liters of water every day, the percentage of those with a kidney problem is less than <span class="math inline">\(5\%\)</span>. We suspect the truth of this statement and would like to test it. We would like to test if a coin is fair. We would like to test if a coin is not a fair coin.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-mean-of-a-normal-population-case-known-population-variance">Hypothesis testing<br />
+Mean of a normal population<br />
+Case: Known population variance</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu \leq \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu &gt; \mu_{0}\)</span></p>
+<p>and <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^{2})\)</span> with known <span class="math inline">\(\sigma^{2}\)</span>.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} &gt; z_{1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is greater than <span class="math inline">\(6500\)</span>. The population variance is known to be <span class="math inline">\(1000000\)</span>. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu \leq 6500\)</span><br />
+<span class="math inline">\(H_{1}: \mu &gt; 6500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 6500}{\frac{1000}{\sqrt{64}}} =4.00 &gt; 1.65\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu \geq \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu &lt; \mu_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} &lt; z_{\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is less than <span class="math inline">\(7500\)</span>. The population variance is known to be <span class="math inline">\(1000000\)</span>. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu \geq 7500\)</span><br />
+<span class="math inline">\(H_{1}: \mu &lt; 7500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 7500}{\frac{1000}{\sqrt{64}}} = -4.00 &lt; -1.65\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu = \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu \neq \mu_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} &lt; z_{\frac{\alpha}{2}} \text{  or } \frac{\bar{x} - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} &gt; z_{1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is different than <span class="math inline">\(7500\)</span>. The population variance is known to be <span class="math inline">\(1000000\)</span>. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu = 7500\)</span><br />
+<span class="math inline">\(H_{1}: \mu \neq 7500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 7500}{\frac{1000}{\sqrt{64}}} = -4.00 \text{ is outside of } [-1.96,1.96]\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-mean-of-a-normal-population-case-unknown-population-variance">Hypothesis testing<br />
+Mean of a normal population<br />
+Case: Unknown population variance</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu \leq \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu &gt; \mu_{0}\)</span></p>
+<p>and <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^{2})\)</span> where <span class="math inline">\(\sigma^{2}\)</span> is unknown.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{s}{\sqrt{n}}} &gt; t_{n-1,1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is greater than <span class="math inline">\(6500\)</span> , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span> and the ’sample variance’ as <span class="math inline">\(640000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu \leq 6500\)</span><br />
+<span class="math inline">\(H_{1}: \mu &gt; 6500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(63\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 6500}{\frac{800}{\sqrt{64}}} = 5.00 &gt; 1.669\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu \geq \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu &lt; \mu_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{s}{\sqrt{n}}} &lt; t_{n-1,\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is less than <span class="math inline">\(7500\)</span> , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span> and the ’sample variance’ as <span class="math inline">\(640000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu \geq 7500\)</span><br />
+<span class="math inline">\(H_{1}: \mu &lt; 7500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(63\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 7500}{\frac{800}{\sqrt{64}}} = -5.00 &lt; -1.669\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu = \mu_{0}\)</span><br />
+<span class="math inline">\(H_{1}: \mu \neq \mu_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \mu_{0}}{\frac{s}{\sqrt{n}}} &lt; t_{n-1,\frac{\alpha}{2}} \text{ or } \frac{\bar{x} - \mu_{0}}{\frac{s}{\sqrt{n}}} &gt; t_{n-1,1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage rate of workers in Ankara is different than <span class="math inline">\(7500\)</span> , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of <span class="math inline">\(64\)</span> workers as <span class="math inline">\(7000\)</span> and the ’sample variance’ as <span class="math inline">\(640000\)</span>. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu = 7500\)</span><br />
+<span class="math inline">\(H_{1}: \mu \neq 7500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(63\)</span>.<br />
+Since: <span class="math display">\[\frac{7000 - 7500}{\frac{800}{\sqrt{64}}} = -5.00 \text{ is outside of } [-1.998,1.998]\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-population-proportion">Hypothesis testing<br />
+Population proportion</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: P \leq P_{0}\)</span><br />
+<span class="math inline">\(H_{1}: P &gt; P_{0}\)</span></p>
+<p>and <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a <span class="math inline">\(\operatorname{Bernoulli}(P)\)</span> population.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p} - P_{0}}{\sqrt{\frac{\operatorname{P}_{0}\!\left(1-P_{0}\right)}{n}}} &gt; z_{1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wonders if her nationwide support rate exceeds <span class="math inline">\(50\%\)</span>. Among a sample of <span class="math inline">\(64\)</span> people, we know <span class="math inline">\(35\)</span> support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: P \leq 0.50\)</span><br />
+<span class="math inline">\(H_{1}: P &gt; 0.50\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{0.547 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = 0.750 \text{ is not greater than } 1.65\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: P \geq P_{0}\)</span><br />
+<span class="math inline">\(H_{1}: P &lt; P_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p} - P_{0}}{\sqrt{\frac{\operatorname{P}_{0}\!\left(1-P_{0}\right)}{n}}} &lt; z_{\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wonders if her nationwide support rate falls short of <span class="math inline">\(50\%\)</span>. Among a sample of <span class="math inline">\(64\)</span> people, we know <span class="math inline">\(30\)</span> support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: P \geq 0.50\)</span><br />
+<span class="math inline">\(H_{1}: P &lt; 0.50\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{0.469 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = -0.496 \text{ is not less than} -1.65\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: P = P_{0}\)</span><br />
+<span class="math inline">\(H_{1}: P \neq P_{0}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p} - P_{0}}{\sqrt{\frac{\operatorname{P}_{0}\!\left(1-P_{0}\right)}{n}}} &lt; z_{\frac{\alpha}{2}} \text{ or } \frac{\hat{p} - P_{0}}{\sqrt{\frac{\operatorname{P}_{0}\!\left(1-P_{0}\right)}{n}}} &gt; z_{1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wonders if her nationwide support rate is different than <span class="math inline">\(50\%\)</span>. Among a sample of <span class="math inline">\(64\)</span> people, we know <span class="math inline">\(35\)</span> support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: P = 0.50\)</span><br />
+<span class="math inline">\(H_{1}: P \neq 0.50\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{0.469 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = -0.496 \text{ is not outside } [-1.96,1.96]\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-variance-of-a-normal-population">Hypothesis testing<br />
+Variance of a normal population</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} \leq \sigma_{0}^{2}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} &gt; \sigma_{0}^{2}\)</span></p>
+<p>and <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, a random sample of <span class="math inline">\(n\)</span> observations from a normal population <span class="math inline">\(\operatorname{Normal}(\mu, \sigma^{2})\)</span>.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} &gt; \chi^2_{n-1,1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it exceeds <span class="math inline">\(1500\)</span>. She collects a random sample of temperatures as: <span class="math display">\[\begin{array}{rrrr}
+        975 &amp; 1075 &amp; 1050 &amp; 900 \\
+        1000 &amp; 950 &amp; 1025 &amp; 1050 \\
+        975^{\circ} \mathrm{C} &amp; &amp; &amp;
+    \end{array}\]</span> Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} \leq 1500\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} &gt; 1500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(\chi^2\)</span> and the degrees of freedom is <span class="math inline">\(8\)</span>.<br />
+Since: <span class="math display">\[\frac{\left(9-1\right)3125}{1500} = 16.667 &gt; 15.507\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} \geq \sigma_{0}^{2}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} &lt; \sigma_{0}^{2}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} &lt; \chi^2_{n-1,\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it is less than <span class="math inline">\(2500\)</span>. She collects a random sample of temperatures as: <span class="math display">\[\begin{array}{rrrr}
+        975 &amp; 1075 &amp; 1050 &amp; 900 \\
+        1000 &amp; 950 &amp; 1025 &amp; 1050 \\
+        975^{\circ} \mathrm{C} &amp; &amp; &amp;
+    \end{array}\]</span> Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} \geq 2500\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} &lt; 2500\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(\chi^2\)</span> and the degrees of freedom is <span class="math inline">\(8\)</span>.<br />
+Since: <span class="math display">\[\frac{\left(9-1\right)3125}{2500} = 10.000 \text{ is not less than } 2.733\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} = \sigma_{0}^{2}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} \neq \sigma_{0}^{2}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} &lt; \chi^2_{n-1,\frac{\alpha}{2}} \text{ or } \frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} &gt; \chi^2_{n-1,1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it is different than <span class="math inline">\(2000\)</span>. She collects a random sample of temperatures as: <span class="math display">\[\begin{array}{rrrr}
+        975 &amp; 1075 &amp; 1050 &amp; 900 \\
+        1000 &amp; 950 &amp; 1025 &amp; 1050 \\
+        975^{\circ} \mathrm{C} &amp; &amp; &amp;
+    \end{array}\]</span> Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \sigma^{2} = 2000\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2} \neq 2000\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(\chi^2\)</span> and the degrees of freedom is <span class="math inline">\(8\)</span>.<br />
+Since: <span class="math display">\[\frac{\left(9-1\right)3125}{2000} = 12.500 \text{ is not outside } [2.180,17.535]\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A manufacturer of automobile batteries claim that at least <span class="math inline">\(80\%\)</span> of the batteries that it produces will last <span class="math inline">\(36\)</span> months. A consumers’ advocate group wants to evaluate this longevity claim and selects a random sample of <span class="math inline">\(28\)</span> batteries to test. The following data indicate the length of time (in months) that each of these batteries lasted (<em>i.e.</em>, performed properly before failure):</p>
+<p><span class="math inline">\(42.3\)</span>, <span class="math inline">\(39.6\)</span>, <span class="math inline">\(25.0\)</span>, <span class="math inline">\(56.2\)</span>, <span class="math inline">\(37.2\)</span>, <span class="math inline">\(47.4\)</span>, <span class="math inline">\(57.5\)</span>, <span class="math inline">\(39.3\)</span>, <span class="math inline">\(39.2\)</span>, <span class="math inline">\(47.0\)</span>, <span class="math inline">\(47.4\)</span>, <span class="math inline">\(39.7\)</span>, <span class="math inline">\(57.3\)</span>, <span class="math inline">\(51.8\)</span>, <span class="math inline">\(31.6\)</span>, <span class="math inline">\(45.1\)</span>, <span class="math inline">\(40.8\)</span>, <span class="math inline">\(42.4\)</span>, <span class="math inline">\(38.9\)</span>, <span class="math inline">\(42.9\)</span>, <span class="math inline">\(34.1\)</span>, <span class="math inline">\(49.0\)</span>, <span class="math inline">\(41.5\)</span>, <span class="math inline">\(60.1\)</span>, <span class="math inline">\(34.6\)</span>, <span class="math inline">\(50.4\)</span>, <span class="math inline">\(30.7\)</span>, <span class="math inline">\(44.1\)</span></p>
+<p>Now, we would like to test, at a significance level of <span class="math inline">\(0.05\)</span>, if there is a significant evidence that less than <span class="math inline">\(80\%\)</span> of the batteries will last at least <span class="math inline">\(36\)</span> months? Conduct and conclude the test.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The critical element of solution is that what we are testing here is not the mean product life, rather it is the proportion of items that last at least <span class="math inline">\(36\)</span> months. So, begin by counting the product lifetimes (among the given <span class="math inline">\(28\)</span> measurements), calculate <span class="math inline">\(\hat{p}\)</span> and proceed straightforwardly with the rest. This exercise is left as self-study.</p>
+</blockquote>
+<p>Right after the poll stations are closed at 17:00, a political candidate receives the information that out of the <span class="math inline">\(50\)</span> people interviewed her approval "count" is <span class="math inline">\(24\)</span>. As a statistics lover, she immediately tests the null hypothesis that her population approval rate is less than or equal <span class="math inline">\(0.50\)</span> against its respective alternative, at the <span class="math inline">\(5\%\)</span> level of statistical significance. What is the conclusion of this test? Suppose in every consecutive <span class="math inline">\(15\)</span> minutes, number of people interviewed increases by <span class="math inline">\(5\)</span> and approval count increases by <span class="math inline">\(4\)</span>. Find the earliest time, <em>HH:MM</em>, that she can declare her victory based on her tests of hypotheses. Note that a formal statistical/algebraic solution is expected with proper terminology and notation.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<h2 id="hypothesis-testing-two-populations">Hypothesis testing: Two populations</h2>
+<p>In this part, you are more than welcome to transfer your earlier, indeed recently acquired, knowledge to understand things better. Except for one case or two, the material remains fairly intact compared to the ones in confidence intervals for two populations.</p>
+<h3 id="hypothesis-testing-difference-between-two-normal-population-means-case-dependent-matched-samples">Hypothesis testing<br />
+Difference between two normal population means<br />
+Case: Dependent (matched) samples</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &gt; 0\)</span></p>
+<p>Let <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> and <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n}\)</span>, be two matched samples.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{d}}{\frac{s_{d}}{\sqrt{n}}} &gt; t_{n-1,1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{d}}{\frac{s_{d}}{\sqrt{n}}} &lt; t_{n-1,\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} = 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} \neq 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{d}}{\frac{s_{d}}{\sqrt{n}}} &lt; t_{n-1,\frac{\alpha}{2}} \text{ or } \frac{\bar{d}}{\frac{s_{d}}{\sqrt{n}}} &gt; t_{n-1,1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A company is about to release a new drug to assist weight loss, and we are in charge of assessing how effective the drug is. We pick a random sample of <span class="math inline">\(8\)</span> people with the following pre-drug body weights: <span class="math display">\[90, 95, 105, 95, 110, 85, 100, 90\]</span> After using the drug for the designated test duration, the post-drug body weights are measured as: <span class="math display">\[85, 80, 110, 90, 110, 80, 95, 90\]</span> Conduct and conclude a hypothesis test at the significance level of <span class="math inline">\(5\%\)</span> to assess if ’pre-drug minus post-drug difference of mean body weights is positive’.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &gt; 0\)</span></p>
+<p>The difference series (pre-drug minus post-drug) is: <span class="math display">\[+5, +15, -5, +5, 0, +5, +5, 0\]</span> The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(7\)</span>.<br />
+Since: <span class="math display">\[\frac{3.75}{\frac{5.825}{\sqrt{8}}} = 1.821 \text{ is not greater than } 1.895\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-difference-between-two-normal-population-means-case-independent-samples-known-population-variances">Hypothesis testing<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Known population variances</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &gt; 0\)</span></p>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span> <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are known.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} &gt; z_{1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} &lt; z_{\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} = 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} \neq 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} &lt; z_{\frac{\alpha}{2}} \text{ or } \frac{\bar{x} - \bar{y}}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} &gt; z_{1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variance of wages in Ankara and Istanbul are known to be <span class="math inline">\(640000\)</span> and <span class="math inline">\(810000\)</span>, respectively. Conduct and conclude a hypothesis test at the significance level of <span class="math inline">\(5\%\)</span> to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{6000 - 7000}{\sqrt{\frac{640000}{49}} + \frac{810000}{81}} = -6.585 &lt; -1.65\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-difference-between-two-normal-population-means-case-independent-samples-unknown-yet-equal-population-variances">Hypothesis testing<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Unknown yet equal population variances</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &gt; 0\)</span></p>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span> <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are unknown but assumed to be equal.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} &gt; t_{n_{x} + n_{y} -2, 1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>In our formulation: <span class="math display">\[s_{p}^{2} = \frac{\left(n_{x} - 1\right)s_{x}^{2} + \left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} -2}\]</span> and, <span class="math display">\[s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}} \left(x_{i} - \bar{x}\right)^{2}}{n_{x} - 1}\]</span> <span class="math display">\[s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}} \left(y_{i} - \bar{y}\right)^{2}}{n_{y} - 1}\]</span></p>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} &lt; t_{n_{x} + n_{y} -2, \alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} = 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} \neq 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} &lt; t_{n_{x} + n_{y} -2, \alpha/2} \text{ or } \frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} &gt; t_{n_{x} + n_{y} -2, 1-\alpha/2}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variances of wages in Ankara and Istanbul are unknown but they are assumed to be equal. Sample variance of wages in Ankara and Istanbul are calculated as <span class="math inline">\(490000\)</span> and <span class="math inline">\(640000\)</span>, respectively. Conduct and conclude a hypothesis test at the significance level of <span class="math inline">\(5\%\)</span> to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p><span class="math display">\[s_{p}^{2} = \frac{\left(49 - 1\right)490000 + \left(81 - 1\right) 640000}{49 +81 -2}\]</span> The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(128\)</span>.<br />
+Since: <span class="math display">\[\frac{6000 - 7000}{\sqrt{\frac{583750}{49}} + \frac{583750}{81}} =-7.232 &lt; -1.657\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-difference-between-two-normal-population-means-case-independent-samples-unknown-and-unequal-population-variances">Hypothesis testing<br />
+Difference between two normal population means<br />
+Case: Independent samples &amp; Unknown and unequal population variances</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &gt; 0\)</span></p>
+<p>Let,</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span> <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>where <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are unknown and assumed not to be equal.<br />
+At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} &gt; t_{\nu,1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>In our formulation: <span class="math display">\[\nu = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) + \left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}\]</span> Notice that, if <span class="math inline">\(n_{x} = n_{y} = n\)</span> <span class="math display">\[\nu = \left(1 + \frac{2}{\frac{s_{x}^{2}}{s_{y}^{2}} + \frac{s_{y}^{2}}{s_{x}^{2}}}\right)\left(n-1\right)\]</span></p>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} &lt; t_{\nu,\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} = 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} \neq 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} &lt; t_{\nu,\frac{\alpha}{2}} \text{ or } \frac{\bar{x} - \bar{y}}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} &gt; t_{\nu,1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of <span class="math inline">\(49\)</span> workers from Ankara is <span class="math inline">\(6000\)</span>. Mean wage rate of <span class="math inline">\(81\)</span> workers from Istanbul is <span class="math inline">\(7000\)</span>. Population variances of wages in Ankara and Istanbul are unknown and they are assumed to be unequal. Sample variance of wages in Ankara and Istanbul are calculated as <span class="math inline">\(490000\)</span> and <span class="math inline">\(640000\)</span>, respectively. Conduct and conclude a hypothesis test at the significance level of <span class="math inline">\(5\%\)</span> to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \mu_{x} - \mu_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: \mu_{x} - \mu_{y} &lt; 0\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(t\)</span> and the degrees of freedom is <span class="math inline">\(\nu\)</span>: <span class="math display">\[\nu = \frac{\left(\left(\frac{490000}{49}\right) + \left(\frac{640000}{81}\right)\right)^{2}}{\frac{\left(\frac{490000}{49}\right)^{2}}{49 - 1} + \frac{\left(\frac{640000}{81}\right)^{2}}{81 - 1}} \rightarrow 112\]</span> Since: <span class="math display">\[\frac{6000 - 7000}{\sqrt{\frac{490000}{49} + \frac{640000}{81}}} = -7.474 &lt; -1.659\]</span> we reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-difference-between-two-population-proportions">Hypothesis testing<br />
+Difference between two population proportions</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: P_{x} - P_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: P_{x} - P_{y} &gt; 0\)</span></p>
+<p>Let</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{n_{X}} \sim \operatorname{Bernoulli}(P_{x})\)</span><br />
+<span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{n_{Y}} \sim \operatorname{Bernoulli}(P_{y})\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p}_{x} - \hat{p}_{y}}{\sqrt{\frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{x}} + \frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{y}}}} &gt; z_{1-\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>In our formulation: <span class="math display">\[\hat{p}_{0} = \frac{n_{x}\hat{p}_{x} + n_{y}\hat{p}_{y}}{n_{x} + n_{y}}\]</span></p>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: P_{x} - P_{y} \geq 0\)</span><br />
+<span class="math inline">\(H_{1}: P_{x} - P_{y} &lt; 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p}_{x} - \hat{p}_{y}}{\sqrt{\frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{x}} + \frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{y}}}} &lt; z_{\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: P_{x} - P_{y} = 0\)</span><br />
+<span class="math inline">\(H_{1}: P_{x} - P_{y} \neq 0\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{\hat{p}_{x} - \hat{p}_{y}}{\sqrt{\frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{x}} + \frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{y}}}} &lt; z_{\frac{\alpha}{2}} \text{ or }  \frac{\hat{p}_{x} - \hat{p}_{y}}{\sqrt{\frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{x}} + \frac{\hat{p}_{0} \left(1-\hat{p}_{0}\right)}{n_{y}}}} &gt; z_{1-\frac{\alpha}{2}}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A political candidate wonders if her support rate in Ankara exceeds that in Istanbul. We know that among <span class="math inline">\(64\)</span> people from Ankara <span class="math inline">\(35\)</span> supports the candidate and among <span class="math inline">\(81\)</span> people from Istanbul <span class="math inline">\(45\)</span> supports the candidate. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5 \%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: P_{x} - P_{y} \leq 0\)</span><br />
+<span class="math inline">\(H_{1}: P_{x} - P_{y} &gt; 0\)</span></p>
+<p><span class="math display">\[\hat{p}_{0} = \frac{64 \cdot 0.547 + 81 \cdot 0.556}{64 + 81} \rightarrow 0.552\]</span> The relevant distribution is <span class="math inline">\(z\)</span>.<br />
+Since: <span class="math display">\[\frac{0.547 - 0.556}{\sqrt{\frac{0.552 \left(1-0.552\right)}{64} + \frac{0.552 \left(1-0.552 \right)}{81}}} \text{ is not greater than } 1.65\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<h3 id="hypothesis-testing-equality-of-variances-of-two-normal-populations">Hypothesis testing<br />
+Equality of variances of two normal populations</h3>
+<p>Consider:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2}_{x} \leq \sigma^{2}_{y}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2}_{x} &gt; \sigma^{2}_{y}\)</span></p>
+<p>Let</p>
+<p><span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n_{x}} \subset \left\{x_{i}\right\}_{i=1}^{N_{x}} \sim \operatorname{Normal}(\mu_{x}, \sigma_{x}^{2} )\)</span> <span class="math inline">\(\left\{y_{i}\right\}_{i=1}^{n_{y}} \subset \left\{y_{i}\right\}_{i=1}^{N_{y}} \sim \operatorname{Normal}(\mu_{y}, \sigma_{y}^{2} )\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{s_{x}^{2}}{s_{y}^{2}} &gt; F_{n_{x} - 1, n_{y} - 1, 1 - \alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>In our formulation: <span class="math display">\[s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}} \left(x_{i} - \bar{x}\right)^{2}}{n_{x} - 1}\]</span> <span class="math display">\[s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}} \left(y_{i} - \bar{y}\right)^{2}}{n_{y} - 1}\]</span></p>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2}_{x} \geq \sigma^{2}_{y}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2}_{x} &lt; \sigma^{2}_{y}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{s_{x}^{2}}{s_{y}^{2}} &lt; F_{n_{x} - 1, n_{y} - 1,\alpha}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<p>For:</p>
+<p><span class="math inline">\(H_{0}: \sigma^{2}_{x} = \sigma^{2}_{y}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2}_{x} \neq \sigma^{2}_{y}\)</span></p>
+<p>At the statistical significance level <span class="math inline">\(\alpha\)</span>:</p>
+<ul>
+<li><p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math display">\[\frac{s_{x}^{2}}{s_{y}^{2}} &lt; F_{n_{x} - 1, n_{y} - 1,\alpha/2} \text{ or } \frac{s_{x}^{2}}{s_{y}^{2}} &gt; F_{n_{x} - 1, n_{y} - 1,1-\alpha/2}\]</span></p></li>
+<li><p>and we fail to reject <span class="math inline">\(H_{0}\)</span> otherwise.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> A process engineer wonders if the temperature variation in Furnace <span class="math inline">\(X\)</span> exceeds that in Furnace <span class="math inline">\(Y\)</span>. Sample variance of temperatures in Furnace <span class="math inline">\(X\)</span> is <span class="math inline">\(1600\)</span> on the basis of <span class="math inline">\(10\)</span> temperature readings and sample variance of temperatures in Furnace <span class="math inline">\(Y\)</span> is <span class="math inline">\(1100\)</span> on the basis of <span class="math inline">\(8\)</span> temperature readings. Conduct and conclude the relevant hypothesis test at the significance level of <span class="math inline">\(5\%\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(H_{0}: \sigma^{2}_{x} \leq \sigma^{2}_{y}\)</span><br />
+<span class="math inline">\(H_{1}: \sigma^{2}_{x} &gt; \sigma^{2}_{y}\)</span></p>
+<p>The relevant distribution is <span class="math inline">\(F\)</span> with a numerator degrees of freedom of <span class="math inline">\(9\)</span> and a denominator degrees of freedom of <span class="math inline">\(7\)</span>.<br />
+Since: <span class="math display">\[\frac{1600}{1100} = 1.455 \text{ is not greater than } 3.677\]</span> we fail to reject <span class="math inline">\(H_{0}\)</span> at <span class="math inline">\(\alpha=0.05\)</span>.</p>
+</blockquote>
+</blockquote>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Consider the hypotheses regarding two normal populations <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>:</p>
+<p><span class="math inline">\(H_{0}: \sigma_{x}^{2} \leq \sigma_{y}^{2}\)</span> <span class="math inline">\(H_{1}: \sigma_{x}^{2} &gt; \sigma_{y}^{2}\)</span></p>
+<p>Sample values for <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are given as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(X\)</span>:</th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(8\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(7\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(9\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(Y\)</span>:</td>
+<td style="text-align: left;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(27\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conduct and conclude the test at <span class="math inline">\(\alpha = 0.05\)</span>. Clearly state the test statistic, the distribution of test statistic and critical value(s). Find the necessary critical values from the end of your textbook or from Internet sources.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Consider two populations <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> for which a researcher has estimated the following confidence intervals given that <span class="math inline">\(\bar{x} = 150\)</span> and <span class="math inline">\(\bar{y} = 250\)</span>. <span class="math display">\[\operatorname{P}\!\left(\mu_{x} \in \left[100,\infty\right) \right) = 0.90\]</span> <span class="math display">\[\operatorname{P}\!\left(\mu_{y} \in \left[- \infty, 400\right) \right) = 0.95\]</span> In her research report, the researcher noted that <strong>she used an <span class="math inline">\(\operatorname{Normal}(0,1)\)</span> distribution in her calculations</strong>. Based on these, calculate a <span class="math inline">\(90\%\)</span> confidence interval for <span class="math inline">\(\mu_{x} - \mu_{y}\)</span></p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise requires some little portion of creative thinking. As the researcher has used the standard normal distribution in her calculations, this means <span class="math inline">\(\sigma_{x}^{2}\)</span> and <span class="math inline">\(\sigma_{y}^{2}\)</span> are both known (or given). As the given confidence intervals ’for <span class="math inline">\(\mu_{x}\)</span> and <span class="math inline">\(\mu_{y}\)</span> are one-sided, the critical values are <span class="math inline">\(-1.29\)</span> and <span class="math inline">\(1.65\)</span>, respectively. So, <span class="math display">\[\begin{array}{r}
+            \frac{150-100}{1.29}=\frac{\sigma_{x}}{\sqrt{n_{x}}} \\
+            \frac{400-250}{1.65}=\frac{\sigma_{y}}{\sqrt{n_{y}}}
+        \end{array}\]</span> Once these are known, estimation of a <span class="math inline">\(90\%\)</span> C.I. for <span class="math inline">\(\mu_{x}-\mu_{y}\)</span> is straightforward.</p>
+</blockquote>
+</blockquote>
+<h2 id="p-value"><em>p-value</em></h2>
+<p><em>p-value</em> is defined as the <strong>tail probability</strong> of a test statistic. While conducting hypothesis tests manually, <em>i.e.</em> with a pencil on paper, use of a <em>p-value</em> is not essential, since calculation of <em>p-value</em> already requires a calculated test statistic. In some cases, we may need to do so, though. A <em>p-value</em> is especially practical when we do our analysis on a computer using a dedicated software. The rule is simple:</p>
+<p><span class="math inline">\(H_{0}\)</span> is rejected if <span class="math inline">\(p-value &lt; \alpha\)</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>To calculate the <em>p-value</em> of a test statistic:</p>
+<ol>
+<li><p>Look at <span class="math inline">\(H_{1}\)</span> to see the rejection side &amp; calculate the test statistic</p></li>
+<li><p>Calculate the tail probability according to the distribution of the test statistic. If the rejection side is the right tail, calculate the right tail probability. If the rejection side is the left tail, calculate the left tail probability. If the rejection side is both the right and left tails, calculate the tail probability at either side; multiply the result by <span class="math inline">\(2\)</span></p></li>
+</ol></div></aside>
+<p>A course-related/pedagogical warning about the p-value is that, my expectation (from students) is to see the proper use of ’test score vs critical value’ comparisons in concluding hypothesis tests rather than <span class="math inline">\(p-value\)</span> vs <span class="math inline">\(\alpha\)</span>’ comparisons, unless otherwise stated. In your future/professional practice you will have full freedom to enjoy <span class="math inline">\(p-value\)</span>s.</p>
+<p><img src="../assets/figures/ch08-hypothesis-testing-4927272b740e63.png" alt="image" /></p>
+<h2 id="type-i-and-type-ii-errors-and-the-power-of-a-hypothesis-test">Type I and Type II errors and the Power of a hypothesis test</h2>
+<p>Despite <em>Power</em> is not a difficult concept to grasp intuitively, its mathematics is often confusing to students. Patiently go over the following:</p>
+<p>As you may recall, a Type I error occurs if the researcher rejects the null hypothesis in favor of the alternative hypothesis when, in fact, the null hypothesis is true. The probability of Type I error is denoted as <span class="math inline">\(\alpha\)</span>. A Type II error, on the other hand, occurs if the researcher fails to reject the null hypothesis when, in fact, the null hypothesis is false. The probability of Type II error is denoted as <span class="math inline">\(\beta\)</span>. So,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{P}\!\left(\text{Reject } H_{0}\,\middle|\,H_{0}\text{ true}\right) &amp;= \alpha \\
+    \operatorname{P}\!\left(\text{Fail to reject } H_{0}\,\middle|\,H_{0}\text{ true}\right) &amp;= 1-\alpha \\
+    \operatorname{P}\!\left(\text{Fail to reject } H_{0}\,\middle|\,H_{0}\text{ false}\right) &amp;= \beta \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \text{Power}=1-\beta &amp; = 1- \operatorname{P}\!\left(\text{Fail to reject } H_{0}\,\middle|\,H_{0}\text{ false}\right)\\
+    &amp; = \operatorname{P}\!\left(\text{Reject } H_{0}\,\middle|\,H_{0}\text{ false}\right)
+\end{align*}\]</span></p>
+<p>So, in plain language, <span class="math inline">\(Power\)</span> is the ability of a test to avoid a false null hypothesis.</p>
+<p>(As a caution, note that there is no requirement of any sort like <span class="math inline">\(\alpha+\beta=1\)</span>)</p>
+<p><img src="../assets/figures/ch08-hypothesis-testing-c3c2b5efc84adf.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>To calculate the <em>Power</em> of a test:</p>
+<ol>
+<li><p>Determine the rejection condition and area in terms of the null distribution</p></li>
+<li><p>Express the rejection condition in terms of the parameter concerned in the your hypotheses</p></li>
+<li><p>Determine the alternative distribution by picking a value for the parameter concerned, in line with the alternative hypothesis</p></li>
+<li><p>Calculate the probability of the rejection area according to the alternative distribution</p></li>
+<li><p>Now, you have the <em>Power</em>.</p></li>
+</ol></div></aside>
+<p>As you may pick infinitely many alternative values for your parameter of interest, there is a multiplicity of values for <em>Power</em>. So, <em>Power</em>, is indeed a function. We often write it as a function of the difference between the alternative and hypothesized parameter values.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><em>Ceteris Paribus</em> in each case:</p>
+<ul>
+<li><p>If <span class="math inline">\(\mu_{1} - \mu_{0}\)</span> increases, <em>Power</em> increases</p></li>
+<li><p>If <span class="math inline">\(\alpha\)</span> decreases, <em>Power</em> decreases</p></li>
+<li><p>If <span class="math inline">\(\sigma^{2}\)</span> increases, <em>Power</em> decreases</p></li>
+<li><p>If <span class="math inline">\(n\)</span> increases, <em>Power</em> increases</p></li>
+<li><p>Fun fact: <em>Power</em> is <span class="math inline">\(0.50\)</span> at the critical value</p></li>
+</ul></div></aside>
+<p>As a closing remark, drawing graphs (rather than calculating) may be very useful to understand the <em>Type II error</em> as well as <em>Power</em>.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>The classical theory of hypothesis testing, known as the <strong>Neyman-Pearson theory</strong>, fixes <span class="math inline">\(\alpha=\operatorname{P}\!\left(\text{Type I error}\right) \leq \text{a constant}\)</span> and minimizes <span class="math inline">\(\beta\)</span> or maximizes <span class="math inline">\(1-\beta\)</span>. <span class="math inline">\((1-\beta)\)</span> is known as the Power of the test under the alternative hypothesis.</p>
+<p><strong>The Neyman-Pearson lemma:</strong> If <span class="math inline">\(C\)</span> is a critical region of size <span class="math inline">\(\alpha\)</span> and <span class="math inline">\(k\)</span> is a constant such that <span class="math inline">\(\left(L_{0} / L_{1}\right) \leq k\)</span> inside <span class="math inline">\(C\)</span> and <span class="math inline">\(\left(L_{0} / L_{1}\right) \geq k\)</span> outside <span class="math inline">\(C\)</span>, then <span class="math inline">\(C\)</span> is a most powerful critical region of size <span class="math inline">\(\alpha\)</span> for testing <span class="math inline">\(H_{0}:\theta=\theta_{0}\)</span> against <span class="math inline">\(H_{1}:\theta=\theta_{1}\)</span>. Here,</p>
+<ul>
+<li><p>Likelihood has to be completely specified under the null and alternative hypotheses. So, this lemma applies only to testing a simple hypothesis versus another simple hypothesis.</p></li>
+<li><p><span class="math inline">\(L_{0}\)</span> is the likelihood under <span class="math inline">\(H_{0}\)</span> and <span class="math inline">\(L_{1}\)</span> is the corresponding likelihood function under <span class="math inline">\(\mathrm{H}_{1}\)</span>.</p></li>
+</ul></div></aside>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> In a two-sided (two-tailed) hypothesis test, the test statistic was calculated as <span class="math inline">\(0.18\)</span>. We know that the distribution of the test statistic (call this A distribution) has the triangular shaped union of the line segments <span class="math inline">\([AB]\)</span> and <span class="math inline">\([BC]\)</span>, given <span class="math inline">\(A(0.00,0.00)\)</span>, <span class="math inline">\(B(2.00,0.50)\)</span> and <span class="math inline">\(C(4.00,0.00)\)</span>. Conclude the test at <span class="math inline">\(\alpha = 0.005\)</span> by calculating and using p-values only. In your answer, clearly define what p-value is.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Referring to <span class="math inline">\(H_{0}: \mu = 0\)</span> against <span class="math inline">\(H_{1}: \mu&gt;0\)</span> and using proper drawings of the relevant distributions, demonstrate that</p>
+<div class="enumerate">
+<p>Power of a hypothesis test gets higher as the sample size gets larger Power of a hypothesis test gets higher as population variance gets smaller</p>
+</div>
+<p>Make sure your drawings are clear and well-explained.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Consider a large box which contains many white (<span class="math inline">\(W\)</span>) and black (<span class="math inline">\(B\)</span>) balls. We have forgotten the percentage of white balls in the box, but remember that it is either <span class="math inline">\(\frac{1}{3}\)</span> or <span class="math inline">\(\frac{2}{3}\)</span>. Even though we do not know the percentage of white balls in the box we strongly believe that it is <span class="math inline">\(\frac{1}{3}\)</span> (but still believe that it might be <span class="math inline">\(\frac{2}{3}\)</span>). Hence we decide to test if the percentage of white balls in the box is <span class="math inline">\(\frac{2}{3}\)</span>. For this purpose we draw <span class="math inline">\(20\)</span> balls at random with replacement and note their color.</p>
+<div class="enumerate">
+<p>What are the hypotheses of this test? If we decide to use the number of white balls as our test statistic, what is the distribution of the test statistic? What is the decision rule? If the sample you observed was:</p>
+<p><span class="math inline">\(W\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(B\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(W\)</span> <span class="math inline">\(W\)</span></p>
+<p>what would your conclusion be? What is the <em>p-value</em> corresponding to the above sample? What is the probability of a <em>Type I error</em> and the probability of a <em>Type II error</em>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>In the investigation of the average performance of produced kettles, a quality control engineer examines <span class="math inline">\(49\)</span> kettles and measures the mean time to heat <span class="math inline">\(1\)</span> liter of water from <span class="math inline">\(25\circ C\)</span> to <span class="math inline">\(100\circ C\)</span> as <span class="math inline">\(75 seconds\)</span>. Knowing that this had a historical variance of <span class="math inline">\(100 seconds^{2}\)</span>, he wants to test at <span class="math inline">\(\alpha = 0.05\)</span> whether the population mean time is equal to <span class="math inline">\(60 seconds\)</span> or not, as the producer’s advertisements say "<span class="math inline">\(1\)</span> liter in <span class="math inline">\(1\)</span> minute". Help him to correct the mistakes in his statistical test report.</p>
+<p><img src="../assets/figures/ch08-hypothesis-testing-572054cc80cd93.png" alt="image" /></p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The hypotheses involved should be written as: <span class="math display">\[\begin{align*}
+            &amp;H_{0}: \mu=60 \\
+            &amp;H_{1}: \mu&gt;60
+\end{align*}\]</span> As the historical variance of temperatures is known to be <span class="math inline">\(100\)</span>, the researcher should use: <span class="math display">\[z=\frac{75-60}{10}=1.5\]</span> where the upper-critical z-value is <span class="math inline">\(1.65\)</span> in this one-sided test. Since <span class="math inline">\(1.5&lt;1.65\)</span>, we fail to reject <span class="math inline">\(H_{0}\)</span>. The mean time to boil water is not longer than <span class="math inline">\(60\)</span> seconds, as promised in the advertisements.</p>
+</blockquote>
+<p>A researcher investigates whether two different teaching methods yield similar impacts on learning of students. After Method <span class="math inline">\(1\)</span> is used in Section <span class="math inline">\(1\)</span> and Method <span class="math inline">\(2\)</span> is used in Section <span class="math inline">\(2\)</span> of the same course, the same final exam is given to both sections. Then the researcher forms a <span class="math inline">\(95\%\)</span> confidence interval as <span class="math inline">\(\left[9.82, 17.30\right]\)</span> for the difference of exam grades (Section <span class="math inline">\(1\)</span> grade minus Section <span class="math inline">\(2\)</span> grade). Can you analyze whether there is a difference of <span class="math inline">\(15 points\)</span> between the grades of two sections?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>The choice of confidence level <span class="math inline">\(\left(1-\alpha\right)\)</span> for statistical practices depend on the scientific/technical discipline. Referring to an economist/financial analyst (performing portfolio analysis), a computer scientist (designing and coding national payment systems), an international relations specialist (trying to avoid nuclear conflicts) and a physicist working for the CERN (searching for a very rare subatomic particle), explain how the confidence level must be chosen.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>We have the following information:</p>
+<ul>
+<li><p>Researcher A tests <span class="math inline">\(H_{1}:\sigma^{2} &gt; a\)</span> against <span class="math inline">\(H_{0}:\sigma^{2} \leq a\)</span> at <span class="math inline">\(\alpha = 0.05\)</span> and she uses in her report the critical value of <span class="math inline">\(c_{1}\)</span> to conduct and conclude the test, using a sample of size <span class="math inline">\(n_{1}\)</span>.</p></li>
+<li><p>Researcher B tests <span class="math inline">\(H_{1}:\sigma^{2} \neq b\)</span> against <span class="math inline">\(H_{0}:\sigma^{2} = b\)</span> at <span class="math inline">\(\alpha = 0.10\)</span> and she uses in her report the critical values of <span class="math inline">\(d_{1}\)</span> and <span class="math inline">\(d_{2}\)</span>, where <span class="math inline">\(d_{1} &lt; d_{2}\)</span>, to conduct and conclude the test, using a sample of size <span class="math inline">\(n_{2}\)</span>.</p></li>
+<li><p>Researcher C tries to test <span class="math inline">\(H_{1}:\sigma_{X}^{2} &gt; \sigma_{Y}^{2}\)</span> against <span class="math inline">\(H_{0}:\sigma_{X}^{2} \leq \sigma_{Y}^{2}\)</span> at <span class="math inline">\(\alpha = 0.05\)</span>, using <span class="math inline">\(n_{2}\)</span> observations of <span class="math inline">\(X\)</span> and <span class="math inline">\(n_{1}\)</span> observations of <span class="math inline">\(Y\)</span>. Unfortunately, he only has his own data of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> as well as the research reports of Researcher A and Researcher B, but he does not have a computer or any statistical tables.</p></li>
+</ul>
+<p>Help him to find the critical value needed.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>A <span class="math inline">\(t\)</span> random variable with <span class="math inline">\(m\)</span> degrees of freedom, denoted <span class="math inline">\(t_{\left(m\right)}\)</span> is found by: <span class="math display">\[t = \frac{Z}{\sqrt{\frac{\chi_{\left(m\right)}^{2}}{m}}} \sim t_{\left(m\right)}\]</span> if the numerator and denominator are independent random variables. Here, consider the meaning of:</p>
+<p><span class="math inline">\(\frac{\chi_{\left(m\right)}^{2}}{m}\)</span></p>
+<p>Previously we said <span class="math inline">\(\chi^{2}\)</span> should be something related to variance. Based on the definition of <span class="math inline">\(\chi_{\left(m\right)}^{2}\)</span>, do you think the fraction above is the variance of <strong>something</strong>? Reveal what this something is.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><span class="math inline">\(V_{1} \sim \chi_{m_{1}}^{2}\)</span> and <span class="math inline">\(V_{2} \sim \chi_{m_{2}}^{2}\)</span> being two <em>chi-squared</em> random variables: <span class="math display">\[F = \frac{\frac{V_{1}}{m_{1}}}{\frac{V_{2}}{m_{2}}} \sim F_{\left(m_{1}, m_{2}\right)}\]</span> Can we say that <span class="math inline">\(F\)</span> random variable handles the difference between two variances? Recall: <span class="math display">\[t_{\left(m\right)} = \frac{Z}{\sqrt{\frac{\chi_{\left(m\right)}^{2}}{m}}}\]</span> Now, square both sides of the expression: <span class="math display">\[\begin{align*}
+                    t_{\left(m\right)}^{2}
+                    &amp;= \frac{Z^{2}}{\frac{\chi_{\left(m\right)}^{2}}{m}}\\
+                    &amp;\rightarrow \frac{\chi_{1}^{2}}{\frac{\chi_{m}^{2}}{m}}\\
+                    &amp;\rightarrow \frac{\frac{\chi_{1}^{2}}{1}}{\frac{\chi_{m}^{2}}{m}}\\
+                    &amp;\sim F_{1,m}
+\end{align*}\]</span> <span class="math inline">\(F_{1,m}\)</span> has a numerator degrees of freedom of <span class="math inline">\(1\)</span> and denominator degrees of freedom of <span class="math inline">\(m\)</span>.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Just to joyfully remember:</p>
+<ul>
+<li><p>Sum of <em>Bernoulli</em>s is <em>Binomial</em></p></li>
+<li><p><em>Binomial</em> with a single trial is <em>Bernoulli</em></p></li>
+<li><p><em>Binomial</em> with an infinitely many trials and infinitesimal probability of success is <em>Poisson</em></p></li>
+<li><p>Sum of <em>Poisson</em>s is another <em>Poisson</em></p></li>
+<li><p><em>Binomial</em> with a variance greater than <span class="math inline">\(5\)</span> and infinite trials is <em>Normal</em></p></li>
+<li><p><em>Normal</em> with a zero mean and variance of unity is <em>Standard Normal</em></p></li>
+<li><p>Sum of squares of <em>Standard Normal</em>s is <em>Chi-Squared</em></p></li>
+<li><p><em>Standard Normal</em> divided by the square root of a “<em>Chi-Squared</em> corrected for its degrees of freedom” is <em>t</em></p></li>
+<li><p>Ratio of two <em>Chi-Squared</em>s each corrected for its degrees of freedom is <em>F</em></p></li>
+<li><p>Square of a <em>t</em> is <em>F</em></p></li>
+</ul></div></aside>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch07-confidence-intervals.html"><span>Previous</span><strong>Confidence intervals</strong></a><a class="pager-link pager-link-next" href="ch09-linear-regression.html"><span>Next</span><strong>Linear regression analysis</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

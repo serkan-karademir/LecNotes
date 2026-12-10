@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en" data-active-page="ch02-probability-basics">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Probability basics - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 2</p>
+        <h1>Probability basics</h1>
+      </header>
+      <div class="content">
+        <p>We refrain from giving a crystal-clear and simple definition of probability and provide you with three perspectives to obtain/come up with probabilities. Once we are done with this chapter, you’ll understand the reason for our avoidance to give a definition and you’ll be able to find/calculate probabilities.</p>
+<h2 id="modeling-a-random-experiment">Modeling a Random Experiment</h2>
+<p>A random experiment is a process leading to two or more possible and unsure outcomes. The process can be physical/mechanical or purely theoretical or thought-based.</p>
+<p>The set <span class="math inline">\(S\)</span> of all possible outcomes of a particular experiment is called the “sample space” for the experiment.</p>
+<p>Then, an event is any collection of possible outcomes of an experiment, that is, any subset of <span class="math inline">\(S\)</span>, including <span class="math inline">\(S\)</span> itself.</p>
+<p>Once we reduce the description of events into sets, we can enjoy (use) the knowledge of set theory to comprehend what probability is. So, we’ll first go over a number of definitions about set operations and some useful properties. At the very beginning, a set is a collection of distinct objects (things). These things can be people, animals, kitchen utensils, countries or most usefully “numbers”.</p>
+<p>Consider the random experiment of tossing a fair coin: the coin will show one of its two faces, i.e., either a Head (H) or a Tail (T). These two are the basic outcomes of our random experiment. So, the sample space <span class="math inline">\(S\)</span> can be written as <span class="math inline">\(S = \left\{\text{Head}, \text{Tail} \right\}\)</span> or as <span class="math inline">\(S = \left\{H, T \right\}\)</span>. It is also possible to use <span class="math inline">\(0\)</span> to denote a Head and <span class="math inline">\(1\)</span> to denote a Tail and write the sample space as <span class="math inline">\(S = \left\{0, 1 \right\}\)</span>. Then, any of the following is an event in <span class="math inline">\(S\)</span>, as they are all subsets of <span class="math inline">\(S = \left\{\text{Head}, \text{Tail} \right\}\)</span>:</p>
+<p><span class="math display">\[\begin{align*}
+    A &amp; = \left\{\text{Head} \right\}              \\
+    B &amp; = \left\{\text{Tail} \right\}              \\
+    C &amp; = \left\{\text{Head}, \text{Tail} \right\} \\
+    D &amp; = \left\{ \right\}
+\end{align*}\]</span></p>
+<p>In the random experiment of tossing two fair coins simultaneously and observing the joint outcome, each coin may yield a H or a T &amp; we write our sample space as</p>
+<p><span class="math display">\[\begin{align*}
+    S &amp; = \left\{(H,H), (H,T), (T,H), (T,T) \right\}
+\end{align*}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[\begin{align*}
+    S &amp; = \left\{(c_1,c_2) \mid c_1, c_2 \in \set{H,T} \right\}
+\end{align*}\]</span></p>
+<p>Since we observe the joint outcome of the random experiment (this is usually why we toss two coins simultaneously), we define a basic outcome as an ordered pair <span class="math inline">\((c_1,c_2)\)</span>, where <span class="math inline">\(c_1\)</span> is the first coin outcome and <span class="math inline">\(c_2\)</span> is the second coin outcome. <strong><span class="math inline">\(c_1\)</span> and <span class="math inline">\(c_2\)</span> individually ‘are not’ basic outcomes.</strong> For instance, H is not a basic outcome here, nor is T.</p>
+<p>Consider the simultaneous toss of a fair coin and a fair die where we write a basic outcome as an ordered pair like (coin outcome, die outcome). As the coin can give us a face in <span class="math inline">\(\left\{H,T\right\}\)</span> and the die can give us a value in <span class="math inline">\(\left\{1,2,3,4,5,6\right\}\)</span>, the sample space looks like:</p>
+<p><span class="math display">\[\begin{align*}
+    S &amp; = \left\{(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6) \right\}
+\end{align*}\]</span></p>
+<p>or equivalently as:</p>
+<p><span class="math display">\[\begin{align*}
+    S &amp; = \left\{(x,y) \mid x \in \set{H,T}, y \in \set{1, 2, 3, 4, 5, 6}\right\}
+\end{align*}\]</span></p>
+<p>As in the previous example, H itself is not a basic outcome here, nor is <span class="math inline">\(3\)</span>; yet <span class="math inline">\((H,3)\)</span> is. Since we write a basic outcome as an ordered pair like (coin outcome, die outcome), <span class="math inline">\((3,H)\)</span> is not a basic outcome, either.</p>
+<p>Then, we can define the event <strong>A: Coin shows H</strong> as:</p>
+<p><span class="math display">\[\begin{align*}
+    A &amp; = \left\{(H,1), (H,2), (H,3), (H,4), (H,5), (H,6) \right\}
+\end{align*}\]</span></p>
+<p>and the event <strong>B: Die shows an even number</strong> as:</p>
+<p><span class="math display">\[\begin{align*}
+    B &amp; = \left\{(H,2), (H,4), (H,6), (T,2), (T,4), (T,6) \right\}
+\end{align*}\]</span></p>
+<p>and the event <strong>C: Coin shows H and die shows 4</strong> as:</p>
+<p><span class="math display">\[\begin{align*}
+    C &amp; = \left\{(H,4) \right\}
+\end{align*}\]</span></p>
+<p>Given any two sets (events) <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+<ul>
+<li><p>The union of A and B, written <span class="math inline">\(A \cup B\)</span>, is the set of elements that belong to <strong>either</strong> <span class="math inline">\(A\)</span> or <span class="math inline">\(B\)</span> or both:</p>
+<p><span class="math display">\[A \cup B = \left\{x \mid x \in A \text{ or } x \in B \right\}\]</span></p></li>
+<li><p>The intersection of A and B, written <span class="math inline">\(A \cap B\)</span>, is the set of elements that belong to <strong>both</strong> <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>:</p>
+<p><span class="math display">\[A \cap B = \left\{x \mid x \in A \text{ and } x \in B \right\}\]</span></p></li>
+<li><p>The complement of <span class="math inline">\(A\)</span>, written <span class="math inline">\(A^c\)</span>, is the set of all elements that are not in <span class="math inline">\(A\)</span>:</p>
+<p><span class="math display">\[A^c = \left\{x \mid x \notin A \right\}\]</span></p></li>
+</ul>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Properties of Sets</strong><br />
+For any three events <span class="math inline">\(A, B\)</span>, and <span class="math inline">\(C\)</span> defined on a sample space <span class="math inline">\(S\)</span>:</p>
+<ul>
+<li><p>Commutativity</p>
+<ul>
+<li><p><span class="math inline">\(A \cup B = B \cup A\)</span></p></li>
+<li><p><span class="math inline">\(A \cap B = B \cap A\)</span></p></li>
+</ul></li>
+<li><p>Associativity</p>
+<ul>
+<li><p><span class="math inline">\(A \cup \left( B \cup C \right) = \left( A \cup B \right) \cup C\)</span></p></li>
+<li><p><span class="math inline">\(A \cap \left( B \cap C \right) = \left( A \cap B \right) \cap C\)</span></p></li>
+</ul></li>
+<li><p>Distributivity</p>
+<ul>
+<li><p><span class="math inline">\(A \cup \left( B \cap C \right) = \left( A \cup B \right) \cap \left( A \cup C \right)\)</span></p></li>
+<li><p><span class="math inline">\(A \cap \left( B \cup C \right) = \left( A \cap B \right) \cup \left( A \cap C \right)\)</span></p></li>
+</ul></li>
+<li><p>De Morgan’s laws</p>
+<ul>
+<li><p><span class="math inline">\(\left(A \cup B\right)^c = A^c \cap B^c\)</span></p></li>
+<li><p><span class="math inline">\(\left(A \cap B\right)^c = A^c \cup B^c\)</span></p></li>
+</ul></li>
+</ul></div></aside>
+<h3 id="mutually-exclusive-events">Mutually exclusive events</h3>
+<p>Two events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are mutually exclusive (or disjoint) if <span class="math display">\[A \cap B = \emptyset\]</span></p>
+<p>The events <span class="math inline">\(A_1, A_2, \ldots\)</span> are pairwise mutually exclusive (or pairwise disjoint) if <span class="math display">\[A_i \cap A_j = \emptyset, \forall i \neq j\]</span></p>
+<h3 id="collectively-exhaustive-events">Collectively exhaustive events</h3>
+<p>Given the <span class="math inline">\(K\)</span> events <span class="math inline">\(E_1, E_2,\ldots, E_K\)</span> in the sample space <span class="math inline">\(S\)</span>, if <span class="math display">\[E_1 \cup E_2 \cup \cdots \cup E_K = S\]</span> these <span class="math inline">\(K\)</span> events are collectively exhaustive events.</p>
+<h2 id="properties-of-a-probability-measure-probability-postulates">Properties of a probability measure: Probability postulates</h2>
+<p><span class="math inline">\(S\)</span> being the sample space, <span class="math inline">\(O_i\)</span> the basic outcomes, and <span class="math inline">\(A\)</span> an event, if <span class="math inline">\(\operatorname{P}\!\left(A\right)\)</span> is defined, it obeys the following:</p>
+<ul>
+<li><p><span class="math inline">\(A \subset S \implies 0 \leq \operatorname{P}\!\left(A\right) \leq 1\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(A\right) = \sum_{A}\operatorname{P}\!\left(O_i\right)\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(S\right) = 1\)</span></p></li>
+</ul>
+<p>where these three statements are called the probability postulates. Here, the first defines the boundaries of any probability measure, the second states that probability of any event is the sum of the probabilities of basic outcomes making the event, and the third ensures that the sample space has a probability of <span class="math inline">\(1\)</span>.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>When we are given</p>
+<ul>
+<li><p><span class="math inline">\(A \subset S \implies 0 \leq \operatorname{P}\!\left(A\right) \leq 1\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(A\right) = \sum_{A}\operatorname{P}\!\left(O_i\right)\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(S\right) = 1\)</span></p></li>
+</ul>
+<p>we simply take them as granted universally. This is as we do to any scientific postulates anywhere. The simple reason for this is “postulates are the basis of our scientific study”. Without them, we lack the suitable environment to work in. Putting it differently, we never try to and not required to prove the postulates, but we can establish and prove anything starting from them. In some books, probability postulates are called <strong>probability axioms</strong>.</p></div></aside>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> The sample space <span class="math inline">\(S\)</span> for an experiment is <span class="math inline">\(S = \left\{a, b, c\right\}\)</span>. Is it possible for a probability measure to have values</p>
+<p><span class="math inline">\(\operatorname{P}\!\left(\left\{a, b\right\}\right) = \frac{2}{3}\)</span>, <span class="math inline">\(\operatorname{P}\!\left(\left\{a, c\right\}\right) = \frac{1}{3}\)</span>, <span class="math inline">\(\operatorname{P}\!\left(\left\{b, c\right\}\right) = \frac{1}{3}\)</span></p>
+<p>Why or why not?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math inline">\(\operatorname{P}\!\left(\left\{a, b\right\}\right) = \frac{2}{3}\)</span> implies <span class="math inline">\(\operatorname{P}\!\left(\left\{a\right\}\right) + \operatorname{P}\!\left(\left\{b\right\}\right) = \frac{2}{3}\)</span><br />
+<span class="math inline">\(\operatorname{P}\!\left(\left\{a, c\right\}\right) = \frac{1}{3}\)</span> implies <span class="math inline">\(\operatorname{P}\!\left(\left\{a\right\}\right) + \operatorname{P}\!\left(\left\{c\right\}\right) = \frac{1}{3}\)</span><br />
+<span class="math inline">\(\operatorname{P}\!\left(\left\{b, c\right\}\right) = \frac{1}{3}\)</span> implies <span class="math inline">\(\operatorname{P}\!\left(\left\{b\right\}\right) + \operatorname{P}\!\left(\left\{c\right\}\right) = \frac{1}{3}\)</span></p>
+<p>Then,</p>
+<p><span class="math inline">\(2\cdot \operatorname{P}\!\left(\left\{a\right\}\right) +2\cdot \operatorname{P}\!\left(\left\{b\right\}\right) + 2\cdot \operatorname{P}\!\left(\left\{c\right\}\right) = \frac{2}{3}+\frac{1}{3}+\frac{1}{3}\)</span></p>
+<p>and,</p>
+<p><span class="math inline">\(\operatorname{P}\!\left(\left\{a\right\}\right) +\operatorname{P}\!\left(\left\{b\right\}\right) + \operatorname{P}\!\left(\left\{c\right\}\right) = \frac{2}{3}\)</span></p>
+<p>Since <span class="math inline">\(S = \left\{a, b, c\right\}\)</span>, this sum cannot have a value other than <span class="math inline">\(1\)</span>.</p>
+</blockquote>
+<p>Given an experiment such that <span class="math inline">\(\operatorname{P}\!\left(A^c \cap B\right) = 0.1\)</span>, <span class="math inline">\(\operatorname{P}\!\left(A \cap B^c\right) = 0.4\)</span>, and <span class="math inline">\(\operatorname{P}\!\left(\left(A \cap B\right)^c\right) = 0.6\)</span>.</p>
+<div class="enumerate">
+<p>Compute <span class="math inline">\(\operatorname{P}\!\left(A\right)\)</span> Compute <span class="math inline">\(\operatorname{P}\!\left(B\right)\)</span> Compute <span class="math inline">\(\operatorname{P}\!\left(A \cup B\right)\)</span> Compute <span class="math inline">\(\operatorname{P}\!\left(A^c \cup B\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>Using a Venn diagram, see the answer is 0.8.</p></li>
+<li><p>Using a Venn diagram, see the answer is 0.5.</p></li>
+<li><p>Using a Venn diagram, see the answer is 0.9.</p></li>
+<li><p>Using a Venn diagram, see the answer is 0.6.</p></li>
+</ol>
+</blockquote>
+<p>Suppose events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are such that <span class="math inline">\(\operatorname{P}\!\left(A\right) = \frac{2}{5}\)</span>, <span class="math inline">\(\operatorname{P}\!\left(B\right) = \frac{2}{5}\)</span>, and <span class="math inline">\(\operatorname{P}\!\left(A \cup B\right) = \frac{1}{2}\)</span>. Find <span class="math inline">\(\operatorname{P}\!\left(A \cap B\right)\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solve on your own.</p>
+</blockquote>
+<p>If <span class="math inline">\(\operatorname{P}\!\left(A\right) = \frac{1}{3}\)</span>, <span class="math inline">\(\operatorname{P}\!\left(A \cup B\right) = \frac{1}{2}\)</span>, and <span class="math inline">\(\operatorname{P}\!\left(A \cap B\right) = \frac{1}{4}\)</span>. Find <span class="math inline">\(\operatorname{P}\!\left(B\right)\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solve on your own.</p>
+</blockquote>
+<p>Two mutually exclusive and collectively exhaustive events are complementary. True or false? Explain.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solve on your own.</p>
+</blockquote>
+<p>The events <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> are such that <span class="math inline">\(\operatorname{P}\!\left(A\right) = 0.43\)</span>, <span class="math inline">\(\operatorname{P}\!\left(C\right) = 0.45\)</span>, <span class="math inline">\(\operatorname{P}\!\left(B \cap C\right) = 0.12\)</span>, <span class="math inline">\(\operatorname{P}\!\left(A \cup C\right) = 0.75\)</span>, and <span class="math inline">\(\operatorname{P}\!\left(A \cup \left(B \cap C\right)\right) = 0.45\)</span>. Find <span class="math inline">\(\operatorname{P}\!\left(\left(A \cup B\right) \cap C\right)\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\operatorname{P}\!\left(A\right)=0.43\)</span>, <span class="math inline">\(\operatorname{P}\!\left(C\right)=0.45\)</span>, <span class="math inline">\(\operatorname{P}\!\left(A \cup C\right)=0.75\)</span>. Then,</p>
+<p><span class="math inline">\(\operatorname{P}\!\left(A \cap C\right) = 0.43+0.45-0.75 = 0.13\)</span></p>
+<p><span class="math inline">\(\operatorname{P}\!\left(B \cap C\right) = 0.12\)</span>, <span class="math inline">\(\operatorname{P}\!\left(A \cup (B \cap C)\right) = 0.45\)</span>. Then,</p>
+<p><span class="math inline">\(\operatorname{P}\!\left(A \cap B \cap C\right) = 0.43 + 0.12 - 0.45 = 0.10\)</span></p>
+<p>Finally, <span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left((A \cup B) \cap C\right) &amp; = \operatorname{P}\!\left((A \cap C) \cup (B \cap C)\right)                         \\
+            &amp; =\operatorname{P}\!\left(A \cap C\right) + \operatorname{P}\!\left(B \cap C\right) - \operatorname{P}\!\left(A \cap B \cap C\right) \\
+            &amp; =0.13 + 0.12 - 0.10                                         \\
+            &amp; =0.15
+\end{align*}\]</span></p>
+</blockquote>
+<p>“I don’t know half of you half as well as I should like; and I like less than half of you half as well as you deserve” says Bilbo Baggins in the Fellowship of the Ring by J.R.R. Tolkien. Try to present Bilbo’s saying using sets.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Try on your own if you have time, and just for fun.</p>
+</blockquote>
+<p>Consider the following children’s game: each child, <span class="math inline">\(C_1\)</span>, <span class="math inline">\(C_2\)</span>, <span class="math inline">\(C_3\)</span>, <span class="math inline">\(C_4\)</span>, <span class="math inline">\(C_5\)</span>, begins crawling from her/his spot and moves forward (“up” in the chart), at each turn she/he faces she/he has to take the turn until reaching one of the gifts <span class="math inline">\(G_1\)</span>, <span class="math inline">\(G_2\)</span>, <span class="math inline">\(G_3\)</span>, <span class="math inline">\(G_4\)</span>, <span class="math inline">\(G_5\)</span>.</p>
+<p><img src="../assets/figures/ch02-probability-basics-4025c585bd6f9c.png" alt="image" /></p>
+<div class="enumerate">
+<p>Defining an event as “a certain kid having reached a certain gift”, write the sample space for this setup. Is there a random nature here?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> A careful examination would reveal that there is no randomness in this setup. Everything is deterministic, i.e., each child reaches a different gift by design.</p>
+</blockquote>
+</blockquote>
+<h2 id="probability-versus-possibility">Probability versus possibility</h2>
+<p>A clear distinction is needed between the two terms before our scientific study of probabilities. While possibility is an expression of whether something may happen, probability is a numerical assessment of this happening. Putting it right, “calculation of a probability is based on counting the possibilities.”</p>
+<h2 id="methods-of-assigning-probability">Methods of assigning probability</h2>
+<p>In our study of the probabilistic universe, we can mainly resort to three definitions of or approaches to probability, namely Classical probability, Relative frequency probability &amp; Subjective probability. Keeping the order intact, these are also called the Classical view, the Frequentist view &amp; the Subjective view.</p>
+<h3 id="classical-probability">Classical probability</h3>
+<p>Assuming that all outcomes in a sample space are equally likely to occur, classical probability is the proportion of times that an event will occur. So, the typical approach to problem is to count the members of the event <span class="math inline">\(A\)</span>, then to count the members of the sample space <span class="math inline">\(S\)</span>, and finally to divide the former by the latter:</p>
+<ul>
+<li><p>Number of members of <span class="math inline">\(A\)</span> (cardinality of <span class="math inline">\(A\)</span>): <span class="math display">\[n\left(A\right)=\left|A\right|\]</span></p></li>
+<li><p>Number of members of <span class="math inline">\(S\)</span> (cardinality of <span class="math inline">\(S\)</span>): <span class="math display">\[n\left(S\right)=\left|S\right|\]</span></p></li>
+<li><p>Probability of event <span class="math inline">\(A\)</span>: <span class="math display">\[\operatorname{P}\!\left(A\right)= \frac{n\left(A\right)}{n\left(S\right)} = \frac{\left|A\right|}{\left|S\right|}\]</span></p></li>
+</ul>
+<p>The essence of classical probability is that one can develop a probability from fundamental reasoning about the process. In practical terms, the classical statement of probability is based on the requirement that we are able to (or we can) count outcomes in the sample space. This also indicates that we have the full comprehension of the random experiment of interest.</p>
+<h3 id="relative-frequency-probability">Relative frequency probability</h3>
+<p>The relative frequency probability is the limit of the proportion of times that event <span class="math inline">\(A\)</span> occurs in a large number of trials. Number of <span class="math inline">\(A\)</span> outcomes:</p>
+<ul>
+<li><p>Number of <span class="math inline">\(A\)</span> outcomes: <span class="math display">\[n_{A}\]</span></p></li>
+<li><p>Total number of outcomes (trials): <span class="math display">\[n\]</span></p></li>
+<li><p>Probability of event <span class="math inline">\(A\)</span>: <span class="math display">\[\operatorname{P}\!\left(A\right) = \frac{n_{A}}{n}, n \to \infty\]</span></p></li>
+</ul>
+<p>Note that <span class="math inline">\(n\)</span> tends to infinity points at a “sufficiently large number of replications” in everyday implementation of the approach. Think about what the role of data is in forming/stating relative frequency probabilities.</p>
+<h3 id="subjective-probability">Subjective probability</h3>
+<p>Subjective probability expresses an individual’s degree of belief about the chance that an event will occur. These subjective probabilities are used in certain management decision procedures. Think about what the role of experience is in forming/stating subjective probabilities.</p>
+<p>Think about what the role of data is in forming/stating subjective probabilities. Is this something “judgmental”?</p>
+<h2 id="counting">Counting</h2>
+<p>As said before, classical probability perspective is built upon the notion of counting. Due to the complexity of the problems at hand, simple counting by index finger as in our everyday lives is not the notion of counting we are talking about.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>A hypothetical shepherd boy’s counting problem</strong><br />
+Suppose the boy has a bag, empty at the beginning. In the morning, when emptying the barn, for each sheep going out he puts a little stone into his bag. When the barn gets empty, there are as many stones as the sheep. May be the boy cannot even explicitly write this as many as a number. In the evening, he removes one stone per sheep returning to barn. If there is no unmatched sheep or stones, he is alright. Otherwise, he may be in some trouble. What the shepherd boy facilitates here is called <strong>one-to-one correspondence</strong> and it has strong implications for our scientific/technical practices.</p></div></aside>
+<h3 id="multiplication-rule">Multiplication rule</h3>
+<p>Going beyond the shepherd boy’s problem, we fulfill practically all our counting needs in our study of probability and statistics using the <strong>multiplication rule</strong>, also called <strong>product rule</strong>.</p>
+<p>Multiplication rule says, if there are <span class="math inline">\(K\)</span> stages of a task and if we have <span class="math inline">\(x_i\)</span> ways to complete each stage <span class="math inline">\(i=1, 2, \ldots, K\)</span>, then the whole task can be completed in</p>
+<p><span class="math inline">\(x_1 \cdot x_2 \cdots x_K\)</span></p>
+<p>different ways. If we can go to library from faculty in <span class="math inline">\(2\)</span> ways and can go to supermarket from library in <span class="math inline">\(3\)</span> ways, then we can go to supermarket from faculty in <span class="math inline">\(2 \cdot 3 = 6\)</span> ways.</p>
+<h3 id="permutations">Permutations</h3>
+<p>The multiplication principle is useful, as we can find the number of different orderings of <span class="math inline">\(n\)</span> distinct objects. So, in how many different ways can we order <span class="math inline">\(n\)</span> distinct objects?</p>
+<p>Let’s show the <span class="math inline">\(n\)</span> orders using <span class="math inline">\(n\)</span> slots:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Slot 1</th>
+<th style="text-align: center;">Slot 2</th>
+<th style="text-align: center;">Slot 3</th>
+<th style="text-align: center;"><span class="math inline">\(\ldots\)</span></th>
+<th style="text-align: center;">Slot n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>We can place now <span class="math inline">\(n\)</span> objects into Slot 1, then we can place only <span class="math inline">\(\left(n-1\right)\)</span> objects into Slot 2, then only <span class="math inline">\(\left(n-2\right)\)</span> into Slot 3, and so forth. Continuing till the end, the picture will look like:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Slot 1</th>
+<th style="text-align: center;">Slot 2</th>
+<th style="text-align: center;">Slot 3</th>
+<th style="text-align: center;"><span class="math inline">\(\ldots\)</span></th>
+<th style="text-align: center;">Slot n</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;">n-1</td>
+<td style="text-align: center;">n-2</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now, using the multiplication rule, we have <span class="math display">\[n \cdot \left(n-1\right) \cdot \left(n-2\right) \cdots 2 \cdot 1\]</span> different orderings. This is what we call <span class="math inline">\(\operatorname{P}\!\left(n,n\right)\)</span>, which is read as <strong>permutation-n-n</strong>, and as you’ve seen is given by: <span class="math display">\[\operatorname{P}\!\left(n,n\right) = n!\]</span></p>
+<p>So, <span class="math inline">\(5\)</span> distinct things can be ordered in <span class="math inline">\(5!=120\)</span> ways; <span class="math inline">\(4\)</span> things in <span class="math inline">\(4!=24\)</span> ways; <span class="math inline">\(3\)</span> things in <span class="math inline">\(3!=6\)</span> ways, and so forth. <span class="math inline">\(1\)</span> thing can be ordered in <span class="math inline">\(1!=1\)</span> way, and finally <span class="math inline">\(0\)</span> things can also be ordered in <span class="math inline">\(0!=1\)</span> way, however awkward it sounds.</p>
+<p>Next, consider the <span class="math inline">\(n\)</span> distinct objects again and answer: in how many different ways can I order <span class="math inline">\(n\)</span> distinct objects in ranks of <span class="math inline">\(r \leq n\)</span>? You’ll now see the very same multiplication rule will happily help us to build and answer.</p>
+<p>Consider the <span class="math inline">\(r \leq n\)</span> slots below and the allocation of objects:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Slot 1</th>
+<th style="text-align: center;">Slot 2</th>
+<th style="text-align: center;">Slot 3</th>
+<th style="text-align: center;"><span class="math inline">\(\ldots\)</span></th>
+<th style="text-align: center;">Slot r</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;">n-1</td>
+<td style="text-align: center;">n-2</td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;">n-r+1</td>
+</tr>
+</tbody>
+</table></div>
+<p>We can place now <span class="math inline">\(n\)</span> objects into Slot 1, then I can place only <span class="math inline">\(\left(n-1\right)\)</span> objects into Slot 2, only <span class="math inline">\(\left(n-2\right)\)</span> into Slot 3, and so forth. Finally, <span class="math inline">\(\left(n-r+1\right)\)</span> objects into Slot <span class="math inline">\(r\)</span>. So, I’ll have <span class="math display">\[n \cdot (n-1) \cdot (n-2) \cdots (n-r+1)\]</span> different orderings.</p>
+<p>This is what we call <span class="math inline">\(\left(\operatorname{P}\!\left(n,r\right)\right)\)</span>, which is read as <strong>permutation-n-r</strong>, and as you’ve seen it is given by: <span class="math display">\[\operatorname{P}\!\left(n,r\right) = n \cdot \left(n-1\right) \cdots \left(n-r+1\right)\]</span> But wait, this can be written in a simpler way as: <span class="math display">\[\operatorname{P}\!\left(n,r\right) = \frac{n!}{\left(n-r\right)!}\]</span> Notice that: <span class="math display">\[\operatorname{P}\!\left(n,n\right) = \frac{n!}{\left(n-n\right)!} = \frac{n!}{0!} = n!\]</span></p>
+<h3 id="circular-permutations">Circular Permutations</h3>
+<p>Now, consider a slightly different problem: in how many different ways can we order <span class="math inline">\(n\)</span> distinct objects in <span class="math inline">\(n\)</span> ranks arranged on a circle? It seems again that we have <span class="math inline">\(n!\)</span> different orderings. Yet, this is incorrect! Incorrect, simply because we can start counting the orderings from any of the <span class="math inline">\(n\)</span> positions (slots). This reveals every possible ordering is repeated <span class="math inline">\(n\)</span> times. So, the correct count must be <strong><span class="math inline">\(n!\)</span> divided by <span class="math inline">\(n\)</span></strong>, which is <span class="math inline">\(\left(n-1\right)!\)</span>.</p>
+<h3 id="combinations">Combinations</h3>
+<p>Now, we move to another problem in which we are interested in different ways to select objects without paying any attention to ordering. Notice that, this problem is equivalent to finding the <span class="math inline">\(r \leq n\)</span> member subsets of a set of <span class="math inline">\(n\)</span> members. Why not to use a thing we’ve derived earlier? Let’s begin with permutations <span class="math inline">\(\operatorname{P}\!\left(n,r\right)\)</span>. We know that <span class="math display">\[\operatorname{P}\!\left(n,r\right) = \frac{n!}{\left(n-r\right)!}\]</span> What if we can remove/discount the different number of orderings of the <span class="math inline">\(r\)</span> objects from this formula? Yes, this must work, and we’ll come up with the number of selections: <span class="math display">\[\frac{\operatorname{P}\!\left(n,r\right)}{\operatorname{P}\!\left(r,r\right)} = \frac{\frac{n!}{\left(n-r\right)!}}{r!}\]</span> This is called <span class="math inline">\(\binom{n}{r}\)</span>, and is read as <strong>combination-n-r</strong>, and is given by: <span class="math display">\[\binom{n}{r} = \frac{n!}{r!\left(n-r\right)!}\]</span> As you’ll see soon in your studies, this short list of formulas will do all the job when they’re used wisely. A useful suggestion is: when confused with permutations and combinations, retreat back to multiplication rule, and study everything from scratch. After all, this principle was our point of departure. Another advice is: in every problem, ask yourself the question: <strong>Am I ordering or selecting?</strong></p>
+<h3 id="pigeonhole-principle-dirichlet-drawer-principle">Pigeonhole principle (Dirichlet drawer principle)</h3>
+<p>For any function <span class="math inline">\(f: D \rightarrow R\)</span>, there exists <span class="math inline">\(i\)</span> elements <span class="math inline">\(d_1, d_2, \ldots, d_i \in D\)</span>, <span class="math display">\[i = \left\lceil \frac{\left|D\right|}{\left|R\right|} \right\rceil\]</span> such that <span class="math display">\[f\left(d_1\right) = f\left(d_2\right) = \ldots = f\left(d_i\right)\]</span> Intuitively, the Pigeonhole principle says, <strong>if there are more pigeons than the holes, at least one hole will be occupied by more than one pigeon.</strong> Keep this in mind as a life saving mathematical construct.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> In how many different ways can one order <span class="math inline">\(n\)</span> distinct objects in <span class="math inline">\(r \leq n\)</span> ranks arranged on a circle?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Divide the question into two steps: (1) In how many different ways can I pick <span class="math inline">\(r \leq n\)</span> objects out of <span class="math inline">\(n\)</span>? (2) In how many different ways can I order <span class="math inline">\(r\)</span> different objects in <span class="math inline">\(r\)</span> ranks arranged on a circle? Once you have the answers for both parts, use the multiplication rule.</p>
+</blockquote>
+<p>Consider the experiment of tossing a fair coin until two heads or two tails appear in succession.</p>
+<div class="enumerate">
+<p>Describe the sample space. What is the probability that the experiment ends before the sixth toss?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A die is rolled and a coin is tossed. We observe the number of dots on the face of the die that turns up and the faces of the coin that turns up.</p>
+<div class="enumerate">
+<p>Write the sample space of this random experiment. Write using mathematical notation the event of observing a head. Write using mathematical notation the event of observing an odd number of dots on the die and a head on the coin.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>The die yields a number from <span class="math inline">\(\left\{1,2,3,4,5,6\right\}\)</span> and the coin yields a letter from <span class="math inline">\(\left\{H, T\right\}\)</span>. So, <span class="math display">\[S=\left\{(d, c) \mid d \in\set{1,2,3,4,5,6}, c \in\set{H, T}\right\}\]</span></p></li>
+<li><p><span class="math display">\[A=\left\{(1, H),(2, H),(3, H),(4, H),(5, H),(6, H)\right\}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[A=\left\{(d, c) \mid d \in\set{1,2,3,4,5,6}, c=H\right\}\]</span></p></li>
+<li><p><span class="math display">\[A=\left\{(1, H),(3, H),(5, H)\right\}\]</span></p></li>
+</ol>
+</blockquote>
+<p>We first choose a number from the interval <span class="math inline">\(\left[0,1\right]\)</span> at random. Let <span class="math inline">\(x_1\)</span> be the number we choose. Then we choose a number from the interval <span class="math inline">\(\left[x_1,1\right]\)</span> at random.</p>
+<div class="enumerate">
+<p>Write the sample space of this random experiment of choosing two numbers as described above. Write the event which describes the situation where the second number is twice the first number.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A salesperson makes contact with two customers. Each contact results with a sale, a request for a return call later, or no sale. Hence the salesperson is involved in a random experiment.</p>
+<div class="enumerate">
+<p>Write the sample space of this experiment. Let <span class="math inline">\(A\)</span> be the event that contact with customer <span class="math inline">\(1\)</span> results with a sale and <span class="math inline">\(B\)</span> be the event that contact with customer <span class="math inline">\(2\)</span> results in a sale. List the elements of <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be as above. Describe in plain English the event <span class="math inline">\(A \cap B^c\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>Denote “Sale” with <span class="math inline">\(2\)</span>, “Request for a return call” with <span class="math inline">\(1\)</span>, and “No sale” with <span class="math inline">\(0\)</span>. Let <span class="math inline">\(x_{1}\)</span> be the customer <span class="math inline">\(1\)</span> outcome and <span class="math inline">\(x_{2}\)</span> be the customer <span class="math inline">\(2\)</span> outcome. Then, <span class="math display">\[\begin{align*}
+                S &amp; =\left\{\left(x_{1}, x_{2}\right) \mid x_{1}, x_{2} \in\set{0,1,2}\right\} \\
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                A &amp; =\left\{(2,0),(2,1),(2,2)\right\} \\
+                B &amp; =\left\{(0,2),(1,2),(2,2)\right\}
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(A \cap B^{c}\)</span> is the event that call to customer <span class="math inline">\(1\)</span> results in a sale <strong>and</strong> the call to customer <span class="math inline">\(2\)</span> results in anything but a sale. <span class="math display">\[\begin{align*}
+                A            &amp; =\left\{(2,0),(2,1),(2,2)\right\}                   \\
+                B^{c}        &amp; =\left\{(0,0),(1,0),(2,0),(0,1),(1,1),(2,1)\right\} \\
+                A \cap B^{c} &amp; =\left\{(2,0),(2,1)\right\}
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Let <span class="math inline">\(S = \left\{\left(x,y\right) \mid 21 \leq x \leq 25, 21 \leq y  \leq 25\right\}\)</span>. <span class="math display">\[\operatorname{P}\!\left(x,y\right) = \begin{cases}
+        \frac{kx}{y} &amp; x\leq y  \\
+        \frac{ky}{x} &amp; y \leq x \\
+    \end{cases}\]</span> Determine the value of <span class="math inline">\(k\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math display">\[\begin{align*}
+            k &amp; \left(\frac{21}{21}+\frac{21}{22}+\frac{21}{23}+\frac{21}{24}+\frac{21}{25}+\right.     \\
+            &amp; \frac{21}{22}+\frac{22}{22}+\frac{22}{23}+\frac{22}{24}+\frac{22}{25}+                  \\
+            &amp; \frac{21}{23}+\frac{22}{23}+\frac{23}{23}+\frac{23}{24}+\frac{23}{25}+                  \\
+            &amp; \frac{21}{24}+\frac{22}{24}+\frac{23}{24}+\frac{24}{24}+\frac{24}{25}+                  \\
+            &amp; \left.\frac{21}{25}+\frac{22}{25}+\frac{23}{25}+\frac{24}{25}+\frac{25}{25}\right)=1    \\
+            k &amp; \left(\frac{21}{21}+\frac{64}{22}+\frac{109}{23}+\frac{156}{24}+\frac{205}{25}\right)=1 \\
+            k &amp; \left(1+\frac{32}{11}+\frac{109}{23}+\frac{13}{2}+\frac{41}{5}\right)=1                 \\
+            k &amp; \left(\frac{2530+7360+11990+16445+20746}{2530}\right)=1                                 \\
+            k &amp; =\frac{2530}{59071}=0.04283
+\end{align*}\]</span></p>
+</blockquote>
+<p>Ali and Berna are taking a mathematics course. The course has only three grades: <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span>. The probability that Ali gets a <span class="math inline">\(B\)</span> is <span class="math inline">\(0.3\)</span>. The probability that Berna gets a <span class="math inline">\(B\)</span> is <span class="math inline">\(0.4\)</span>. The probability that neither gets an <span class="math inline">\(A\)</span> but at least one gets a <span class="math inline">\(B\)</span> is <span class="math inline">\(0.1\)</span>. What is the probability that at least one gets a <span class="math inline">\(B\)</span> but neither gets a <span class="math inline">\(C\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Let <span class="math inline">\((a, b)\)</span> denote the grade outcomes of Ali and Berna as an ordered pair. So, <span class="math display">\[S=\left\{(a, b) \mid a, b \in\set{A, B, C}\right\}\]</span></p>
+<p>or</p>
+<p><span class="math display">\[S=\left\{(A, A),(A, B),(A, C),(B, A),(B, B),(B, C),(C, A),(C, B),(C, C)\right\}\]</span></p>
+<p>It is given that</p>
+<p><span class="math display">\[\operatorname{P}\!\left(\left\{(B, A),(B, B),(B, C)\right\}\right)=0.3\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\operatorname{P}\!\left(\left\{(A, B),(B, B),(C, B)\right\}\right)=0.4\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\operatorname{P}\!\left(\left\{(B, B),(B, C),(C, B)\right\}\right)=0.1\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(\left\{(B, A),(A, B),(B, B)\right\}\right) &amp; =0.3+0.4-0.1 \\
+            &amp; =0.6
+\end{align*}\]</span></p>
+</blockquote>
+<p>An urn contains five red balls and four white balls. We select three balls at random, without replacement, from the urn.</p>
+<div class="enumerate">
+<p>What is the probability that the first ball we selected is a red ball? What is the probability that all three balls are of the same color? What is the probability that we have selected more red balls than white balls?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>There are <span class="math inline">\(4\)</span> women and <span class="math inline">\(3\)</span> men working for a company. The boss selects <span class="math inline">\(4\)</span> people at random for a holiday bonus. What is the probability that at least one of the bonus winners is a woman? Explain your steps clearly.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The number of ways the boss picks at least one woman is: <span class="math display">\[\begin{align*}
+            &amp; =\binom{4}{1}\binom{3}{3}+\binom{4}{2}\binom{3}{2}+\binom{4}{3}\binom{3}{1}+\binom{4}{4}\binom{3}{0} \\
+            &amp; =4 \cdot 1+6 \cdot 3+4 \cdot 3+1 \cdot 1                                                                                                                                                             \\
+            &amp; =4+18+12+1                                                                                                                                                                                           \\
+            &amp; =35
+\end{align*}\]</span></p>
+<p>The number of ways the boss picks <span class="math inline">\(4\)</span> people among <span class="math inline">\(7\)</span> is:</p>
+<p><span class="math display">\[=\binom{7}{4}=35\]</span></p>
+<p>So, the requested probability is <span class="math inline">\(1\)</span>.</p>
+<p>Alternatively: as there are only <span class="math inline">\(3\)</span> men in the company, after selecting all of them, the boss <em>must</em> pick one woman. So, the requested probability is <span class="math inline">\(1\)</span>.</p>
+</blockquote>
+<p>The following is a local map of streets:</p>
+<p><img src="../assets/figures/ch02-probability-basics-664a176fce86d2.png" alt="image" /></p>
+<p>You choose a random shortest path from the lower left to upper right corner. That is, at each intersection you either move north or east, unless you are at a boundary.</p>
+<div class="enumerate">
+<p>Write a sample space for this random experiment. What is the probability that your path will pass through <span class="math inline">\(a\)</span>? What is the probability that your path will pass through <span class="math inline">\(b\)</span>? What is the probability that your path will pass through <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>? What is the probability that your path will pass through <span class="math inline">\(a\)</span> or <span class="math inline">\(b\)</span>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p>i. Finding the total count of shortest paths is enough:</p>
+<p><span class="math display">\[\frac{(4+3)!}{4! 3!}=\frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1}=35=n(S)\]</span></p>
+<p>ii. <span class="math inline">\(O\)</span> to <span class="math inline">\(a\)</span>: <span class="math inline">\(2!/1!1!=2\)</span>; <span class="math inline">\(a\)</span> to <span class="math inline">\(D\)</span>: <span class="math inline">\(5!/3!2!=10\)</span>; so, <span class="math inline">\(O\)</span> to <span class="math inline">\(D\)</span> through <span class="math inline">\(a\)</span>: 20; <span class="math inline">\(\operatorname{P}\!\left(\text{pass through }a\right)=20/35\)</span></p>
+<p>iii. <span class="math inline">\(O\)</span> to <span class="math inline">\(b\)</span>: <span class="math inline">\(4!/3!1!=4\)</span>; <span class="math inline">\(b\)</span> to <span class="math inline">\(D\)</span>: <span class="math inline">\(3!/1!2!=3\)</span>; so, <span class="math inline">\(O\)</span> to <span class="math inline">\(D\)</span> through <span class="math inline">\(b\)</span>: 12; <span class="math inline">\(\operatorname{P}\!\left(\text{pass through }b\right)=12/35\)</span></p>
+<p>iv. <span class="math inline">\(O\)</span> to <span class="math inline">\(a\)</span>: <span class="math inline">\(2!/1!1!=2\)</span>; <span class="math inline">\(a\)</span> to <span class="math inline">\(b\)</span>: <span class="math inline">\(2!/2!0!=1\)</span>; <span class="math inline">\(b\)</span> to <span class="math inline">\(D\)</span>: <span class="math inline">\(3!/1!2!=3\)</span>; so, <span class="math inline">\(O\)</span> to <span class="math inline">\(D\)</span> through <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>: 6; <span class="math inline">\(\operatorname{P}\!\left(\text{pass through }a\text{ and }b\right)=6/35\)</span></p>
+<p>v. <span class="math inline">\(\operatorname{P}\!\left(\text{through }a\text{ or }b\right)\)</span></p>
+<p><span class="math display">\[\begin{align*}
+            = &amp; \operatorname{P}\!\left(\text{through }a\right)+\operatorname{P}\!\left(\text{through }b\right) \\
+            &amp; -\operatorname{P}\!\left(\text{through }a \text{ and } b\right)         \\
+            = &amp; \frac{20}{35}+\frac{12}{35}-\frac{6}{35}        \\
+            = &amp; \frac{26}{35}
+\end{align*}\]</span></p>
+</blockquote>
+<p>From a group of five students, all with different CGPA’s, we will select three at random. What is the probability that the student with the highest CGPA, <em>i.e.</em> the student who is ranked first with respect to CGPA’s, is among the selected students?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Label the highest GPA student with <span class="math inline">\(H\)</span> and the other four with four <span class="math inline">\(L\)</span>’s (<span class="math inline">\(L_1\)</span>,<span class="math inline">\(L_2\)</span>,<span class="math inline">\(L_3\)</span> and <span class="math inline">\(L_4\)</span>). So, we are selecting <span class="math inline">\(3\)</span> among <span class="math inline">\((H,L_1,L_2,L_3,L_4)\)</span>. There are <span class="math display">\[\binom{5}{3}=\frac{5!}{3! 2!}=10\]</span></p>
+<p>ways of making this selection.</p>
+<p>One <span class="math inline">\(H\)</span> can be selected in <span class="math inline">\(1\)</span> way out of one <span class="math inline">\(H\)</span>. Two <span class="math inline">\(L\)</span>’s can be selected in <span class="math display">\[\binom{4}{2}=\frac{4!}{2! 2!}=6\]</span></p>
+<p>ways.</p>
+<p>So, the probability that <span class="math inline">\(H\)</span> will be among the selected students is: <span class="math display">\[\frac{6}{10}=\frac{3}{5}=0.60\]</span></p>
+<p>To verify, consider <span class="math inline">\(S\)</span> that consists of <span class="math inline">\(\left(H, L_{1}, L_{2}\right)\)</span>, <span class="math inline">\(\left(H, L_{1}, L_{3}\right)\)</span>, <span class="math inline">\(\left(H, L_{1}, L_{4}\right)\)</span>, <span class="math inline">\(\left(H, L_{2}, L_{3}\right)\)</span>, <span class="math inline">\(\left(H, L_{2}, L_{4}\right)\)</span>, <span class="math inline">\(\left(H, L_{3}, L_{4}\right)\)</span>, <span class="math inline">\(\left(L_{1}, L_{2}, L_{3}\right)\)</span>, <span class="math inline">\(\left(L_{1}, L_{2}, L_{4}\right)\)</span>, <span class="math inline">\(\left(L_{1}, L_{3}, L_{4}\right)\)</span>, <span class="math inline">\(\left(L_{2}, L_{3}, L_{4}\right)\)</span>.</p>
+</blockquote>
+<p>If we toss a fair coin <span class="math inline">\(n\)</span> times, what is the probability of observing exactly <span class="math inline">\(k\)</span> heads, <span class="math inline">\(k \in \left\{0,1, \ldots, n\right\}\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\operatorname{P}\!\left(k\text{ heads}\right)=\binom{n}{k}0.5^{k}0.5^{n-k}=\binom{n}{k}0.5^{n}\)</span></p>
+</blockquote>
+<p>We have two urns such that, the first urn contains <span class="math inline">\(n_1\)</span> balls of which <span class="math inline">\(m_1\)</span> of them are white and the rest is black. The second urn contains <span class="math inline">\(n_2\)</span> balls, of which <span class="math inline">\(m_2\)</span> are white and the rest are black. A ball is chosen at random from the first urn. Without observing the color of the ball we transfer it to the second urn. After that a ball is drawn from the second urn. What is the probability that the ball (the ball drawn from the second urn) is white?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The answer is: <span class="math display">\[=\frac{m_{1}}{n_{1}} \cdot \frac{m_{2}+1}{n_{2}+1}+\frac{n_{1}-m_{1}}{n_{1}} \cdot \frac{m_{2}}{n_{2}+1}.\]</span></p>
+</blockquote>
+<p>A coin is tossed until a head is observed. Given that the probability of observing a head in any toss of the coin is <span class="math inline">\(p\)</span>, what is the probability that the coin will be tossed <span class="math inline">\(k \in N\)</span> times?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> As the coin is tossed until a <span class="math inline">\(H\)</span> is observed and as we want to calculate the probability that the experiment will end at <span class="math inline">\(k\)</span>-th toss, in the first <span class="math inline">\(k-1\)</span> tosses no <span class="math inline">\(H\)</span> is observed. So, the probability requested is <span class="math display">\[=\left(1-p\right)^{k-1} \cdot p\]</span> where, <span class="math inline">\(\left(1-p\right)^{k-1}\)</span> is the probability of no <span class="math inline">\(H\)</span> in the first <span class="math inline">\(k-1\)</span> tosses and <span class="math inline">\(p\)</span> is the probability of a <span class="math inline">\(\mathrm{H}\)</span> in the <span class="math inline">\(k\)</span>-th toss.</p>
+</blockquote>
+<p>A manager has available a pool of <span class="math inline">\(6\)</span> employees who could be assigned to a project-monitoring task. <span class="math inline">\(3\)</span> of the employees are women and <span class="math inline">\(3\)</span> are men. <span class="math inline">\(2\)</span> of the men are brothers. The manager is to make the assignment at random so that each of the <span class="math inline">\(6\)</span> employees is equally likely to be chosen. Let <span class="math inline">\(A\)</span> be the event chosen employee is a man and <span class="math inline">\(B\)</span> the event chosen employee is one of the brothers.</p>
+<div class="enumerate">
+<p>Calculate <span class="math inline">\(\operatorname{P}\!\left(A\right)\)</span> Calculate <span class="math inline">\(\operatorname{P}\!\left(B\right)\)</span> Calculate <span class="math inline">\(\operatorname{P}\!\left(A \cap B\right)\)</span> Calculate <span class="math inline">\(\operatorname{P}\!\left(A \cup B\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>An experimenter rolls a fair die twice and records the resulting numbers as <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span>. Calculate the probability that <span class="math inline">\(x^y\)</span> is less than or equal <span class="math inline">\(y^x\)</span>. Show your sample space and event sets explicitly.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Two integers are randomly selected from the integers <span class="math inline">\(1,2,\ldots,100\)</span>. Calculate the probability that their difference is <strong>exactly seven</strong>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Seven distinct car accidents occurred in a week. What is the probability that they all occurred on the same day?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\frac{7}{7^7}\)</span></p>
+</blockquote>
+<p><span id="birthday-paradox" class="note-target"></span>There are <span class="math inline">\(M\)</span> people attending a party. What is the probability that <strong>at least</strong> <span class="math inline">\(2\)</span> people among them have the same birthday (month and day)?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is reserved for in-class discussions. The answer is: <span class="math display">\[\begin{align*}
+            &amp; =1-\frac{365 \cdot 364 \cdots(365-M+1)}{365^{M}} \\
+            &amp; =1-\frac{365!}{(365-M)!365^{M}}
+\end{align*}\]</span> for <span class="math inline">\(M \leq 365\)</span>. If <span class="math inline">\(M&gt;365\)</span>, the requested probability becomes <span class="math inline">\(1\)</span>.</p>
+</blockquote>
+<p>Ten distinct passengers got into an elevator on the ground floor of a <span class="math inline">\(20\)</span>-story building. What is the probability that they will all get off at different floors?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This is just a re-worded version of the birthday question.</p>
+</blockquote>
+<p>A project-based course has <span class="math inline">\(20\)</span> students. Each student should choose a topic from a given list of topics. Students choose the topic at random from the list without knowing which topic their classmates choose. How many topics should there be in the list so that the probability that at least one pair of students choosing the same topic drops below <span class="math inline">\(0.5\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Two integers are selected from <span class="math inline">\(1,2,\ldots,n-1\)</span>. What is the probability that their sum is larger than <span class="math inline">\(n\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A box has <span class="math inline">\(10\)</span> balls numbered <span class="math inline">\(1,2,\ldots,10\)</span>. A ball is picked at random and then a second ball is picked at random from the remaining nine balls. Find the probability that the numbers on the two selected balls differ by <strong>two or more</strong>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A box has <span class="math inline">\(10\)</span> balls numbered <span class="math inline">\(1,2,\ldots,10\)</span>. Two balls are picked simultaneously, and randomly from the box. Find the probability that the numbers on the two selected balls differ by <strong>two or more</strong>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A box has <span class="math inline">\(10\)</span> balls, <span class="math inline">\(6\)</span> of which are black, and <span class="math inline">\(4\)</span> of which are white. Three balls are removed from the box, their color unnoted. Find the probability that a fourth ball removed from the box is white.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solution requires a careful examination of the first three balls removed. The answer is: <span class="math display">\[\begin{align*}
+            &amp; =\frac{\binom{6}{3}\binom{4}{0}}{\binom{10}{3}} \cdot \frac{4}{7}+\frac{\binom{6}{2}\binom{4}{1}}{\binom{10}{3}} \cdot \frac{3}{7}+\frac{\binom{6}{1}\binom{4}{2}}{\binom{10}{3}} \cdot \frac{2}{7}+\frac{\binom{6}{0}\binom{4}{3}}{\binom{10}{3}} \cdot \frac{1}{7} \\
+            &amp; =\frac{2}{5}.
+\end{align*}\]</span></p>
+</blockquote>
+<p>A machine consists of <span class="math inline">\(4\)</span> components linked in parallel, so that the machine fails only if all four components fail. Assume component failures are independent of each other. If the components have probabilities <span class="math inline">\(0.1\)</span>, <span class="math inline">\(0.2\)</span>, <span class="math inline">\(0.3\)</span> &amp; <span class="math inline">\(0.4\)</span> of failing when the machine is turned on, what is the probability that the machine will function when turned on?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The answer is: <span class="math display">\[\begin{align*}
+            &amp; =1-(0.1)(0.2)(0.3)(0.4) \\
+            &amp; =1-0.0024               \\
+            &amp; =0.9976
+\end{align*}\]</span></p>
+</blockquote>
+<p>If Sam and Peter are among <span class="math inline">\(n\)</span> men who are arranged at random in a line, what is the probability that exactly <span class="math inline">\(k\)</span> men stand between them?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Sam, Peter and the other <span class="math inline">\(n-2\)</span> men (totalling to <span class="math inline">\(n\)</span>) can arrange in <span class="math inline">\(n!\)</span> different ways. <span class="math inline">\(k\)</span> can be at least 0 (no others between Sam and Peter) and at most <span class="math inline">\(n-2\)</span> (all others are between Sam and Peter). Use <span class="math inline">\(K\)</span> to denote the <span class="math inline">\(k\)</span>-people sequence between <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span>.</p>
+<p>Consider the group <span class="math inline">\(S-K-P\)</span> when <span class="math inline">\(S\)</span> is the first person in the line. This pattern can shift <span class="math inline">\((n-k-2)\)</span> times until <span class="math inline">\(P\)</span> becomes the last person in the line. So, the group <span class="math inline">\(S-K-P\)</span> can be located in a total of <span class="math inline">\(1+(n-k-2)\)</span> <span class="math inline">\(=\)</span> <span class="math inline">\(n-k-1\)</span> ways across the line.</p>
+<p><span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span> among themselves can be ordered in <span class="math inline">\(2!\)</span> ways.</p>
+<p><span class="math inline">\((n-2)\)</span> people (those who are not <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span>) can be ordered in <span class="math inline">\((n-2)!\)</span> ways.</p>
+<p>So, <span class="math inline">\(S\)</span> and <span class="math inline">\(P\)</span> and <span class="math inline">\(k\)</span> people in between can be ordered in:</p>
+<p><span class="math display">\[(n-k-1) \cdot 2! \cdot (n-2)!\]</span></p>
+<p>ways.</p>
+<p>So, the probability asked is:</p>
+<p><span class="math display">\[\frac{2(n-k-1)(n-2)!}{n!}, 0 \leq k \leq n-2\]</span></p>
+<p>which is equal to:</p>
+<p><span class="math display">\[\frac{2(n-k-1)}{n(n-1)}, \quad 0 \leq k \leq n-2.\]</span></p>
+<p>Some selected cases will be covered in class for further clarification.</p>
+</blockquote>
+<p>A business person lives near a subway station. She has two offices: <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>. To go to <span class="math inline">\(A\)</span>, she takes a train on the uptown side of the platform; to go to <span class="math inline">\(B\)</span>, she takes a train on the downtown side of the platform. Since she is indifferent between the two offices, she simply takes the first train that comes along. In this way she lets chance determine whether she goes to <span class="math inline">\(A\)</span> or to <span class="math inline">\(B\)</span>. She reaches the subway platform at a random moment every day. <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> trains arrive at the station equally often, which is every <span class="math inline">\(10\)</span> minutes. Yet for some obscure reason she finds herself spending most of her time at <span class="math inline">\(A\)</span>: in fact, on the average she goes there nine out of every ten times. Can you think of a reason why the chance factor so heavily favors <span class="math inline">\(A\)</span>? Explain in sufficient detail using a proper terminology and mathematical expressions when needed.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Consider the possibility that one of the trains is passing at 09:00, 09:10, 09:20, …and the other at 09:09, 09:19, 09:29, …</p>
+</blockquote>
+</blockquote>
+<h2 id="conditional-probability">Conditional probability</h2>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be two events. The conditional probability of event <span class="math inline">\(A\)</span> given that <span class="math inline">\(B\)</span> has occurred is denoted by <span class="math inline">\(\operatorname{P}\!\left(A\,\middle|\,B\right)\)</span>, and is defined as: <span class="math display">\[\operatorname{P}\!\left(A\,\middle|\,B\right) = \frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(B\right)}, \textit{if } \operatorname{P}\!\left(B\right) &gt; 0\]</span> Similarly, <span class="math display">\[\operatorname{P}\!\left(B\,\middle|\,A\right) = \frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(A\right)}, \textit{if } \operatorname{P}\!\left(A\right) &gt; 0\]</span> The information that “given that event B has occurred” is called the <strong>prior information</strong>. Availability of prior information restricts our sample space from <span class="math inline">\(S\)</span> to <span class="math inline">\(B\)</span>; so, when we study the probability of “<span class="math inline">\(A\)</span> given <span class="math inline">\(B\)</span>” we simply consider the part of <span class="math inline">\(A\)</span> that is also in <span class="math inline">\(B\)</span>.</p>
+<p>Based on our new definition and the earlier knowledge of probability calculations: <span class="math display">\[\operatorname{P}\!\left(A\,\middle|\,B\right) = \frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(B\right)} = \frac{\frac{n\left(A \cap B \right)}{n\left(S\right)}}{\frac{n\left(B\right)}{n\left(S\right)}} = \frac{n\left(A \cap B\right)}{n\left(B\right)}\]</span> Also notice &amp; establish: <span class="math display">\[\operatorname{P}\!\left(A\,\middle|\,B\right)\operatorname{P}\!\left(B\right) = \operatorname{P}\!\left(A \cap B\right) = \operatorname{P}\!\left(B\,\middle|\,A\right)\operatorname{P}\!\left(A\right)\]</span></p>
+<p>Let <span class="math inline">\(E_1, E_2, \ldots, E_K\)</span> be <span class="math inline">\(K\)</span> mutually exclusive &amp; collectively exhaustive events. This means:</p>
+<ul>
+<li><p><span class="math inline">\(E_i \cap E_j = \emptyset, \forall i \neq j\)</span></p></li>
+<li><p><span class="math inline">\(E_1 \cup E_2 \cup \cdots \cup E_K = S\)</span></p></li>
+</ul>
+<p>Then, probability of any event A can be written as: <span class="math display">\[\begin{align*}
+    \operatorname{P}\!\left(A\right) &amp; = \operatorname{P}\!\left(A \cap S\right)                                                                                       \\
+    &amp; = \operatorname{P}\!\left(A \cap \left(E_1 \cup E_2 \cup \cdots \cup E_K\right)\right)                                          \\
+    &amp; = \operatorname{P}\!\left(\left(A \cap E_1\right) \cup \left(A \cap E_2\right) \cup \cdots \cup \left(A \cap E_K \right)\right) \\
+    &amp; = \operatorname{P}\!\left(A \cap E_1\right) + \operatorname{P}\!\left(A \cap E_2\right) + \cdots + \operatorname{P}\!\left(A \cap E_K\right)                                    \\
+    &amp; = \operatorname{P}\!\left(A\,\middle|\,E_1\right)\operatorname{P}\!\left(E_1\right) + \operatorname{P}\!\left(A\,\middle|\,E_2\right)\operatorname{P}\!\left(E_2\right) + \cdots + \operatorname{P}\!\left(A\,\middle|\,E_K\right)\operatorname{P}\!\left(E_K\right)
+\end{align*}\]</span> Think about why <strong>mutual exclusion</strong> is a key property while establishing this result. Think also about the essence of <strong>collective exhaustion</strong>.</p>
+<h2 id="bayes-theorem">Bayes’ Theorem</h2>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be two events. Then, <span class="math display">\[\operatorname{P}\!\left(A\,\middle|\,B\right) = \frac{\operatorname{P}\!\left(B\,\middle|\,A\right)\operatorname{P}\!\left(A\right)}{\operatorname{P}\!\left(B\right)}, \textit{if } \operatorname{P}\!\left(B\right) &gt; 0\]</span> <span class="math display">\[\operatorname{P}\!\left(B\,\middle|\,A\right) = \frac{\operatorname{P}\!\left(A\,\middle|\,B\right)\operatorname{P}\!\left(B\right)}{\operatorname{P}\!\left(A\right)}, \textit{if } \operatorname{P}\!\left(A\right)&gt; 0\]</span> Indeed, this is very intuitive. Bayes’ theorem provides a way of revising conditional probabilities by using available information. It also provides a procedure for determining how probabilities should be adjusted in the light of additional information. If you’re interested in machine learning, note that one of its sub-branches is built solely on this theorem.</p>
+<p>Let <span class="math inline">\(E_1, E_2, \ldots, E_K\)</span> be <span class="math inline">\(K\)</span> mutually exclusive &amp; collectively exhaustive events &amp; let <span class="math inline">\(A\)</span> be another event of interest. Then, <span class="math display">\[\operatorname{P}\!\left(E_i\,\middle|\,A\right) = \frac{\operatorname{P}\!\left(A\,\middle|\,E_i\right)\operatorname{P}\!\left(E_i\right)}{\operatorname{P}\!\left(A\right)}\]</span> or, equivalently: <span class="math display">\[\operatorname{P}\!\left(E_i\,\middle|\,A\right) = \frac{\operatorname{P}\!\left(A\,\middle|\,E_i\right)\operatorname{P}\!\left(E_i\right)}{\operatorname{P}\!\left(A\,\middle|\,E_1\right)\operatorname{P}\!\left(E_1\right) + \operatorname{P}\!\left(A\,\middle|\,E_2\right)\operatorname{P}\!\left(E_2\right) + \cdots + \operatorname{P}\!\left(A\,\middle|\,E_K\right)\operatorname{P}\!\left(E_K\right)}\]</span> Regarding the denominator of the previous expression, remember that:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{P}\!\left(A\,\middle|\,E_1\right)\operatorname{P}\!\left(E_1\right) + \operatorname{P}\!\left(A\,\middle|\,E_2\right)\operatorname{P}\!\left(E_2\right) + \cdots + \operatorname{P}\!\left(A\,\middle|\,E_K\right)\operatorname{P}\!\left(E_K\right)                    \\
+    &amp; = \operatorname{P}\!\left(A \cap E_1\right) + \operatorname{P}\!\left(A \cap E_2\right) + \cdots + \operatorname{P}\!\left(A \cap E_K\right)                                    \\
+    &amp; = \operatorname{P}\!\left(\left(A \cap E_1\right) \cup \left(A \cap E_2\right) \cup \cdots \cup \left(A \cap E_K \right)\right) \\
+    &amp; = \operatorname{P}\!\left(A \cap \left(E_1 \cup E_2 \cup \cdots \cup E_K\right)\right)                                          \\
+    &amp; = \operatorname{P}\!\left(A \cap S\right)                                                                                       \\
+    &amp; = \operatorname{P}\!\left(A\right)
+\end{align*}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Consider an epidemic where <span class="math inline">\(K\)</span> out of every <span class="math inline">\(100\)</span> people in the community is infected. Since the symptoms are not openly manifesting, a blood test is necessary to diagnose whether a given person is infected or not, and we know <span class="math inline">\(L\)</span> out of every <span class="math inline">\(100\)</span> people in the community has been tested in a perfectly random fashion. We also know that the test gives an erroneous result <span class="math inline">\(1\)</span> out of every <span class="math inline">\(20\)</span> times. The District Governor has made a press release today saying that the infection rate in the community is found to be <span class="math inline">\(10\)</span>% after some testing. <strong>Given</strong> this information, what is the rate of actual infections? How does your estimate depend on <span class="math inline">\(K\)</span> and <span class="math inline">\(L\)</span>? Answer using your knowledge of conditional probabilities and Bayes theorem.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Below is the map of a city in which tourists are trying to go from the lower-left corner to upper-right corner via a shortest path, where line segments are the streets to be followed.</p>
+<p><img src="../assets/figures/ch02-probability-basics-f06cc7559af97c.png" alt="image" /></p>
+<p>Supposing that a selected tourist knows very well what a shortest path is, what is the probability that his shortest path will pass through the point marked with (1) given that his shortest path passes through the point marked with (2)? In your solution, make sure you have clearly shown the sample space, the events of interest, cardinalities of the sets involved and calculations.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<h2 id="independence-of-events">Independence of events</h2>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be two events. If <span class="math display">\[\operatorname{P}\!\left(A\right) = \operatorname{P}\!\left(A\,\middle|\,B\right), \textit{when } \operatorname{P}\!\left(B\right)&gt;0\]</span> or <span class="math display">\[\operatorname{P}\!\left(B\right) = \operatorname{P}\!\left(B\,\middle|\,A\right), \textit{when } \operatorname{P}\!\left(A\right)&gt;0\]</span> then <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are statistically independent events, and vice versa.</p>
+<p>If <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent events, then <span class="math display">\[\operatorname{P}\!\left(A\right) = \operatorname{P}\!\left(A\,\middle|\,B\right) = \frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(B\right)}\]</span> and <span class="math display">\[\operatorname{P}\!\left(B\right) = \operatorname{P}\!\left(B\,\middle|\,A\right) = \frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(A\right)}\]</span> both of which to yield: <span class="math display">\[\operatorname{P}\!\left(A \cap B\right) = \operatorname{P}\!\left(A\right)\operatorname{P}\!\left(B\right)\]</span> Checking for either the first two expressions or the third one, we can test for the independence of two events.</p>
+<p>The events <span class="math inline">\(E_1\)</span>, <span class="math inline">\(E_2\)</span>, …, <span class="math inline">\(E_K\)</span> are mutually statistically independent if and only if <span class="math display">\[\operatorname{P}\!\left(E_1 \cap E_2 \cap \cdots \cap E_K\right) = \operatorname{P}\!\left(E_1\right)\operatorname{P}\!\left(E_2\right) \cdots \operatorname{P}\!\left(E_K\right)\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>When two events are independent, <strong>we say they are independent</strong>; when they are not independent, <strong>we say ‘they are not independent’</strong>, but <strong>not say ‘they are dependent’</strong>. The reason for such a naming is that <strong>independence</strong> is a mathematically defined property where <strong>dependence</strong> is not.</p></div></aside>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Let <span class="math inline">\(S=\left\{1,2,3,4\right\}\)</span> and assume each point has a probability of <span class="math inline">\(\frac{1}{4}\)</span>. Set <span class="math inline">\(A=\left\{1,2\right\}\)</span>, <span class="math inline">\(B=\left\{1,3\right\}\)</span>, <span class="math inline">\(C=\left\{1,4\right\}\)</span>. Show that the pairs of events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span>, <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> &amp; <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are independent.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math display">\[\begin{align*}
+            &amp; S=\left\{1,2,3,4\right\}                                            \\
+            &amp; \operatorname{P}\!\left(\left\{1\right\}\right)=\operatorname{P}\!\left(\left\{2\right\}\right)=\operatorname{P}\!\left(\left\{3\right\}\right)=\operatorname{P}\!\left(\left\{4\right\}\right)=1/4.
+\end{align*}\]</span></p>
+<p>Consider <span class="math inline">\(A=\left\{1,2\right\}\)</span> and <span class="math inline">\(B=\left\{1,3\right\}\)</span>.</p>
+<p>check whether <span class="math inline">\(\operatorname{P}\!\left(A\,\middle|\,B\right)=\operatorname{P}\!\left(A\right)\)</span>.</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; \operatorname{P}\!\left(A\,\middle|\,B\right)=\frac{\operatorname{P}\!\left(A \cap B\right)}{\operatorname{P}\!\left(B\right)}                           \\
+            &amp; A \cap B=\left\{1\right\}, \operatorname{P}\!\left(A \cap B\right)=1 / 4, \operatorname{P}\!\left(B\right)=1 / 2                  \\
+            &amp; \text{So, } \operatorname{P}\!\left(A\,\middle|\,B\right)=\frac{1/4}{1/2}=1 / 2\text{. }                 \\
+            &amp; \operatorname{P}\!\left(A\right)=1 / 2 \text{. So, } \operatorname{P}\!\left(A\,\middle|\,B\right)=\operatorname{P}\!\left(A\right) \text{, indicating }
+\end{align*}\]</span> that events <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent.</p>
+<p>Checking for the pairs <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> and <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> are straightforward.</p>
+<p>Lesson out of this exercise is not to confuse the concepts of independence and mutual exclusion.</p>
+</blockquote>
+<p>Assume that, for a given family, any birth is equally likely to be a girl or boy. Given this, answer the following questions:</p>
+<div class="enumerate">
+<p>If the family has <span class="math inline">\(3\)</span> kids, what is the probability that exactly one of them is a girl? If the family has <span class="math inline">\(3\)</span> kids, what is the probability that at least one of them is a girl? If the family would like to have at least one girl with probability <span class="math inline">\(0.95\)</span> (or more), at least how many kids should they plan on having?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Regarding 3 kids, all possible gender configurations can be listed as <span class="math inline">\((B, B, B)\)</span>, <span class="math inline">\((B, B, G)\)</span>, <span class="math inline">\((B, G, B)\)</span>, <span class="math inline">\((G, B, B)\)</span>, <span class="math inline">\((B, G, G)\)</span>, <span class="math inline">\((G, B, G)\)</span>, <span class="math inline">\((G, G, B)\)</span>, <span class="math inline">\((G, G, G)\)</span>, <span class="math inline">\(B\)</span> denoting a boy and <span class="math inline">\(G\)</span> denoting a girl.</p>
+<ol>
+<li><p>In three out of these 8 configurations, the family has exactly one baby girl. So, the answer is <span class="math inline">\(3/8\)</span>.</p></li>
+<li><p><span class="math inline">\(7/8\)</span></p></li>
+<li><p>Suppose the family will have at least one baby girl among <span class="math inline">\(n\)</span> kids. Then, <span class="math display">\[\begin{align*}
+                1-\frac{1}{2^{n}} &amp; \geq 0.95            \\
+                0.05              &amp; \geq \frac{1}{2^{n}} \\
+                2^{n}             &amp; \geq 20
+\end{align*}\]</span> is found; indicating that <span class="math inline">\(n\)</span> must be at least <span class="math inline">\(5\)</span>.</p></li>
+</ol>
+</blockquote>
+<p>Forty-four percent of the students at a given university are males. Ten percent of the students are engineering students. Two percent of the students are men in engineering. If a student is selected at random, find the conditional probability that:</p>
+<div class="enumerate">
+<p>the student is male given that the student is an engineering student the student is an engineering student given that the student is male</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Two fair dice are rolled. What is the probability that at least one lands on 6 given that the dice land on different numbers?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Consider an urn containing <span class="math inline">\(8\)</span> white and <span class="math inline">\(4\)</span> red balls. Four balls are to be drawn with replacement. What is the conditional probability that the first and third balls drawn will be white given that the sample drawn contains exactly <span class="math inline">\(3\)</span> white balls?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>The probability that a new machine functions for over <span class="math inline">\(30\)</span> months is <span class="math inline">\(0.8\)</span>, the probability that it functions for over <span class="math inline">\(60\)</span> months is <span class="math inline">\(0.4\)</span>. If a new machine is still working after <span class="math inline">\(30\)</span> months, what is the probability that its total life will exceed <span class="math inline">\(60\)</span> months?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(T\)</span> denoting the duration of time during which the machine functions, we are given that <span class="math inline">\(\operatorname{P}\!\left(T&gt;30\right)=0.8\)</span> and <span class="math inline">\(\operatorname{P}\!\left(T&gt;60\right)=0.4\)</span>. <span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(T&gt;60\,\middle|\,T&gt;30\right) &amp; =\frac{\operatorname{P}\!\left(T&gt;60\right)}{\operatorname{P}\!\left(T&gt;30\right)} \\
+            &amp; =\frac{0.4}{0.8}                 \\
+            &amp; =0.5
+\end{align*}\]</span></p>
+</blockquote>
+<p>Let <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span>, and <span class="math inline">\(C\)</span> be three events such that <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent, <span class="math inline">\(A\)</span> and <span class="math inline">\(C\)</span> are mutually exclusive, <em>i.e.</em> <span class="math inline">\(A \cap C = \emptyset\)</span>, and <span class="math inline">\(\operatorname{P}\!\left(A\right)=0.4\)</span>, <span class="math inline">\(\operatorname{P}\!\left(B\right)=0.3\)</span>, <span class="math inline">\(\operatorname{P}\!\left(C\right)=0.2\)</span>, <span class="math inline">\(\operatorname{P}\!\left(C\,\middle|\,B\right)=1/3\)</span>. Find:</p>
+<div class="enumerate">
+<p><span class="math inline">\(\operatorname{P}\!\left(A \cup C\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(A \cup B\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(B \cup C\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(A \cup B \cup C\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>We have <span class="math inline">\(3\)</span> boxes. Box labeled <span class="math inline">\(1\)</span> contains <span class="math inline">\(3\)</span> white and <span class="math inline">\(5\)</span> black balls. Box labeled <span class="math inline">\(2\)</span> contains <span class="math inline">\(2\)</span> white and <span class="math inline">\(6\)</span> black balls and box labeled <span class="math inline">\(3\)</span> contains <span class="math inline">\(4\)</span> white and <span class="math inline">\(4\)</span> black balls. We first select a box at random, then choose a ball from that box at random.</p>
+<div class="enumerate">
+<p>What is the probability that the chosen ball is white. Given that the ball chosen is white, what is the probability that the ball was chosen from box 1. Are the events of choosing a white ball and choosing box <span class="math inline">\(1\)</span> independent? Are the events of choosing a white ball and choosing box <span class="math inline">\(2\)</span> independent?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A red die and a white die are rolled.</p>
+<div class="enumerate">
+<p>Are the event that the sum of the numbers is equal to <span class="math inline">\(7\)</span> and the event the red die is <span class="math inline">\(1\)</span> independent? Are the event that the sum of the numbers is equal to <span class="math inline">\(7\)</span> and the event that at least one of the dice turned up <span class="math inline">\(1\)</span> independent?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>An Economics instructor would like to find out the percentage of students who cheat in a homework. Since students do not like to look like a cheater in the eye of the instructor, the instructor constructed the following procedure in order to eliminate the incentive to misreport:</p>
+<p><em>The student is asked to roll a die and without showing the result to the instructor answer the question “Did you cheat in the homework?” as YES or NO as follows: If the number shown is <span class="math inline">\(1\)</span>, then answer as NO, no matter what the true answer is. If the number shown is <span class="math inline">\(6\)</span>, then answer as YES, no matter what the true answer is. If the number shown is <span class="math inline">\(2\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(4\)</span> or <span class="math inline">\(5\)</span>, then answer truthfully.</em></p>
+<p>After surveying a large group of students, using this method, the instructor calculated that <span class="math inline">\(60\)</span>% of the students answered “yes. What can you say about the percentage of students who cheated in the homework? That is, what is the probability that a randomly selected student has cheated?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>In a simple experimental setup, the subjects (individuals) roll a fair die and toss a coin in a hidden chamber. If the number shown by die is <span class="math inline">\(1\)</span>, they report the coin toss as Head regardless of the actual outcome. If the number shown by die is <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span>, they report the coin toss as Tail regardless of the actual outcome. If the number shown by die is <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span> or <span class="math inline">\(6\)</span>, they report the coin toss result truthfully. After experimenting with a large number of subjects, we observe that <span class="math inline">\(47\)</span>% of the subjects reported Head. Based on this information, can we say that the coin is fair?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(H\)</span>: Head event <span class="math inline">\(T\)</span>: Tail event <span class="math inline">\(D_{1}\)</span>: Die shows <span class="math inline">\(1\)</span> event <span class="math inline">\(D_{23}\)</span>: Die shows <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span> <span class="math inline">\(D_{456}\)</span>: Die shows <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span> or <span class="math inline">\(6\)</span> <span class="math inline">\(x\)</span>: True probability of a Head. The question gives us: <span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(H\right) &amp; =\operatorname{P}\!\left(H\,\middle|\,D_{1}\right) \operatorname{P}\!\left(D_{1}\right)+\operatorname{P}\!\left(H\,\middle|\,D_{23}\right) \operatorname{P}\!\left(D_{23}\right)+\operatorname{P}\!\left(H\,\middle|\,D_{456}\right) \\
+            0.47     &amp; =1 \cdot \frac{1}{6}+0 \cdot \frac{2}{6}+x \cdot \frac{3}{6}                   \\
+            0.5x     &amp; =0.47-\frac{1}{6}                                                              \\
+            x        &amp; =0.61
+\end{align*}\]</span> Since <span class="math inline">\(0.61 \neq 0.5\)</span>, the coin is not fair.</p>
+</blockquote>
+<p>Firm <span class="math inline">\(A\)</span> is considering whether it should submit a bid for a new shopping center. In the past, Firm <span class="math inline">\(A\)</span>’s competitor, Firm <span class="math inline">\(B\)</span>, has submitted bids <span class="math inline">\(70\)</span>% of the time. If Firm <span class="math inline">\(B\)</span> does not bid, the probability that Firm <span class="math inline">\(A\)</span> will get the job is <span class="math inline">\(0.5\)</span>. If Firm <span class="math inline">\(B\)</span> does bid, the probability that Firm <span class="math inline">\(A\)</span> will get the job is <span class="math inline">\(0.25\)</span>.</p>
+<div class="enumerate">
+<p>What is the probability that Firm A will get the job? If we are told that Firm <span class="math inline">\(A\)</span> got the job what is the probability that Firm <span class="math inline">\(B\)</span> did not bid?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p><span class="math inline">\(90\)</span>% of students who have not properly prepared for an exam receive a low grade. <span class="math inline">\(10\)</span>% of students who prepared well also receive a low grade. We know that <span class="math inline">\(3\)</span> out of every <span class="math inline">\(4\)</span> students in a college do prepare well for their exams.</p>
+<div class="enumerate">
+<p>What is the probability that a randomly selected student in this university is a low-scorer? If we know a student is a low-scorer, what is the probability that she/he has not properly prepared for her/his exam?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>We have <span class="math inline">\(3\)</span> boxes. Box labeled <span class="math inline">\(1\)</span> contains <span class="math inline">\(3\)</span> white and <span class="math inline">\(5\)</span> black balls. Box labeled <span class="math inline">\(2\)</span> contains <span class="math inline">\(2\)</span> white and <span class="math inline">\(6\)</span> black balls and box labeled <span class="math inline">\(3\)</span> contains <span class="math inline">\(4\)</span> white and <span class="math inline">\(4\)</span> black balls. We first select a box at random, then choose a ball from that box at random.</p>
+<div class="enumerate">
+<p>What is the probability that the chosen ball is white? Given that the ball chosen is white, what is the probability that the ball was chosen from box <span class="math inline">\(1\)</span>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A certain disease is seen in <span class="math inline">\(1\)</span> out of every <span class="math inline">\(M\)</span> people in a society. Luckily, there is a diagnostic blood test to detect the disease which yields a wrong result in <span class="math inline">\(1\)</span> out of every <span class="math inline">\(N\)</span> applications.</p>
+<div class="enumerate">
+<p>If a person is said to have had the disease after the blood test, what is the probability that she/he actually is sick? Express your answer in terms of <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span>. Under which configuration of <span class="math inline">\(M\)</span> and <span class="math inline">\(N\)</span> the test is more reliable?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Three students are given the same problem to solve. They work on the problem independently and student <span class="math inline">\(1\)</span>, <span class="math inline">\(2\)</span>, and <span class="math inline">\(3\)</span> have probabilities <span class="math inline">\(0.8\)</span>, <span class="math inline">\(0.7\)</span>, and <span class="math inline">\(0.6\)</span> of solving it, respectively.</p>
+<div class="enumerate">
+<p>What is the probability that none of them solves the problem? What is the probability that the problem will be solved (that is, by at least one of them)?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>There is a <span class="math inline">\(30\)</span>% chance that it rains on any particular day. What is the probability that there is at least one rainy day within a <span class="math inline">\(7\)</span>-day period? Given that there is at least one rainy day, what is the probability that there are at least two rainy days?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A symmetric die is rolled <span class="math inline">\(3\)</span> times. If it is known that face <span class="math inline">\(1\)</span> appeared at least once, what is the probability that it appeared exactly once?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Suppose two identical and perfectly balanced coins are tossed once:</p>
+<div class="enumerate">
+<p>Find the conditional probability that both coins show a head given that the first shows a head. Find the conditional probability that both are heads given that at least one of them is a head.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Suppose that the population of a certain city is <span class="math inline">\(40\)</span>% male and <span class="math inline">\(60\)</span>% female. Suppose also that <span class="math inline">\(50\)</span>% of the males and <span class="math inline">\(30\)</span>% of the females smoke. Find the probability that a smoker is male.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>Winner, Loser and Tailung are three cats. Winner jumps on the kitchen table <span class="math inline">\(5\)</span> times in a typical day, Loser <span class="math inline">\(10\)</span> times and Tailung <span class="math inline">\(15\)</span> times. Each time Winner jumps on the table, there is a <span class="math inline">\(50\)</span>% probability that she will push something off to floor. For Loser and Tailung this probability is <span class="math inline">\(30\)</span>% and <span class="math inline">\(10\)</span>%, respectively. Suppose now, I’ve been watching TV in the living room armchair when I heard the noise of something fell from the kitchen table. What is the probability that Winner has done it?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+<h2 id="bivariate-probabilities">Bivariate probabilities</h2>
+<p>Consider <span class="math inline">\(A_1\)</span>, <span class="math inline">\(A_2\)</span>, …, <span class="math inline">\(A_K\)</span> which are <span class="math inline">\(K\)</span> mutually exclusive and collectively exhaustive events in a random experiment. Consider also <span class="math inline">\(B_1\)</span>, <span class="math inline">\(B_2\)</span>, …, <span class="math inline">\(B_L\)</span> which are <span class="math inline">\(L\)</span> mutually exclusive and collectively exhaustive events in another random experiment. Now, consider the simultaneous happenings from the two random experiments; this is nothing but a joint view of the two random experiments &amp; by definition another random experiment. In this joint random experiment, an event <span class="math inline">\(C_{ij}\)</span> is defined as: <span class="math display">\[C_{ij} = A_i \cap B_j, i = 1, 2, \ldots K; j = 1, 2, \ldots, L\]</span> Of course, <span class="math display">\[\sum_{i} \sum_{j} \operatorname{P}\!\left(C_{ij}\right) = 1\]</span> As there are two variables here, namely <span class="math inline">\(A_i\)</span>’s and <span class="math inline">\(B_i\)</span>’s, this setup is called a bivariate probability setup. Considering all its outcomes, we’ll have:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"><span class="math inline">\(B_1\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B_2\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\ldots\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(B_L\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(A_1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_1 \cap B_1\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_1 \cap B_2\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_1 \cap B_L\right)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(A_2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_2 \cap B_1\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_2 \cap B_2\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_2 \cap B_L\right)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(A_K\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_K \cap B_1\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_K \cap B_2\right)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\ldots\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\operatorname{P}\!\left(A_K \cap B_L\right)\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>As noted earlier, <span class="math inline">\(\sum_{i} \sum_{j} \operatorname{P}\!\left(C_{ij}\right) = 1\)</span>; so, the probabilities given in the table add up to <span class="math inline">\(1\)</span>.</p>
+<h2 id="joint-marginal-and-conditional-probabilities">Joint, marginal and conditional probabilities</h2>
+<p>In the bivariate setup: <span class="math display">\[\operatorname{P}\!\left(A_i \cap B_j\right)\]</span> are the <strong>joint probabilities</strong>. <span class="math display">\[\operatorname{P}\!\left(A_i\right) = \sum_{j=1}^{L} \operatorname{P}\!\left(A_i \cap B_j\right), \forall i\]</span> <span class="math display">\[\operatorname{P}\!\left(B_j\right) = \sum_{i=1}^{K} \operatorname{P}\!\left(A_i \cap B_j\right), \forall j\]</span> are the <strong>marginal probabilities</strong>. <span class="math display">\[\operatorname{P}\!\left(A_i\,\middle|\,B_j\right) = \frac{\operatorname{P}\!\left(A_i \cap B_j\right)}{\operatorname{P}\!\left(B_j\right)}\]</span> and, <span class="math display">\[\operatorname{P}\!\left(B_j\,\middle|\,A_i\right) = \frac{\operatorname{P}\!\left(A_i \cap B_j\right)}{\operatorname{P}\!\left(A_i\right)}\]</span> are the <strong>conditional probabilities</strong>, using our previous knowledge, and notations. Referring to our table of bivariate probabilities:</p>
+<ul>
+<li><p>Joint probabilities are the figures given in the table</p></li>
+<li><p>Column and row sums are the marginal probabilities</p></li>
+<li><p>To calculate the conditional probabilities for a column or row, we divide the joint probabilities in the column or row by the respective marginal probability of the column or row</p></li>
+</ul>
+<h2 id="independence-of-events-1">Independence of Events</h2>
+<p>Let <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> be a pair of events, where <span class="math inline">\(A\)</span> is broken into <span class="math inline">\(K\)</span> mutually exclusive and collectively exhaustive events</p>
+<p><span class="math inline">\(A_1\)</span>, <span class="math inline">\(A_2\)</span>, …, <span class="math inline">\(A_K\)</span></p>
+<p>and <span class="math inline">\(B\)</span> is broken into <span class="math inline">\(L\)</span> mutually exclusive and collectively exhaustive events</p>
+<p><span class="math inline">\(B_1\)</span>, <span class="math inline">\(B_2\)</span>, …, <span class="math inline">\(B_L\)</span></p>
+<p>If every <span class="math inline">\(A_i\)</span> is statistically independent of every <span class="math inline">\(B_j\)</span>, then <span class="math inline">\(A\)</span> and <span class="math inline">\(B\)</span> are independent events.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> The following cross tabulation has been formed using a corporation’s data:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">(Frequency)</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Promotion status last year</td>
+<td style="text-align: center;">Promotion status last year</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gender</td>
+<td style="text-align: center;">Promoted</td>
+<td style="text-align: center;">Not promoted</td>
+</tr>
+<tr>
+<td style="text-align: left;">Male</td>
+<td style="text-align: center;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Female</td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(105\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="enumerate">
+<p>Are gender events and promotion events independent? Are gender and promotion independent?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The following cross tabulation has been formed using a corporation’s data:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">(Frequency)</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"></td>
+<td style="text-align: center;">Promotion status last year</td>
+<td style="text-align: center;">Promotion status last year</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gender</td>
+<td style="text-align: center;">Promoted</td>
+<td style="text-align: center;">Not promoted</td>
+</tr>
+<tr>
+<td style="text-align: left;">Male</td>
+<td style="text-align: center;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Female</td>
+<td style="text-align: center;"><span class="math inline">\(70\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(105\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<ol>
+<li><p>Are gender events and promotion events independent?</p></li>
+<li><p>Are gender and promotion independent?</p></li>
+</ol>
+</blockquote>
+</blockquote>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch01-describing-data.html"><span>Previous</span><strong>Describing data</strong></a><a class="pager-link pager-link-next" href="ch03-random-variables.html"><span>Next</span><strong>Random variables</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

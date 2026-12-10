@@ -1,0 +1,504 @@
+\indexentry{descriptive statistics|hyperpage}{9}
+\indexentry{data!description|hyperpage}{9}
+\indexentry{data!types|hyperpage}{9}
+\indexentry{data!qualitative|hyperpage}{9}
+\indexentry{data!quantitative|hyperpage}{9}
+\indexentry{categorical data|hyperpage}{9}
+\indexentry{ordinal data|hyperpage}{9}
+\indexentry{nominal data|hyperpage}{9}
+\indexentry{discrete data|hyperpage}{10}
+\indexentry{continuous data|hyperpage}{10}
+\indexentry{interval data|hyperpage}{10}
+\indexentry{ratio data|hyperpage}{10}
+\indexentry{data set|hyperpage}{11}
+\indexentry{data!values|hyperpage}{11}
+\indexentry{primary key|hyperpage}{11}
+\indexentry{frequency|hyperpage}{11}
+\indexentry{counting|hyperpage}{11}
+\indexentry{frequency distribution|hyperpage}{12}
+\indexentry{class width|hyperpage}{12}
+\indexentry{histogram|hyperpage}{13}
+\indexentry{relative frequency distribution|hyperpage}{15}
+\indexentry{cumulative frequency distribution|hyperpage}{15}
+\indexentry{relative cumulative frequency distribution|hyperpage}{15}
+\indexentry{histogram|hyperpage}{16}
+\indexentry{distribution!representation|hyperpage}{16}
+\indexentry{frequency polygon|hyperpage}{16}
+\indexentry{symmetry|hyperpage}{16}
+\indexentry{skewness|hyperpage}{16}
+\indexentry{ogive|hyperpage}{17}
+\indexentry{O-give|hyperxindexformat{\see{ogive}}}{17}
+\indexentry{central tendency|hyperpage}{21}
+\indexentry{central tendency!mode|hyperpage}{21}
+\indexentry{mode|hyperpage}{21}
+\indexentry{central tendency!mean|hyperpage}{21}
+\indexentry{mean|hyperpage}{21}
+\indexentry{arithmetic mean|hyperpage}{21}
+\indexentry{central tendency!percentile|hyperpage}{24}
+\indexentry{percentile|hyperpage}{24}
+\indexentry{central tendency!decile|hyperpage}{24}
+\indexentry{central tendency!quartile|hyperpage}{24}
+\indexentry{decile|hyperpage}{24}
+\indexentry{quartile|hyperpage}{24}
+\indexentry{central tendency!median|hyperpage}{25}
+\indexentry{median|hyperpage}{25}
+\indexentry{five-number summary|hyperpage}{26}
+\indexentry{minimum|hyperpage}{26}
+\indexentry{maximum|hyperpage}{26}
+\indexentry{dispersion|hyperpage}{29}
+\indexentry{variation|hyperpage}{29}
+\indexentry{dispersion!range|hyperpage}{29}
+\indexentry{range|hyperpage}{29}
+\indexentry{dispersion!interquartile range|hyperpage}{29}
+\indexentry{interquartile range|hyperpage}{29}
+\indexentry{IQR|hyperpage}{29}
+\indexentry{box-whisker plot|hyperpage}{29}
+\indexentry{box plot|hyperxindexformat{\see{box-whisker plot}}}{29}
+\indexentry{dispersion!variance|hyperpage}{30}
+\indexentry{variance|hyperpage}{30}
+\indexentry{dispersion!standard deviation|hyperpage}{31}
+\indexentry{standard deviation|hyperpage}{31}
+\indexentry{dispersion!coefficient of variation|hyperpage}{33}
+\indexentry{coefficient of variation|hyperpage}{33}
+\indexentry{bivariate data|hyperpage}{34}
+\indexentry{association|hyperpage}{34}
+\indexentry{association!covariance|hyperpage}{34}
+\indexentry{covariance|hyperpage}{34}
+\indexentry{association!correlation|hyperpage}{34}
+\indexentry{correlation|hyperpage}{34}
+\indexentry{correlation coefficient|hyperpage}{34}
+\indexentry{unit|hyperpage}{34}
+\indexentry{scale|hyperpage}{34}
+\indexentry{measurement scale|hyperpage}{34}
+\indexentry{Chebyshev's inequality|hyperpage}{40}
+\indexentry{Chebyshev's theorem|hyperpage}{41}
+\indexentry{summation notation|hyperpage}{43}
+\indexentry{product notation|hyperpage}{43}
+\indexentry{probability|hyperpage}{47}
+\indexentry{probability theory|hyperpage}{47}
+\indexentry{random experiment|hyperpage}{47}
+\indexentry{outcome|hyperpage}{47}
+\indexentry{sample space|hyperpage}{47}
+\indexentry{event|hyperpage}{47}
+\indexentry{set theory|hyperpage}{47}
+\indexentry{set operations|hyperpage}{47}
+\indexentry{union|hyperpage}{49}
+\indexentry{intersection|hyperpage}{49}
+\indexentry{complement|hyperpage}{49}
+\indexentry{events!mutually exclusive|hyperpage}{49}
+\indexentry{mutually exclusive events|hyperpage}{49}
+\indexentry{disjoint events|hyperpage}{49}
+\indexentry{events!collectively exhaustive|hyperpage}{50}
+\indexentry{collectively exhaustive events|hyperpage}{50}
+\indexentry{probability measure|hyperpage}{50}
+\indexentry{probability postulates|hyperpage}{50}
+\indexentry{probability axioms|hyperpage}{50}
+\indexentry{probability!versus possibility|hyperpage}{53}
+\indexentry{possibility|hyperpage}{53}
+\indexentry{probability!assignment methods|hyperpage}{53}
+\indexentry{probability!classical|hyperpage}{53}
+\indexentry{classical probability|hyperpage}{53}
+\indexentry{probability!relative frequency|hyperpage}{54}
+\indexentry{relative frequency probability|hyperpage}{54}
+\indexentry{probability!subjective|hyperpage}{54}
+\indexentry{subjective probability|hyperpage}{54}
+\indexentry{counting|hyperpage}{54}
+\indexentry{counting rules|hyperpage}{54}
+\indexentry{counting!multiplication rule|hyperpage}{55}
+\indexentry{multiplication rule|hyperpage}{55}
+\indexentry{counting!permutations|hyperpage}{56}
+\indexentry{permutations|hyperpage}{56}
+\indexentry{counting!circular permutations|hyperpage}{56}
+\indexentry{circular permutations|hyperpage}{56}
+\indexentry{counting!combinations|hyperpage}{57}
+\indexentry{combinations|hyperpage}{57}
+\indexentry{pigeonhole principle|hyperpage}{57}
+\indexentry{Dirichlet drawer principle|hyperxindexformat{\see{pigeonhole principle}}}{57}
+\indexentry{conditional probability|hyperpage}{66}
+\indexentry{probability!conditional|hyperpage}{66}
+\indexentry{Bayes' theorem|hyperpage}{67}
+\indexentry{conditional probability!Bayes' theorem|hyperpage}{67}
+\indexentry{independence!events|hyperpage}{69}
+\indexentry{events!independence|hyperpage}{69}
+\indexentry{bivariate probabilities|hyperpage}{75}
+\indexentry{joint probability|hyperpage}{76}
+\indexentry{marginal probability|hyperpage}{76}
+\indexentry{conditional probability|hyperpage}{76}
+\indexentry{events!independence|hyperpage}{76}
+\indexentry{independence!events|hyperpage}{76}
+\indexentry{random variable|hyperpage}{79}
+\indexentry{probability distribution|hyperpage}{79}
+\indexentry{random variable|hyperpage}{79}
+\indexentry{sample space|hyperpage}{79}
+\indexentry{real-valued function|hyperpage}{79}
+\indexentry{cumulative distribution function|hyperpage}{81}
+\indexentry{CDF|hyperxindexformat{\see{cumulative distribution function}}}{81}
+\indexentry{random variable!continuous|hyperpage}{82}
+\indexentry{random variable!discrete|hyperpage}{82}
+\indexentry{continuous random variable|hyperpage}{82}
+\indexentry{discrete random variable|hyperpage}{82}
+\indexentry{probability distribution function|hyperpage}{82}
+\indexentry{PDF|hyperxindexformat{\see{probability distribution function}}}{82}
+\indexentry{discrete random variable|hyperpage}{82}
+\indexentry{probability mass function|hyperpage}{82}
+\indexentry{PMF|hyperxindexformat{\see{probability mass function}}}{82}
+\indexentry{probability density function|hyperpage}{82}
+\indexentry{continuous random variable|hyperpage}{82}
+\indexentry{cumulative distribution function|hyperpage}{83}
+\indexentry{probability density function|hyperpage}{83}
+\indexentry{expected value|hyperpage}{86}
+\indexentry{mean!random variable|hyperpage}{86}
+\indexentry{variance!random variable|hyperpage}{87}
+\indexentry{standard deviation!random variable|hyperpage}{87}
+\indexentry{probability laws!discrete|hyperpage}{98}
+\indexentry{discrete probability laws|hyperpage}{98}
+\indexentry{Bernoulli distribution|hyperpage}{98}
+\indexentry{Bernoulli trial|hyperpage}{98}
+\indexentry{success|hyperpage}{98}
+\indexentry{failure|hyperpage}{98}
+\indexentry{Binomial distribution|hyperpage}{100}
+\indexentry{Bernoulli trials|hyperpage}{100}
+\indexentry{Euler's number|hyperpage}{103}
+\indexentry{Poisson distribution|hyperpage}{105}
+\indexentry{Poisson approximation|hyperpage}{105}
+\indexentry{Binomial distribution!Poisson approximation|hyperpage}{105}
+\indexentry{Hypergeometric distribution|hyperpage}{106}
+\indexentry{sampling without replacement|hyperpage}{106}
+\indexentry{Geometric distribution|hyperpage}{109}
+\indexentry{memoryless property|hyperpage}{111}
+\indexentry{Negative Binomial distribution|hyperpage}{112}
+\indexentry{Bernoulli trials|hyperpage}{112}
+\indexentry{Uniform distribution!discrete|hyperpage}{114}
+\indexentry{Discrete Uniform distribution|hyperpage}{114}
+\indexentry{probability laws!continuous|hyperpage}{116}
+\indexentry{continuous probability laws|hyperpage}{116}
+\indexentry{Uniform distribution!continuous|hyperpage}{116}
+\indexentry{Continuous Uniform distribution|hyperpage}{116}
+\indexentry{Triangular distribution|hyperpage}{117}
+\indexentry{memoryless property|hyperpage}{118}
+\indexentry{Exponential distribution|hyperpage}{121}
+\indexentry{inverse transformation technique|hyperpage}{122}
+\indexentry{Normal distribution|hyperpage}{122}
+\indexentry{standard normal distribution|hyperpage}{127}
+\indexentry{z-score|hyperpage}{127}
+\indexentry{standardization|hyperpage}{127}
+\indexentry{Normal approximation|hyperpage}{127}
+\indexentry{Binomial distribution!Normal approximation|hyperpage}{127}
+\indexentry{moments|hyperpage}{128}
+\indexentry{central moment|hyperpage}{128}
+\indexentry{moment generating function|hyperpage}{129}
+\indexentry{MGF|hyperxindexformat{\see{moment generating function}}}{129}
+\indexentry{moment generating function!selected distributions|hyperpage}{132}
+\indexentry{bivariate random vector|hyperpage}{146}
+\indexentry{random vector|hyperpage}{146}
+\indexentry{joint distribution|hyperpage}{146}
+\indexentry{joint PDF|hyperpage}{146}
+\indexentry{joint probability density function|hyperpage}{146}
+\indexentry{marginal distribution|hyperpage}{147}
+\indexentry{marginal PDF|hyperpage}{147}
+\indexentry{conditional distribution|hyperpage}{147}
+\indexentry{independence!random variables|hyperpage}{148}
+\indexentry{random variables!independence|hyperpage}{148}
+\indexentry{covariance!random variables|hyperpage}{148}
+\indexentry{correlation!random variables|hyperpage}{148}
+\indexentry{Bernoulli distribution!animated graph|hyperpage}{151}
+\indexentry{Binomial distribution!animated graph|hyperpage}{152}
+\indexentry{Poisson distribution!animated graph|hyperpage}{153}
+\indexentry{Hypergeometric distribution!animated graph|hyperpage}{154}
+\indexentry{Geometric distribution!animated graph|hyperpage}{156}
+\indexentry{negative binomial distribution!animated graph|hyperpage}{157}
+\indexentry{discrete uniform distribution!animated graph|hyperpage}{158}
+\indexentry{uniform distribution!animated graph|hyperpage}{159}
+\indexentry{triangular distribution!animated graph|hyperpage}{160}
+\indexentry{exponential distribution!animated graph|hyperpage}{161}
+\indexentry{normal distribution!animated graph|hyperpage}{162}
+\indexentry{chi-square distribution!animated graph|hyperpage}{163}
+\indexentry{F distribution!animated graph|hyperpage}{164}
+\indexentry{sampling distribution|hyperpage}{165}
+\indexentry{statistical inference|hyperpage}{165}
+\indexentry{Chebyshev's theorem|hyperpage}{165}
+\indexentry{Chebyshev's inequality|hyperpage}{165}
+\indexentry{iid|hyperpage}{165}
+\indexentry{independent and identically distributed|hyperpage}{165}
+\indexentry{law of large numbers|hyperpage}{166}
+\indexentry{central limit theorem|hyperpage}{166}
+\indexentry{standard normal distribution|hyperpage}{166}
+\indexentry{CLT|hyperxindexformat{\see{central limit theorem}}}{166}
+\indexentry{sampling distribution!sample mean|hyperpage}{166}
+\indexentry{sample mean|hyperpage}{166}
+\indexentry{sampling distribution!sample proportion|hyperpage}{167}
+\indexentry{sample proportion|hyperpage}{167}
+\indexentry{sampling distribution!sample variance|hyperpage}{167}
+\indexentry{sample variance|hyperpage}{167}
+\indexentry{chi-squared distribution|hyperpage}{168}
+\indexentry{degrees of freedom|hyperpage}{168}
+\indexentry{parameter|hyperpage}{177}
+\indexentry{estimator|hyperpage}{177}
+\indexentry{estimate|hyperpage}{177}
+\indexentry{point estimation|hyperpage}{177}
+\indexentry{point estimator|hyperpage}{178}
+\indexentry{estimator!unbiasedness|hyperpage}{178}
+\indexentry{unbiasedness|hyperpage}{178}
+\indexentry{estimator!efficiency|hyperpage}{178}
+\indexentry{efficiency|hyperpage}{178}
+\indexentry{estimator!consistency|hyperpage}{178}
+\indexentry{consistency|hyperpage}{178}
+\indexentry{German tank problem|hyperpage}{180}
+\indexentry{sample maximum|hyperpage}{180}
+\indexentry{least squares|hyperpage}{182}
+\indexentry{LS|hyperxindexformat{\see{least squares}}}{182}
+\indexentry{loss function|hyperpage}{182}
+\indexentry{first order condition|hyperpage}{182}
+\indexentry{maximum likelihood|hyperpage}{182}
+\indexentry{ML|hyperxindexformat{\see{maximum likelihood}}}{183}
+\indexentry{likelihood function|hyperpage}{183}
+\indexentry{log-likelihood function|hyperpage}{183}
+\indexentry{MM|hyperxindexformat{\see{method of moments}}}{183}
+\indexentry{moments|hyperpage}{183}
+\indexentry{data moments|hyperpage}{183}
+\indexentry{theoretical moments|hyperpage}{183}
+\indexentry{method of moments|hyperpage}{186}
+\indexentry{interval estimation|hyperpage}{187}
+\indexentry{confidence level|hyperpage}{187}
+\indexentry{confidence interval|hyperpage}{188}
+\indexentry{confidence interval!one population|hyperpage}{188}
+\indexentry{confidence interval!mean, known variance|hyperpage}{189}
+\indexentry{population mean|hyperpage}{189}
+\indexentry{known variance|hyperpage}{189}
+\indexentry{upper confidence limit|hyperpage}{189}
+\indexentry{lower confidence limit|hyperpage}{189}
+\indexentry{margin of error|hyperpage}{189}
+\indexentry{z distribution|hyperpage}{189}
+\indexentry{confidence interval!mean, unknown variance|hyperpage}{190}
+\indexentry{unknown variance|hyperpage}{190}
+\indexentry{t distribution|hyperpage}{190}
+\indexentry{degrees of freedom|hyperpage}{190}
+\indexentry{confidence interval!population proportion|hyperpage}{190}
+\indexentry{population proportion|hyperpage}{190}
+\indexentry{sample proportion|hyperpage}{190}
+\indexentry{confidence interval!variance|hyperpage}{191}
+\indexentry{chi-squared distribution|hyperpage}{191}
+\indexentry{population variance|hyperpage}{191}
+\indexentry{finite population correction|hyperpage}{192}
+\indexentry{FPC|hyperxindexformat{\see{finite population correction}}}{192}
+\indexentry{sample size determination|hyperpage}{192}
+\indexentry{margin of error|hyperpage}{192}
+\indexentry{confidence interval!two populations|hyperpage}{193}
+\indexentry{two-population inference|hyperpage}{193}
+\indexentry{confidence interval!difference between means|hyperpage}{194}
+\indexentry{dependent samples|hyperpage}{194}
+\indexentry{matched samples|hyperpage}{194}
+\indexentry{paired samples|hyperxindexformat{\see{matched samples}}}{194}
+\indexentry{confidence interval!difference between means|hyperpage}{195}
+\indexentry{independent samples|hyperpage}{195}
+\indexentry{known variance|hyperpage}{195}
+\indexentry{confidence interval!difference between means|hyperpage}{196}
+\indexentry{independent samples|hyperpage}{196}
+\indexentry{pooled variance|hyperpage}{196}
+\indexentry{equal variances|hyperpage}{196}
+\indexentry{confidence interval!difference between means|hyperpage}{197}
+\indexentry{independent samples|hyperpage}{197}
+\indexentry{unequal variances|hyperpage}{197}
+\indexentry{Welch-Satterthwaite degrees of freedom|hyperpage}{197}
+\indexentry{confidence interval!difference between proportions|hyperpage}{198}
+\indexentry{difference between proportions|hyperpage}{198}
+\indexentry{hypothesis testing|hyperpage}{201}
+\indexentry{hypothesis testing!one population|hyperpage}{201}
+\indexentry{hypothesis|hyperpage}{201}
+\indexentry{critical value|hyperpage}{201}
+\indexentry{null hypothesis|hyperpage}{201}
+\indexentry{alternative hypothesis|hyperpage}{201}
+\indexentry{test statistic|hyperpage}{201}
+\indexentry{Type I error|hyperpage}{201}
+\indexentry{rejection region|hyperpage}{201}
+\indexentry{Type II error|hyperpage}{201}
+\indexentry{significance level|hyperpage}{202}
+\indexentry{population mean|hyperpage}{203}
+\indexentry{known variance|hyperpage}{203}
+\indexentry{z test|hyperpage}{203}
+\indexentry{one-tailed test|hyperpage}{203}
+\indexentry{two-tailed test|hyperpage}{203}
+\indexentry{hypothesis testing!mean, known variance|hyperpage}{203}
+\indexentry{t test|hyperpage}{205}
+\indexentry{hypothesis testing!mean, unknown variance|hyperpage}{206}
+\indexentry{unknown variance|hyperpage}{206}
+\indexentry{degrees of freedom|hyperpage}{206}
+\indexentry{hypothesis testing!population proportion|hyperpage}{208}
+\indexentry{population proportion|hyperpage}{208}
+\indexentry{sample proportion|hyperpage}{208}
+\indexentry{z test|hyperpage}{208}
+\indexentry{hypothesis testing!variance|hyperpage}{210}
+\indexentry{population variance|hyperpage}{210}
+\indexentry{chi-squared test|hyperpage}{210}
+\indexentry{chi-squared distribution|hyperpage}{210}
+\indexentry{hypothesis testing!two populations|hyperpage}{213}
+\indexentry{two-population inference|hyperpage}{213}
+\indexentry{hypothesis testing!difference between means|hyperpage}{213}
+\indexentry{dependent samples|hyperpage}{213}
+\indexentry{matched samples|hyperpage}{213}
+\indexentry{hypothesis testing!difference between means|hyperpage}{215}
+\indexentry{independent samples|hyperpage}{215}
+\indexentry{known variance|hyperpage}{215}
+\indexentry{hypothesis testing!difference between means|hyperpage}{216}
+\indexentry{independent samples|hyperpage}{216}
+\indexentry{pooled variance|hyperpage}{216}
+\indexentry{equal variances|hyperpage}{216}
+\indexentry{hypothesis testing!difference between means|hyperpage}{218}
+\indexentry{independent samples|hyperpage}{218}
+\indexentry{unequal variances|hyperpage}{218}
+\indexentry{hypothesis testing!difference between proportions|hyperpage}{220}
+\indexentry{difference between proportions|hyperpage}{220}
+\indexentry{hypothesis testing!equality of variances|hyperpage}{221}
+\indexentry{equality of variances|hyperpage}{221}
+\indexentry{F distribution|hyperpage}{221}
+\indexentry{F test|hyperpage}{223}
+\indexentry{p-value|hyperpage}{224}
+\indexentry{tail probability|hyperpage}{224}
+\indexentry{power|hyperpage}{224}
+\indexentry{hypothesis testing!power|hyperpage}{224}
+\indexentry{Type I error|hyperpage}{224}
+\indexentry{Type II error|hyperpage}{224}
+\indexentry{Neyman-Pearson theory|hyperpage}{226}
+\indexentry{Neyman-Pearson lemma|hyperpage}{226}
+\indexentry{linear regression|hyperpage}{233}
+\indexentry{econometrics|hyperpage}{233}
+\indexentry{curve fitting|hyperpage}{233}
+\indexentry{model|hyperpage}{233}
+\indexentry{regression toward the mean|hyperpage}{233}
+\indexentry{regression analysis|hyperpage}{233}
+\indexentry{forecasting|hyperpage}{234}
+\indexentry{explanatory variable|hyperpage}{235}
+\indexentry{principle of parsimony|hyperpage}{235}
+\indexentry{parsimony|hyperpage}{235}
+\indexentry{Occam's razor|hyperpage}{235}
+\indexentry{KISS principle|hyperpage}{236}
+\indexentry{linear model|hyperpage}{236}
+\indexentry{linearity in parameters|hyperpage}{236}
+\indexentry{disturbance term|hyperxindexformat{\see{error term}}}{236}
+\indexentry{economic model|hyperpage}{237}
+\indexentry{statistical model|hyperpage}{237}
+\indexentry{error term|hyperpage}{238}
+\indexentry{dependent variable|hyperpage}{238}
+\indexentry{functional form|hyperpage}{238}
+\indexentry{transformation|hyperpage}{238}
+\indexentry{marginal effect|hyperpage}{238}
+\indexentry{derivative|hyperpage}{238}
+\indexentry{partial derivative|hyperpage}{238}
+\indexentry{elasticity|hyperpage}{238}
+\indexentry{log-log model|hyperpage}{239}
+\indexentry{reciprocal model|hyperpage}{239}
+\indexentry{log-linear model|hyperpage}{240}
+\indexentry{linear-log model|hyperpage}{241}
+\indexentry{semilog model|hyperpage}{241}
+\indexentry{log-inverse model|hyperpage}{241}
+\indexentry{linear regression!teaching sequence|hyperpage}{242}
+\indexentry{statistical uncertainty|hyperpage}{242}
+\indexentry{Gauss-Markov assumptions|hyperpage}{242}
+\indexentry{model specification|hyperpage}{242}
+\indexentry{residual|hyperpage}{243}
+\indexentry{fitted value|hyperpage}{243}
+\indexentry{least squares|hyperpage}{244}
+\indexentry{estimator|hyperpage}{244}
+\indexentry{estimate|hyperpage}{244}
+\indexentry{sample mean|hyperpage}{245}
+\indexentry{unconditional mean model|hyperpage}{246}
+\indexentry{model!unconditional mean|hyperpage}{246}
+\indexentry{benchmark model|hyperpage}{246}
+\indexentry{intercept|hyperpage}{246}
+\indexentry{slope|hyperpage}{246}
+\indexentry{ordinary least squares|hyperpage}{246}
+\indexentry{normal equations|hyperpage}{246}
+\indexentry{residual|hyperpage}{246}
+\indexentry{fitted value|hyperpage}{246}
+\indexentry{simple linear regression|hyperpage}{246}
+\indexentry{linear regression!simple|hyperpage}{246}
+\indexentry{regression line|hyperpage}{246}
+\indexentry{least squares|hyperpage}{246}
+\indexentry{OLS|hyperxindexformat{\see{ordinary least squares}}}{249}
+\indexentry{design matrix|hyperpage}{251}
+\indexentry{OLS estimator|hyperpage}{251}
+\indexentry{ordinary least squares|hyperpage}{251}
+\indexentry{normal equations|hyperpage}{251}
+\indexentry{multicollinearity|hyperpage}{251}
+\indexentry{linear regression!multiple|hyperpage}{252}
+\indexentry{matrix notation|hyperpage}{252}
+\indexentry{transpose|hyperpage}{253}
+\indexentry{explanatory variables|hyperpage}{254}
+\indexentry{invertibility|hyperpage}{254}
+\indexentry{multiple linear regression|hyperpage}{255}
+\indexentry{goodness of fit|hyperpage}{255}
+\indexentry{total sum of squares|hyperpage}{255}
+\indexentry{ESS|hyperxindexformat{\see{explained sum of squares}}}{255}
+\indexentry{TSS|hyperxindexformat{\see{total sum of squares}}}{256}
+\indexentry{RSS|hyperxindexformat{\see{residual sum of squares}}}{256}
+\indexentry{explained sum of squares|hyperpage}{256}
+\indexentry{residual sum of squares|hyperpage}{256}
+\indexentry{coefficient of determination|hyperpage}{256}
+\indexentry{R-squared|hyperpage}{256}
+\indexentry{parsimonious model|hyperpage}{257}
+\indexentry{adjusted R-squared|hyperpage}{257}
+\indexentry{statistical uncertainty|hyperpage}{257}
+\indexentry{standard error|hyperpage}{257}
+\indexentry{normality|hyperpage}{257}
+\indexentry{variance-covariance matrix|hyperpage}{258}
+\indexentry{covariance matrix|hyperpage}{258}
+\indexentry{error variance|hyperpage}{258}
+\indexentry{unbiased estimator|hyperpage}{258}
+\indexentry{estimated variance|hyperpage}{259}
+\indexentry{regression inference|hyperpage}{260}
+\indexentry{statistical inference|hyperpage}{260}
+\indexentry{confidence interval!regression coefficient|hyperpage}{260}
+\indexentry{hypothesis testing!regression coefficient|hyperpage}{260}
+\indexentry{joint hypothesis|hyperpage}{260}
+\indexentry{t test|hyperpage}{260}
+\indexentry{linear combination|hyperpage}{260}
+\indexentry{restricted model|hyperpage}{263}
+\indexentry{unrestricted model|hyperpage}{263}
+\indexentry{F test|hyperpage}{263}
+\indexentry{standard error|hyperpage}{263}
+\indexentry{Gauss-Markov assumptions|hyperpage}{264}
+\indexentry{BLUE|hyperpage}{264}
+\indexentry{best linear unbiased estimator|hyperpage}{264}
+\indexentry{non-stochastic regressors|hyperpage}{264}
+\indexentry{variation in explanatory variables|hyperpage}{264}
+\indexentry{zero conditional mean|hyperpage}{264}
+\indexentry{homoskedasticity|hyperpage}{264}
+\indexentry{no autocorrelation|hyperpage}{264}
+\indexentry{normality|hyperpage}{264}
+\indexentry{linearity in parameters|hyperpage}{265}
+\indexentry{random sampling|hyperpage}{265}
+\indexentry{exogeneity|hyperpage}{265}
+\indexentry{noise-to-signal ratio|hyperpage}{267}
+\indexentry{model specification|hyperpage}{269}
+\indexentry{Hannan-Quinn criterion|hyperpage}{269}
+\indexentry{parsimony|hyperpage}{269}
+\indexentry{information criteria|hyperpage}{269}
+\indexentry{AIC|hyperxindexformat{\see{Akaike information criterion}}}{269}
+\indexentry{BIC|hyperxindexformat{\see{Bayesian information criterion}}}{269}
+\indexentry{SIC|hyperxindexformat{\see{Schwarz information criterion}}}{269}
+\indexentry{HQ|hyperxindexformat{\see{Hannan-Quinn criterion}}}{269}
+\indexentry{parsimonious model|hyperpage}{269}
+\indexentry{t test|hyperpage}{269}
+\indexentry{F test|hyperpage}{269}
+\indexentry{Akaike information criterion|hyperpage}{269}
+\indexentry{Bayesian information criterion|hyperpage}{269}
+\indexentry{Schwarz information criterion|hyperpage}{269}
+\indexentry{Schwarz criterion|hyperpage}{269}
+\indexentry{regression analysis!applications|hyperpage}{270}
+\indexentry{public finance model|hyperpage}{270}
+\indexentry{home prices|hyperpage}{271}
+\indexentry{categorical determinants|hyperpage}{272}
+\indexentry{linear probability model|hyperpage}{272}
+\indexentry{omitted variables|hyperpage}{272}
+\indexentry{Simpson's paradox|hyperpage}{272}
+\indexentry{dummy variables|hyperpage}{273}
+\indexentry{time series data|hyperpage}{273}
+\indexentry{cross-section data|hyperpage}{273}
+\indexentry{observation index|hyperpage}{273}
+\indexentry{primary key|hyperpage}{273}
+\indexentry{Frisch-Waugh-Lovell theorem|hyperpage}{273}
+\indexentry{FWL theorem|hyperxindexformat{\see{Frisch-Waugh-Lovell theorem}}}{273}
+\indexentry{partial regression|hyperpage}{273}
+\indexentry{residualization|hyperpage}{273}
+\indexentry{partitioned regression|hyperpage}{273}
+\indexentry{coefficient estimate|hyperpage}{273}

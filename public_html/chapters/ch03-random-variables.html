@@ -1,0 +1,1984 @@
+<!doctype html>
+<html lang="en" data-active-page="ch03-random-variables">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random variables - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 3</p>
+        <h1>Random variables</h1>
+      </header>
+      <div class="content">
+        <p>Earlier we entered the world of data and learned a rich collection of descriptive statistics, followed by developing a solid understanding of the probability theory. The knowledge of this chapter will now allow us to understand and practice the probability theory by means of the standard tools of calculus.</p>
+<h2 id="random-variables">Random Variables</h2>
+<p>Formally, <strong>a random variable is a function from a sample space <span class="math inline">\(S\)</span> to the set of real numbers <span class="math inline">\(\mathbb{R}\)</span></strong>. Note at the very beginning that we denote random variables with uppercase letters and their particular values with the corresponding lowercase letters. So, a random variable <span class="math inline">\(X\)</span> can take a value <span class="math inline">\(x\)</span>.</p>
+<p>When we define the outcomes of a random experiment via a random variable, we can generalize the very structure of the experiment and get rid of our context-dependence.</p>
+<p>After internalizing the knowledge of this chapter, we will be able to state and solve a long array of problems with more formalism. In the rest of this chapter, we will first study the concepts of ’Cumulative distribution function’ (<span class="math inline">\(CDF\)</span>) and ’Probability distribution function’ (<span class="math inline">\(PDF\)</span>). At the cost of a spoiler, we can say that <span class="math inline">\(CDF\)</span> and <span class="math inline">\(PDF\)</span> are the theoretical counterparts of <strong>O-give</strong> and <strong>histogram</strong>, respectively. Secondly, we will study the concepts of the <strong>Expected value</strong> and <strong>Variance</strong> along with their key properties. While doing so, we will create and refer to a number of <em>ad hoc</em> random variables. <em>Ad hoc</em> is a Latin phrase meaning literally ’<strong>to this</strong>’. In English, it is used to describe ’something that has been formed or used for a special and immediate purpose, without previous planning’. In that, until we reach the section entitled ’Random variables and distributions: Discrete probability laws’, we will be creating, using and disposing several random variables that serve our specific scientific/ technical purposes.</p>
+<p>On one hand, our discussion and use of those <em>ad hoc</em> random variables and distributions will prove quite useful to handle a long list of probabilistic or statistical cases/problems. On the other hand, staying ’<em>ad hoc</em>’ is not good for a full-fledged practice of science, as our journey will reveal. As a matter of fact, a rich set of probability laws (Discrete probability laws and Continuous probability laws) will allow us to categorize, model and solve a variety of real-world statistical problems in a sound as well as practical fashion. Note that the use of the term ’<strong>Law</strong>’ may not be the best alternative available in scientific nomenclature; yet, it is part of the tradition. Those who are not comfortable with the use of the term ’Law’ may replace it with the term ’<strong>Distribution</strong>’. As an example, ’Uniform probability, law’ and ’Uniform probability distribution’ are simply the same thing as each other.</p>
+<p>Now, we can proceed with our quest to learn things. Recall our repeatedly used random experiment of ’tossing a fair coin’. Head and Tail (or, <span class="math inline">\(H\)</span> and <span class="math inline">\(T\)</span>) being the two sides of a coin, we already know the following:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; S=\left\{H, T\right\}                                    \\
+    &amp; \operatorname{P}\!\left(\text {Coin shows a Head}\right)=\operatorname{P}\!\left(H\right)=1 / 2 \\
+    &amp; \operatorname{P}\!\left(\text {Coin shows a Tail}\right)=\operatorname{P}\!\left(T\right)=1 / 2
+\end{align*}\]</span></p>
+<p>Upon these, we are allowed to define and study everything that is relevant. Despite its simplicity, such an approach lacks one important feature: mathematical generalization. Indeed, the real-world hosts a bunch of random experiments with two basic outcomes; a student to pass or to fail an exam, a patient to survive or not survive a sickness, an asteroid to hit or not to hit our planet Earth, and so on. Notice that each of these experiments look like tossing a coin. Furthermore, if the probability of passing the exam, the probability to survive and the probability to hit the Earth are equal to <span class="math inline">\(1/2\)</span>, these random experiments are ’identical’ with tossing a coin, except for the details of naming. So, why not to suggest a random variable <span class="math inline">\(X\)</span> along with its probability distribution to address all these random experiments?</p>
+<p>Consider <span class="math inline">\(X \in\left\{0,1\right\}\)</span> (or <span class="math inline">\(x \in [0,1])\)</span> for which <span class="math inline">\(\operatorname{P}\!\left(x=0\right)=1/2\)</span> and <span class="math inline">\(\operatorname{P}\!\left(x=1\right)=1/2\)</span>. This is nothing but a direct equivalent of the random experiment of tossing a coin, without referring to coin explicitly. Let us leave this discussion for a while to consider another random experiment.</p>
+<p>Now consider (or recall from our in-class discussions) the random experiment of drawing a number from the interval <span class="math inline">\([1,5]\)</span> in a fully blind-folded fashion; so, there are infinitely many basic outcomes, which are the real numbers from <span class="math inline">\(1\)</span> to <span class="math inline">\(5\)</span> (as one cannot guarantee to pick integers only, when blind-folded). With regard to this case, we already know the following:</p>
+<p><span class="math display">\[S=\left\{x \mid x \in[1,5], x \in \mathbb{R}\right\}\]</span></p>
+<p>or simply,</p>
+<p><span class="math display">\[S=[1,5]\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\operatorname{P}\!\left(\text{The number picked is } x\right)=0, \forall x\]</span></p>
+<p>The final statement should trivially follow from chapter 4 (and should not sound weird to your ears anymore).</p>
+<p>Following a similar agenda, to what we used in the case of tossing a fair coin above, we can say that the random experiment of picking a real number from <span class="math inline">\([1,5]\)</span>, from <span class="math inline">\([2,6]\)</span>, from <span class="math inline">\([3,7]\)</span> or from <span class="math inline">\([1001,1005]\)</span> should not differ. You may confirm this expectation once you have measured the length (size) of each of these intervals as <span class="math inline">\(4\)</span> .</p>
+<p>Define now <span class="math inline">\(Y \in[1,5]\)</span> and leave this discussion aside until we cover the following definitions. Each of these definitions is crucial for our subsequent study of probability theory and statistics. Combining/pairing with your in-class notes, use these definitions to come up with a holistic picture of the things (objects) involved.</p>
+<h2 id="cumulative-distribution-function-cdf">Cumulative distribution function: CDF</h2>
+<p>The cumulative distribution function or <strong>CDF</strong> of a random variable <span class="math inline">\(X\)</span> is denoted by <span class="math inline">\(F_{X}\!\left(x\right)\)</span> or <span class="math inline">\(F\!\left(x\right)\)</span>, and is defined as: <span class="math display">\[F_{X}\!\left(x\right) = \operatorname{P}_{X}\!\left(X \leq x\right)\]</span> or <span class="math display">\[F\!\left(x\right) = \operatorname{P}\!\left(X \leq x\right)\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>The function <span class="math inline">\(F\!\left(x\right)\)</span> is a CDF if and only if it satisfies the following conditions:</p>
+<ul>
+<li><p><span class="math inline">\(\lim_{x \to -\infty} F\!\left(x\right) = 0\)</span> and <span class="math inline">\(\lim_{x \to \infty} F\!\left(x\right) = 1\)</span></p></li>
+<li><p><span class="math inline">\(F\!\left(x\right)\)</span> is <strong>non-decreasing</strong> in <span class="math inline">\(x\)</span></p></li>
+<li><p><span class="math inline">\(F\!\left(x\right)\)</span> is <strong>right-continuous</strong>, <em>i.e.</em><br />
+<span class="math inline">\(\lim_{x \to x_{0}^{+}} F\!\left(x\right) = F\!\left(x_0\right), \forall x_0\)</span></p></li>
+</ul></div></aside>
+<h2 id="continuous-and-discrete-random-variables">Continuous and discrete random variables</h2>
+<p>A random variable <span class="math inline">\(X\)</span> is continuous if <span class="math inline">\(F\!\left(x\right)\)</span> is a continuous function of <span class="math inline">\(x\)</span>. A random variable <span class="math inline">\(X\)</span> is discrete if <span class="math inline">\(F\!\left(x\right)\)</span> is a step function of <span class="math inline">\(x\)</span>.</p>
+<p>Additionally, the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are identically distributed if for every set <span class="math inline">\(A\)</span>, <span class="math display">\[\operatorname{P}\!\left(X \in A\right) = \operatorname{P}\!\left(Y \in A\right)\]</span> where this does not necessarily mean <span class="math inline">\(X = Y\)</span>. If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are identically distributed, <span class="math display">\[F_{X}\!\left(x\right) = F_{Y}\!\left(x\right), \forall x\]</span></p>
+<h2 id="probability-distribution-functions">Probability distribution functions</h2>
+<h3 id="probability-distribution-function-case-of-discrete-random-variables">Probability distribution function: Case of discrete random variables</h3>
+<p>The probability distribution function <strong>PDF</strong> of a discrete random variable <span class="math inline">\(X\)</span> is given by:</p>
+<p><span class="math display">\[f_{X}\!\left(x\right) = \operatorname{P}\!\left(X = x\right), \forall x\]</span> or <span class="math display">\[f\!\left(x\right) = \operatorname{P}\!\left(X = x\right), \forall x\]</span></p>
+<p>For discrete random variables, probability distribution function is also called the probability mass function.</p>
+<h3 id="probability-distribution-function-case-of-continuous-random-variables">Probability distribution function: Case of continuous random variables</h3>
+<p>The probability distribution function <strong>PDF</strong> of a continuous random variable <span class="math inline">\(X\)</span> is the function <span class="math inline">\(f_{X}\!\left(x\right)\)</span> that satisfies: <span class="math display">\[F_{X}\!\left(x\right) = \int_{-\infty}^{x} f_{X}\!\left(t\right) dt, \forall x\]</span> For continuous random variables, probability distribution function is also called the probability density function.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><span class="math inline">\(X\)</span> has a distribution given by <span class="math inline">\(f\!\left(x\right)\)</span> is abbreviated by <span class="math inline">\(X \sim f\!\left(x\right)\)</span>, where we read the symbol "<span class="math inline">\(\sim\)</span>" as <strong>is distributed as</strong>.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>The function <span class="math inline">\(f\!\left(x\right)\)</span> is a PDF if and only if it satisfies the following conditions:</p>
+<ul>
+<li><p><span class="math inline">\(f\!\left(x\right) \geq 0, \forall x\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{x} f\!\left(x\right) = 1\)</span>, <em>(Discrete X)</em><br />
+<span class="math inline">\(\int_{-\infty}^{\infty} f\!\left(x\right) dx = 1\)</span>, <em>(Continuous X)</em></p></li>
+</ul></div></aside>
+<h3 id="connection-between-cdf-and-pdf">Connection between CDF and PDF</h3>
+<p>Using the Fundamental Theorem of Calculus, if <span class="math inline">\(f\!\left(x\right)\)</span> is continuous <span class="math display">\[\frac{d}{dx} F\!\left(x\right) = f\!\left(x\right)\]</span> The analogy with the discrete case is almost exact. We “add up” the point probabilities <span class="math inline">\(f\!\left(x\right)\)</span> to obtain interval probabilities <span class="math inline">\(F\!\left(x\right)\)</span>. With a slight abuse of the notation: <span class="math display">\[\Delta F\!\left(x\right) = f\!\left(x\right)\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Numerical meaning of PDF: Values of <span class="math inline">\(f_{X}\!\left(x\right)\)</span> or <span class="math inline">\(f\!\left(x\right)\)</span> are the probabilities if <span class="math inline">\(X\)</span> is discrete. However, when <span class="math inline">\(X\)</span> is continuous, <span class="math inline">\(f_{X}\!\left(x\right)\)</span> or <span class="math inline">\(f\!\left(x\right)\)</span> values are <strong>not</strong> probabilities. They are, rather, likelihoods or density ordinates. So, notice that: <span class="math display">\[\operatorname{P}\!\left(X=x\right) = f_{X}\!\left(x\right), \textit{ (Discrete X)}\]</span> and <span class="math display">\[\operatorname{P}\!\left(X=x\right) = 0, \textit{ (continuous X)}\]</span></p></div></aside>
+<p>Having been exposed to formal definitions of the functions and operators involved, now we will reconsider the random experiment of tossing a fair coin (discrete random variable case) and random experiment of picking a number from <span class="math inline">\([1,5]\)</span> (continuous random variable case), in that order.</p>
+<p>Using our newly acquired knowledge, we can now define the following:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; X \sim f\!\left(x\right)              \\
+    &amp; f\!\left(x\right)=\begin{cases}
+        1 / 2, &amp; x=0 \\
+        1 / 2, &amp; x=1
+    \end{cases}        \\
+    &amp; F\!\left(x\right)=\begin{cases}
+        0,     &amp; x&lt;0        \\
+        1 / 2, &amp; 0 \leq x&lt;1 \\
+        1,     &amp; x \leq 1
+    \end{cases}
+\end{align*}\]</span></p>
+<p>Here, <span class="math inline">\(X\)</span> is nothing but the random variable that describes the outcomes of the random experiment of tossing a fair coin.</p>
+<p>Consider also:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; Y \sim g(y)                           \\
+    &amp; g(y)=\begin{cases}
+        1 / 4, &amp; 1 \leq y \leq 5     \\
+        0,     &amp; \text { otherwise }
+    \end{cases}     \\
+    &amp; G(y)=\begin{cases}
+        0,             &amp; y&lt;1             \\
+        \frac{y-1}{4}, &amp; 1 \leq y \leq 5 \\
+        1              &amp; 5 \leq y
+    \end{cases}
+\end{align*}\]</span></p>
+<p>You must have noticed that <span class="math inline">\(Y\)</span> is the random variable that describes the outcomes of the random experiment of picking a number from <span class="math inline">\([1,5]\)</span>.</p>
+<p>Since <span class="math inline">\(F\!\left(x\right)\)</span> is a discrete function, <span class="math inline">\(X\)</span> is a discrete random variable and since <span class="math inline">\(G(y)\)</span> is a continuous function, <span class="math inline">\(Y\)</span> is a continuous random variable.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>A function <span class="math inline">\(f\!\left(x\right)\)</span> is a continuous function of <span class="math inline">\(x\)</span> if:</p>
+<p><span class="math display">\[\lim _{x \rightarrow x_{0}^{-}} f\!\left(x\right)=\lim _{x \rightarrow x_{0}^{+}} f\!\left(x\right)=f\!\left(x_{0}\right), \forall x_{0}\]</span></p>
+<p>A function <span class="math inline">\(f\!\left(x\right)\)</span> is a left-continuous function of <span class="math inline">\(x\)</span> if:</p>
+<p><span class="math display">\[\lim _{x \rightarrow x_{0}^{-}} f\!\left(x\right)=f\!\left(x_{0}\right), \forall x_{0}\]</span></p>
+<p>A function <span class="math inline">\(f\!\left(x\right)\)</span> is a right-continuous function of <span class="math inline">\(x\)</span> if:</p>
+<p><span class="math display">\[\lim _{x \rightarrow x_{0}^{+}} f\!\left(x\right)=f\!\left(x_{0}\right), \forall x_{0}\]</span></p>
+<p>A function <span class="math inline">\(f\!\left(x\right)\)</span> which is both left-continuous and right-continuous in its domain is a continuous function.</p></div></aside>
+<p>In the cases of <span class="math inline">\(X \sim f\!\left(x\right)\)</span> and <span class="math inline">\(Y \sim g(y)\)</span> above, observe that:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; f\!\left(-0.5\right)=0 \\
+    &amp; f\!\left(0.5\right)=0  \\
+    &amp; f\!\left(1.5\right)=0  \\
+    &amp; g(-0.5)=0    \\
+    &amp; g(0)=0       \\
+    &amp; g(1.5)=1 / 4 \\
+    &amp; g(2.5)=1 / 4 \\
+    &amp; g(5.1)=0     \\
+    &amp; g(10)=0
+\end{align*}\]</span></p>
+<p>Also, notice that:</p>
+<p><span class="math display">\[\operatorname{P}\!\left(X=0\right)=f\!\left(0\right)=1 / 2\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\operatorname{P}\!\left(Y=3\right)=0\]</span></p>
+<p>while</p>
+<p><span class="math display">\[g(3)=1 / 4\]</span></p>
+<p>Your mind should be crystal clear in this distinction of probabilities and likelihoods for continuous random variables.</p>
+<p>But, how we define/refer to probabilities and calculate them in the case of continuous random variables? The answer should be trivial to you: since the point probabilities are all zero for a continuous random variable, we can talk about the ’probabilities of intervals’ only. Then, the following calculation for the random variable <span class="math inline">\(Y\)</span> above is legitimate:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{P}\!\left(2 \leq Y \leq 4\right) &amp; =\int_{2}^{4} g(y) d y             \\
+    &amp; =\int_{2}^{4} \frac{1}{4} d y      \\
+    &amp; =\left.\frac{y}{4}\right|_{2} ^{4} \\
+    &amp; =\frac{4}{4}-\frac{2}{4}           \\
+    &amp; =\frac{2}{4}                       \\
+    &amp; =\frac{1}{2}
+\end{align*}\]</span></p>
+<p>Alternatively,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{P}\!\left(2 \leq Y \leq 4\right) &amp; =G(4)-G(2)                   \\
+    &amp; =\frac{4-1}{4}-\frac{2-1}{4} \\
+    &amp; =\frac{3}{4}-\frac{1}{4}     \\
+    &amp; =\frac{2}{4}                 \\
+    &amp; =\frac{1}{2}
+\end{align*}\]</span></p>
+<p>yields the same solution. Now, give an effort to show these solutions on the graphs of <span class="math inline">\(g(y)\)</span> and <span class="math inline">\(G(y)\)</span>.</p>
+<h2 id="expected-value">Expected Value</h2>
+<p>The expected value or mean of a random variable <span class="math inline">\(X\)</span> is: <span class="math display">\[\operatorname{E}\!\left(X\right) = \sum_{x} x f \left(x\right), \textit{if X is discrete}\]</span> and <span class="math display">\[\operatorname{E}\!\left(X\right) = \int_{-\infty}^{\infty} x f \left(x\right)dx, \textit{if X is continuous}\]</span> provided that the sum or integral exists.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>The expected value or mean of a random variable <span class="math inline">\(g\left(X\right)\)</span> is: <span class="math display">\[\operatorname{E}\!\left(g \left(X\right)\right) = \sum_{x} g\left(x\right) f \left(x\right), \textit{if X is discrete}\]</span> and <span class="math display">\[\operatorname{E}\!\left(g \left(X\right)\right) = \int_{-\infty}^{\infty} g\left(x\right) f \left(x\right)dx, \textit{if X is continuous}\]</span> provided that the sum or integral exists.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Let <span class="math inline">\(X\)</span> be a random variable and <span class="math inline">\(a\)</span>, <span class="math inline">\(b\)</span> and <span class="math inline">\(c\)</span> be constants. Then, for any <span class="math inline">\(g_1 \left(x\right)\)</span> and <span class="math inline">\(g_2 \left(x\right)\)</span> whose expectations exist:</p>
+<ul>
+<li><p><span class="math inline">\(\operatorname{E}\!\left(a g_1\left(x\right) + b g_2\left(x\right) + c\right) = a\operatorname{E}\!\left(g_1\left(x\right)\right) + b\operatorname{E}\!\left(g_2\left(x\right)\right) + c\)</span></p></li>
+<li><p>If <span class="math inline">\(g_1\left(x\right) \geq 0, \forall x\)</span>, then <span class="math inline">\(\operatorname{E}\!\left(g_1\left(x\right)\right) \geq 0\)</span></p></li>
+<li><p>If <span class="math inline">\(g_1\left(x\right) \geq g_2\left(x\right)\)</span>, <span class="math inline">\(\forall x\)</span>, then <span class="math inline">\(\operatorname{E}\!\left(g_1\left(x\right)\right) \geq \operatorname{E}\!\left(g_2\left(x\right)\right)\)</span></p></li>
+<li><p>If <span class="math inline">\(a \leq g_1\left(x\right) \leq b, \forall x\)</span>, then <span class="math inline">\(a \leq \operatorname{E}\!\left(g_1\left(x\right)\right) \leq b\)</span></p></li>
+</ul></div></aside>
+<h2 id="variance-and-standard-deviation">Variance and standard deviation</h2>
+<p>The variance of a random variable <span class="math inline">\(X\)</span> is defined as: <span class="math display">\[\operatorname{Var}\left(X\right) = \operatorname{E}\!\left(X - \ev{X}\right)^2\]</span></p>
+<p>For a discrete random variable <span class="math inline">\(X\)</span>: <span class="math display">\[\operatorname{Var}\left(X\right) = \sum_{x} \left(x - \operatorname{E}\!\left(X\right)\right)^2 f\!\left(x\right)\]</span> where <span class="math display">\[\operatorname{E}\!\left(X\right) = \sum_{x} x f \left(x\right)\]</span> For a continuous random variable <span class="math inline">\(X\)</span>: <span class="math display">\[\operatorname{Var}\left(X\right) = \int_{-\infty}^{\infty} \left(x - \operatorname{E}\!\left(X\right)\right)^2 f\!\left(x\right)dx\]</span> where <span class="math display">\[\operatorname{E}\!\left(X\right) = \int_{-\infty}^{\infty} x f \left(x\right) dx\]</span></p>
+<p>The positive square root of <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span> is the standard deviation of <span class="math inline">\(X\)</span>. If <span class="math inline">\(X\)</span> is a random variable with finite variance, then for any constants <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>: <span class="math display">\[\operatorname{Var}\left(aX+b\right) = a^2 \operatorname{Var}\left(X\right)\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>An alternative and easier formula for the variance is given by: <span class="math display">\[\operatorname{Var}\left(X\right) = \operatorname{E}\!\left(X^2\right) - \left(\operatorname{E}\!\left(X\right)\right)^2\]</span> The simple proof is as follows: <span class="math display">\[\begin{align*}
+                    \operatorname{Var}\left(X\right) = \operatorname{E}\!\left(X - \ev{X}\right)^2
+                    &amp; = \operatorname{E}\!\left(X^2 - 2X\ev{X} + \left(\ev{X}^2\right)\right)      \\
+                    &amp; = \operatorname{E}\!\left(X^2\right) - 2\operatorname{E}\!\left(X\ev{X}\right) + \operatorname{E}\!\left(\ev{X}\right)^2         \\
+                    &amp; = \operatorname{E}\!\left(X^2\right) - 2\operatorname{E}\!\left(X\right)\operatorname{E}\!\left(X\right) + \left(\operatorname{E}\!\left(X\right)\right)^2 \\
+                    &amp; = \operatorname{E}\!\left(X^2\right) - \left(\operatorname{E}\!\left(X\right)\right)^2
+\end{align*}\]</span></p></div></aside>
+<p>Regarding the same <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> defined above, we can now study/compute the Expected value and the Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{E}\!\left(X\right)=\sum_{x} x f\!\left(x\right)                \\
+    &amp; =0 \cdot \frac{1}{2}+1 \cdot \frac{1}{2} \\
+    &amp; =\frac{1}{2}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{Var}\left(X\right)=\sum_{x}(x-\operatorname{E}\!\left(X\right))^{2} f\!\left(x\right)                                                  \\
+    &amp; =\left(0-\frac{1}{2}\right)^{2} \cdot \frac{1}{2}+\left(1-\frac{1}{2}\right)^{2} \cdot \frac{1}{2} \\
+    &amp; =\frac{1}{4} \cdot \frac{1}{2}+\frac{1}{4} \cdot \frac{1}{2}                                       \\
+    &amp; =\frac{1}{4}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{E}\!\left(X^{2}\right)=\sum_{x} x^{2} f\!\left(x\right)                \\
+    &amp; =0^{2} \cdot \frac{1}{2}+1^{2} \cdot \frac{1}{2} \\
+    &amp; =\frac{1}{2}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{Var}\left(X\right)=\operatorname{E}\!\left(X^{2}\right)-(\operatorname{E}\!\left(X\right))^{2} \\
+    &amp; =\frac{1}{2}-\left(\frac{1}{2}\right)^{2}  \\
+    &amp; =\frac{1}{2}-\frac{1}{4}                   \\
+    &amp; =\frac{1}{4}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(Y\right) &amp; =\int_{-\infty}^{\infty} y g(y) d y \\
+    &amp; =\int_{1}^{5} y  \frac{1}{4} d y    \\
+    &amp; =\left.\frac{y^{2}}{8}\right|^{5}   \\
+    &amp; =\frac{25}{8}-\frac{1}{8}           \\
+    &amp; =\frac{24}{8}                       \\
+    &amp; =3
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(Y\right) &amp; =\int_{-\infty}^{\infty}(y-\operatorname{E}\!\left(Y\right))^{2} g(y) d y \\
+    &amp; =\int_{1}^{5}(y-3)^{2} \frac{1}{4} d y          \\
+    &amp; =\left.\frac{(y-3)^{3}}{12}\right|_{1} ^{5}     \\
+    &amp; =\frac{8}{12}-\left(-\frac{8}{12}\right)        \\
+    &amp; =\frac{16}{12}                                  \\
+    &amp; =\frac{4}{3}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(Y^{2}\right) &amp; =\int_{-\infty}^{\infty} y^{2} g(y) d y \\
+    &amp; =\int_{1}^{5} y^{2} \frac{1}{4} d y     \\
+    &amp; =\left.\frac{y^{3}}{12}\right|_{1} ^{5} \\
+    &amp; =\frac{125}{12}-\frac{1}{12}            \\
+    &amp; =\frac{124}{12}                         \\
+    =          &amp; \frac{31}{3}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(Y\right) &amp; =\operatorname{E}\!\left(Y^{2}\right)-(\operatorname{E}\!\left(Y\right))^{2} \\
+    &amp; =\frac{31}{3}-3^{2}      \\
+    &amp; =\frac{31-27}{3}         \\
+    &amp; =\frac{4}{3}
+\end{align*}\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Let <span class="math inline">\(X\)</span> be a random variable with the following cumulative distribution function <span class="math inline">\(F\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-bf237feeaada0e.png" alt="image" /></p>
+<p>Calculate the following probabilities:</p>
+<div class="enumerate">
+<p><span class="math inline">\(\operatorname{P}\!\left(X \leq 4\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(2 &lt; X \leq 4\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(2 \leq X \leq 4\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(3.5 \leq X &lt; 4\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(X = 4\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(X &gt; 3\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(x \leq 4\right)=0.8\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(2&lt;x \leq 4\right)=0.5\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(2 \leq x \leq 4\right)=0.6\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(3.5 \leq x&lt;4\right)=0\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(x=4\right)=0.1\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(x&gt;3\right)=0.4\)</span></p></li>
+</ol>
+</blockquote>
+<p>Let <span class="math inline">\(X\)</span> be a discrete random variable with the following PDF, <span class="math inline">\(f\)</span>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(7\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(9\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="enumerate">
+<p><span class="math inline">\(\operatorname{P}\!\left(3 &lt; X &lt; 7\right)\)</span> <span class="math inline">\(\operatorname{P}\!\left(3 &lt; X &lt; 7\,\middle|\,X &gt; 5\right)\)</span> Draw the graph of the CDF of <span class="math inline">\(X\)</span>. Find the expected value of <span class="math inline">\(X\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(3&lt;x&lt;7\right)=f\!\left(5\right)=0.2\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(3&lt;x&lt;7\,\middle|\,x&gt;5\right)=0\)</span></p></li>
+<li><p>This exercise is left as self-study. <span class="math display">\[\begin{align*}
+                \operatorname{E}\!\left(X\right)=\sum_{x} x f\!\left(x\right) &amp; =1 \cdot 0.4+3 \cdot 0.1+5 \cdot 0.2+7.0 .2+9 \cdot 0.1 \\
+                &amp; =0.4+0.3+1.0+1.4+0.9                                    \\
+                &amp; =4
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Explain why each of the following is or is not a valid probability distribution for a discrete random variable <span class="math inline">\(X\)</span>:</p>
+<div class="enumerate">
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(-2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(-1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.25\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.50\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.25\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(4\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(9\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(20\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-0.3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(6\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.15\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.15\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.45\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.35\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\sum_{x} f\!\left(x\right)=0.1+0.3+0.3+0.2\)</span> <span class="math inline">\(=0.9&lt;1.0\)</span> (not valid).</p></li>
+<li><p><span class="math inline">\(f\!\left(x\right) \geq 0\)</span> for all <span class="math inline">\(x\)</span> values. <span class="math display">\[\begin{align*}
+                \sum_{x} f\!\left(x\right) &amp; =0.25+0.50+0.25                   \\
+                &amp; =1.0=1.0 \quad \text { (valid). }
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(f\!\left(4\right)=-0.3&lt;0 \quad\)</span> (not valid).</p></li>
+<li><p><span class="math display">\[\begin{align*}
+                &amp; \sum_{x} f\!\left(x\right)=0.15+0.15+0.45+0.35&gt;1 \\
+                &amp; (\text { not valid). }
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>The random variable <span class="math inline">\(X\)</span> has the following discrete probability distribution:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(7\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(9\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="enumerate">
+<p>List the values <span class="math inline">\(x\)</span> may assume. What value of <span class="math inline">\(x\)</span> is the most probable? Graph the probability distribution. Find <span class="math inline">\(\operatorname{P}\!\left(X = 7\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(X \geq 5\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(X &gt; 2\right)\)</span> Find <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(x\)</span> can take any of the values from <span class="math inline">\(\left\{1,3,5,7,9\right\}\)</span>.</p></li>
+<li><p><span class="math inline">\(f\!\left(5\right)\)</span> is greater than all other <span class="math inline">\(f\!\left(x\right)\)</span> values; so, <span class="math inline">\(x=5\)</span> is the most probable.</p></li>
+<li><p>This exercise is left as self-study.</p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(x=7\right)=f\!\left(7\right)=0.2\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{P}\!\left(x \geq 5\right)=f\!\left(5\right)+f\!\left(7\right)+f\!\left(9\right)\)</span> <span class="math inline">\(=0.4+0.2+0.1\)</span> <span class="math inline">\(=0.7\)</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{P}\!\left(x&gt;2\right) &amp; =f\!\left(3\right)+f\!\left(5\right)+f\!\left(7\right)+f\!\left(9\right) \\
+                &amp; =0.2+0.4+0.2+0.1                 \\
+                &amp; =0.9
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(\operatorname{E}\!\left(X\right)=\sum_{x} x f\!\left(x\right)=5\)</span>.</p></li>
+</ol>
+</blockquote>
+<p>Consider the probability distributions,</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.4\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>and</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(y\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="enumerate">
+<p>Use your intuition to find the mean for each distribution. Which distribution appears to be more variable? Why?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(f\!\left(x\right)\)</span> is symmetric around <span class="math inline">\(x=1\)</span>. <span class="math inline">\(f\!\left(y\right)\)</span> is symmetric around <span class="math inline">\(y=1\)</span>. So, <span class="math inline">\(\operatorname{E}\!\left(X\right)=1\)</span> and <span class="math inline">\(\operatorname{E}\!\left(Y\right)=1\)</span>.</p></li>
+<li><p><span class="math inline">\(X\)</span> displays higher variation. Intuitively, "its values that are away from the expected value are more probable" compared to the case of <span class="math inline">\(Y\)</span>.</p></li>
+</ol>
+</blockquote>
+<p>Every morning, my mother gives me a random amount of money according to the following PDF, where <span class="math inline">\(X\)</span> is the random variable that measures the amount of money:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(20\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(30\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(40\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(50\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.30\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.40\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Right after that, my sister takes out of my pocket a random amount of money according to the following CDF, where <span class="math inline">\(Y\)</span> is the random variable that measures the amount of money:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(y\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(10\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(15\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(F\!\left(y\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.30\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.70\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(1.00\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Then I leave home and spend all my money before the day ends. Create a random variable <span class="math inline">\(W\)</span> which shows the net amount of money before I leave home in the morning. Calculate <span class="math inline">\(F\!\left(w\right)\)</span> and present it in tabular format. Using these functions:</p>
+<div class="enumerate">
+<p>Calculate <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span> Calculate <span class="math inline">\(\operatorname{E}\!\left(Y\right)\)</span> Verify that <span class="math inline">\(\operatorname{E}\!\left(W\right)\)</span> = <span class="math inline">\(\operatorname{E}\!\left(X\right) - \operatorname{E}\!\left(Y\right)\)</span> Draw the graph of <span class="math inline">\(f\!\left(w\right)\)</span> and mark the value of <span class="math inline">\(\operatorname{E}\!\left(W\right)\)</span> on it Calculate <span class="math inline">\(\operatorname{Var}\left(W\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> i. <span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(x\right) &amp; =\sum x f\!\left(x\right)                                          \\
+            &amp; =20 \cdot 0.10+30 \cdot 0.20+40 \cdot 0.30+50 \cdot 0.40 \\
+            &amp; =2+6+12+20                                               \\
+            &amp; =40
+\end{align*}\]</span></p>
+<p>ii. First, we need to find <span class="math inline">\(g(y)\)</span> :</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; g(y)=\Delta G(y)                \\
+            &amp; g(5)=0.30 \leftarrow 0.30       \\
+            &amp; g(10)=0.40 \leftarrow 0.70-0.30 \\
+            &amp; g(15)=0.30 \leftarrow 1.00-0.70
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(Y\right)=\sum y g(y) &amp; =5 \cdot 0.30+10 \cdot 0.40+15 \cdot 0.30 \\
+            &amp; =1.5+4+4.5                                \\
+            &amp; =10
+\end{align*}\]</span></p>
+<p>iii. First, we need to find the PDF of <span class="math inline">\(W\)</span>, call it <span class="math inline">\(h(w)\)</span>. Find the possible values of <span class="math inline">\(W\)</span> and calculate the probability for each <span class="math inline">\(w\)</span>. Those values are</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; w \in\left\{5,10,15,20,25,30,35,40,45\right\}                                  \\
+            &amp; h(5)=f\!\left(20\right)g(15)=0.10 \cdot 0.30=0.03                               \\
+            &amp; h(10)=f\!\left(20\right)g(10)=0.10 \cdot 0.40=0.04                              \\
+            &amp; h(15)=f\!\left(20\right)g(5)+f\!\left(30\right)g(15)=0.10 \cdot 0.30+0.20 \cdot 0.30=0.09 \\
+            &amp; h(20)=f\!\left(30\right)g(10)=0.20 \cdot 0.40=0.08                              \\
+            &amp; h(25)=f\!\left(30\right)g(5)+f\!\left(40\right)g(15)=0.20 \cdot 0.30+0.30 \cdot 0.30=0.15 \\
+            &amp; h(30)=f\!\left(40\right)g(10)=0.30 \cdot 0.40=0.12                              \\
+            &amp; h(35)=f\!\left(40\right)g(5)+f\!\left(50\right)g(15)=0.30 \cdot 0.30+0.40 \cdot 0.30=0.21 \\
+            &amp; h(40)=f\!\left(50\right)g(10)=0.40 \cdot 0.40=0.16                              \\
+            &amp; h(45)=f\!\left(50\right)g(5)=0.40 \cdot 0.30=0.12
+\end{align*}\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(w\right)= &amp; \sum w h(w)                                              \\
+            =       &amp; 5 \cdot 0.03+10 \cdot 0.04+15 \cdot 0.09+20 \cdot 0.08   \\
+            &amp; +25 \cdot 0.15+30 \cdot 0.12+35 \cdot 0.21+40 \cdot 0.16 \\
+            &amp; +45 \cdot 0.12                                           \\
+            =       &amp; 0.15+0.4+1.35+1.6                                        \\
+            &amp; +3.75+3.6+7.35+6.4                                       \\
+            &amp; +5.4                                                     \\
+            =       &amp; 30
+\end{align*}\]</span></p>
+<p>From the previous parts we know that <span class="math inline">\(\operatorname{E}\!\left(X\right)=40\)</span> and <span class="math inline">\(\operatorname{E}\!\left(Y\right)=10\)</span>. In this part, we found <span class="math inline">\(\operatorname{E}\!\left(W\right)=30\)</span>. So, <span class="math inline">\(\operatorname{E}\!\left(X\right)-\operatorname{E}\!\left(Y\right)=40-10=30=\operatorname{E}\!\left(W\right)\)</span> <span class="math inline">\(\rightarrow\)</span> verification done.</p>
+<p>iv. Do on your own.</p>
+<p>v. Calculate <span class="math inline">\(\operatorname{Var}\left(W\right)\)</span> as:</p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{Var}\left(W\right) &amp; =\sum(w-\operatorname{E}\!\left(w\right))^{2} h(w)                       \\
+            &amp; =(5-30)^{2} \cdot 0.03+(10-30)^{2} \cdot 0.04  \\
+            &amp; +(15-30)^{2} \cdot 0.09+(20-30)^{2} \cdot 0.08 \\
+            &amp; +(25-30)^{2} \cdot 0.15+(30-30)^{2} \cdot 0.12 \\
+            &amp; +(35-30)^{2} \cdot 0.21+(40-30)^{2} \cdot 0.16 \\
+            &amp; +(45-30)^{2} \cdot 0.12                        \\
+            &amp; =115
+\end{align*}\]</span></p>
+<p>As an alternative:</p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(W^{2}\right)= &amp; \sum w^{2} h(w)                                  \\
+            &amp; =25 \cdot 0.03+100 \cdot 0.04+225 \cdot 0.09     \\
+            &amp; +400 \cdot 0.08+625 \cdot 0.15+900 \cdot 0.12    \\
+            &amp; +1225 \cdot 0.21+1600 \cdot 0.16+2025 \cdot 0.12 \\
+            =           &amp; 1015
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{Var}\left(W\right) &amp; =\operatorname{E}\!\left(W^{2}\right)-(\operatorname{E}\!\left(W\right))^{2} \\
+            &amp; =1015-30^{2}             \\
+            &amp; =1015-900                \\
+            &amp; =115
+\end{align*}\]</span></p>
+<p>(As a follow-up exercise: calculate <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span> and <span class="math inline">\(\operatorname{Var}\left(Y\right)\)</span> on your own, and verify that <span class="math inline">\(\operatorname{Var}\left(W\right)=\operatorname{Var}\left(X\right)+\operatorname{Var}\left(Y\right))\)</span>.</p>
+</blockquote>
+<p>Consider <span class="math inline">\(X \sim f\!\left(x\right)=\frac{1}{4}, 4 \leq x \leq 8\)</span>, <span class="math inline">\(\quad Y \sim g(y)=\frac{1}{3}, 0 \leq y \leq 3\)</span> and another random variable <span class="math inline">\(W\)</span> which is defined as <span class="math inline">\(W=X-Y\)</span>. Calculate <span class="math inline">\(\operatorname{E}\!\left(X\right), \operatorname{E}\!\left(Y\right), \operatorname{E}\!\left(W\right)\)</span>, <span class="math inline">\(\operatorname{Var}\left(X\right), \operatorname{Var}\left(Y\right), \operatorname{Var}\left(W\right)\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(X\right)=\int_{-\infty}^{\infty} x f\!\left(x\right) d x=\int_{4}^{8} x \cdot \frac{1}{4} d x &amp; =\left.\frac{1}{4} \frac{x^{2}}{2}\right|_{4} ^{8} \\
+            &amp; =\frac{1}{8}(64-16)                                \\
+            &amp; =6
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(Y\right)=\int_{-\infty}^{\infty} y g(y) d y=\int_{0}^{3} y \frac{1}{3} d y &amp; =\left.\frac{1}{3} \frac{y^{2}}{2}\right|_{0} ^{3} \\
+            &amp; =\frac{1}{6}(9-0)                                  \\
+            &amp; =3 / 2                                             \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(X^{2}\right)=\int_{-\infty}^{\infty} x^{2} f\!\left(x\right) d x=\int_{4}^{8} x^{2} \frac{1}{4} d x &amp; =\left.\frac{1}{4} \frac{x^{3}}{3}\right|^{8} \\
+            &amp; =\frac{1}{12}(512-64)                         \\
+            &amp; =112 / 3
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{Var}\left(X\right) &amp; =\operatorname{E}\!\left(X^{2}\right)-(\operatorname{E}\!\left(X\right))^{2} \\
+            &amp; =\frac{112}{3}-36        \\
+            &amp; =4 / 3
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{E}\!\left(Y^{2}\right)=\int_{-\infty}^{\infty} y^{2} g(y) d y=\int_{0}^{3} y^{2} \frac{1}{3} d y &amp; =\left.\frac{1}{3} \frac{y^{3}}{3}\right|_{0} ^{3} \\
+            &amp; =\frac{1}{9}(27-0)                                 \\
+            &amp; =3
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{Var}\left(Y\right) &amp; =\operatorname{E}\!\left(Y^{2}\right)-(\operatorname{E}\!\left(Y\right))^{2} \\
+            &amp; =3-\frac{9}{4}           \\
+            &amp; =3 / 4
+\end{align*}\]</span></p>
+<p>Without finding <span class="math inline">\(h(w)\)</span>, the following can be written:</p>
+<p><span class="math display">\[\begin{align*}
+            W=X-Y \rightarrow \operatorname{E}\!\left(W\right)       &amp; =\operatorname{E}\!\left(X\right)-\operatorname{E}\!\left(Y\right)                         \\
+            &amp; =6-\frac{3}{2}                         \\
+            &amp; =9 / 2                                 \\
+            \rightarrow \operatorname{Var}\left(W\right) &amp; =\operatorname{Var}\left(X\right)+\operatorname{Var}\left(Y\right) \\
+            &amp; =\frac{4}{3}-\frac{3}{4}               \\
+            &amp; =\frac{16-9}{12}                       \\
+            &amp; =7 / 12
+\end{align*}\]</span></p>
+<p>Another way to deal with <span class="math inline">\(W\)</span> is:</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; W \sim h(w), \quad h(w)=f\!\left(x\right) g(y)                                                 \\
+            &amp; \operatorname{E}\!\left(W\right)=\int_{x=-\infty}^{\infty} \int_{y=-\infty}^{\infty}(x-y) f\!\left(x\right) g(y) d x d y \\
+            &amp; =\int_{x=4}^{8} \int_{y=0}^{3}(x-y) \frac{1}{4} \frac{1}{3} d x d y                  \\
+            &amp; =\left.\frac{1}{12} \int_{x=4}^{8} \frac{-(x-y)^{2}}{2}\right|_{y=0} ^{3} d x        \\
+            &amp; =-\frac{1}{24} \int_{4}^{8}\left[(x-3)^{2}-(x-0)^{2}\right] d x                      \\
+            &amp; =-\frac{1}{24} \int_{4}^{8}(-6 x+9) d x                                              \\
+            &amp; =-\left.\frac{1}{24}\left(-6 \frac{x^{2}}{2}+9 x\right)\right|_{4} ^{8}              \\
+            &amp; =-\left.\frac{1}{24}\left(-3 x^{2}+9 x\right)\right|_{4} ^{8}                        \\
+            &amp; =-\frac{1}{24}[(-3 \cdot 64+9 \cdot 8)-(-3 \cdot 16+9 \cdot 4)]                      \\
+            &amp; =-\frac{1}{24}[-192+72+48-36]                                                        \\
+            &amp; =-\frac{1}{24}(-108)                                                                 \\
+            &amp; =\frac{108}{24}=9 / 2 \text { (verifies } \operatorname{E}\!\left(W\right)=\operatorname{E}\!\left(X\right)-\operatorname{E}\!\left(Y\right) \text { ) }
+\end{align*}\]</span></p>
+<p>To calculate <span class="math inline">\(\operatorname{Var}\left(W\right)\)</span> you do the following:</p>
+<ul>
+<li><p>Calculate <span class="math inline">\(\operatorname{E}\!\left(W^{2}\right)\)</span> <span class="math display">\[\operatorname{E}\!\left(W^{2}\right)=\int_{x=4}^{8} \int_{y=0}^{3}(x-y)^{2} \frac{1}{4} \frac{1}{3} d x d y\]</span></p></li>
+<li><p>Then, find <span class="math inline">\(\operatorname{Var}\left(W\right)\)</span> <span class="math display">\[\operatorname{Var}\left(W\right)=\operatorname{E}\!\left(W^{2}\right)-(\operatorname{E}\!\left(W\right))^{2}\]</span></p></li>
+</ul>
+<p>If ’double integrals’ were not in the curriculum of MATH 105 or MATH 106 and if you do not have a prior knowledge of it, you may safely skip this last part.</p>
+</blockquote>
+</blockquote>
+<h2 id="random-variables-and-distributions-discrete-probability-laws">Random variables and distributions: Discrete probability laws</h2>
+<p>We consider here seven (one being optional) discrete probability laws</p>
+<ul>
+<li><p>Bernoulli distribution</p></li>
+<li><p>Binomial distribution</p></li>
+<li><p>Poisson distribution</p></li>
+<li><p>Hypergeometric distribution</p></li>
+<li><p>Geometric distribution</p></li>
+<li><p>Negative Binomial distribution</p></li>
+<li><p>Discrete Uniform distribution</p></li>
+</ul>
+<h3 id="bernoulli-distribution">Bernoulli distribution</h3>
+<p>Bernoulli distribution is also called Bernoulli trial or Bernoulli process. Consider an experiment consists of <span class="math inline">\(1\)</span> trial and let there be two possible outcomes, success and failure.</p>
+<ul>
+<li><p>Success <span class="math inline">\(\left(x = 1\right)\)</span> with probability of <span class="math inline">\(P\)</span></p></li>
+<li><p>Failure <span class="math inline">\(\left(x = 0\right)\)</span> with probability of <span class="math inline">\(\left(1-P\right)\)</span></p></li>
+</ul>
+<p>For <span class="math inline">\(X\sim \operatorname{Bernoulli}(P)\)</span> <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    P   &amp; ,x = 1     \\
+    1-P &amp; ,x = 0     \\
+    0   &amp; ,otherwise \\
+\end{cases}\]</span></p>
+<p>Despite its simplicity, Bernoulli distribution is a stunningly useful one, as a building block of some other distributions.</p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim \operatorname{Bernoulli}(0.80)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-1753543b4f7c33.png" alt="image" /></p>
+<p>Expected value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= \sum_{x=0}^{1} x f\!\left(x\right)= &amp; 0 \cdot(1-P)+1 \cdot P \\
+    =                                 &amp; P                      \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= \sum_{x=0}^{1} x^{2} f\!\left(x\right)= &amp; 0^{2}(1-P)+1^{2} \cdot P \\
+    =                                       &amp; P                        \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2 \\
+    =                   &amp; P-P^{2}             \\
+    =                   &amp; \operatorname{P}\!\left(1-P\right)
+\end{align*}\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>A practical hint for deriving <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span></strong><br />
+As you have seen in the derivations of <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span> and <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span> for the Bernoulli distribution, we first calculated the <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span>. This is an often seamless step. However, instead of attacking the <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span> directly, we preferred to calculate <span class="math inline">\(\operatorname{E}\!\left(X^{2}\right)\)</span>, which with the knowledge of <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span> yields</p>
+<p><span class="math display">\[\operatorname{Var}\left(X\right)=\operatorname{E}\!\left(X^{2}\right)-(\operatorname{E}\!\left(X\right))^{2}\]</span></p>
+<p>In the remaining derivations of this chapter, notice the use of <span class="math display">\[\operatorname{E}\!\left(X(X-1)\right)\]</span> to facilitate easier derivation / calculation of <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span>. Especially when the PDF of <span class="math inline">\(X\)</span>, <em>i.e.</em>, <span class="math inline">\(f\!\left(x\right)\)</span> involves combinations, <span class="math inline">\(\operatorname{E}\!\left(X(X-1)\right)\)</span> may be a life saver.</p>
+<p>Notice that <span class="math inline">\(\operatorname{E}\!\left(X(X-1)\right)=\operatorname{E}\!\left(X^{2}-X\right)=\operatorname{E}\!\left(X^{2}\right)-\operatorname{E}\!\left(X\right)\)</span></p>
+<p>So, <span class="math inline">\(\operatorname{E}\!\left(X^{2}\right)=\operatorname{E}\!\left(X(X-1)\right)+\operatorname{E}\!\left(X\right)\)</span>, and:</p>
+<p><span class="math display">\[\begin{align*}
+                    \operatorname{Var}\left(X\right) &amp; =\operatorname{E}\!\left(X^{2}\right)-(\operatorname{E}\!\left(X\right))^{2}         \\
+                    &amp; =\operatorname{E}\!\left(X(X-1)\right)+\operatorname{E}\!\left(X\right)-(\operatorname{E}\!\left(X\right))^{2}
+\end{align*}\]</span> Examine/ practice this hint along this chapter.</p></div></aside>
+<h3 id="binomial-distribution">Binomial distribution</h3>
+<p>Consider an experiment which consists of <span class="math inline">\(n\)</span> independent and identical Bernoulli trials, <em>i.e.</em>, the probability of success <span class="math inline">\((P)\)</span> is the same across all the trials and a trial’s outcome does not alter the outcomes of the subsequent trials. <span class="math inline">\(X\)</span> being the number of successes in <span class="math inline">\(n\)</span> trials, <span class="math inline">\(X\sim \operatorname{Binomial}(n, P)\)</span>, i.e., <span class="math inline">\(X\)</span> has a Binomial distribution with parameters <span class="math inline">\(n\)</span> and <span class="math inline">\(P\)</span>: <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \binom{n}{x}P^{x}\left(1-P\right)^{n-x} &amp; ,x = 0,1,2\ldots,n \\
+    0                                       &amp; ,otherwise         \\
+\end{cases}\]</span></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(8,0.80)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-055d3476d93ad5.png" alt="image" /></p>
+<p>Then the PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(8,0.20)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-ef818395abf713.png" alt="image" /></p>
+<p>And finally the PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(8,0.50)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-04a6d8f9a7cc9a.png" alt="image" /></p>
+<p>Having compared the PDFs of <span class="math inline">\(\operatorname{Binomial}(8,0.80)\)</span>, <span class="math inline">\(\operatorname{Binomial}(8,0.20)\)</span>, <span class="math inline">\(\operatorname{Binomial}(8,0.50)\)</span>, can you identify the source of asymmetry of <span class="math inline">\(Binomial\)</span> PDFs?</p>
+<p>Expected value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= &amp; \sum_{x=0}^{n} x \frac{n!}{x!(n-x)!}P^{x}(1-P)^{n-x}                           \\
+    =       &amp; nP\underbrace{\sum_{x=1}^{n}\frac{(n-1)!}{(x-1)!(n-x)!}P^{x-1}(1-P)^{n-x}}_{1} \\
+    =       &amp; nP
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \sum_{x=0}^{n} x^{2} \frac{n !}{x!(n-x)!}P^{x}(1-P)^{n-x} \\
+\end{align*}\]</span></p>
+<p>is not practical to work with. So, consider:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X(X-1)\right)= &amp; \sum_{x=0}^{n} x(x-1) \frac{n!}{x!(n-x)!}P^{x}(1-P)^{n-x}                                  \\
+    =            &amp; n(n-1) P^{2} \underbrace{\sum_{x=2}^{n} \frac{(n-2)!}{(x-2)!(n-x)!}P^{x-2}(1-P)^{n-x}}_{1} \\
+    =            &amp; n(n-1)P^{2}
+\end{align*}\]</span></p>
+<p>This means: <span class="math display">\[\begin{align*}
+    &amp; \operatorname{E}\!\left(X^{2}\right)-\operatorname{E}\!\left(X\right)=n(n-1)P^{2} \\
+    &amp; \operatorname{E}\!\left(X^{2}\right)=n(n-1) P^{2}+n P   \\
+\end{align*}\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right) &amp; = \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2            \\
+    &amp; =n(n-1)P^{2}+nP-(nP)^{2}         \\
+    &amp; =n^{2}P^{2}-nP^{2}+nP-n^{2}P^{2} \\
+    &amp; =nP-nP^{2}                       \\
+    &amp; =nP(1-P)
+\end{align*}\]</span></p>
+<h3 id="poisson-distribution">Poisson distribution</h3>
+<p>Consider an experiment which consists of counting the number of times a certain event occurs during a given unit of time or in a given area or volume. The probability that an event occurs in a given unit of time, area or volume is the same for all units. The number of events that occur in one unit of time, area or volume is independent of the number that occur in any other mutually exclusive unit. The mean (or expected, or typical) number of events in each unit is denoted by <span class="math inline">\(\lambda\)</span>. For <span class="math inline">\(X\sim \operatorname{Poisson}(\lambda)\)</span>: <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \frac{\mathrm{e}^{-\lambda} \lambda^{x}}{x!} &amp; ,x = 0,1,2\ldots \\
+    0                                        &amp; ,otherwise       \\
+\end{cases}\]</span> Recall that, <span class="math inline">\(\mathrm{e}\)</span> is called the <strong>Euler’s Number</strong> where <span class="math inline">\(\mathrm{e} = 2.71828\ldots\)</span></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim \operatorname{Poisson}(3)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-96b474e76e9968.png" alt="image" /></p>
+<p>Then the PDF of <span class="math inline">\(X \sim \operatorname{Poisson}(6)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-1cee9e7931cc8c.png" alt="image" /></p>
+<p>And finally the PDF of <span class="math inline">\(X \sim \operatorname{Poisson}(10)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-cc195c1829bfd3.png" alt="image" /></p>
+<p>Is the last graph symmetric? Is it possible to have a <span class="math inline">\(\operatorname{Poisson}(\lambda)\)</span> PDF which is symmetric? Why?</p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= &amp; \sum_{x=0}^{\infty} x \frac{e^{-\lambda} \lambda^{x}}{x !}                                        \\
+    =       &amp; e^{-\lambda} \sum_{x=0}^{\infty} x \frac{\lambda^{x}}{x !}                                        \\
+    =       &amp; \lambda e^{-\lambda} \underbrace{\sum_{x=1}^{\infty} \frac{\lambda^{x-1}}{(x-1) !}}_{e^{\lambda}} \\
+    =       &amp; \lambda                                                                                           \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)=\sum_{x=0}^{\infty} x^{2} \frac{e^{-\lambda}\lambda^{x}}{x!}
+\end{align*}\]</span></p>
+<p>is not useful again. So, consider,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X(X-1)\right)= &amp; \sum_{x=0}^{\infty}x(x-1)\frac{e^{-\lambda}\lambda^{x}}{x!}                                          \\
+    =            &amp; e^{-\lambda}\sum_{x=2}^{\infty}\frac{\lambda^{x}}{(x-2)!}                                            \\
+    =            &amp; \lambda^{2} e^{-\lambda} \underbrace{\sum_{x=2}^{\infty}\frac{\lambda^{x-2}}{(x-2) !}}_{e^{\lambda}} \\
+    =            &amp; \lambda^{2}                                                                                          \\
+\end{align*}\]</span></p>
+<p>This means,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)-\operatorname{E}\!\left(X\right)= &amp; \lambda^2           \\
+    \operatorname{E}\!\left(X^2\right)=        &amp; \lambda^{2}+\lambda \\
+\end{align*}\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2           \\
+    =                   &amp; \lambda^{2}+\lambda-\lambda^2 \\
+    =                   &amp; \lambda
+\end{align*}\]</span></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Poisson approximation to Binomial distribution</strong><br />
+Let <span class="math inline">\(X\)</span> be the number of successes resulting from <span class="math inline">\(n\)</span> independent trials, each with probability of success <span class="math inline">\(P\)</span>. The distribution of the number of successes, <span class="math inline">\(X\)</span>, is binomial, with mean <span class="math inline">\(nP\)</span>. If the number of trials, <span class="math inline">\(n\)</span>, is large and <span class="math inline">\(nP\)</span> is of only moderate size (preferably <span class="math inline">\(nP \leq 7\)</span>), this distribution can be approximated by the Poisson distribution with <span class="math inline">\(\lambda = nP\)</span>. So, <span class="math display">\[f\!\left(x\right) =\frac{\mathrm{e}^{-nP}\left(nP\right)^x}{x!}, x = 0,1,2\ldots\]</span> can safely be used to obtain a numerical result.</p></div></aside>
+<h3 id="how-to-derive-poisson-distribution-from-binomial-distribution">How to derive Poisson distribution from Binomial distribution?</h3>
+<p>Consider a <span class="math inline">\(Binomial \left(n,p\right)\)</span> process with: <span class="math display">\[f\!\left(x\right) = \binom{n}{x} p^{x}\left(1-p\right)^{n-x}, x = 0,1,2, \ldots, n\]</span> Define <span class="math display">\[\lambda = np\]</span> So, <span class="math display">\[p = \frac{\lambda}{n}\]</span> Re-writing <span class="math inline">\(f\!\left(x\right)\)</span> as: <span class="math display">\[f\!\left(x\right) = \lim_{n \to \infty} \binom{n}{x} \left(\frac{\lambda}{n}\right)^{x}\left(1-\frac{\lambda}{n}\right)^{n-x}\]</span> the derivation yields. Now,</p>
+<p><span class="math display">\[\begin{align*}
+    f\!\left(x\right)
+    &amp; = \lim_{n \to \infty} \binom{n}{x} \left(\frac{\lambda}{n}\right)^{x}\left(1-\frac{\lambda}{n}\right)^{n-x}                                                                                                                                                                               \\
+    &amp; = \left(\frac{\lambda^{x}}{x!}\right)\lim_{n \to \infty} \underbrace{\left[\frac{n!}{\left(n-x\right)!} \left(\frac{1}{n^{x}}\right)\right]}_{A}\underbrace{\left[\left(1 - \frac{\lambda}{n}\right)^{n}\right]}_{B}\underbrace{\left[\left(1 - \frac{\lambda}{n}\right)^{-x}\right]}_{C}
+\end{align*}\]</span> Consider now the parts <span class="math inline">\(A\)</span>, <span class="math inline">\(B\)</span> and <span class="math inline">\(C\)</span> separately:</p>
+<ol>
+<li><p>The limit is <span class="math inline">\(1\)</span>; there are <span class="math inline">\(x\)</span> terms linear in <span class="math inline">\(n\)</span> in its numerator and <span class="math inline">\(x\)</span> terms each of which is equal to <span class="math inline">\(n\)</span> in its denominator</p></li>
+<li><p>The limit is <span class="math inline">\(\mathrm{e}^{-\lambda}\)</span>; by definition of the Euler’s number.</p></li>
+<li><p>The limit is <span class="math inline">\(1\)</span> trivially.</p></li>
+</ol>
+<p>Combining the limits: <span class="math display">\[f\!\left(x|\lambda\right) = \operatorname{P}\!\left(X=x\,\middle|\,\lambda\right) = \frac{\lambda^{x} \mathrm{e}^{-\lambda}}{x!}\]</span> is found.</p>
+<p>The intuition is as follows: When we consider a Binomial process in which a success occurs with an infinitesimal probability in every infinitesimal time period and when there are infinitely many time periods as such, what yields for a finite time period is nothing but the Poisson distribution. The derivation can be carried out in reference to space rather than time, if you wish.</p>
+<h3 id="hypergeometric-distribution">Hypergeometric distribution</h3>
+<p>Consider an experiment which consists of randomly drawing <span class="math inline">\(n\)</span> elements without replacement from a set of <span class="math inline">\(N\)</span> elements, <span class="math inline">\(r\)</span> of which are successes and <span class="math inline">\(\left(N-r\right)\)</span> of which are failures. <span class="math inline">\(X\)</span> being the number of successes among <span class="math inline">\(n\)</span> elements, <span class="math inline">\(X\sim Hypergeometric\left(N,r,n\right)\)</span>: <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \frac{\binom{r}{x}\binom{N-r}{n-x}}{\binom{N}{n}} &amp; ,x = \max \left\{0, n - \left(N-r\right)\right\}, \ldots, \min \left\{r,n\right\} \\
+    0                                                 &amp; ,otherwise                                                      \\
+\end{cases}\]</span></p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= &amp; \sum_{x=0}^{n} x \frac{\left(\begin{array}{l} r \\ x \end{array}\right)\left(\begin{array}{c}
+            N-r \\ n-x\end{array}\right)}{\left(\begin{array}{l}
+            N \\ n\end{array}\right)} \\
+    =       &amp; \sum_{x=1}^{n} x \frac{\left(\begin{array}{c} r \\ x
+        \end{array}\right)\left(\begin{array}{l}
+            N-r \\ n-x\end{array}\right)}{\left(\begin{array}{l}
+            N \\ n\end{array}\right)}                         \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    x\left(\begin{array}{l} r \\ x \end{array}\right)= &amp; x\frac{r!}{x!(r-x)!}                                  \\
+    =                                                  &amp; r\frac{(r-1) !}{(x-1) !(r-x) !}                       \\
+    =                                                  &amp; r\left(\begin{array}{l} r-1 \\ x-1 \end{array}\right) \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \left(\begin{array}{l} N \\ n \end{array}\right)=\frac{N!}{n!(N-n)!}= &amp; \frac{N(N-1)!}{n(n-1)!(N-n)!}                                   \\
+    =                                                                     &amp; \frac{N}{n} \frac{(N-1) !}{(n-1) !(N-n) !}                      \\
+    =                                                                     &amp; \frac{N}{n}\left(\begin{array}{l} N-1 \\ n-1 \end{array}\right) \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    = &amp; \sum_{x=1}^{n} \frac{r\left(\begin{array}{c} r-1 \\ x-1 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\frac{N}{n}\left(\begin{array}{c} N-1 \\ n-1 \end{array}\right)} \\
+    = &amp; \frac{n r}{N} \underbrace{\sum_{x=1}^{n} \frac{\left(\begin{array}{c}
+                r-1 \\ x-1\end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{c} N-1 \\ n-1
+            \end{array}\right)}}_{1}                          \\
+    &amp; =\frac{nr}{N}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X(X-1)\right) &amp; =\sum_{x=0}^{n} x(x-1) \frac{\left(\begin{array}{c} r \\ x
+        \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{l} N \\ n \end{array}\right)}                          \\
+    &amp; =\sum_{x=2}^{n} x(x-1) \frac{\left(\begin{array}{c} r \\ x \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)} {\left(\begin{array}{l} N \\ n \end{array}\right)} \\
+\end{align*}\]</span></p>
+<p>Notice that: <span class="math display">\[\begin{align*}
+    x(x-1)\left(\begin{array}{c}
+        r \\
+        x
+    \end{array}\right) &amp; =x(x-1) \frac{r !}{x !(r-x) !}       \\
+    &amp; =r(r-1) \frac{(r-2) !}{(x-2) !(r-x) !} \\
+    &amp; =r(r-1)\left(\begin{array}{c}
+        r-2 \\
+        x-2
+    \end{array}\right)
+\end{align*}\]</span></p>
+<p>and that:</p>
+<p><span class="math display">\[\begin{align*}
+    \left(\begin{array}{c} N \\ n \end{array}\right)=\frac{N!}{n!(N-n)!} = &amp; =\frac{N(N-1)(N-2)!}{n(n-1)(n-2)!(N-n)!}                                  \\
+    =                                                                      &amp; \frac{N(N-1)}{n(n-1)}\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right) \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X(X-1)\right)= &amp; \sum_{x=2}^{n} \frac{r(r-1)\left(\begin{array}{c} r-2 \\ X-2 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\frac{N(N-1)}{n(n-1)}\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right)}          \\
+    =            &amp; \frac{nr}{N} \frac{(n-1)(r-1)}{N-1} \sum_{x=2}^{n} \frac{\left(\begin{array}{c} r-2 \\ X-2 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right)}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2-X\right)= &amp; \operatorname{E}\!\left(X^2\right)-\operatorname{E}\!\left(X\right)                                    \\
+    =           &amp; \frac{n r}{N} \frac{(n-1)(r-1)}{N-1}               \\
+    \operatorname{E}\!\left(X^2\right)=   &amp; \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}\right) \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2                                                               \\
+    =                   &amp; \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}\right)-\left(\frac{n r}{N}\right)^{2} \\
+    =                   &amp; \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}-\frac{n r}{N}\right)                  \\
+    =                   &amp; \frac{n r}{N}\left(\frac{N(N-1)+N(n-1)(r-1)-(N-1) n r}{N(N-1)}\right)             \\
+    =                   &amp; \frac{n r}{N} \cdot \frac{(N-n)(N-r)}{N(N-1)}
+\end{align*}\]</span></p>
+<h3 id="geometric-distribution">Geometric distribution</h3>
+<p>Consider an experiment which consists of a sequence of independent and identical Bernoulli trials; the experiment ends when a (one) success is observed. <span class="math inline">\(X\)</span> being the number of trials until one success, <span class="math inline">\(X \sim \operatorname{Geometric}(P)\)</span>, i.e., <span class="math inline">\(X\)</span> has a geometric distribution with parameter <span class="math inline">\(P\)</span>: <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    (1-P)^{x-1}P &amp; , x=1,2, \ldots \\
+    0            &amp; ,otherwise      \\
+\end{cases}\]</span></p>
+<p>The construction of <span class="math inline">\(f\!\left(x\right)\)</span> is intuitive as the experiment will yield <span class="math inline">\(x-1\)</span> failures before the ’one and only’ success, which occurs at the end, by definition.</p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim Geometric(0.80)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-731084d0488ffa.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim Geometric(0.50)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-b853e20794a33d.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim Geometric(0.20)\)</span> for <span class="math inline">\(1 \leq x \leq 10\)</span></p>
+<p><img src="../assets/figures/ch03-random-variables-832dd3f43545ce.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim Geometric(0.20)\)</span> for <span class="math inline">\(1 \leq x \leq 20\)</span></p>
+<p><img src="../assets/figures/ch03-random-variables-663f2c6a26e207.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Memoryless property of geometric distribution</strong><br />
+Consider <span class="math inline">\(X\sim Geometric(P)\)</span>, <span class="math inline">\(f\!\left(x\right)=(1-P)^{x-1} \cdot P\)</span>. Suppose we know that <span class="math inline">\(\operatorname{P}\!\left(x&gt;h\right)=k\)</span>. What is the value of <span class="math inline">\(\operatorname{P}\!\left(x&gt;s+h\,\middle|\,x&gt;s\right)\)</span> ?</p>
+<p><span class="math display">\[\operatorname{P}\!\left(x&gt;m\right)=(1-P)^{m}\quad \text{ for any } m\]</span></p>
+<p>So, <span class="math display">\[\begin{align*}
+                    \operatorname{P}\!\left(x&gt;s+h\,\middle|\,x&gt;s\right)= &amp; \frac{(1-P)^{s+h}}{(1-P)^{s}} \\
+                    =                  &amp; (1-P)^{h}                     \\
+                    =                  &amp; \operatorname{P}\!\left(x&gt;h\right)                    \\
+                    =                  &amp; k
+\end{align*}\]</span></p>
+<p>What does this result tell?</p></div></aside>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)=             &amp; \sum_{x=1}^{\infty} x(1-P)^{x-1} P                    \\
+    =                   &amp; 1\operatorname{P}\!\left(1-P\right)^0+2\operatorname{P}\!\left(1-P\right)^1+3 \operatorname{P}\!\left(1-P\right)^{2}+\cdots   \\
+    (1-P)\operatorname{E}\!\left(X\right)=        &amp; 1 \operatorname{P}\!\left(1-P\right)+2 \operatorname{P}\!\left(1-P\right)^{2}+3 \operatorname{P}\!\left(1-P\right)^{3}+\cdots \\
+    \operatorname{E}\!\left(X\right)-(1-P)\operatorname{E}\!\left(X\right)= &amp; 1P+1\operatorname{P}\!\left(1-P\right)+1\operatorname{P}\!\left(1-P\right)^{2}+\cdots                 \\
+    \operatorname{E}\!\left(X\right)+(P-1)\operatorname{E}\!\left(X\right)= &amp; P+\operatorname{P}\!\left(1-P\right)+\operatorname{P}\!\left(1-P\right)^{2}+\cdots                    \\
+    PE(X)=              &amp; \operatorname{P}\!\left(1+(1-P)+(1-P)^{2}+\cdots\right)                       \\
+    \operatorname{E}\!\left(X\right)=             &amp; \frac{1}{1-(1-P)}=\frac{1}{P}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \sum_{x=1}^{\infty}x^{2}(1-P)^{x-1}P \\
+    =         &amp; P\sum_{x=1}^{\infty}x^{2}(1-P)^{x-1} \\
+    =         &amp; P\frac{2-P}{P^{3}}                   \\
+    =         &amp; \frac{2-P}{P^{2}}
+\end{align*}\]</span></p>
+<p>Note that, denoting <span class="math inline">\(1-P=q\)</span></p>
+<p><span class="math display">\[\begin{align*}
+    \sum_{x=1}^{\infty}x^{2} q^{x-1}=\frac{1+q}{(1-q)^{3}}= &amp; \frac{1+1-P}{(1-1+P)^{3}} \\
+    =                                                       &amp; \frac{2-P}{P^{3}}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2                 \\
+    =                   &amp; \frac{2-P}{P^{2}}-(\frac{1}{P})^{2} \\
+    =                   &amp; \frac{1-P}{P^{2}}                   \\
+\end{align*}\]</span></p>
+<h3 id="negative-binomial-distribution">Negative Binomial distribution</h3>
+<p>Consider an experiment which consists of a sequence of independent and identical Bernoulli trials; the experiment ends when <span class="math inline">\(r\)</span> successes are observed. <span class="math inline">\(X\)</span> being the number of trials until <span class="math inline">\(r\)</span> successes, <span class="math inline">\(X \sim \operatorname{Neg} \operatorname{Bin}(r,P)\)</span>, i.e., <span class="math inline">\(X\)</span> has a Negative Binomial distribution with parameters <span class="math inline">\(r\)</span> and <span class="math inline">\(P\)</span>:</p>
+<p><span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \binom{x-1}{r-1}P^{r}(1-P)^{x-r} &amp; , x= r,r+1, \ldots \\
+    0                                &amp; ,otherwise         \\
+\end{cases}\]</span></p>
+<p>To develop an intuition of <span class="math inline">\(f\!\left(x\right)\)</span>, notice that the last Bernoulli trial yields success, with a probability of <span class="math inline">\(P\)</span> and the <span class="math inline">\(x-1\)</span> trials before that yield <span class="math inline">\(r-1\)</span> successes with a probability of <span class="math inline">\(\binom{x-1}{r-1}P^{r-1}(1-P)^{x-r}\)</span> according to a Binomial <span class="math inline">\((x-1,P)\)</span> distribution, where the product of the two probabilities yield the Negative Binomial PDF. Observe below the PDF of <span class="math inline">\(X \sim NegativeBinomial(4,0.80)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-325e2056720cb4.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim NegativeBinomial(4,0.65)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-d6c63959a01666.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim NegativeBinomial(4,0.50)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-9231c852dd18fe.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim NegativeBinomial(4,0.35)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-cd43f901a98202.png" alt="image" /></p>
+<p>Observe below the PDF of <span class="math inline">\(X \sim NegativeBinomial(4,0.20)\)</span>:</p>
+<p><img src="../assets/figures/ch03-random-variables-c2ad7ab5810b4a.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Among their many uses, one may consider the use of Geometric and Negative Binomial distributions in a Research and Development (R&amp;D) environment. Suppose there is an R&amp;D project consisting of a number of engineering trials. Though it is unrealistic, suppose also that each R&amp;D trial is independent from others and all trials are identical. So, for simplicity of course, we assume that our R&amp;D engineers are not learning across trials. Given these:</p>
+<ul>
+<li><p>We can assess the probability of <span class="math inline">\(x\)</span> trials until a (one) success using a Geometric distribution</p></li>
+<li><p>We can assess the probability of <span class="math inline">\(x\)</span> trials until <span class="math inline">\(r\)</span> successes using a Negative Binomial distribution</p></li>
+</ul>
+<p>Think: Is there a good use as such for budgeting purposes?</p></div></aside>
+<h3 id="discrete-uniform-distribution">Discrete Uniform distribution</h3>
+<p><span class="math display">\[\begin{align*}
+    &amp; X \sim \text { Uniform }(a, b), a \leq x \leq b \in Z \\
+    &amp; n=b-a+1                                               \\
+    &amp; f\!\left(x\right)=\frac{1}{n}                                   \\
+    &amp; \operatorname{E}\!\left(X\right)=\frac{a+b}{2}                                  \\
+    &amp; \operatorname{Var}\left(X\right)=\frac{n^{2}-1}{12}
+\end{align*}\]</span></p>
+<p><span class="math inline">\(X \sim \operatorname{Uniform}(a, b)\)</span></p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    n=       &amp; b-a+1       \\
+    f\!\left(x\right)= &amp; \frac{1}{n} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right) = &amp; \sum_{x=a}^{b} x\frac{1}{n}         \\
+    =        &amp; \frac{na+\frac{(b-a)(b-a+1)}{2}}{n} \\
+    =        &amp; \frac{2na+(b-a)n}{2n}               \\
+    =        &amp; \frac{2a+b-a}{2}                    \\
+    =        &amp; \frac{a+b}{2}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \sum_{x=a}^{b}x^{2}\frac{1}{n}                           \\
+    =         &amp; \frac{1}{n}\sum_{x=a}^{b}x^{2}                           \\
+    =         &amp; \frac{1}{A}\frac{1}{6}(b-a+1)(2 a^{2}+2 a b-a+2 b^{2}+b) \\
+    =         &amp; \frac{2 a^{2}+2 a b-a+2 b^{2}+b}{6}                      \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2                                            \\
+    =                   &amp; \frac{2a^{2}+2ab-a+2b^{2}+b}{6}-\left(\frac{a+b}{2}\right)^{2} \\
+    =                   &amp; \frac{2a^{2}+2ab-a+2b^{2}+b}{6}-\frac{a^{2}+2ab+b^{2}}{4}      \\
+    =                   &amp; \frac{4a^{2}+4ab-2a+4b^{2}+2b-3a^{2}-6ab-3b^{2}}{12}           \\
+    =                   &amp; \frac{a^{2}-2ab-2a+2b+b^{2}}{12}                               \\
+    =                   &amp; \frac{n^{2}-1}{12}
+\end{align*}\]</span></p>
+<h2 id="random-variables-and-distributions-continuous-probability-laws">Random variables and distributions: Continuous probability laws</h2>
+<p>We consider here four continuous probability laws</p>
+<ul>
+<li><p>Uniform distribution</p></li>
+<li><p>Triangular distribution</p></li>
+<li><p>Exponential distribution</p></li>
+<li><p>Normal distribution</p></li>
+</ul>
+<h3 id="uniform-distribution">Uniform distribution</h3>
+<p><span class="math display">\[X \sim Uniform \left(a,b\right)\]</span> <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \frac{1}{b-a} &amp; ,a \leq x \leq b \\
+    0             &amp; ,otherwise       \\
+\end{cases}\]</span></p>
+<p>The graph of the PDF of <span class="math inline">\(\operatorname{Uniform}(0,4)\)</span> looks like:</p>
+<p><img src="../assets/figures/ch03-random-variables-12b785b6977962.png" alt="image" /></p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)=\int_{2}^{b}x\frac{1}{b-a}dx= &amp; \left.\frac{1}{b-a} \frac{x^{2}}{2}\right|_{a} ^{b} \\
+    =                                    &amp; \frac{b^{2}-a^{2}}{2(b-a)}                          \\
+    =                                    &amp; \frac{a+b}{2}                                       \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)=\int_{a}^{b}x^{2}\frac{1}{b-a}dx= &amp; \left.\frac{1}{b-a}\frac{x^{3}}{3}\right|_{a}^{b} \\
+    =                                          &amp; \frac{b^{3}-a^{3}}{3(b-a)}                        \\
+    =                                          &amp; \frac{b^{2}+a b+a^{2}}{3}                         \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2                             \\
+    =                   &amp; \frac{b^{2}+ab+a^{2}}{3}-\frac{(a+b)^{2}}{4}    \\
+    =                   &amp; \frac{4a^{2}+4ab+4b^{2}-3a^{2}-6ab-3 b^{2}}{12} \\
+    =                   &amp; \frac{a^{2}-2ab+b^{2}}{12}                      \\
+    =                   &amp; \frac{(b-a)^{2}}{12}
+\end{align*}\]</span></p>
+<h3 id="triangular-distribution">Triangular distribution</h3>
+<p><span class="math inline">\(X \sim \operatorname{Triangular}(a, b, c)\)</span></p>
+<p><span class="math inline">\(a\)</span>: Lower limit <span class="math inline">\(b\)</span>: Mode <span class="math inline">\(c\)</span>: Upper limit</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; f\!\left(x\right)= \begin{cases}\frac{2(x-a)}{(b-a)(c-a)}, &amp; a \leq x \leq b \\
+        \frac{2(c-x)}{(c-a)(c-b)}, &amp; b \leq x \leq c\end{cases}                                          \\
+    &amp; F\!\left(x\right)= \begin{cases}\frac{(x-a)^{2}}{(b-a)(c-a)},   &amp; a \leq x \leq b \\
+        1-\frac{(c-x)^{2}}{(c-a)(c-b)}, &amp; b \leq x \leq c\end{cases}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{E}\!\left(X\right)=\frac{a+b+c}{3}                                      \\
+    &amp; \operatorname{Var}\left(X\right)=\frac{a^{2}+b^{2}+c^{2}-a b-a c-b c}{18}
+\end{align*}\]</span></p>
+<p>Triangular distribution is a practical model, mostly useful in business what-if analysis. A symmetric triangular is the sum of two identically distributed uniform variables.</p>
+<h3 id="exponential-distribution">Exponential distribution</h3>
+<p><span class="math display">\[X \sim Exponential \left(\lambda\right)\]</span> <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \begin{cases}
+    \lambda \mathrm{e}^{-\lambda x} &amp; ,x &gt; 0     \\
+    0                           &amp; ,otherwise \\
+\end{cases}\]</span></p>
+<p>Graphs of <span class="math inline">\(\operatorname{Exponential}(0.5)\)</span>, <span class="math inline">\(\operatorname{Exponential}(1.0)\)</span>, <span class="math inline">\(\operatorname{Exponential}(2.0)\)</span> and <span class="math inline">\(\operatorname{Exponential}(4.0)\)</span> PDFs can be seen in the following figure:</p>
+<p><img src="../assets/figures/ch03-random-variables-69380e9c02ca7d.png" alt="image" /></p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= &amp; \int_{-\infty}^{\infty}x\lambda e^{-\lambda x}dx                              \\
+    =       &amp; \int_{0}^{\infty}x\lambda e^{-\lambda x}dx                                    \\
+    =       &amp; \lambda \int_{0}^{\infty}\underbrace{x}_{u}\underbrace{e^{-\lambda x}dx}_{dv} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    u=  &amp; x                                \\
+    du= &amp; dx                               \\
+    dv= &amp; e^{-\lambda x}dx                 \\
+    v=  &amp; -\frac{1}{\lambda}e^{-\lambda x} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)=             &amp; -\left.\frac{x}{\lambda}e^{-\lambda x}\right|_{0}^{\infty}+\frac{1}{\lambda}\int_{0}^{\infty}e^{-\lambda x}dx \\
+    =                   &amp; 0+\frac{1}{\lambda}\int_{0}^{\infty}e^{-\lambda x}dx                                                          \\
+    =                   &amp; \frac{1}{\lambda}\left(-\left.\frac{1}{\lambda} e^{-\lambda x}\right|_{0} ^{\infty}\right)                    \\
+    =                   &amp; \frac{1}{\lambda^{2}}                                                                                         \\
+    \text{So, } \operatorname{E}\!\left(X\right)= &amp; \lambda\frac{1}{\lambda^{2}}=\frac{1}{\lambda}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \int_{0}^{\infty}x^{2}\lambda e^{-\lambda x}dx                                    \\
+    =         &amp; \lambda \int_{0}^{\infty}\underbrace{x^{2}}_{u}\underbrace{e^{-\lambda xdx}}_{dv} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    u=  &amp; x^{2}                            \\
+    du= &amp; 2xdx                             \\
+    dv= &amp; e^{-\lambda x}dx                 \\
+    v=  &amp; -\frac{1}{\lambda}e^{-\lambda x} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \not \lambda \left[-\left.\frac{x^{2}}{\not \lambda}e^{-\lambda x}\right|_{0}^{\infty}+\frac{2}{\not \lambda} \int_{0}^{\infty} x e^{-\lambda x} d x\right] \\
+    =         &amp; 2 \int_{0}^{\infty}xe^{-\lambda x}dx                                                                                                                        \\
+    =         &amp; \frac{2}{\lambda^{2}}                                                                                                                                       \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2                         \\
+    =                   &amp; \frac{2}{\lambda^{2}}-\frac{1}{\lambda^{2}} \\
+    =                   &amp; \frac{1}{\lambda^{2}}
+\end{align*}\]</span></p>
+<p>To gain some computational insight, consider the completion of a repetitive/routine task by an office employee. Suppose that every repetition of a task takes a random duration which is governed by an <span class="math inline">\(\operatorname{Exponential}(1/4)\)</span> distribution. As <span class="math inline">\(\lambda=1/4\)</span>, one task is, on average, completed in <span class="math inline">\(4\)</span> time units (let’s say, days). Using this information, let’s calculate the following:</p>
+<ol>
+<li><p>What is the probability that a task will be completed in exactly <span class="math inline">\(2\)</span> days?<br />
+The answer here is <span class="math inline">\(0\)</span>, as time (<span class="math inline">\(X\)</span>) here is a continuous random variable.</p></li>
+<li><p>What is the probability that a task will be completed within <span class="math inline">\(2\)</span> days? <span class="math display">\[X \sim \operatorname{Exponential}(1/4)\]</span> <span class="math display">\[\begin{align*}
+        f\!\left(x\right)                 &amp; =\frac{1}{4} e^{-\frac{1}{4} x}, x&gt;0 \\
+        F\!\left(x\right)                 &amp; =1-e^{-\frac{1}{4} x}, x&gt;0           \\
+        \operatorname{P}\!\left(x \leq 2\right)=F\!\left(2\right) &amp; =1-e^{-\frac{1}{4} \cdot 2}          \\
+        &amp; =0.3934
+\end{align*}\]</span></p></li>
+<li><p>What is the probability that a task will be completed within <span class="math inline">\(4\)</span> days? <span class="math display">\[X \sim \operatorname{Exponential}(1/4)\]</span> <span class="math display">\[\begin{align*}
+        f\!\left(x\right)                 &amp; =\frac{1}{4} e^{-\frac{1}{4} x}, x&gt;0 \\
+        F\!\left(x\right)                 &amp; =1-e^{-\frac{1}{4} x}, x&gt;0           \\
+        \operatorname{P}\!\left(x \leq 4\right)=F\!\left(4\right) &amp; =1-e^{-\frac{1}{4} \cdot 4}          \\
+        &amp; =0.6321
+\end{align*}\]</span></p></li>
+<li><p>What is the probability that a task will be completed within <span class="math inline">\(6\)</span> days? <span class="math display">\[X \sim \operatorname{Exponential}(1/4)\]</span> <span class="math display">\[\begin{align*}
+        f\!\left(x\right)                 &amp; =\frac{1}{4} e^{-\frac{1}{4} x}, x&gt;0 \\
+        F\!\left(x\right)                 &amp; =1-e^{-\frac{1}{4} x}, x&gt;0           \\
+        \operatorname{P}\!\left(x \leq 6\right)=F\!\left(6\right) &amp; =1-e^{-\frac{1}{4} \cdot 6}          \\
+        &amp; =0.7768
+\end{align*}\]</span></p></li>
+<li><p>What is the probability that a task will be completed between <span class="math inline">\(2\)</span> and <span class="math inline">\(6\)</span> days? <span class="math display">\[X \sim \operatorname{Exponential}(1/4)\]</span> <span class="math display">\[\begin{align*}
+        f\!\left(x\right)                                &amp; =\frac{1}{4} e^{-\frac{1}{4} x}, x&gt;0 \\
+        F\!\left(x\right)                                &amp; =1-e^{-\frac{1}{4} x}, x&gt;0           \\
+        \operatorname{P}\!\left(2 \leq x \leq 6\right)=F\!\left(6\right)-F\!\left(2\right) &amp; =0.7768-0.3934                       \\
+        &amp; =0.3834
+\end{align*}\]</span></p></li>
+</ol>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Memoryless (no memory) property of Exponential distribution</strong></p>
+<p>A watch repairer’s repair times <span class="math inline">\(X\)</span> follow an <span class="math inline">\(\operatorname{Exponential}(\lambda)\)</span> distribution (where <span class="math inline">\(\lambda\)</span> is the typical/average number of repairs per unit time). <span class="math display">\[X \sim \operatorname{Exponential}(\lambda)\]</span> <span class="math display">\[\begin{align*}
+                    &amp; f\!\left(x\right)=\lambda e^{-\lambda x}, x&gt;0 \\
+                    &amp; F\!\left(x\right)=1-e^{-\lambda x}, x&gt;0
+\end{align*}\]</span> At time <span class="math inline">\(0\)</span>, I left my watch for a repair and after waiting for <span class="math inline">\(T_{1}\)</span> time units I observed that my watch was not repaired. What is the probability that I will wait for an additional (extra) <span class="math inline">\(T_{2}\)</span> time units? A careful examination will reveal the following: as <span class="math inline">\(T_{1}\)</span> units of time has already passed, total waiting time will be at least <span class="math inline">\(T_{1}\)</span>, i.e., <span class="math inline">\(x&gt;T_{1}\)</span> will hold. This is nothing but a condition imposed on my full sample space of <span class="math inline">\(x&gt;0\)</span>. Based on this, the original question turns into "beginning at <span class="math inline">\(T_{1}\)</span>, what is the probability that I will wait until <span class="math inline">\(T_{1}+T_{2}\)</span>?" In technical notation, the answer is: <span class="math display">\[\begin{align*}
+                    &amp; \frac{\operatorname{P}\!\left(T_{1}&lt;x&lt;T_{1}+T_{2}\right)}{\operatorname{P}\!\left(T_{1}&lt;x\right)}                                                                    \\
+                    = &amp; \frac{F\!\left(T_{1}+T_{2}\right)-F\!\left(T_{1}\right)}{1-F\!\left(T_{1}\right)}                                                                  \\
+                    = &amp; \frac{1-e^{-\lambda\left(T_{1}+T_{2}\right)}-\left(1-e^{-\lambda T_{1}}\right)}{1-\left(1-e^{-\lambda T_{1}}\right)} \\
+                    = &amp; \frac{e^{-\lambda T_{1}}-e^{-\lambda\left(T_{1}+T_{2}\right)}}{e^{-\lambda T_{1}}}                                   \\
+                    = &amp; e^{-\lambda T_{1}+\lambda T_{1}}-e^{-\lambda T_{1}-\lambda T_{2}+\lambda T_{1}}                                      \\
+                    = &amp; e^{0}-e^{-\lambda T_{2}}                                                                                             \\
+                    = &amp; 1-e^{-\lambda T_{2}}
+\end{align*}\]</span> Now, we notice that the final expression is just equal to <span class="math inline">\(F\!\left(T_{2}\right)\)</span>, i.e., <span class="math inline">\(\operatorname{P}\!\left(x&lt;T_{2}\right)\)</span>. <span class="math inline">\(T_{1}\)</span> simply drops out of the solution and "probability of waiting for an additional <span class="math inline">\(T_{2}\)</span> upon <span class="math inline">\(T_{1}\)</span>" is equal to "probability of waiting until <span class="math inline">\(T_{2}\)</span> at time <span class="math inline">\(0\)</span>". Disappearance of <span class="math inline">\(T_{1}\)</span> (or its irrelevance) implies that the random process (random variable <span class="math inline">\(X\)</span> here) does not remember its past. This is called the memoryless (no memory) property. Drawings and graphs will be covered in the lectures.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">Simulation guide</div><div class="nutshell-content"><p>Suppose we want to simulate and analyze the purchasing decisions of <span class="math inline">\(1000\)</span> customers arriving at a store. In such a simulation, the very first step is to create/generate these <span class="math inline">\(1000\)</span> customers. Under certain conditions (research for them), we can (and most of the time we should) assume that arrivals of customers follow a <span class="math inline">\(\operatorname{Poisson}(\lambda\)</span> ) distribution; so, interarrival times of the same customers follow an <span class="math inline">\(\operatorname{Exponential}(\lambda)\)</span> distribution (which makes our lives quite easy).</p>
+<p>The technique we use is called the "inverse transformation technique" and utilizes the inverse CDF, i.e., <span class="math inline">\(F^{-1}(x)\)</span>. The steps are:</p>
+<ol>
+<li><p>Generate a sequence of uniform <span class="math inline">\((0,1)\)</span> random values, call these values <span class="math inline">\(u\)</span>.</p></li>
+<li><p>Find the <span class="math inline">\(F^{-1}(\cdot)\)</span> expression, i.e., derive the inverse <span class="math inline">\(CDF\)</span>.</p></li>
+<li><p>Input <span class="math inline">\(u\)</span> into <span class="math inline">\(F^{-1}(\cdot)\)</span> to obtain a sequence of <span class="math inline">\(x\)</span> values. These <span class="math inline">\(x\)</span> values are the randomly generated numbers obeying/following <span class="math inline">\(F\!\left(\cdot\right)\)</span>.</p></li>
+</ol>
+<p>In our case of generating <span class="math inline">\(\operatorname{Exponential}(\lambda)\)</span> interatrival times: <span class="math display">\[\operatorname{P}\!\left(X&lt;x\right)=F\!\left(x\right)=u, 0 \leq u \leq 1 .\]</span> So, <span class="math display">\[x=F^{-1}(u)\]</span> where <span class="math display">\[F^{-1}(u)=-\frac{\ln (1-u)}{\lambda}\]</span> Accumulating the generated <span class="math inline">\(x\)</span> (interarrival time) values, we can easily see the arrival times of our simulated customers. As the interarrival times have been randomly generated, arrival times are also random.</p>
+<p>Think: What is the role and importance of <span class="math inline">\(\operatorname{Uniform}(0,1)\)</span> distribution here?</p>
+<p>Think: Can you use this technique to generate random values that obey another statistical distribution?</p></div></aside>
+<h3 id="normal-distribution">Normal distribution</h3>
+<p><span class="math display">\[X \sim Normal \left(\mu, \sigma^2\right)\]</span> <span class="math display">\[\forall x \in \mathbb{R}, f\!\left(x\right) = \frac{1}{\sqrt{2 \pi \sigma^2}} \mathrm{e} ^{-\frac{1}{2}\frac{\left(x - \mu\right)^2}{\sigma^2}}, -\infty &lt; x &lt; \infty\]</span></p>
+<p>Below given the graph of <span class="math inline">\(\operatorname{Normal}(4,1)\)</span> PDF:</p>
+<p><img src="../assets/figures/ch03-random-variables-f37d4ba310b073.png" alt="image" /></p>
+<p>When we add the guidelines that show <span class="math inline">\(\mu-3\sigma\)</span>, <span class="math inline">\(\mu-2\sigma\)</span>, <span class="math inline">\(\mu-\sigma\)</span>, <span class="math inline">\(\mu+\sigma\)</span>, <span class="math inline">\(\mu+2\sigma\)</span> and <span class="math inline">\(\mu+3\sigma\)</span>, the previous figure looks like:</p>
+<p><img src="../assets/figures/ch03-random-variables-e32fa870f84607.png" alt="image" /></p>
+<p>Displaying the PDFs of <span class="math inline">\(\operatorname{Normal}(4,1)\)</span> and <span class="math inline">\(\operatorname{Normal}(4,0.25)\)</span> together, we notice that the latter has a higher peak:</p>
+<p><img src="../assets/figures/ch03-random-variables-762df488562a6a.png" alt="image" /></p>
+<p>Displaying the PDFs of <span class="math inline">\(\operatorname{Normal}(4,1)\)</span>, <span class="math inline">\(\operatorname{Normal}(4,0.25)\)</span> and <span class="math inline">\(\operatorname{Normal}(4,0.09)\)</span> together, we notice that the last has an even higher peak, the area under each PDF integrating to <span class="math inline">\(1\)</span>.</p>
+<p><img src="../assets/figures/ch03-random-variables-9479c5a3cf32e3.png" alt="image" /></p>
+<p>Keeping the variance <span class="math inline">\(\sigma^2\)</span> the same, a change in mean <span class="math inline">\(\mu\)</span> results in a shift of the PDF. Compare <span class="math inline">\(\operatorname{Normal}(4,1)\)</span> and <span class="math inline">\(\operatorname{Normal}(6,1)\)</span> below:</p>
+<p><img src="../assets/figures/ch03-random-variables-9ccaf8c06478b2.png" alt="image" /></p>
+<p><img src="../assets/figures/ch03-random-variables-fd6da81cdd342b.png" alt="image" /></p>
+<p>Expected Value and Variance:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)=\int_{-\infty}^{\infty}x\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}dx \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    z=  &amp; \frac{x-\mu}{\sigma} \\
+    x=  &amp; \sigma z+\mu         \\
+    dx= &amp; \sigma dz            \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X\right)= &amp; \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}\left(\sigma z+\mu\right)e^{-\frac{z^{2}}{2}}\sigma dz                                                                                  \\
+    =       &amp; \frac{1}{\sqrt{2\pi}\sigma^{2}}\int_{-\infty}^{\infty}\left(\sigma^{2} z+\sigma\mu\right)e^{-\frac{z^{2}}{2}}dz                                                                               \\
+    =       &amp; \underbrace{\frac{\sigma}{\sqrt{2 \pi}}\int_{-\infty}^{\infty}{ze^{-\frac{z^{2}}{2}}dz}}_{0}+\frac{\mu}{\sqrt{2 \pi}}\underbrace{\int_{-\infty}^{\infty}e^{-\frac{z^{2}}{2}}dz}_{\sqrt{2\pi}} \\
+    =       &amp; 0+\frac{\mu}{\sqrt{2\pi}}\sqrt{2\pi}                                                                                                                                                          \\
+    =       &amp; \mu                                                                                                                                                                                           \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \int_{-\infty}^{\infty}x^{2}\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}dx \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    z=  &amp; \frac{x-\mu}{\sigma} \\
+    x=  &amp; \sigma z+\mu         \\
+    dx= &amp; \sigma dz            \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}(\sigma z+\mu)^{2}e^{-\frac{z^{2}}{2}}\sigma dz                                                                                                                                                                           \\
+    =         &amp; \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}(\sigma^{2} z^{2}+2\sigma\mu z+\mu^{2})\sigma e^{-\frac{z^{2}}{2}}dz                                                                                                                                                      \\
+    =         &amp; \frac{\sigma^{3}}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}z^{2}e^{-\frac{z^{2}}{2}}dz+\frac{2\sigma^{2}\mu}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}ze^{-\frac{z^{2}}{2}}dz+\frac{\mu^{2}\sigma}{\sqrt{2\pi \sigma^{2}}}\int_{-\infty}^{\infty}e^{-\frac{z^{2}}{2}}dz \\
+    =         &amp; \frac{\sigma^{2}}{\sqrt{2 \pi}} \int_{-\infty}^{\infty} z^{2} e^{-\frac{z^{2}}{2}}dz+\frac{2\sigma\mu}{\sqrt{2\pi}}\int_{-\infty}^{\infty}z e^{-\frac{z^{2}}{2}}dz+\frac{\mu^{2}}{\sqrt{2 \pi}}\sqrt{2\pi}                                                                      \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{E}\!\left(X^2\right)= &amp; \frac{\sigma^{2}}{\sqrt{2\pi}}\sqrt{2\pi}+0+\mu^{2} \\
+    =         &amp; \sigma^{2}+\mu^{2}                                  \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(X\right)= &amp; \operatorname{E}\!\left(X^2\right)-(\operatorname{E}\!\left(X\right))^2        \\
+    =                   &amp; \sigma^{2}+\mu^{2}-\mu^{2} \\
+    =                   &amp; \sigma^{2}
+\end{align*}\]</span></p>
+<p>Consider <span class="math inline">\(\int_{-\infty}^{\infty} z^{2} e^{-\frac{z^{2}}{2}}dz\)</span>. For <span class="math inline">\(\alpha=\frac{1}{2}\)</span>:</p>
+<p><span class="math display">\[\begin{align*}
+    \int_{-\infty}^{\infty}z^{2}e^{-\frac{z^{2}}{2}}dz= &amp; \int_{-\infty}^{\infty} z^{2}e^{-\alpha z^{2}}dz             \\
+    =                                                   &amp; -\int_{-\infty}^{\infty}\frac{d}{d\alpha}e^{-\alpha z^{2}}dz \\
+    =                                                   &amp; -\frac{d}{d\alpha}\int_{-\infty}^{\infty}e^{-\alpha z^{2}}dz
+\end{align*}\]</span></p>
+<p>Set <span class="math inline">\(\omega=\frac{z}{\sqrt{2\alpha}}\)</span>:</p>
+<p><span class="math display">\[\begin{align*}
+    \int_{-\infty}^{\infty}e^{-\alpha z^{2}}dz= &amp; \frac{1}{\sqrt{2 \alpha}} \underbrace{\int_{-\infty}^{\infty} e^{-\frac{\omega^{2}}{2}}d\omega}_{\sqrt{2\pi}} \\
+    =                                           &amp; -\frac{d}{d\alpha}\sqrt{\frac{\pi}{\alpha}}                                                                   \\
+    =                                           &amp; -\sqrt{\pi}\frac{d}{d\alpha}\alpha^{-1/2}                                                                     \\
+    =                                           &amp; \frac{\sqrt{\pi}}{2}\alpha^{-3/2}                                                                             \\
+    =                                           &amp; \frac{\sqrt{\pi}}{2}\left(\frac{1}{2}\right)^{-3/2}                                                           \\
+    =                                           &amp; \frac{\sqrt{\pi}}{2}2^{3/2}                                                                                   \\
+    =                                           &amp; \sqrt{2\pi}
+\end{align*}\]</span></p>
+<h3 id="standard-normal-distribution">Standard normal distribution</h3>
+<p><span class="math inline">\(Z \sim Normal \left(0, 1\right)\)</span> has the standard normal distribution. If <span class="math inline">\(X \sim Normal \left(\mu, \sigma ^2\right)\)</span>, the random variable <span class="math inline">\(Z\)</span> defined as: <span class="math display">\[Z = \frac{X - \mu}{\sigma}\]</span> has a <span class="math inline">\(\operatorname{Normal}(0,1)\)</span> distribution. A casual naming is <strong>z-distribution</strong>, and <span class="math display">\[f\!\left(z\right) = \frac{1}{\sqrt{2 \pi}}\mathrm{e}^{-\frac{1}{2}z^2}, -\infty &lt; z &lt; \infty\]</span> Recall that, <span class="math inline">\(\mathrm{e}\)</span> is called the <strong>Euler’s Number</strong> where <span class="math inline">\(\mathrm{e} = 2.71828\ldots\)</span> and <span class="math inline">\(\pi = 3.14159\ldots\)</span></p>
+<p>Notice/recall that the PDF of the Standard Normal (<span class="math inline">\(Z\)</span>) random variable has a unique parametrization. Its PDF with the guidelines that show <span class="math inline">\(\mu-3\sigma=-3\)</span>, <span class="math inline">\(\mu-2\sigma=-2\)</span>, <span class="math inline">\(\mu-\sigma=-1\)</span>, <span class="math inline">\(\mu=0\)</span>, <span class="math inline">\(\mu+\sigma=1\)</span>, <span class="math inline">\(\mu+2\sigma=2\)</span> and <span class="math inline">\(\mu+3\sigma=3\)</span> look like:</p>
+<p><img src="../assets/figures/ch03-random-variables-4f11c8387cae1e.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Normal approximation to Binomial distribution</strong><br />
+Let <span class="math inline">\(X\)</span> be the number of successes resulting from <span class="math inline">\(n\)</span> independent trials, each with probability of success <span class="math inline">\(P\)</span>. The distribution of the number of successes, <span class="math inline">\(X\)</span>, is binomial, with mean <span class="math inline">\(nP\)</span>. If the number of trials, <span class="math inline">\(n\)</span>, is large and <span class="math inline">\(nP\left(1-P\right) &gt; 5\)</span>, this distribution can be approximated by the Normal distribution with <span class="math inline">\(\mu = nP\)</span> and <span class="math inline">\(\sigma^2 = nP\left(1-P\right)\)</span>. So, <span class="math display">\[f\!\left(x\right) = \frac{1}{\sqrt{2 \pi \sigma^2}}\mathrm{e}^{-\frac{1}{2}\frac{\left(x-\mu\right)^2}{\sigma^2}}, -\infty &lt; x &lt; \infty\]</span> can safely be used to obtain a numerical result, where <span class="math display">\[Z=\frac{X-nP}{\sqrt{nP(1-P)}}\]</span> has a Standard Normal distribution.</p></div></aside>
+<p>To see how/why the Normal approximation to Binomial works, consider the PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(80,0.80)\)</span> over the domains of <span class="math inline">\(0,1,\ldots,80\)</span> and <span class="math inline">\(55,56,\ldots,75\)</span> below:</p>
+<p>PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(80,0.80)\)</span> plotted over <span class="math inline">\(0,1,\ldots,80\)</span> looks like:</p>
+<p><img src="../assets/figures/ch03-random-variables-2857e93fb177b6.png" alt="image" /></p>
+<p>PDF of <span class="math inline">\(X \sim \operatorname{Binomial}(80,0.80)\)</span> plotted over <span class="math inline">\(55,56,\ldots,75\)</span> looks like:</p>
+<p><img src="../assets/figures/ch03-random-variables-9da9e9066cd8d3.png" alt="image" /></p>
+<p>Do you see the Normal-like behavior of <span class="math inline">\(X \sim \operatorname{Binomial}(80,0.80)\)</span> around its mean, i.e., <span class="math inline">\(nP=80\cdot0.80=64\)</span>? Can you obtain the same with <span class="math inline">\(X \sim \operatorname{Binomial}(8,0.80)\)</span>? Why?</p>
+<h2 id="random-variables-and-distributions-moments-of-distributions-optional-material">Random variables and distributions: Moments of distributions [Optional material]</h2>
+<p>For each integer <span class="math inline">\(k\)</span>, the <span class="math inline">\(k^{th}\)</span> moment of <span class="math inline">\(X\)</span> is denoted as <span class="math inline">\(\mu_{K}^{&#39;}\)</span> and is defined as: <span class="math display">\[\mu_{K}^{&#39;} = \operatorname{E}\!\left(X^{k}\right)\]</span> The <span class="math inline">\(k^{th}\)</span> central moment of <span class="math inline">\(X\)</span> is denoted as <span class="math inline">\(\mu_{k}\)</span> and is defined as: <span class="math display">\[\mu_{K} = \operatorname{E}\!\left(\left(X-\mu\right)^{k}\right)\]</span> Notice that <span class="math inline">\(\mu = \mu_{1}^{&#39;} = \operatorname{E}\!\left(X\right)\)</span>.</p>
+<p>In addition to the mean (expected value) of a random variable, another important moment is the second central moment, as you’ve known as variance.</p>
+<h2 id="moment-generating-functions-optional-material">Moment generating functions [Optional material]</h2>
+<p><span class="math inline">\(X\)</span> being a random variable with CDF <span class="math inline">\(F\!\left(x\right)\)</span>, the moment generating function (<strong>MGF</strong>) of <span class="math inline">\(X\)</span> is denoted by <span class="math inline">\(M_{X}\left(t\right)\)</span> and is defined as: <span class="math display">\[M_{X}\left(t\right) = \operatorname{E}\!\left(\mathrm{e}^{tX}\right)\]</span> provided that the expected value exists for <span class="math inline">\(t\)</span> in some neighborhood of zero. That is, there exists <span class="math inline">\(h &gt;0\)</span> such that for all <span class="math inline">\(-h&lt;t&lt;h\)</span>, <span class="math inline">\(\operatorname{E}\!\left(\mathrm{e}^{eX}\right)\)</span> exists. Otherwise, the MGF is said not to exist. Explicitly, <span class="math display">\[M_{X}\left(t\right) = \int_{-\infty}^{\infty} \mathrm{e}^{tX} f\!\left(x\right)dx, \textit{continuous X}\]</span> or <span class="math display">\[M_{X}\left(t\right) = \sum_{x} \mathrm{e}^{tX} f\!\left(x\right), \textit{discrete X}\]</span></p>
+<h3 id="moment-generating-functions-for-selected-distributions-optional-material">Moment generating functions for selected distributions [Optional material]</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Distribution</th>
+<th style="text-align: left;"><span class="math inline">\(M_{X}\left(t\right)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Bernoulli}(p)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left(1-p\right) + p\mathrm{e}^{t}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Binomial}(n,p)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left(\left(1-p\right) + p\mathrm{e}^{t}\right)^{n}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Poisson}(\lambda)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{e}^{\lambda\left(\mathrm{e}^{t}-1\right)}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\chi^2_{n}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\left(\frac{1}{1-2t}\right)^{\frac{n}{2}},\ t&lt;\frac{1}{2}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Exponential}(\lambda)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{1-\frac{t}{\lambda}},\ t&lt;\lambda\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(F_{n_{1}, n_{2}}\)</span></td>
+<td style="text-align: left;"><em>Does not exist</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Normal}(\mu,\sigma^2)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\mathrm{e}^{\mu t + \frac{\sigma^2 t^2}{2}}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(t_{n}\)</span></td>
+<td style="text-align: left;"><em>Does not exist</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Uniform}(a,b)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\mathrm{e}^{bt} - \mathrm{e}^{at}}{\left(b-a\right)t}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>If a random variable <span class="math inline">\(X\)</span> has the MGF <span class="math inline">\(M_{X}\left(t\right)\)</span>, then <span class="math display">\[\operatorname{E}\!\left(X^{n}\right) = \frac{d^{n}}{dt^{n}}M_{X}\left(t\right|_{t=0}\]</span> That is, the <span class="math inline">\(n^{th}\)</span> moment of <span class="math inline">\(X\)</span> is equal to the <span class="math inline">\(n^{th}\)</span> derivative of <span class="math inline">\(M_{X}\left(t\right)\)</span> evaluated at <span class="math inline">\(t=0\)</span>. See after five years: convergence of MGF’s.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> We roll a pair of fair dice. Let <span class="math inline">\(X\)</span> be the random variable that assigns the minimum of the two numbers that turn up to each outcome.</p>
+<div class="enumerate">
+<p>Tabulate the probability density function and cumulative distribution function of <span class="math inline">\(X\)</span>. If we know that one of the dice turned up a number less than or equal to <span class="math inline">\(3\)</span>, what is the probability that <span class="math inline">\(X\)</span> takes a value greater than or equal to <span class="math inline">\(2\)</span>? If we know that one of the dice turned up a number less than or equal to <span class="math inline">\(3\)</span>, what is the probability that <span class="math inline">\(X\)</span> takes a value equal to <span class="math inline">\(3\)</span>? Find the expected value of <span class="math inline">\(X\)</span>. Find the variance of <span class="math inline">\(X\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>PDF is tabulated as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{11}{36}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{9}{36}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{7}{36}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{5}{36}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{3}{36}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{1}{36}\)</span></td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p>This is a conditional probability question that you already are familiar with.</p></li>
+<li><p>This is a conditional probability question that you already are familiar with.</p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{E}\!\left(X\right)
+                &amp;= \sum_{x} x f\!\left(x\right) \\
+                &amp;= 1 \cdot \frac{11}{36}
+                + 2 \cdot \frac{9}{36}
+                + 3 \cdot \frac{7}{36}
+                + 4 \cdot \frac{5}{36}
+                + 5 \cdot \frac{3}{36}
+                + 6 \cdot \frac{1}{36} \\
+                &amp;= \frac{11+18+21+20+15+6}{36} \\
+                &amp;= \frac{91}{36}
+                = 2.53
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{Var}\left(X\right)
+                &amp;= \sum_{x} \left(x-\operatorname{E}\!\left(X\right)\right)^{2} f\!\left(x\right) \\
+                &amp;= \left(1-2.53\right)^{2} \cdot \frac{11}{36}
+                + \cdots
+                + \left(6-2.53\right)^{2} \cdot \frac{1}{36} \\
+                &amp;= 1.97
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Two balls are simultaneously chosen (<em>i.e.</em>,, chosen without replacement) from an urn containing <span class="math inline">\(3\)</span> white, <span class="math inline">\(2\)</span> black, and <span class="math inline">\(1\)</span> red balls. You are given <span class="math inline">\(2\)</span><em>TL</em> for each white ball chosen, you have to pay <span class="math inline">\(1\)</span><em>TL</em> for each black ball chosen, and you neither pay nor receive any money for a red ball that is chosen. For example if you have chosen <span class="math inline">\(1\)</span> white and <span class="math inline">\(1\)</span> black ball, you net winning is <span class="math inline">\(2+ \left(-1\right) =1\)</span> <em>TL</em>. Let <span class="math inline">\(X\)</span> be the random variable that gives your net winnings.</p>
+<div class="enumerate">
+<p>Construct a table that shows the possible values of <span class="math inline">\(X\)</span> and the probabilities associated with each value, <em>i.e.</em>,, tabulate the probability density (mass) function of <span class="math inline">\(X\)</span>. Find the expected value of <span class="math inline">\(X\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>PDF is tabulated as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{2}{30}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{4}{30}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{12}{30}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{6}{30}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{6}{30}\)</span></td>
+</tr>
+</tbody>
+</table></div></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{E}\!\left(X\right)
+                &amp;= \sum_{x} x f\!\left(x\right) \\
+                &amp;= (-2) \cdot \frac{2}{30}
+                + (-1) \cdot \frac{4}{30}
+                + 1 \cdot \frac{12}{30}
+                + 2 \cdot \frac{6}{30}
+                + 4 \cdot \frac{6}{30} \\
+                &amp;= \frac{-4-4+12+12+24}{30} \\
+                &amp;= \frac{40}{30}
+                = 1.33
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>A class in statistics has <span class="math inline">\(20\)</span> students. In the first midterm <span class="math inline">\(2\)</span> students scored <span class="math inline">\(50\)</span>, <span class="math inline">\(10\)</span> scored <span class="math inline">\(60\)</span>, <span class="math inline">\(1\)</span> scored <span class="math inline">\(70\)</span>, <span class="math inline">\(5\)</span> scored <span class="math inline">\(80\)</span>, and <span class="math inline">\(2\)</span> scored <span class="math inline">\(100\)</span>. Three students are selected at random without replacement. Let <span class="math inline">\(X\)</span> be the median score of the three students.</p>
+<div class="enumerate">
+<p>Tabulate the probability density function of <span class="math inline">\(X\)</span>. Find the probability of the median score being greater or equal to <span class="math inline">\(80\)</span>. Given that the median of the scores of the three students selected is greater than or equal to <span class="math inline">\(70\)</span>, what is the probability that their median is equal to <span class="math inline">\(80\)</span>? Find the expected value and variance of <span class="math inline">\(X\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Try on your own if you have time, and just for fun.</p>
+</blockquote>
+<p>We have three coins such that when coin <span class="math inline">\(1\)</span> is tossed the probability of observing a head is <span class="math inline">\(0.4\)</span>, when coin <span class="math inline">\(2\)</span> is tossed the probability of observing a head is <span class="math inline">\(0.7\)</span>, and when coin <span class="math inline">\(3\)</span> is tossed the probability of observing a head is <span class="math inline">\(0.2\)</span>. We first toss coin <span class="math inline">\(1\)</span>. If we observe a head we toss coin <span class="math inline">\(2\)</span> otherwise we choose coin <span class="math inline">\(1\)</span> or coin <span class="math inline">\(3\)</span> at random and toss it.</p>
+<div class="enumerate">
+<p>What is the probability of observing a head on the second toss? Are the events of observing a head on the second toss and observing a head on the first toss independent?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is reserved for in-class discussions.</p>
+</blockquote>
+<p>A fair die is rolled ten times. We are interested in the number of times <span class="math inline">\(6\)</span> is obtained.</p>
+<div class="enumerate">
+<p>Given our interest, can we think of this experiment as a binomial experiment. If so describe each Bernoulli trial, <em>i.e.</em>, verbally describe the Bernoulli trial, state the outcome that you will call success and the probability of success in each trial. Let <span class="math inline">\(X\)</span> be the random variable which assigns, to each outcome, the number of times <span class="math inline">\(6\)</span> is obtained in the outcome. What is the distribution of <span class="math inline">\(X\)</span>? With what probability will <span class="math inline">\(X\)</span> take the value <span class="math inline">\(1\)</span>? With what probability will <span class="math inline">\(X\)</span> take a value greater than or equal to <span class="math inline">\(4\)</span>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>Success is observing a <span class="math inline">\(6\)</span>, failure is observing any of <span class="math inline">\(\left\{1,2,3,4,5\right\}\)</span>. Since the die is fair, the probability of success is <span class="math inline">\(1/6\)</span> . <span class="math inline">\(X\)</span> being the random variable indicating the outcome of experiment, <span class="math display">\[f\!\left(x\right)= \begin{cases}1 / 6, &amp; x=1 \\ 5 / 6, &amp; x=0\end{cases}\]</span> that is, <span class="math inline">\(X \sim\)</span> Bernoulli <span class="math inline">\((1/6)\)</span>.</p></li>
+<li><p>Considering the whole experiment, <span class="math inline">\(X \sim \operatorname{Binomial}(10,1 / 6)\)</span>. <span class="math display">\[f\!\left(x\right)=\left(\begin{array}{c} 10 \\
+                x
+            \end{array}\right)(1 / 6)^{x}(5 / 6)^{10-x}, x=0,1,2, \ldots, 10 .\]</span></p></li>
+<li><p><span class="math display">\[f\!\left(1\right)=\left(\begin{array}{c}
+                10 \\
+                1
+            \end{array}\right)(1 / 6)^{1}(5 / 6)^{9}=0.3230\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{P}\!\left(x \geq 4\right) &amp; =1-f\!\left(0\right)-f\!\left(1\right)-f\!\left(2\right)-f\!\left(3\right) \\
+                &amp; =0.0697
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>It is known that <span class="math inline">\(40\)</span>% of all students of Economics are male. Independent observers note the gender of <span class="math inline">\(12\)</span> random Economics students (a student’s gender might be noted more than once) and we count the number of males observed.</p>
+<div class="enumerate">
+<p>What is the probability that <strong>exactly</strong> <span class="math inline">\(2\)</span> of the observed students are male? What is the probability that the number of male students, in the group observed, is <span class="math inline">\(5\)</span> <strong>or less</strong>? You have been told that <strong>at least</strong> <span class="math inline">\(2\)</span> of the students that has been observed are female. What is the probability that the number of male students, in the observed group, is <span class="math inline">\(5\)</span> <strong>or less</strong>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(12,0.40)\)</span> <span class="math display">\[\begin{align*}
+                f\!\left(2\right) &amp; =\left(\begin{array}{c}
+                    12 \\
+                    2
+                \end{array}\right) 0.40^{2} 0.60^{10} \\
+                &amp; =0.0639
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(x \sim \operatorname{Binomial}(12,0.40)\)</span> <span class="math display">\[\begin{align*}
+                \operatorname{P}\!\left(X \leq 5\right) &amp; =f\!\left(0\right)+f\!\left(1\right)+f\!\left(2\right)+f\!\left(3\right)+f\!\left(4\right)+f\!\left(5\right) \\
+                &amp; =F\!\left(5\right)                                         \\
+                &amp; =0.6652
+\end{align*}\]</span></p></li>
+<li><p>This question is reserved for in-class discussions.</p></li>
+</ol>
+</blockquote>
+<p>Consider a game where a round of the game consists of rolling a fair die <span class="math inline">\(10\)</span> times. Each time a <span class="math inline">\(1\)</span> or <span class="math inline">\(6\)</span> comes you win <span class="math inline">\(1\)</span><em>TL</em>.</p>
+<div class="enumerate">
+<p>What is the probability that you will win <span class="math inline">\(5\)</span> <em>TL</em> or less, if you played this game for one round? What is the probability that you will win exactly <span class="math inline">\(5\)</span> <em>TL</em>, if you played this game for one round? You have learned that two of the rolls of the die resulted with a number different than <span class="math inline">\(1\)</span> or <span class="math inline">\(6\)</span>, but you do not know what the result of the other rolls of the die was. What is the probability that you will win <strong>more than</strong> <span class="math inline">\(5\)</span><em>TL</em>? What would your average (mean) winnings be if you played this game indefinitely?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(10,1 / 3)\)</span> <span class="math display">\[\begin{align*}
+                \operatorname{P}\!\left(X \leq 5\right) &amp; =F\!\left(5\right) \\
+                &amp; =0.9234
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(10,1 / 3)\)</span> <span class="math display">\[\begin{align*}
+                f\!\left(5\right) &amp; =\left(\begin{array}{c}
+                    10 \\
+                    5
+                \end{array}\right)(1 / 3)^{5}(2 / 3)^{5} \\
+                &amp; =0.1366
+\end{align*}\]</span></p></li>
+<li><p>This question is reserved for in-class discussions.</p></li>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(10,1/3)\)</span> <span class="math display">\[\begin{align*}
+                \operatorname{E}\!\left(X\right) &amp; =n P=10 \cdot \frac{1}{3} \\
+                &amp; =3.33
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Based on past data, we know that, on average, <span class="math inline">\(6\)</span> customers enter Coffee Break every <span class="math inline">\(20\)</span> minutes.</p>
+<div class="enumerate">
+<p>What is the probability that <strong>at least</strong> <span class="math inline">\(2\)</span> customers will enter Coffee Break during a given <span class="math inline">\(20\)</span>-minute time period? Define the probability of <span class="math inline">\(k\)</span> customers entering Coffee Break in <span class="math inline">\(20\)</span> minutes as a mathematical function. Describe what is what in your function clearly.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\quad X \sim\)</span> Poisson (6) <span class="math inline">\(\operatorname{P}\!\left(\text{At least 2 customers}\right) = 1 - \operatorname{P}\!\left(\text{At most 1 customer}\right)\)</span> <span class="math inline">\(=1-\frac{e^{-6} 6^{0}}{0 !}-\frac{e^{-6} 6^{1}}{1 !}=0.9826\)</span></p></li>
+<li><p><span class="math inline">\(\quad X \sim\)</span> Poisson (6) <span class="math display">\[f\!\left(x\right)=\frac{e^{-6} 6^{x}}{x !}, x=0,1,2, \ldots\]</span> <span class="math inline">\(X\)</span> being the random variable that shows the number of customers arriving every 20 minutes. The rate of arriving customers is <span class="math inline">\(\lambda=6\)</span>. <span class="math inline">\(X\)</span> is a Poisson random variable.</p></li>
+</ol>
+</blockquote>
+<p>On an ordinary day, on average <span class="math inline">\(3\)</span> white and <span class="math inline">\(1\)</span> blue cars pass through a certain cross-section of a road every <span class="math inline">\(5\)</span> minutes.</p>
+<div class="enumerate">
+<p>What is the probability that <span class="math inline">\(6\)</span> white cars will pass in a <span class="math inline">\(5\)</span>-minute interval? What is the probability that <span class="math inline">\(6\)</span> white cars will pass in a <span class="math inline">\(10\)</span>-minute interval? What is the probability that <span class="math inline">\(3\)</span> cars (blue or white) will pass in a <span class="math inline">\(5\)</span>-minute interval?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\quad W \sim \operatorname{Poisson}(3)\)</span> <span class="math display">\[f\!\left(6\right) = \frac{\mathrm{e}^{-3}3^{6}}{6!} = 0.0504\]</span></p></li>
+<li><p><span class="math inline">\(\quad W \sim \operatorname{Poisson}(6)\)</span> <span class="math display">\[f\!\left(6\right) = \frac{\mathrm{e}^{-6}6^{6}}{6!} = 0.1606\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                X &amp; = W+B \\
+                W &amp; \sim \operatorname{Poisson}(3) \\
+                B &amp; \sim \operatorname{Poisson}(1)
+\end{align*}\]</span> As Poisson <span class="math inline">\(\lambda\)</span>’s are additive, <span class="math inline">\(X \sim \operatorname{Poisson}(4)\)</span>. <span class="math display">\[f\!\left(3\right) = \frac{\mathrm{e}^{-4}4^{3}}{3!} = 0.1954\]</span></p></li>
+</ol>
+</blockquote>
+<p>A Hypergeometric story: In a corporation, promotion decisions for employees are made by a committee of <span class="math inline">\(5\)</span> people. The decision making procedure has the following steps:</p>
+<ol>
+<li><p>Each of the <span class="math inline">\(5\)</span> writes her vote (either ’Promote’ or ’Not promote’) on a piece of paper, folds the paper twice and casts the paper into a bowl.</p></li>
+<li><p>Another person from outside the committee randomly picks <span class="math inline">\(3\)</span> out of the <span class="math inline">\(5\)</span> votes. (This is a step taken to anonymize votes).</p></li>
+<li><p>The <span class="math inline">\(3\)</span> picked papers are opened. If the employee gets <span class="math inline">\(2\)</span> or <span class="math inline">\(3\)</span> votes, then she is promoted. If she gets <strong>no</strong> votes or <span class="math inline">\(1\)</span> vote, she is not promoted.</p></li>
+</ol>
+<p>Consider Employee <span class="math inline">\(A\)</span> for whom the chance of a promotion is <span class="math inline">\(P\)</span> in the eyes of each committee member. That is, each committee member has a chance of <span class="math inline">\(P\)</span> to promote Employee <span class="math inline">\(A\)</span>. Also, preferences of committee members are independent from each other’s. Is there a chance to be accidentally or unfairly promoted (or not promoted) in this kind of scheme?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The solution involves some steps:</p>
+<p>First, a ’Promotion’ vote being marked as Success, each committee member’s vote is a Bernoulli trial:</p>
+<p><span class="math display">\[X_{i} \sim \text { Bernoulli }(P), i=1,2,3,4,5\]</span></p>
+<p>Then, total votes (total of successes) (<span class="math inline">\(Y\)</span>) is a Binomial process:</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; Y=X_{1}+X_{2}+X_{3}+X_{4}+X_{5}                           \\
+            &amp; Y \sim \operatorname{Binomial}(5, P), \quad y=0,1,2,3,4,5
+\end{align*}\]</span></p>
+<p>Then, <span class="math inline">\(W\)</span> being the number of ’Promotion’ votes among the final <span class="math inline">\(3\)</span>, <span class="math inline">\(W\)</span> has a Hypergometric distribution:</p>
+<p><span class="math inline">\(W \sim Hypergeometric(5,Y,5-Y)\)</span></p>
+<p>So,</p>
+<p><span class="math display">\[\begin{align*}
+            &amp; f\!\left(x_{i}\right)=\begin{cases}
+                P, x_{i}=1 \\
+                1-P, x_{i}=0
+            \end{cases}                                                               \\
+            &amp; g(y)=\left(\begin{array}{l}
+                5 \\
+                y
+            \end{array}\right) P^{y}(1-P)^{5-y}                                         \\
+            &amp; h(w)=\frac{\left(\begin{array}{l}
+                    y \\
+                    w
+                \end{array}\right)\left(\begin{array}{l}
+                    5-y \\
+                    3-w
+                \end{array}\right)}{\left(\begin{array}{l}
+                    5 \\
+                    3
+                \end{array}\right)}
+\end{align*}\]</span></p>
+<p>Now, your task is to find <span class="math inline">\(g(y)\)</span> for each value of <span class="math inline">\(y\)</span>. Then you will calculate <span class="math inline">\(h(w)\)</span> for each different value of <span class="math inline">\(y\)</span>. At the end, you will compare Employee <span class="math inline">\(A\)</span>’s chance to promote with and without the <strong>Step 2&amp;3</strong> of the promotion procedure. Note that the result may be a little surprising.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X_1\)</span> be the random variable that gives the number of phone calls that you get between <span class="math inline">\(1\)</span> <em>PM</em> and <span class="math inline">\(2\)</span> <em>PM</em>. Let <span class="math inline">\(X_2\)</span> be the random variable that gives the number of phone calls that you get between <span class="math inline">\(2\)</span><em>PM</em> and <span class="math inline">\(4\)</span><em>PM</em>. Assume that <span class="math inline">\(X_1\)</span> is Poisson distributed with parameter <span class="math inline">\(5\)</span> and <span class="math inline">\(X_2\)</span> is Poisson distributed with parameter <span class="math inline">\(12\)</span>. Let <span class="math inline">\(X\)</span> be the random variable that gives the number of phone calls that you get between <span class="math inline">\(1\)</span><em>PM</em> and <span class="math inline">\(4\)</span><em>PM</em>. Find the PDF of <span class="math inline">\(X\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(X_{1} \sim\)</span> Poisson (5) and <span class="math inline">\(X_{2} \sim\)</span> Poisson (12). <span class="math inline">\(X=X_{1}+X_{2}, X \sim\)</span> Poisson (17). Make sure you have obtained this result by following the chapter’s instructions.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X_1\)</span> be the random variable that gives the number of phone calls that you get between <span class="math inline">\(1\)</span><em>PM</em> and <span class="math inline">\(2\)</span><em>PM</em>. Let <span class="math inline">\(X_2\)</span> the random variable that gives the number of phone calls that your friend gets between <span class="math inline">\(1\)</span><em>PM</em> and <span class="math inline">\(2\)</span><em>PM</em>. Assume that <span class="math inline">\(X_1\)</span> is Poisson distributed with parameter <span class="math inline">\(\lambda_1\)</span> and <span class="math inline">\(X_2\)</span> is Poisson distributed with parameter <span class="math inline">\(\lambda_2\)</span>. Find the distribution of <span class="math inline">\(X=X_1+X_2\)</span>, <em>i.e.</em>,, the PDF of the random variable that gives the total number of phone calls that you and your friend receive between <span class="math inline">\(1\)</span><em>PM</em> and <span class="math inline">\(2\)</span><em>PM</em>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The solution method is already arailable in the chapter.</p>
+</blockquote>
+<p>Suppose that you buy <span class="math inline">\(40\)</span> lottery tickets. Using the Poisson approximation find the probability of having <strong>at least</strong> <span class="math inline">\(2\)</span> winning tickets, given that the probability of any ticket being a winning ticket is <span class="math inline">\(0.02\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This is self-study for those who are interested. Not to appear in any examination.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X\)</span> be a random variable that is uniformly distributed over <span class="math inline">\(\left(-1, 3\right)\)</span>. Answer the following questions:</p>
+<div class="enumerate">
+<p>Find <span class="math inline">\(P \left(X&lt;0\right)\)</span> Find <span class="math inline">\(P \left(\frac{1}{2} &lt; X&lt;1\right)\)</span> Find <span class="math inline">\(P \left(X &gt; 2\right)\)</span> What is the expected value and variance of <span class="math inline">\(X\)</span>?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(X \sim \operatorname{Uniform}(-1,3)\)</span> <span class="math display">\[\begin{align*}
+                &amp; f\!\left(x\right)=\frac{1}{3-(-1)}=\frac{1}{4},-1 \leq x \leq 3                       \\
+                &amp; \operatorname{P}\!\left(X&lt;0\right)=\int_{-1}^{0} \frac{1}{4} d x=\left.\frac{x}{4}\right|_{-1} ^{0} \\
+                &amp; =\frac{0}{4}-\frac{-1}{4}                                                   \\
+                &amp; =1/4                                                                        \\
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                &amp; \quad \operatorname{P}\!\left(1 / 2&lt;x&lt;1\right)=\int_{1 / 2}^{1} \frac{1}{4} dx \\
+                &amp; =\left.\frac{x}{4}\right|_{1 / 2} ^{1}                 \\
+                &amp; =\frac{1}{4}-\frac{1}{8}                               \\
+                &amp; =1 / 8                                                 \\
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                &amp; \quad \operatorname{P}\!\left(X&gt;2\right)=\int_{2}^{3} \frac{1}{4} d x \\
+                &amp; =\left.\frac{x}{4}\right|_{2} ^{3}            \\
+                &amp; =\frac{3}{4}-\frac{2}{4}                      \\
+                &amp; =1 / 4
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \quad \operatorname{E}\!\left(X\right)       &amp; =\frac{-1+3}{2}          \\
+                &amp; =1                       \\
+                \operatorname{Var}\left(X\right) &amp; =\frac{(3-(-1))^{2}}{12} \\
+                &amp; =\frac{16}{12}           \\
+                &amp; =4 / 3
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>A potato chips producer starts a promotion program in an effort to boost its sales. In that, gift tickets are placed in every <span class="math inline">\(25\)</span> out of <span class="math inline">\(100\)</span> chip bags in sale and the customers are required to collect <strong>two</strong> tickets to win a free soft drink. By the nature of such promotions, gift tickets are invisible from outside prior to purchase. In order to attain a probability of <span class="math inline">\(90\)</span>% at minimum to win a soft drink, how many bags of potato chips should an average customer buy? <strong>Notes</strong>:</p>
+<ul>
+<li><p>In case a manual solution for this problem is not feasible, you are required to provide a good mathematical formulation of the solution approach along with proper explanations.</p></li>
+<li><p>In a real life setting it is not likely to observe a high prize ratio like <span class="math inline">\(\frac{25}{100}\)</span>. Instead, one may observe ratios even lower than <span class="math inline">\(\frac{1}{100}\)</span>.</p></li>
+</ul>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This is to be discussed in class only along with a computer demo.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X\)</span> be a random variable with the following PDF:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(x\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(-3\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(-1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(2\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(3\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(f\!\left(x\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.25\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.10\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.30\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.10\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Define a new random variable <span class="math inline">\(Y\)</span> as <span class="math display">\[Y = X^2 + 1\]</span></p>
+<div class="enumerate">
+<p>Find the PDF of <span class="math inline">\(Y\)</span> Find the CDF of <span class="math inline">\(Y\)</span> Find the expected value of <span class="math inline">\(Y\)</span> and show that it is equal to <span class="math inline">\(\sum \left(x^2 +1\right) f_{X}\!\left(x\right)\)</span>, where <span class="math inline">\(f\!\left(x\right)\)</span> is the PDF of <span class="math inline">\(X\)</span> Find the variance of <span class="math inline">\(Y\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is reserved for in-class discussions.</p>
+</blockquote>
+<p>Let <span class="math inline">\(X\)</span> be a random variable normally distributed with expected value of <span class="math inline">\(2\)</span> and variance of <span class="math inline">\(9\)</span>. Answer the following questions:</p>
+<div class="enumerate">
+<p>Find <span class="math inline">\(\operatorname{P}\!\left(X&lt;5.15\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(X&lt;-1\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(X&gt;4\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(1.04&lt;X&lt;3.5\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math display">\[\begin{align*}
+                &amp; X \sim \operatorname{Normal}(2,9)                   \\
+                &amp; \operatorname{P}\!\left(x&lt;5.15\right)=\operatorname{P}\!\left(\frac{x-2}{3}&lt;\frac{5.15-2}{3}\right) \\
+                &amp; =\operatorname{P}\!\left(Z&lt;1.05\right)                                      \\
+                &amp; =0.85314
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{P}\!\left(X&lt;-1\right) &amp; =\operatorname{P}\!\left(\frac{x-2}{3}&lt;\frac{-1-2}{3}\right) \\
+                &amp; =\operatorname{P}\!\left(Z&lt;-1\right)                         \\
+                &amp; =\operatorname{P}\!\left(Z&gt;1\right)                          \\
+                &amp; =1-F\!\left(1\right)                           \\
+                &amp; =1-0.84134                           \\
+                &amp; =0.15866
+\end{align*}\]</span> Reveal how symmetry property is used here.</p></li>
+<li><p><span class="math display">\[\begin{array}{rl}
+                \operatorname{P}\!\left(X&gt;4\right) &amp; =\operatorname{P}\!\left(\frac{x-2}{3}&gt;\frac{4-2}{3}\right) \\
+                &amp; =\operatorname{P}\!\left(Z&gt;0.66\right)                      \\
+                &amp; =1-F\!\left(0.66\right)                       \\
+                &amp; =1-0.74537                          \\
+                &amp; =0.25463                            \\
+            \end{array}\]</span></p></li>
+<li><p><span class="math display">\[\begin{array}{rl}
+                &amp; \operatorname{P}\!\left(1.04&lt;X&lt;3.5\right)                                     \\
+                = &amp; \operatorname{P}\!\left(\frac{1.04-2}{3}&lt;\frac{x-2}{3}&lt;\frac{3.5-2}{3}\right) \\
+                = &amp; \operatorname{P}\!\left(-0.32&lt;z&lt;0.50\right)                                   \\
+                = &amp; F\!\left(0.50\right)+F\!\left(0.32\right)-1                               \\
+                = &amp; 0.69146+0.62552-1                                     \\
+                = &amp; 0.31698
+            \end{array}\]</span> Study this solution by drawing proper graphs of the PDF of the Standard normal distribution.</p></li>
+</ol>
+</blockquote>
+<p>It is estimated that <span class="math inline">\(45\)</span>% of the freshmen entering a particular college will graduate from that college in four years.</p>
+<div class="enumerate">
+<p>For a random sample of <span class="math inline">\(5\)</span> entering freshmen, what is the probability that exactly <span class="math inline">\(3\)</span> will graduate in four years? For a random sample of <span class="math inline">\(5\)</span> entering freshmen, what is the probability that a majority (more than half) will graduate in four years? <span class="math inline">\(80\)</span> entering freshmen are chosen at random. Find the mean and variance of the number of these <span class="math inline">\(80\)</span> that will graduate in four years.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\quad X \sim \operatorname{Binomial}(5,0.45)\)</span> <span class="math display">\[f\!\left(3\right)=\left(\begin{array}{l}
+                5 \\
+                3
+            \end{array}\right) 0.45^{3} 0.55^{2}=0.2757\]</span></p></li>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(5,0.45)\)</span> <span class="math display">\[f\!\left(3\right)+f\!\left(4\right)+f\!\left(5\right)=0.4069\]</span></p></li>
+<li><p><span class="math inline">\(X \sim \operatorname{Binomial}(80,0.45)\)</span> <span class="math display">\[\begin{align*}
+                &amp; \operatorname{E}\!\left(X\right)=n P=80 \cdot 0.45=36                                   \\
+                &amp; \operatorname{Var}\left(X\right)=n \operatorname{P}\!\left(1-P\right)=80 \cdot 0.45 \cdot 0.55=19.8
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Bags of our packed by a particular machine have weights which are normally distributed with mean of <span class="math inline">\(500\)</span><em>gr</em> and standard deviation of <span class="math inline">\(20\)</span><em>gr</em>.</p>
+<div class="enumerate">
+<p>What is the probability that a bag weights more than <span class="math inline">\(515\)</span><em>gr</em> or less than <span class="math inline">\(490\)</span><em>gr</em>? If <span class="math inline">\(2\)</span>% of the bags are rejected for being underweight, what is the maximum weight for a bag to be rejected as underweight? Find an interval <span class="math inline">\(\left[l,u\right]\)</span> symmetric around the mean and the probability of the weight of a randomly selected bag being in the interval is <span class="math inline">\(0.90\)</span>.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\quad X \sim \operatorname{Normal}(500,400)\)</span> <span class="math display">\[\begin{align*}
+                &amp; \operatorname{P}\!\left(X&lt;490\right)+\operatorname{P}\!\left(X&gt;515\right)                               \\
+                = &amp; \operatorname{P}\!\left(Z&lt;\frac{490-500}{20}\right)+\operatorname{P}\!\left(Z&gt;\frac{515-500}{20}\right) \\
+                = &amp; \operatorname{P}\!\left(Z&lt;-0.50\right)+\operatorname{P}\!\left(Z&gt;0.75\right)
+\end{align*}\]</span> Use your <span class="math inline">\(z\)</span> table, the answer is <span class="math inline">\(0.30853+0.22662\)</span>, i.e., <span class="math inline">\(0.53516\)</span>.</p></li>
+<li><p>This question is reserved for in-class discussions.</p></li>
+<li><p>This question is reserved for in-class discussions.</p></li>
+</ol>
+</blockquote>
+<p><span class="math inline">\(X\)</span> is distributed as <span class="math inline">\(Bin \left(100,0.04\right)\)</span>. Describe the steps to calculate <span class="math inline">\(\operatorname{P}\!\left(X &gt; k\right)\)</span> for a given <span class="math inline">\(k\)</span> by using a Poisson approximation.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This is self-study for thase who are interested. Not to appear in any examination.</p>
+</blockquote>
+<p>We know that the number of vampires killed by Dean in a typical fight has a <span class="math inline">\(\operatorname{Poisson}(5)\)</span> distribution and the number of vampires killed by Sam in a typical fight has a <span class="math inline">\(\operatorname{Poisson}(3)\)</span> distribution. Show that the total number of vampires killed in a typical fight follows a <span class="math inline">\(\operatorname{Poisson}(8)\)</span> distribution.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The solution method is already available in the chapter.</p>
+</blockquote>
+<p><span class="math inline">\(X\)</span> has a <span class="math inline">\(\operatorname{Uniform}(0,100)\)</span> distribution. Calculate <span class="math inline">\(\operatorname{P}\!\left(33&lt;X&lt;67\right)\)</span>, <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span> and <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\quad X \sim \operatorname{Uniform}(0,100)\)</span> <span class="math display">\[\begin{align*}
+            f\!\left(x\right) &amp; =\frac{1}{100-0}, 0 \leq x \leq 100 \\
+            F\!\left(x\right) &amp; =\frac{x}{100}, 0 \leq x \leq 100   \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(33&lt;X&lt;67\right) &amp; =F\!\left(67\right)-F\!\left(33\right)             \\
+            &amp; =\frac{67}{100}-\frac{33}{100} \\
+            &amp; =\frac{34}{100}                \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\operatorname{E}\!\left(X\right)=\frac{0+100}{2}=50\]</span></p>
+<p><span class="math display">\[\operatorname{Var}\left(X\right)=\frac{(100-0)^{2}}{12}=833.33\]</span></p>
+</blockquote>
+<p>Assume that the number of phone calls that you receive in a day is governed by a <em>Poisson</em> process. Answer the following questions assuming that on average you receive <span class="math inline">\(3.4\)</span> phone calls in a day.</p>
+<div class="enumerate">
+<p>What is the probability that you will receive <strong>at least</strong><span class="math inline">\(3\)</span> phone calls in a day? Given that you have already received a phone call, what is the probability that you will receive <strong>at least</strong><span class="math inline">\(3\)</span> phone calls? [This part is a little annoying.]</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is left as self-study.</p>
+</blockquote>
+<p>The probability density function for a random variable <span class="math inline">\(X\)</span> is defined as: <span class="math display">\[f\!\left(x\right) =  \begin{cases}
+        0.5x &amp; 0&lt;x&lt;a     \\
+        0    &amp; elsewhere \\
+    \end{cases}\]</span></p>
+<div class="enumerate">
+<p>Find the value of <span class="math inline">\(a\)</span> that makes <span class="math inline">\(f\!\left(x\right)\)</span> a well-defined probability function. Calculate <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span> and <span class="math inline">\(\operatorname{Var}\left(X\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\int_{0}^{a} 0.5 x d x=1\)</span> <span class="math inline">\(\left.0.5 \frac{x^{2}}{2}\right|_{0} ^{a}=1\)</span> <span class="math inline">\(a^{2}-0^{2}=4\)</span> <span class="math inline">\(a^{2}=4\)</span> <span class="math inline">\(a=2\)</span>. When <span class="math inline">\(a\)</span> equals <span class="math inline">\(2\)</span>, the given <span class="math inline">\(f\!\left(x\right)\)</span> becomes a well-defined probability (distribution) function.</p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \operatorname{E}\!\left(X\right)             &amp; =\int_{0}^{2} x 0.5 x d x                  \\
+                &amp; =0.5 \int_{0}^{2} x^{2} d x                \\
+                &amp; =\left.0.5 \frac{x^{3}}{3}\right|_{0} ^{2} \\
+                &amp; =4 / 3                                     \\
+                \operatorname{Var}\left(X\right) &amp; =\int_{0}^{2}(x-4 / 3)^{2} 0.5 x d x
+\end{align*}\]</span> Try on your own.</p></li>
+</ol>
+</blockquote>
+<p>I roll a die repeatedly. In each roll, if the outcome is <span class="math inline">\(3\)</span>, my score increases by <span class="math inline">\(1\)</span>; nothing happens otherwise. Knowing that my score was initially zero, what are the expected value and variance of my score right after the <span class="math inline">\(10000^{th}\)</span> roll?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Reveal that this physical experiment generates a random variable <span class="math inline">\(X\)</span> with <span class="math inline">\(X \sim \operatorname{Binomial}(10000,1 / 6)\)</span>. Then, <span class="math inline">\(\operatorname{E}\!\left(X\right)=10000 \cdot(1 / 6)=1666.7\)</span> and <span class="math inline">\(\operatorname{Var}\left(X\right)=10000 \cdot(1 / 6) \cdot(5 / 6)=1388.9\)</span></p>
+</blockquote>
+<p>Suppose that you’re in charge of marketing airline seats for a major carrier. Four days before the flight date you’ve <span class="math inline">\(16\)</span> seats remaining on the aircraft. You know from the past experience that <span class="math inline">\(80\)</span>% of the people that purchase tickets in this time period will actually show up for the flight.</p>
+<div class="enumerate">
+<p>If you sell <span class="math inline">\(20\)</span> tickets, what is the probability that you’ll overbook the flight or have at least one empty seat? What if you sell <span class="math inline">\(18\)</span> tickets?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>A machine that produces stampings for automobile engines is malfunctioning and producing <span class="math inline">\(10\)</span>% defectives. The defective and nondefective stampings proceed from the machine in a random manner. If the next five stampings are tested, find the probability that three of them are defective.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This question is reserved for in-class discussions.</p>
+</blockquote>
+<p>The variance of a <em>Poisson</em> random variable <span class="math inline">\(X\)</span> is known to be <span class="math inline">\(4\)</span>. Calculate manually the probability that <span class="math inline">\(X\)</span> takes a value of <strong>at least</strong><span class="math inline">\(2\)</span>. For ease, take <span class="math inline">\(\mathrm{e} = 3\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\quad X \sim \operatorname{Poisson}(\lambda)\)</span>, <span class="math inline">\(\operatorname{Var}\left(X\right)=4\)</span>. Since for a Poisson random variable <span class="math inline">\(X\sim \operatorname{Poisson}(\lambda), \operatorname{Var}\left(X\right)=\lambda\)</span>, <span class="math inline">\(\lambda=4\)</span> here. <span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(x \geq 2\right) &amp; =1-\operatorname{P}\!\left(x \leq 1\right)                                   \\
+            &amp; =1-f\!\left(0\right)-f\!\left(1\right)                                   \\
+            &amp; =1-\frac{3^{-4} 4^{0}}{0 !}-\frac{3^{-4} 4^{1}}{1 !} \\
+            &amp; =1-\frac{1}{81}-\frac{4}{81}                         \\
+            &amp; =\frac{76}{81}
+\end{align*}\]</span></p>
+</blockquote>
+<p>Median and the coefficient of variation for a random variable <span class="math inline">\(X \sim N\left(\mu, \sigma^2 \right)\)</span> are given as <span class="math inline">\(100\)</span> and <span class="math inline">\(0.25\)</span>, respectively. Given <span class="math inline">\(F\!\left(-0.84\right)=0.20\)</span> for the standard normal distribution, calculate the <span class="math inline">\(80^{th}\)</span> pecentile of <span class="math inline">\(X\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Median of a Normal random variable is equal to <span class="math inline">\(\mu\)</span>, so <span class="math inline">\(\mu=100\)</span>. <span class="math display">\[\begin{align*}
+            &amp; CV=\frac{\sigma}{\mu}   \\
+            &amp; 0.25=\frac{\sigma}{100} \\
+            &amp; \sigma=25               \\
+            &amp; \sigma^{2}=625
+\end{align*}\]</span> So, <span class="math inline">\(X \sim\)</span> Normal <span class="math inline">\((100,625)\)</span>. <span class="math inline">\(F\!\left(-0.84\right)=0.20\)</span> implies <span class="math inline">\(F\!\left(0.84\right)=1-0.20=0.80\)</span> by the symmetry of the Standard normal distribution. Based on these, the <span class="math inline">\(80th\)</span> percentile of <span class="math inline">\(X\)</span> is found as: <span class="math display">\[\begin{align*}
+            \operatorname{P}_{80}\!\left(X\right) &amp; =100+0.84 \cdot 25 \\
+            &amp; =121
+\end{align*}\]</span> Self-practice this solution by drawing the Normal and Standard normal PDFs.</p>
+</blockquote>
+<p>Find the value of <span class="math display">\[\int_{-2}^{1} \frac{1}{\sqrt{2 \pi}} \mathrm{e}^{-\frac{1}{2}z^2}dz\]</span> with proper explanations.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Notice that the question requires the calculation of <span class="math inline">\(F\!\left(1\right)-F\!\left(-2\right)\)</span> for the Standard normal random variable. It is nothing but the area under the standard normal PDF from <span class="math inline">\(-2\)</span> to <span class="math inline">\(1\)</span>. The answer is <span class="math inline">\(0.8186\)</span>.</p>
+</blockquote>
+<p>Calculate <span class="math inline">\(P \leq 8\)</span> for <span class="math inline">\(X \sim Bin\left(1000, 0.010\right)\)</span> using the <em>Normal</em> approximation to <em>Binomial</em> distribution.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(X \sim Bin(1000,0.010)\)</span> has <span class="math inline">\(\operatorname{E}\!\left(X\right)=10\)</span> and <span class="math inline">\(\operatorname{Var}\left(X\right)=9.9\)</span>. So, <span class="math inline">\(X\)</span> can be approximated by <span class="math inline">\(X \sim \operatorname{Normal}(10,9.9)\)</span>. Calculation of <span class="math inline">\(\operatorname{P}\!\left(X \leq 8\right)\)</span> is then: <span class="math display">\[\begin{align*}
+            \operatorname{P}\!\left(X \leq 8\right) &amp; =\operatorname{P}\!\left(\frac{X-10}{\sqrt{9.9}} \leq \frac{8-10}{\sqrt{9.9}}\right) \\
+            &amp; =\operatorname{P}\!\left(Z \leq-0.64\right)                                          \\
+            &amp; =0.262
+\end{align*}\]</span></p>
+</blockquote>
+<p>We make <span class="math inline">\(100\)</span> independent observations from a normal population with mean <span class="math inline">\(40\)</span> and standard deviation <span class="math inline">\(20\)</span>. Approximately, what is the probability that the mean of these observations will be less than or equal <span class="math inline">\(37\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Indeed, this question is an early reference to sampling distributions. Each of the 100 observations has a Normal <span class="math inline">\((40,400)\)</span> distribution, name them as <span class="math inline">\(X_{1}, X_{2}, \ldots, X_{100}\)</span>. Try to see <span class="math inline">\(\bar{X} \sim \operatorname{Normal}(40,4)\)</span>. Calculation of <span class="math inline">\(\operatorname{P}\!\left(\bar{X} \leq 37\right)\)</span> is then straightforward.</p>
+</blockquote>
+<p>Suppose the PDF of a logistic random variable <span class="math inline">\(X\)</span> is given by <span class="math display">\[f\!\left(x\right) = \frac{\mathrm{e}^{-x}}{\left(1 + \mathrm{e}^{-x}\right)^2}, -\infty &lt;x&lt; \infty\]</span> Among the many of its parametrizations, this simple function is something you are familiar from your lab work during the semester.</p>
+<div class="enumerate">
+<p>Find <span class="math inline">\(F\!\left(x\right)\)</span> for the random variable <span class="math inline">\(X\)</span> by performing the necessary calculus operations. Verify that the <span class="math inline">\(F\!\left(x\right)\)</span> you have found possesses the properties of a CDF Using the graph of <span class="math inline">\(F\!\left(x\right)\)</span> only, find the value of <span class="math inline">\(\operatorname{E}\!\left(X\right)\)</span></p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math display">\[\begin{align*}
+                F\!\left(x\right) &amp; =\int_{-\infty}^{x} \frac{e^{-x}}{\left(1+e^{-x}\right)^{2}} dx \\
+                &amp; =\left.\frac{1}{1+e^{-x}}\right|_{-\infty} ^{x}                 \\
+                F\!\left(x\right) &amp; =\frac{1}{1+e^{-x}},-\infty&lt;x&lt;\infty
+\end{align*}\]</span></p></li>
+<li><p><span class="math inline">\(F\!\left(-\infty\right)=0\)</span>, <span class="math inline">\(F\!\left(\infty\right)=1\)</span> and <span class="math inline">\(F\!\left(\cdot\right)\)</span> is nondecreasing. <span class="math inline">\(F\)</span> is a proper CDF here.</p></li>
+<li><p>Try it using WolframAlpha or GeoGebra.</p></li>
+</ol>
+</blockquote>
+<p>The class grades after an exam has a normal distribution with a mean of <span class="math inline">\(50\)</span> and a variance of <span class="math inline">\(144\)</span>. If a student is known to have a grade less than <span class="math inline">\(70\)</span>, what is the probability that she has received a grade between <span class="math inline">\(40\)</span> and <span class="math inline">\(60\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Except for the use of conditional probatrilities, this is a trivial question. Try on your own.</p>
+</blockquote>
+<p>An experimenter tosses a coin (with <span class="math inline">\(\operatorname{P}\!\left(Tail\right)=P\)</span>) until obtaining <span class="math inline">\(r\)</span> successes (tails). What is the distribution of the number of tosses (<span class="math inline">\(X\)</span>) to get <span class="math inline">\(r\)</span> successes? Derive its PDF. Hint: <span class="math inline">\(X=x\)</span> can occur only if there are exactly <span class="math inline">\(r-1\)</span> successes in the first <span class="math inline">\(x-1\)</span> trials. When you notice the first <span class="math inline">\(x-1\)</span> trials have a Binomial structure, the rest is trivial.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\operatorname{P}_{r}\!\left(x\right)=\operatorname{P}\!\left(\text{r-1 successes in the first x-1 trials}\right) \times \operatorname{P}\!\left(\text{a success at the x-th trial}\right)\)</span>. The first term is nothing but the Binomial PDF &amp; the second term is simply <span class="math inline">\(P\)</span>. So, <span class="math display">\[\begin{align*}
+            \operatorname{P}_{r}\!\left(x\right) &amp; =\left(\begin{array}{c}x-1 \\ r-1\end{array}\right) P^{r-1}(1-P)^{x-1-(r-1)} \times P \\
+            &amp; =\underbrace{\left(\begin{array}{c}
+                    x-1 \\
+                    r-1
+                \end{array}\right) P^{r}(1-P)^{x-r}}, x=r, r+1, r+2, \ldots
+\end{align*}\]</span> This is the PDF of the random variable described.</p>
+</blockquote>
+<p>Consider a random variable <span class="math inline">\(x\)</span> with <span class="math inline">\(f\!\left(x\right)=\frac{k}{\sqrt{2 \pi}} e^{-\frac{1}{2} x^{2}}, 0 \leq x&lt;\infty\)</span>. Notice the resemblance of this PDF of the standard Normal PDF. Though, domain of <span class="math inline">\(f\!\left(x\right)\)</span> spans the nonnegative real numbers. What should <span class="math inline">\(k\)</span> be to make <span class="math inline">\(f\!\left(x\right)\)</span> a proper PDF? Plot <span class="math inline">\(f\!\left(x\right)\)</span> using your solution for <span class="math inline">\(k\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> See the past exam questions for a solution.</p>
+</blockquote>
+</blockquote>
+<h2 id="random-vectors-optional-material">Random vectors [Optional material]</h2>
+<p>Earlier we have studied the bivariate probabilities, yet we haven’t described bivariate probabilities referring to random variables and distribution functions. This chapter provides a calculus-based treatment of the same topic in an attempt to complete our knowledge of the topic.</p>
+<p>In our earlier study, we’ve discussed probability models and computation of probability for events involving one variable mostly. These were the univariate models. Now, we are diving into models that involve more than one random variable, called multivariate models. As we are talking about more than one random variables, they are best represented as an <span class="math inline">\(n\)</span>-dimensional random vector. This random vector is a function from a sample space <span class="math inline">\(S\)</span> into <span class="math inline">\(\mathbb{R}^{n}\)</span>, <em>i.e.</em>, <span class="math inline">\(n\)</span>-dimensional Euclidean space.</p>
+<h3 id="joint-distributions">Joint Distributions</h3>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a random vector. The function <span class="math inline">\(f\!\left(x,y\right): \mathbb{R}^2 \rightarrow \mathbb{R}\)</span> defined by <span class="math display">\[f\!\left(x,y\right) = \operatorname{P}\!\left(X=x, Y=y\right)\]</span> is called the joint probability distribution function or <strong>joint pdf</strong> of <span class="math inline">\(\left(X,Y\right)\)</span> if <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are discrete. We denote the function as <span class="math inline">\(f_{X,Y} \left(x,y\right)\)</span></p>
+<p>If <span class="math inline">\(\left(X,y\right)\)</span> is a continuous random vector, if for every <span class="math inline">\(A \subset \mathbb{R}^2\)</span> <span class="math display">\[\operatorname{P}\!\left(\left(X,Y\right) \in A\right) = \iint\limits_A f\!\left(x,y\right)dxdy\]</span> <span class="math inline">\(f\!\left(x,y\right): \mathbb{R}^2 \rightarrow \mathbb{R}\)</span> is called a joint probability density function or <strong>joint PDF</strong> of <span class="math inline">\(\left(X,Y\right)\)</span>.</p>
+<p>Note that the following are to hold for properly defining <strong>joint PDF</strong>’s: Discrete case: <span class="math display">\[f_{X,Y}\!\left(x,y\right) \geq 0, \forall \left(x,y\right) \in \mathbb{R}^2\]</span> <span class="math display">\[\sum_{\left(x,y\right)\in \mathbb{R}^2} f_{X,Y}\!\left(x,y\right) = \operatorname{P}\!\left(\left(X,Y\right) \in \mathbb{R}^2\right) = 1\]</span> Continuous case: <span class="math display">\[f_{X,Y}\!\left(x,y\right) \geq 0, \forall \left(x,y\right) \in \mathbb{R}^2\]</span> <span class="math display">\[\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f\!\left(x,y\right) dxdy = 1\]</span></p>
+<h3 id="marginal-distributions">Marginal distributions</h3>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a discrete bivariate random vector with joint PDF <span class="math inline">\(f_{X} \left(x,y\right)\)</span>. Then, the marginal PDFs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are: <span class="math display">\[f_{X}\!\left(x\right) = \operatorname{P}\!\left(X = x\right) = \sum_{y \in \mathbb{R}} f_{X,Y} \left(x,y\right)\]</span> and <span class="math display">\[f_{Y}\!\left(Y\right) = \operatorname{P}\!\left(Y = y\right) = \sum_{x \in \mathbb{R}} f_{X,Y} \left(x,y\right)\]</span></p>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a continuous bivariate random vector with joint PDF <span class="math inline">\(f_{X} \left(x,y\right)\)</span>. Then, the marginal PDFs of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are: <span class="math display">\[f_{X}\!\left(x\right) = \int_{-\infty}^{\infty} f_{X,Y} \left(x,y\right), \infty &lt;x&lt; \infty\]</span> and <span class="math display">\[f_{Y}\!\left(y\right) = \sum_{x \in \mathbb{R}} f_{X,Y} \left(x,y\right), \infty &lt;y&lt; \infty\]</span></p>
+<h3 id="conditional-distributions">Conditional distributions</h3>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a discrete bivariate random vector with <span class="math inline">\(f_{X,Y}\!\left(x,y\right)\)</span>, <span class="math inline">\(f_{X}\!\left(x\right)\)</span>, and <span class="math inline">\(f_{Y}\!\left(y\right)\)</span>. Then, <span class="math display">\[f_{X|Y}\!\left(x|y\right) = \operatorname{P}\!\left(X =x\,\middle|\,Y=y\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{Y}\!\left(y\right)}, f_{Y}\!\left(y\right) \neq 0\]</span> and <span class="math display">\[f_{Y|X}\!\left(y|x\right) = \operatorname{P}\!\left(Y =y\,\middle|\,X=x\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{X}\!\left(x\right)}, f_{X}\!\left(x\right) \neq 0\]</span></p>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a continuous bivariate random vector with <span class="math inline">\(f_{X,Y} \left(x,y\right)\)</span>, <span class="math inline">\(f_{X}\!\left(x\right)\)</span>, and <span class="math inline">\(f_{Y}\!\left(y\right)\)</span>. Then, <span class="math display">\[f_{X|Y}\!\left(x|y\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{Y}\!\left(y\right)}, f_{Y}\!\left(y\right) \neq 0\]</span> and <span class="math display">\[f_{Y|X}\!\left(y|x\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{X}\!\left(x\right)}, f_{X}\!\left(x\right) \neq 0\]</span></p>
+<h3 id="independence-of-random-variables">Independence of random variables</h3>
+<p>Let <span class="math inline">\(\left(X,Y\right)\)</span> be a bivariate random vector with <span class="math inline">\(f_{X,Y} \left(x,y\right)\)</span>, <span class="math inline">\(f_{X}\!\left(x\right)\)</span>. Then, <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are called independent random variables if, for every <span class="math inline">\(x \in \mathbb{R}\)</span> and <span class="math inline">\(y \in \mathbb{R}\)</span> <span class="math display">\[f_{X,Y} \left(x,y\right) = f_{X}\!\left(x\right)f_{Y}\!\left(y\right)\]</span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent <span class="math display">\[f_{X|Y}\!\left(x|y\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{Y}\!\left(y\right)} = f_{X}\!\left(x\right),\]</span> and <span class="math display">\[f_{Y|X}\!\left(y|x\right) = \frac{f_{X,Y}\!\left(x,y\right)}{f_{X}\!\left(x\right)} = f_{Y}\!\left(y\right),\]</span> Notice that, except for the minor changes in notation, these definitons are the same as before.</p>
+<h3 id="covariance-and-correlation">Covariance and correlation</h3>
+<p>The covariance of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is the number defined by: <span class="math display">\[Cov\left(X,Y\right) = \sigma_{XY} = \operatorname{E}\!\left(\left(X - \mu_{X}\right)\left(Y - \mu_{Y}\right)\right)\]</span> The correlation of <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> is the number defined by: <span class="math display">\[\rho\left(X,Y\right) = \frac{\sigma_{XY}}{\sigma_{X}\sigma_{Y}}\]</span> This value is also called the correlation coefficient. Note that, <span class="math inline">\(-1 \leq \rho_{XY} \leq 1\)</span>.</p>
+<p>For any random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>, <span class="math display">\[\begin{align*}
+    \sigma_{XY}
+    &amp; = \operatorname{E}\!\left(\left(X - \mu_{X}\right)\left(Y - \mu_{Y}\right)\right)         \\
+    &amp; = \operatorname{E}\!\left(XY - X\mu_{Y} - Y\mu_{X} + \mu_{X} \mu_{Y}\right)               \\
+    &amp; = \operatorname{E}\!\left(XY\right) - \mu_{Y}\operatorname{E}\!\left(X\right) - \mu_{Y}\operatorname{E}\!\left(Y\right) + \mu_{X} \mu_{Y}     \\
+    &amp; = \operatorname{E}\!\left(XY\right) - \mu_{X} \mu_{Y} - \mu_{X} \mu_{Y} + \mu_{X} \mu_{Y} \\
+    &amp; = \operatorname{E}\!\left(XY\right) - \mu_{X} \mu_{Y}
+\end{align*}\]</span> So, <span class="math display">\[\sigma_{XY} = \operatorname{E}\!\left(XY\right) -  \mu_{X} \mu_{Y}\]</span></p>
+<p>If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables, then <span class="math display">\[Cov \left(X,Y\right) = 0\]</span> and <span class="math display">\[\rho_{XY} = 0\]</span></p>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be any two random variables, also let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are any two constants, then <span class="math display">\[\operatorname{Var}\left(ax + bY\right) = a^{2} \operatorname{Var}\left(X\right) + 2ab Cov\left(X,Y\right) + b^{2}\operatorname{Var}\left(Y\right)\]</span> or <span class="math display">\[\sigma_{aX + bY}^{2} = a^{2} \sigma_{X}^{2} + 2ab \sigma_{XY} + b^{2} \sigma_{Y}^2\]</span> If <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> are independent random variables with moment generating functions <span class="math inline">\(M_{X}\left(t\right)\)</span> and <span class="math inline">\(M_{Y}\left(t\right)\)</span>, then the moment generating function of <span class="math inline">\(X+Y\)</span> is given by: <span class="math display">\[M_{X + Y}\left(t\right) = M_{X}\left(t\right) M_{Y}\left(t\right)\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong></p>
+<p>Fill the empty cells in the tables, which are tables of joint CDF and joint PDF of the random variables <span class="math inline">\(\left(X_{1}, X_{2}\right)\)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(f\!\left(x_{1}, x_{2}\right)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0.0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(0.1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><span class="math inline">\(F\!\left(x_{1}, x_{2}\right)\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0.0\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(0.5\)</span></th>
+<th style="text-align: left;"><span class="math inline">\(1.0\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.2\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.65\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.75\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.8\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<p>Let <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> be two discrete random variables with joint density function <span class="math inline">\(f\!\left(x,y\right) \in \mathbb{R}^{2}\)</span> such that <span class="math display">\[f\!\left(x,y\right)=
+    \begin{cases}
+        cxy, &amp; x\in\left\{1,2,3\right\}\text{ and }y\in\left\{1,2\right\}, \\
+        0,   &amp; \text{otherwise}.
+    \end{cases}\]</span></p>
+<div class="enumerate">
+<p>Find the value of <span class="math inline">\(c\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(Y &lt; X\right)\)</span> Find <span class="math inline">\(\operatorname{P}\!\left(Y = X\right)\)</span> Find the PDF of <span class="math inline">\(X\)</span> and PDF of <span class="math inline">\(Y\)</span> Find the conditional distribution of <span class="math inline">\(Y\)</span> given <span class="math inline">\(x=1\)</span> Are the random variables <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span> independent? Find the expected value of <span class="math inline">\(X\)</span> Find the variance of <span class="math inline">\(X\)</span></p>
+</div>
+<p>First we pick a number, at random, from the interval <span class="math inline">\(\left(0,1\right)\)</span>, then we pick a number, at random, from the interval <span class="math inline">\(\left(0,x_{1}\right)\)</span>. Let <span class="math inline">\(X_1\)</span> be the random variable that gives the value of the first number and <span class="math inline">\(X_2\)</span> the random variable of the second number. The distribution of <span class="math inline">\(X_1\)</span> is <strong>uniform</strong> over <span class="math inline">\(\left(0,1\right)\)</span> and the distribution of <span class="math inline">\(X_2\)</span> given that <span class="math inline">\(x_1 = x_1\)</span> is <strong>uniform</strong> over <span class="math inline">\(\left(0,x_{1}\right)\)</span></p>
+<div class="enumerate">
+<p>Find the joint PDF of <span class="math inline">\(\left(X_{1}, X_{2}\right)\)</span>. Find the PDF of <span class="math inline">\(X_2\)</span> (the second marginal distribution of <span class="math inline">\(\left(X_{1}, X_{2}\right)\)</span>). Find the conditional distribution of <span class="math inline">\(X_1\)</span> given <span class="math inline">\(X_2 = x_2\)</span>.</p>
+</div>
+</blockquote>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>In ECON 221 and ECON 222 we introduce the following statistical distributions:</p>
+<ul>
+<li><p><strong>ECON 221 Probability and Statistical Distributions:</strong></p>
+<ul>
+<li><p>In full detail: Bernoulli, Binomial, Poisson, Discrete Uniform, Continuous Uniform, Exponential, Normal, Standard Normal</p></li>
+<li><p>In exercises: Hypergeometric, Geometric, Negative Binomial, Triangular, Half Normal</p></li>
+</ul></li>
+<li><p><strong>ECON 222 Statistical Estimation and Inference:</strong></p>
+<ul>
+<li><p>In full detail: <span class="math inline">\(t\)</span>, <span class="math inline">\(\chi^{2}\)</span>, <span class="math inline">\(F\)</span></p></li>
+</ul></li>
+</ul>
+<p>This is only a selection of essential distributions out of tens of them available. Learning how to acquire the knowledge of other distributions is a valuable asset.</p></div></aside>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch02-probability-basics.html"><span>Previous</span><strong>Probability basics</strong></a><a class="pager-link pager-link-next" href="ch05-sampling-distributions.html"><span>Next</span><strong>Sampling distributions</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

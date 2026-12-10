@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-active-page="overview">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Essence of These Lecture Notes - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 0</p>
+        <h1>Essence of These Lecture Notes</h1>
+      </header>
+      <div class="content">
+        <p>This set of lecture notes was prepared to guide the students through ECON <span class="math inline">\(221\)</span> &amp; ECON <span class="math inline">\(222\)</span> at Ihsan Dogramaci Bilkent University; yet, sticking to these notes alone may not result in the best possible outcomes in the absence of regular class attendance.</p>
+<p>A variety of numerical or conceptual exercises are given in these lecture notes. To the extent possible, they appear after the topics they belong to. For more, Newbold, Carlson &amp; Thorne, <em>Statistics for Business &amp; Economics</em>, 8th edition, Pearson; McClave, Benson &amp; Sincich, <em>Statistics for Business &amp; Economics</em>, 13th edition, Pearson; Spiegel &amp; Stephens, <em>Statistics</em>, 4th edition, Schaum’s Outlines; Hill, Griffiths &amp; Lim, <em>Principles of Econometrics</em>, 4th edition, John Wiley &amp; Sons; Gujarati, <em>Basic Econometrics</em>, 4th edition, McGraw-Hill; and Brooks, <em>Introductory Econometrics for Finance</em>, 1st edition, Cambridge University Press may be useful.</p>
+<p>Lecture hours are intended to deliver the theoretical knowledge as well as problem-solving skills. So, the subject matter is to be learned in the lectures; recitation hours are for practicing knowledge of probability theory and statistics, often on a computer.</p>
+<p>Letter grades are assigned by the end of the semester considering the difficulty level of assessments, the statistical distribution of the class performance, and the particular student’s individual performance in comparison to the first two. Typically, the average-performing student receives a grade around <span class="math inline">\(C\)</span>. There is no compulsory or bonus-bearing attendance for any course activity other than the final exam. Failing to take the final exam returns an <span class="math inline">\(FX\)</span>.</p>
+<p>A good way to keep track of things is to utilize the instructor’s office hours. The office hours are intended for regularly studying and lecture-attending students.</p>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link pager-link-next" href="ch01-describing-data.html"><span>Next</span><strong>Describing data</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

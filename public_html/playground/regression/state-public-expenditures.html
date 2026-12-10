@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>State public expenditures - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="regression-case">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero regression-case-hero">
+      <div>
+        <p class="eyebrow">Regression Analysis</p>
+        <h1>State public expenditures</h1>
+        <p>Per capita state and local public expenditures and associated state demographic and economic characteristics, 1960.</p>
+        <p class="regression-reference"><strong>Reference:</strong> U.S. Department of Commerce, Bureau of the Census, Government Finances in 1960, Census of Population, 1960, Census of Manufactures, 1958, Statistical Abstract of the United States, 1961. U.S. Department of Agriculture, Agricultural Statistics, 1961. U.S. Department of the Interior, Minerals Yearbook, 1960.</p>
+      </div>
+      
+      <aside class="hero-side-stack">
+        <div class="hero-panel">
+          <a class="button button-primary" href="../../course/files/cases/case01.xlsx" download>Download the workbook</a>
+        </div>
+        
+        <article class="table-card regression-variable-card">
+          <div class="table-wrap regression-variable-wrap">
+            <table class="regression-variable-table">
+              <thead><tr><th>Variable</th><th>Description</th></tr></thead>
+              <tbody>
+          <tr>
+            <td><code>EX</code></td>
+            <td>Per capita state and local public expenditures (\(\$\))</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>ECAB</code></td>
+            <td>Economic ability index, in which income, retail sales, and the value of output (manufactures, mineral, and agricultural) per capita are equally weighted.</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>MET</code></td>
+            <td>Percentage of population living in standard metropolitan areas</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>GROW</code></td>
+            <td>Percent change in population, 1950-1960</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>YOUNG</code></td>
+            <td>Percent of population aged 5-19 years</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>OLD</code></td>
+            <td>Percent of population over 65 years of age</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>WEST</code></td>
+            <td>Western state (1) or not (0)</td>
+          </tr>
+        
+
+          <tr>
+            <td><code>STATE</code></td>
+            <td>Name of the state</td>
+          </tr>
+        </tbody>
+            </table>
+          </div>
+        </article>
+    
+      </aside>
+    
+    </section>
+    <script>window.PG_REGRESSION_BASICS = {"rows": [{"EX": 256.0, "ECAB": 85.5, "MET": 19.7, "GROW": 6.9, "YOUNG": 29.6, "OLD": 11.0, "WEST": 0.0, "STATE": "ME", "constant": 1}, {"EX": 275.0, "ECAB": 94.3, "MET": 17.7, "GROW": 14.7, "YOUNG": 26.4, "OLD": 11.2, "WEST": 0.0, "STATE": "NH", "constant": 1}, {"EX": 327.0, "ECAB": 87.0, "MET": 0.0, "GROW": 3.7, "YOUNG": 28.5, "OLD": 11.2, "WEST": 0.0, "STATE": "VT", "constant": 1}, {"EX": 297.0, "ECAB": 107.5, "MET": 85.2, "GROW": 10.2, "YOUNG": 25.1, "OLD": 11.1, "WEST": 0.0, "STATE": "MA", "constant": 1}, {"EX": 256.0, "ECAB": 94.9, "MET": 86.2, "GROW": 1.0, "YOUNG": 25.3, "OLD": 10.4, "WEST": 0.0, "STATE": "RI", "constant": 1}, {"EX": 312.0, "ECAB": 121.6, "MET": 77.6, "GROW": 25.4, "YOUNG": 25.2, "OLD": 9.6, "WEST": 0.0, "STATE": "CT", "constant": 1}, {"EX": 374.0, "ECAB": 111.5, "MET": 85.5, "GROW": 12.9, "YOUNG": 24.0, "OLD": 10.1, "WEST": 0.0, "STATE": "NY", "constant": 1}, {"EX": 257.0, "ECAB": 117.9, "MET": 78.9, "GROW": 25.5, "YOUNG": 24.8, "OLD": 9.2, "WEST": 0.0, "STATE": "NJ", "constant": 1}, {"EX": 257.0, "ECAB": 103.1, "MET": 77.9, "GROW": 7.8, "YOUNG": 25.7, "OLD": 10.0, "WEST": 0.0, "STATE": "PA", "constant": 1}, {"EX": 336.0, "ECAB": 116.1, "MET": 68.8, "GROW": 39.9, "YOUNG": 26.4, "OLD": 8.0, "WEST": 0.0, "STATE": "DE", "constant": 1}, {"EX": 269.0, "ECAB": 93.4, "MET": 78.2, "GROW": 31.1, "YOUNG": 27.5, "OLD": 7.3, "WEST": 0.0, "STATE": "MD", "constant": 1}, {"EX": 213.0, "ECAB": 77.2, "MET": 50.9, "GROW": 21.9, "YOUNG": 28.8, "OLD": 7.3, "WEST": 0.0, "STATE": "VA", "constant": 1}, {"EX": 308.0, "ECAB": 108.4, "MET": 73.1, "GROW": 22.2, "YOUNG": 28.0, "OLD": 8.2, "WEST": 0.0, "STATE": "MI", "constant": 1}, {"EX": 273.0, "ECAB": 111.8, "MET": 69.5, "GROW": 21.8, "YOUNG": 26.9, "OLD": 9.2, "WEST": 0.0, "STATE": "OH", "constant": 1}, {"EX": 256.0, "ECAB": 110.8, "MET": 48.1, "GROW": 18.3, "YOUNG": 27.5, "OLD": 9.6, "WEST": 0.0, "STATE": "IN", "constant": 1}, {"EX": 287.0, "ECAB": 120.9, "MET": 76.9, "GROW": 15.5, "YOUNG": 25.4, "OLD": 9.7, "WEST": 0.0, "STATE": "IL", "constant": 1}, {"EX": 290.0, "ECAB": 104.3, "MET": 46.3, "GROW": 14.9, "YOUNG": 27.4, "OLD": 10.2, "WEST": 0.0, "STATE": "WI", "constant": 1}, {"EX": 217.0, "ECAB": 85.1, "MET": 30.9, "GROW": -7.4, "YOUNG": 30.0, "OLD": 9.3, "WEST": 0.0, "STATE": "WV", "constant": 1}, {"EX": 198.0, "ECAB": 76.8, "MET": 34.1, "GROW": 0.3, "YOUNG": 29.4, "OLD": 9.6, "WEST": 0.0, "STATE": "KY", "constant": 1}, {"EX": 217.0, "ECAB": 75.1, "MET": 45.8, "GROW": 8.1, "YOUNG": 28.9, "OLD": 8.7, "WEST": 0.0, "STATE": "TE", "constant": 1}, {"EX": 195.0, "ECAB": 78.7, "MET": 24.6, "GROW": 12.4, "YOUNG": 30.8, "OLD": 6.9, "WEST": 0.0, "STATE": "NC", "constant": 1}, {"EX": 183.0, "ECAB": 65.2, "MET": 32.2, "GROW": 12.9, "YOUNG": 32.9, "OLD": 6.3, "WEST": 0.0, "STATE": "SC", "constant": 1}, {"EX": 222.0, "ECAB": 73.0, "MET": 46.0, "GROW": 14.4, "YOUNG": 30.0, "OLD": 7.4, "WEST": 0.0, "STATE": "GA", "constant": 1}, {"EX": 283.0, "ECAB": 80.9, "MET": 65.6, "GROW": 77.2, "YOUNG": 25.5, "OLD": 11.2, "WEST": 0.0, "STATE": "FL", "constant": 1}, {"EX": 217.0, "ECAB": 69.4, "MET": 45.6, "GROW": 7.0, "YOUNG": 30.5, "OLD": 8.0, "WEST": 1.0, "STATE": "AL", "constant": 1}, {"EX": 231.0, "ECAB": 57.4, "MET": 8.6, "GROW": 0.5, "YOUNG": 32.1, "OLD": 8.7, "WEST": 1.0, "STATE": "MS", "constant": 1}, {"EX": 329.0, "ECAB": 95.7, "MET": 51.3, "GROW": 14.4, "YOUNG": 28.8, "OLD": 10.4, "WEST": 1.0, "STATE": "MN", "constant": 1}, {"EX": 294.0, "ECAB": 100.2, "MET": 33.2, "GROW": 5.3, "YOUNG": 27.3, "OLD": 11.9, "WEST": 1.0, "STATE": "IA", "constant": 1}, {"EX": 232.0, "ECAB": 99.1, "MET": 57.9, "GROW": 9.8, "YOUNG": 25.6, "OLD": 11.7, "WEST": 1.0, "STATE": "MO", "constant": 1}, {"EX": 369.0, "ECAB": 93.4, "MET": 10.6, "GROW": 2.9, "YOUNG": 30.2, "OLD": 9.3, "WEST": 1.0, "STATE": "ND", "constant": 1}, {"EX": 302.0, "ECAB": 88.2, "MET": 12.7, "GROW": 4.6, "YOUNG": 28.9, "OLD": 10.5, "WEST": 1.0, "STATE": "SD", "constant": 1}, {"EX": 269.0, "ECAB": 99.1, "MET": 37.6, "GROW": 6.8, "YOUNG": 26.6, "OLD": 11.6, "WEST": 1.0, "STATE": "NB", "constant": 1}, {"EX": 291.0, "ECAB": 102.2, "MET": 37.4, "GROW": 13.7, "YOUNG": 26.8, "OLD": 11.0, "WEST": 1.0, "STATE": "KS", "constant": 1}, {"EX": 323.0, "ECAB": 86.0, "MET": 5.0, "GROW": 21.9, "YOUNG": 30.3, "OLD": 7.4, "WEST": 1.0, "STATE": "LA", "constant": 1}, {"EX": 198.0, "ECAB": 68.6, "MET": 19.1, "GROW": -6.2, "YOUNG": 29.4, "OLD": 10.9, "WEST": 1.0, "STATE": "AR", "constant": 1}, {"EX": 282.0, "ECAB": 84.9, "MET": 43.9, "GROW": 6.4, "YOUNG": 27.4, "OLD": 10.7, "WEST": 1.0, "STATE": "OK", "constant": 1}, {"EX": 246.0, "ECAB": 98.8, "MET": 63.4, "GROW": 24.1, "YOUNG": 28.8, "OLD": 7.8, "WEST": 1.0, "STATE": "TX", "constant": 1}, {"EX": 309.0, "ECAB": 86.2, "MET": 27.6, "GROW": 39.4, "YOUNG": 31.5, "OLD": 5.4, "WEST": 1.0, "STATE": "NM", "constant": 1}, {"EX": 309.0, "ECAB": 90.2, "MET": 71.4, "GROW": 74.3, "YOUNG": 29.7, "OLD": 6.9, "WEST": 1.0, "STATE": "AZ", "constant": 1}, {"EX": 334.0, "ECAB": 97.6, "MET": 22.6, "GROW": 13.4, "YOUNG": 28.9, "OLD": 9.7, "WEST": 1.0, "STATE": "MT", "constant": 1}, {"EX": 284.0, "ECAB": 93.9, "MET": 0.0, "GROW": 13.3, "YOUNG": 30.7, "OLD": 8.7, "WEST": 1.0, "STATE": "ID", "constant": 1}, {"EX": 454.0, "ECAB": 125.8, "MET": 0.0, "GROW": 13.7, "YOUNG": 29.1, "OLD": 7.8, "WEST": 1.0, "STATE": "WY", "constant": 1}, {"EX": 344.0, "ECAB": 98.0, "MET": 6.8, "GROW": 31.5, "YOUNG": 28.0, "OLD": 9.0, "WEST": 1.0, "STATE": "CO", "constant": 1}, {"EX": 307.0, "ECAB": 92.5, "MET": 67.5, "GROW": 28.7, "YOUNG": 31.9, "OLD": 6.7, "WEST": 1.0, "STATE": "UT", "constant": 1}, {"EX": 333.0, "ECAB": 100.4, "MET": 63.1, "GROW": 19.9, "YOUNG": 27.5, "OLD": 9.8, "WEST": 1.0, "STATE": "WA", "constant": 1}, {"EX": 343.0, "ECAB": 98.0, "MET": 50.4, "GROW": 15.7, "YOUNG": 27.7, "OLD": 10.4, "WEST": 1.0, "STATE": "OR", "constant": 1}, {"EX": 421.0, "ECAB": 205.0, "MET": 74.2, "GROW": 77.8, "YOUNG": 25.6, "OLD": 6.4, "WEST": 1.0, "STATE": "NV", "constant": 1}, {"EX": 380.0, "ECAB": 112.6, "MET": 86.5, "GROW": 48.5, "YOUNG": 26.2, "OLD": 8.8, "WEST": 1.0, "STATE": "CA", "constant": 1}], "columns": [{"key": "EX", "label": "EX", "latex": "\\mathrm{EX}", "numeric": true, "model": true, "dummy": false, "description": "Per capita state and local public expenditures (\\(\\$\\))"}, {"key": "ECAB", "label": "ECAB", "latex": "\\mathrm{ECAB}", "numeric": true, "model": true, "dummy": false, "description": "Economic ability index, in which income, retail sales, and the value of output (manufactures, mineral, and agricultural) per capita are equally weighted."}, {"key": "MET", "label": "MET", "latex": "\\mathrm{MET}", "numeric": true, "model": true, "dummy": false, "description": "Percentage of population living in standard metropolitan areas"}, {"key": "GROW", "label": "GROW", "latex": "\\mathrm{GROW}", "numeric": true, "model": true, "dummy": false, "description": "Percent change in population, 1950-1960"}, {"key": "YOUNG", "label": "YOUNG", "latex": "\\mathrm{YOUNG}", "numeric": true, "model": true, "dummy": false, "description": "Percent of population aged 5-19 years"}, {"key": "OLD", "label": "OLD", "latex": "\\mathrm{OLD}", "numeric": true, "model": true, "dummy": false, "description": "Percent of population over 65 years of age"}, {"key": "WEST", "label": "WEST", "latex": "\\mathrm{WEST}", "numeric": true, "model": true, "dummy": true, "description": "Western state (1) or not (0)"}, {"key": "STATE", "label": "STATE", "latex": "\\mathrm{STATE}", "numeric": false, "model": false, "dummy": false, "description": "Name of the state"}], "modelColumns": [{"key": "constant", "label": "constant", "pickerLabel": "constant", "latex": "\\mathrm{constant}", "numeric": true}, {"key": "EX", "label": "EX", "latex": "\\mathrm{EX}", "numeric": true, "model": true, "dummy": false, "description": "Per capita state and local public expenditures (\\(\\$\\))"}, {"key": "ECAB", "label": "ECAB", "latex": "\\mathrm{ECAB}", "numeric": true, "model": true, "dummy": false, "description": "Economic ability index, in which income, retail sales, and the value of output (manufactures, mineral, and agricultural) per capita are equally weighted."}, {"key": "MET", "label": "MET", "latex": "\\mathrm{MET}", "numeric": true, "model": true, "dummy": false, "description": "Percentage of population living in standard metropolitan areas"}, {"key": "GROW", "label": "GROW", "latex": "\\mathrm{GROW}", "numeric": true, "model": true, "dummy": false, "description": "Percent change in population, 1950-1960"}, {"key": "YOUNG", "label": "YOUNG", "latex": "\\mathrm{YOUNG}", "numeric": true, "model": true, "dummy": false, "description": "Percent of population aged 5-19 years"}, {"key": "OLD", "label": "OLD", "latex": "\\mathrm{OLD}", "numeric": true, "model": true, "dummy": false, "description": "Percent of population over 65 years of age"}, {"key": "WEST", "label": "WEST", "latex": "\\mathrm{WEST}", "numeric": true, "model": true, "dummy": true, "description": "Western state (1) or not (0)"}], "dependentOptions": ["EX", "ECAB", "MET", "GROW", "YOUNG", "OLD", "WEST"], "defaultDependent": "EX", "fixedDependent": false, "defaultX": "ECAB", "defaultY": "EX", "metadata": {"datafileName": "State public expenditures", "description": "Per capita state and local public expenditures and associated state demographic and economic characteristics, 1960.", "reference": "U.S. Department of Commerce, Bureau of the Census, Government Finances in 1960, Census of Population, 1960, Census of Manufactures, 1958, Statistical Abstract of the United States, 1961. U.S. Department of Agriculture, Agricultural Statistics, 1961. U.S. Department of the Interior, Minerals Yearbook, 1960.", "variables": {"ex": "Per capita state and local public expenditures (\\(\\$\\))", "ecab": "Economic ability index, in which income, retail sales, and the value of output (manufactures, mineral, and agricultural) per capita are equally weighted.", "met": "Percentage of population living in standard metropolitan areas", "grow": "Percent change in population, 1950-1960", "young": "Percent of population aged 5-19 years", "old": "Percent of population over 65 years of age", "west": "Western state (1) or not (0)", "state": "Name of the state"}}};</script>
+    <div class="modebar regression-tabs" role="group" aria-label="Regression workspace tabs">
+      <button class="ghost-button is-active" type="button" data-reg-tab="data">Data</button>
+      <button class="ghost-button" type="button" data-reg-tab="model">Model</button>
+      <button class="ghost-button" type="button" data-reg-tab="diagnostics">Distributions</button>
+      <button class="ghost-button" type="button" data-reg-tab="ols">OLS Results</button>
+    </div>
+    
+    <section class="regression-tab-panel" data-reg-panel="data">
+      <div class="regression-data-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Data</h2></div>
+          <div id="regression-data-table"></div>
+        </article>
+        <article class="plot-card">
+          <div class="regression-plot-controls">
+            <label>x-axis <select id="regression-x-axis"></select></label>
+            <label>y-axis <select id="regression-y-axis"></select></label>
+          </div>
+          <canvas class="regression-canvas" id="regression-scatter" width="900" height="460"></canvas>
+        </article>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="model" hidden>
+      <article class="control-card regression-equation-card">
+        <div class="plot-card__head"><h2>Model</h2></div>
+        <div class="regression-equation" id="regression-equation"></div>
+        <div class="regression-error" id="regression-model-error" role="status"></div>
+        <div id="regression-model-calculator"></div>
+      </article>
+      <div class="regression-output-buttons" id="regression-output-buttons"></div>
+      <div class="regression-block-grid" id="regression-model-blocks"></div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="diagnostics" hidden>
+      <div class="regression-diagnostic-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Summary</h2></div>
+          <div id="regression-diagnostic-summary"></div>
+        </article>
+        <div class="regression-chart-stack">
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(\hat{y}\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-yhat-chart" width="900" height="360"></canvas>
+          </article>
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(e\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-e-chart" width="900" height="360"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="ols" hidden>
+      <article class="plot-card">
+        <div class="plot-card__head">
+          <h2>OLS Results</h2>
+          <div class="regression-ols-head-controls">
+            <div class="regression-ols-hold-controls" id="regression-ols-hold-controls" hidden></div>
+            <label>x-axis <select id="regression-ols-x-axis"></select></label>
+          </div>
+        </div>
+        <div class="regression-ols-summary" id="regression-ols-summary"></div>
+        <div class="regression-error" id="regression-ols-message" role="status"></div>
+        <canvas class="regression-canvas" id="regression-ols-canvas" width="900" height="460"></canvas>
+      </article>
+    </section>
+    
+    
+    </main>
+  </div>
+</body>
+</html>

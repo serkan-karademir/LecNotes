@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homer - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="regression-case">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero regression-case-hero">
+      <div>
+        <p class="eyebrow">Regression Analysis</p>
+        <h1>Homer</h1>
+        
+      </div>
+      
+      <aside class="hero-side-stack">
+        <div class="hero-panel">
+          <a class="button button-primary" href="../../course/files/cases/case06.xlsx" download>Download the workbook</a>
+        </div>
+        
+        <article class="table-card regression-variable-card">
+          <div class="table-wrap regression-variable-wrap">
+            <table class="regression-variable-table">
+              <thead><tr><th>Variable</th><th>Description</th></tr></thead>
+              <tbody>
+          <tr>
+            <td><code>y</code></td>
+            <td></td>
+          </tr>
+        
+
+          <tr>
+            <td><code>x</code></td>
+            <td></td>
+          </tr>
+        
+
+          <tr>
+            <td><code>D1</code></td>
+            <td></td>
+          </tr>
+        
+
+          <tr>
+            <td><code>D2</code></td>
+            <td></td>
+          </tr>
+        
+
+          <tr>
+            <td><code>D3</code></td>
+            <td></td>
+          </tr>
+        </tbody>
+            </table>
+          </div>
+        </article>
+    
+      </aside>
+    
+    </section>
+    <script>window.PG_REGRESSION_BASICS = {"rows": [{"y": 839.7900626146443, "x": 13.229455970511875, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 759.1257505608597, "x": 17.857486855066274, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 863.9431782796966, "x": 11.74493851647933, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 770.809652992757, "x": 15.61424389082795, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 716.4319701116558, "x": 19.998935592121363, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 781.3593586620685, "x": 18.06838086478618, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 816.6769906441564, "x": 14.827510731529635, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 853.6892732054179, "x": 10.26370853729199, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 799.2270911663977, "x": 17.30368111964376, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 838.0222931657163, "x": 12.521056633534688, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 841.1808808081519, "x": 10.87300831723348, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 762.8115560120754, "x": 19.529245849128067, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 802.2125307915559, "x": 17.130472402546435, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 795.9520457677263, "x": 17.268594293832585, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 741.7081623173731, "x": 19.471051784271275, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 796.4015117434437, "x": 14.880040603591816, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 753.0921994893654, "x": 17.80408490449856, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 818.7371341873032, "x": 15.032940588352695, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 759.8330067403591, "x": 18.251024289913097, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 737.4686888092237, "x": 18.907970915617277, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 847.5510692318425, "x": 13.581300849822757, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 776.2798604748099, "x": 17.665529370882858, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 730.256533006753, "x": 18.777441474283492, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 781.5090116553226, "x": 15.487630911757044, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 736.3674774388547, "x": 18.780518974722124, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 888.2350032506282, "x": 10.057502073297886, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 802.8002652107282, "x": 16.06855546130375, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 813.8407424335894, "x": 16.675796604780327, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 761.3726704329387, "x": 16.7427209027002, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 813.5126921664587, "x": 15.864220394782178, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 847.9150034078858, "x": 12.424029482554907, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 773.143883739505, "x": 19.34144891785741, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 746.7852771077866, "x": 18.081613587559588, "D1": 1.0, "D2": 0.0, "D3": 0.0, "constant": 1}, {"y": 480.2924877658376, "x": 14.766713291060226, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 522.2885780936722, "x": 13.917719152700455, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 507.4603735094619, "x": 12.25502537965158, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 534.566184505613, "x": 10.946204679245508, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 483.6518794905573, "x": 13.629090445582891, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 515.3942647124915, "x": 14.189127788118874, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 582.9163597665754, "x": 9.745317335388965, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 545.8018594384151, "x": 10.879729512768197, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 500.77213327606813, "x": 15.48454184036003, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 609.7903207584841, "x": 7.994250738810779, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 607.2392471042343, "x": 8.071894362892635, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 570.7145095025405, "x": 10.098809089126902, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 624.3610609871566, "x": 8.802028706972823, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 482.2261185634327, "x": 13.774822885508978, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 535.1505430055281, "x": 12.758012792540114, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 455.37044352303826, "x": 14.698795811521123, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 635.1790846984187, "x": 7.244347182535347, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 608.7759310432587, "x": 8.814189614989267, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 584.9459478572136, "x": 10.257191570484476, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 428.5227065072822, "x": 15.947313474051414, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 513.2759518322048, "x": 13.915033858770588, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 544.1210615038663, "x": 13.620170417930252, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 626.5442283891806, "x": 6.870294399303574, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 588.2321356460766, "x": 8.885195311013659, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 510.1107269199418, "x": 12.879810242457818, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 657.4899654187608, "x": 6.101232562876951, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 614.7689047293782, "x": 7.227409579066309, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 516.7182318298812, "x": 14.823692963951009, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 491.1077893052495, "x": 12.725740824417581, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 552.7306414482175, "x": 10.16711830704748, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 450.85842756144416, "x": 14.916173453681164, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 588.5240912620269, "x": 8.949381346645461, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 504.2554756203137, "x": 12.568992456884871, "D1": 0.0, "D2": 1.0, "D3": 0.0, "constant": 1}, {"y": 336.4637549785033, "x": 8.503257669026862, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 526.6369045997874, "x": 1.1650928395125217, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 311.22524693103713, "x": 8.468113047245946, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 512.2870038363446, "x": 1.7814834748827937, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 319.62640138844426, "x": 9.61671669838691, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 354.454623791969, "x": 6.870580902450707, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 407.84509278392864, "x": 5.515568807752262, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 256.3014922206715, "x": 10.696437757550301, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 308.543260631963, "x": 9.446043183492877, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 521.8748157053133, "x": 1.3439850800020339, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 337.53413669100917, "x": 8.231973294219085, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 325.18842742753986, "x": 9.571477263666743, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 254.19726610480666, "x": 10.336151572940391, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 449.48092367151986, "x": 3.769526121798985, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 466.646582374461, "x": 2.969295205230682, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 428.42283425378037, "x": 5.061213313664908, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 308.31867828584217, "x": 9.309804130121584, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 410.97964811567846, "x": 5.5660766844517795, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 258.1229639399723, "x": 10.510953726602622, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 434.22493638748824, "x": 4.570405210007488, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 250.66128699444084, "x": 10.495604649417515, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 526.3575726641138, "x": 1.0642035482109626, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 392.9513151994233, "x": 5.963780267057858, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 411.716037314181, "x": 5.693092225755188, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 319.89752102830664, "x": 9.537793728631737, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 409.6852897132833, "x": 5.652895703587882, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 278.7893247574882, "x": 9.083209291821374, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 275.39685319588165, "x": 10.240615742103317, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 458.5602978353547, "x": 3.364255702136653, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 509.2557133052461, "x": 1.608149466343536, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 522.0617985384296, "x": 1.1949828893149075, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 452.06894815526584, "x": 4.027737543937582, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}, {"y": 491.6121693088948, "x": 2.0671786859731034, "D1": 0.0, "D2": 0.0, "D3": 1.0, "constant": 1}], "columns": [{"key": "y", "label": "y", "latex": "y", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "x", "label": "x", "latex": "x", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "D1", "label": "D1", "latex": "\\mathrm{D1}", "numeric": true, "model": true, "dummy": true, "description": ""}, {"key": "D2", "label": "D2", "latex": "\\mathrm{D2}", "numeric": true, "model": true, "dummy": true, "description": ""}, {"key": "D3", "label": "D3", "latex": "\\mathrm{D3}", "numeric": true, "model": true, "dummy": true, "description": ""}], "modelColumns": [{"key": "constant", "label": "constant", "pickerLabel": "constant", "latex": "\\mathrm{constant}", "numeric": true}, {"key": "y", "label": "y", "latex": "y", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "x", "label": "x", "latex": "x", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "D1", "label": "D1", "latex": "\\mathrm{D1}", "numeric": true, "model": true, "dummy": true, "description": ""}, {"key": "D2", "label": "D2", "latex": "\\mathrm{D2}", "numeric": true, "model": true, "dummy": true, "description": ""}, {"key": "D3", "label": "D3", "latex": "\\mathrm{D3}", "numeric": true, "model": true, "dummy": true, "description": ""}], "dependentOptions": ["y", "x", "D1", "D2", "D3"], "defaultDependent": "y", "fixedDependent": false, "defaultX": "x", "defaultY": "y", "metadata": {"datafileName": "Homer", "description": "", "reference": "", "variables": {}}};</script>
+    <div class="modebar regression-tabs" role="group" aria-label="Regression workspace tabs">
+      <button class="ghost-button is-active" type="button" data-reg-tab="data">Data</button>
+      <button class="ghost-button" type="button" data-reg-tab="model">Model</button>
+      <button class="ghost-button" type="button" data-reg-tab="diagnostics">Distributions</button>
+      <button class="ghost-button" type="button" data-reg-tab="ols">OLS Results</button>
+    </div>
+    
+    <section class="regression-tab-panel" data-reg-panel="data">
+      <div class="regression-data-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Data</h2></div>
+          <div id="regression-data-table"></div>
+        </article>
+        <article class="plot-card">
+          <div class="regression-plot-controls">
+            <label>x-axis <select id="regression-x-axis"></select></label>
+            <label>y-axis <select id="regression-y-axis"></select></label>
+          </div>
+          <canvas class="regression-canvas" id="regression-scatter" width="900" height="460"></canvas>
+        </article>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="model" hidden>
+      <article class="control-card regression-equation-card">
+        <div class="plot-card__head"><h2>Model</h2></div>
+        <div class="regression-equation" id="regression-equation"></div>
+        <div class="regression-error" id="regression-model-error" role="status"></div>
+        <div id="regression-model-calculator"></div>
+      </article>
+      <div class="regression-output-buttons" id="regression-output-buttons"></div>
+      <div class="regression-block-grid" id="regression-model-blocks"></div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="diagnostics" hidden>
+      <div class="regression-diagnostic-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Summary</h2></div>
+          <div id="regression-diagnostic-summary"></div>
+        </article>
+        <div class="regression-chart-stack">
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(\hat{y}\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-yhat-chart" width="900" height="360"></canvas>
+          </article>
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(e\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-e-chart" width="900" height="360"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="ols" hidden>
+      <article class="plot-card">
+        <div class="plot-card__head">
+          <h2>OLS Results</h2>
+          <div class="regression-ols-head-controls">
+            <div class="regression-ols-hold-controls" id="regression-ols-hold-controls" hidden></div>
+            <label>x-axis <select id="regression-ols-x-axis"></select></label>
+          </div>
+        </div>
+        <div class="regression-ols-summary" id="regression-ols-summary"></div>
+        <div class="regression-error" id="regression-ols-message" role="status"></div>
+        <canvas class="regression-canvas" id="regression-ols-canvas" width="900" height="460"></canvas>
+      </article>
+    </section>
+    
+    
+    </main>
+  </div>
+</body>
+</html>

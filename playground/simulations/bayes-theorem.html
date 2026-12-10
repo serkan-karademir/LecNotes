@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-simulations">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bayes theorem simulation - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="bayes">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero">
+      <div>
+        <h1>Bayes theorem simulation</h1>
+        <p>Three cards are equally likely: red-red, white-white, and red-white. Reveal one face and estimate the posterior probability from repeated trials.</p>
+      </div>
+      
+      <aside class="hero-panel">
+        <span class="notes-recall">Recall Bayes&#x27; Theorem:</span>
+        <a class="button button-primary" href="../../chapters/ch02-probability-basics.html#bayes-theorem">Open notes chapter</a>
+      </aside>
+    
+    </section>
+    <section class="simulation-layout">
+      <aside class="control-card">
+        <p class="eyebrow">Replications</p>
+        <div class="simbar">
+          <button class="ghost-button" type="button" id="bayes-reset">Reset</button>
+          <button class="ghost-button" type="button" id="bayes-one">Draw one</button>
+          <button class="ghost-button" type="button" id="bayes-start">Start</button>
+          <button class="ghost-button" type="button" id="bayes-stop">Stop</button>
+        </div>
+        <div class="simulation-status" id="bayes-status" style="margin-top: 14px;"></div>
+      </aside>
+      <section class="plot-stack">
+        <article class="plot-card">
+          <div class="plot-card__head"><h2>Posterior estimate</h2></div>
+          <canvas class="simulation-canvas" id="bayes-canvas" width="900" height="460"></canvas>
+        </article>
+      </section>
+    </section>
+    
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,228 @@
+.map-shell {
+  display: grid;
+  grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-top: 24px;
+}
+
+.map-panel {
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 82px;
+}
+
+.map-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.map-legend {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.map-key::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 0;
+  margin-right: 8px;
+  vertical-align: middle;
+  border-top: 3px solid var(--accent);
+}
+
+.map-key--limit::before {
+  border-top-style: dashed;
+  border-color: var(--muted);
+}
+
+.map-key--transform::before {
+  border-color: var(--gold);
+}
+
+.map-key--special::before {
+  border-color: var(--coral);
+}
+
+.map-proof {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.map-proof h2,
+.map-proof p,
+.map-proof ol {
+  margin: 0;
+}
+
+.map-proof ol {
+  padding-left: 1.2rem;
+  color: var(--muted);
+}
+
+.map-proof li + li {
+  margin-top: 8px;
+}
+
+.distribution-map-scroll {
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.distribution-map {
+  position: relative;
+  width: 1120px;
+  height: 650px;
+  background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+}
+
+.map-edge-svg,
+.map-node-layer,
+.map-edge-label-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.map-edge-svg {
+  pointer-events: auto;
+}
+
+.map-edge-svg marker path {
+  fill: var(--muted);
+}
+
+.map-edge {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+}
+
+.map-edge--limit {
+  stroke: var(--muted);
+  stroke-dasharray: 7 6;
+}
+
+.map-edge--transform {
+  stroke: var(--gold);
+}
+
+.map-edge--special {
+  stroke: var(--coral);
+}
+
+.map-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 18;
+  cursor: pointer;
+  pointer-events: stroke;
+}
+
+.map-edge-group:has(.map-edge-hit.is-selected) .map-edge {
+  stroke-width: 4;
+}
+
+.map-edge-group.is-muted {
+  opacity: 0.18;
+}
+
+.map-edge-label-layer {
+  z-index: 4;
+  pointer-events: none;
+}
+
+.map-edge-pill {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 800 12px "Segoe UI", sans-serif;
+  cursor: pointer;
+}
+
+.map-edge-pill--limit {
+  border-style: dashed;
+}
+
+.map-edge-pill--transform {
+  border-color: var(--gold);
+}
+
+.map-edge-pill--special {
+  border-color: var(--coral);
+}
+
+.map-edge-pill.is-selected {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.map-edge-pill.is-muted {
+  opacity: 0.24;
+}
+
+.map-node {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  width: 148px;
+  min-height: 78px;
+  padding: 9px 10px;
+  transform: translate(-50%, -50%);
+  align-content: center;
+  gap: 3px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow);
+  text-align: center;
+  text-decoration: none;
+}
+
+.map-node--discrete {
+  border-color: var(--coral);
+}
+
+.map-node small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.map-node strong {
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.map-node span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.map-node:hover {
+  border-color: var(--gold);
+}
+
+@media (max-width: 900px) {
+  .map-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .map-panel {
+    position: static;
+  }
+}

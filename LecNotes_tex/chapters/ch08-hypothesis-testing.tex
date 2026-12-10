@@ -1,0 +1,1630 @@
+	\chapter{Hypothesis testing}
+
+\section{Hypothesis testing: One population}
+
+A sizable volume of scientific efforts involve questions on a given population parameter. While we estimate/calculate an interval to contain an unknown population parameter with a probability of \(\left(1-\alpha\right)100\%\) under the heading of Confidence interval estimation, here in  Hypothesis testing, we question the viability of a given value as the value of our unknown population parameter.
+\index{hypothesis testing}
+\index{hypothesis testing!one population}
+\index{hypothesis}
+\index{critical value}
+
+So, what we do is to check for the validity of a claim about an unknown, in formal terms.
+
+A statistical \textbf{hypothesis} is a statement about the numerical value of a parameter. The \textbf{null hypothesis}, denoted \(\Hnull\), represents the hypothesis that is assumed to be true unless the data provide convincing counter evidence. This usually represents the \textbf{status quo} or some claim about the parameter that the researcher states.
+\index{null hypothesis}
+
+The \textbf{alternative hypothesis}, denoted \(\Halt\), represents the hypothesis that will be maintained only if the data provide convincing evidence for its truth.
+\index{alternative hypothesis}
+
+The \textbf{test statistic} is a sample statistic, computed from information provided in the sample, that the researcher uses to decide between the \textbf{null} and \textbf{alternative} hypotheses.
+\index{test statistic}
+
+A \textbf{Type I error} occurs if the researcher rejects the null hypothesis in favor of the alternative hypothesis when, in fact, the null hypothesis is true. The probability of Type I error is denoted as \(\alpha\).
+\index{Type I error}
+
+The \textbf{rejection region} of a statistical test is the set of possible values of the test statistic for which the researcher will reject the null hypothesis in favor of the alternative.
+\index{rejection region}
+
+A \textbf{Type II error} occurs if the researcher fails to reject the null hypothesis when, in fact, the null hypothesis is false. The probability of Type II error is denoted as \(\beta\).
+\index{Type II error}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				A step-by-step description of Hypothesis testing:\\
+				\begin{enumerate}
+					\item Establish \(\Hnull\) and \(\Halt\)
+					\item Determine test statistic (test score) and its statistical distribution
+					\item Set \(\alpha\)
+					\item Experiment/collect data and calculate test statistic
+					\item If the value of the test statistic falls in the rejection region conclude \reject, otherwise conclude \failreject
+				\end{enumerate}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Two deadly sins of Hypothesis testing:\\
+				\begin{enumerate}
+					\item Never say \textbf{Accept \(\Hnull\)} instead of \failreject. When \(\Halt\) is not supported enough by the data, say:
+					\begin{itemize}
+						\item Fail to reject \(\Hnull\)
+						\item Insufficient evidence to reject \(\Hnull\)
+					\end{itemize}
+					\item Never include \(\Halt\) in your concluding statement. Don't try to be creative when writing/speaking technical statements as such. Keep your appetite for the interpretation and discussion of findings.
+				\end{enumerate}
+				
+				Some perspective:\\
+				Note that confidence intervals are the back side of the coin for hypothesis tests. In testing \(\Hnull:\mu=2\) versus \(\Halt:\mu \neq 2\), if \(\mu=2\) lies in a \(95 \%\) confidence interval, then we cannot reject \(Ho:\mu=2\) at \(\alpha=0.05\); otherwise we reject \(\Hnull\). This highlights the fact that any value of \(\mu\) that lies in this \(95 \%\) confidence interval (assuming it was our null hypothesis) cannot be rejected at the \(5 \%\) significance level by this sample. This is why we do not say 'accept \(\Hnull\) ', but we rather say 'do not reject \(\Hnull\)'.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+\index{significance level}
+
+
+\begin{Exercise}
+	\Question For each of the situations below write the null and alternative hypotheses, corresponding to the test, in plain English; then write the null and alternative hypotheses using only mathematical symbols; then state what the symbols you used above represents:
+	\begin{tasks}
+		\task We would like to test if the income share held by the highest earning \(20\%\) is less than \(46\%\).
+		\task We would like to test if the average income of males is greater than the average income of females.
+		\task It is claimed that, among the people who drinks at least \(2\) liters of water every day, the percentage of those with a kidney problem is less than \(5\%\). We suspect the truth of this statement and would like to test it.
+		\task We would like to test if a coin is fair.
+		\task We would like to test if a coin is not a fair coin.
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+\end{Exercise}
+%	\newpage
+
+\subsection{Hypothesis testing \\ Mean of a normal population \\ Case: Known population variance}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu \leq \mu_{0}\)\\
+	\(\Halt: \mu > \mu_{0}\)
+\end{center}
+and \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^{2})\) with known \(\sigma^{2}\).\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} > \zcritupper{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+\index{population mean}
+\index{known variance}
+\index{z test}
+\index{one-tailed test}
+\index{two-tailed test}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is greater than \(6500\). The population variance is known to be \(1000000\). The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+\index{hypothesis testing!mean, known variance}
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu \leq 6500\)\\
+			\(\Halt: \mu > 6500\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{7000 - 6500}{\frac{1000}{\sqrt{64}}} =4.00 > 1.65
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+		
+	\end{solution}
+	
+\end{Exercise}
+
+For:
+\begin{center}
+	\(\Hnull: \mu \geq \mu_{0}\)\\
+	\(\Halt: \mu < \mu_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} < \zcritlower{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is less than \(7500\). The population variance is known to be \(1000000\). The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu \geq 7500\)\\
+			\(\Halt: \mu < 7500\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{7000 - 7500}{\frac{1000}{\sqrt{64}}} = -4.00 < -1.65
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+		
+	\end{solution}
+	
+\end{Exercise}
+
+For:
+\begin{center}
+	\(\Hnull: \mu = \mu_{0}\)\\
+	\(\Halt: \mu \neq \mu_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} < \zcritlower{\frac{\alpha}{2}} \text{  or } \frac{\barx - \mu_{0}}{\frac{\sigma}{\sqrt{n}}} > \zcrit{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is different than \(7500\). The population variance is known to be \(1000000\). The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu = 7500\)\\
+			\(\Halt: \mu \neq 7500\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{7000 - 7500}{\frac{1000}{\sqrt{64}}} = -4.00 \text{ is outside of } [-1.96,1.96]
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+		
+	\end{solution}
+	
+\end{Exercise}
+
+\subsection{Hypothesis testing \\ Mean of a normal population \\ Case: Unknown population variance}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu \leq \mu_{0}\)\\
+	\(\Halt: \mu > \mu_{0}\)
+\end{center}
+and \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^{2})\) where \(\sigma^{2}\) is unknown.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{s}{\sqrt{n}}} > \tcritupper{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+\index{t test}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is greater than \(6500\) , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\) and the 'sample variance' as \(640000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+\index{hypothesis testing!mean, unknown variance}
+\index{unknown variance}
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu \leq 6500\)\\
+			\(\Halt: \mu > 6500\)
+		\end{center}
+		The relevant distribution is \(t\) and the degrees of freedom is \(63\).\\
+		Since:
+		\[
+		\frac{7000 - 6500}{\frac{800}{\sqrt{64}}} = 5.00 > 1.669
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+\index{degrees of freedom}
+		
+	\end{solution}
+	
+\end{Exercise}
+
+For:
+\begin{center}
+	\(\Hnull: \mu \geq \mu_{0}\)\\
+	\(\Halt: \mu < \mu_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{s}{\sqrt{n}}} < \tcritlower{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is less than \(7500\) , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\) and the 'sample variance' as \(640000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu \geq 7500\)\\
+			\(\Halt: \mu < 7500\)
+		\end{center}
+		The relevant distribution is \(t\) and the degrees of freedom is \(63\).\\
+		Since:
+		\[
+		\frac{7000 - 7500}{\frac{800}{\sqrt{64}}} = -5.00 < -1.669
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+For:
+\begin{center}
+	\(\Hnull: \mu = \mu_{0}\)\\
+	\(\Halt: \mu \neq \mu_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \mu_{0}}{\frac{s}{\sqrt{n}}} < \tcritlower{n-1}{\frac{\alpha}{2}} \text{ or } \frac{\barx - \mu_{0}}{\frac{s}{\sqrt{n}}} > \tcrit{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage rate of workers in Ankara is different than \(7500\) , for which the population variance is unknown. The researcher measures the mean wage rate of a sample of \(64\) workers as \(7000\) and the 'sample variance' as \(640000\). Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu = 7500\)\\
+			\(\Halt: \mu \neq 7500\)
+		\end{center}
+		The relevant distribution is \(t\) and the degrees of freedom is \(63\).\\
+		Since:
+		\[
+		\frac{7000 - 7500}{\frac{800}{\sqrt{64}}} = -5.00 \text{ is outside of } [-1.998,1.998]
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Population proportion}
+
+Consider:
+\begin{center}
+	\(\Hnull: P \leq P_{0}\)\\
+	\(\Halt: P > P_{0}\)
+\end{center}
+and \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a \(\Bern(P)\) population.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p} - P_{0}}{\sqrt{\frac{\prob[0]{1-P_{0}}}{n}}} > \zcritupper{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+\index{hypothesis testing!population proportion}
+\index{population proportion}
+\index{sample proportion}
+\index{z test}
+
+\begin{Exercise}
+	\Question A political candidate wonders if her nationwide support rate exceeds \(50\%\). Among a sample of \(64\) people, we know \(35\) support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: P \leq 0.50\)\\
+			\(\Halt: P > 0.50\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{0.547 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = 0.750 \text{ is not greater than } 1.65
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+For:
+\begin{center}
+	\(\Hnull: P \geq P_{0}\)\\
+	\(\Halt: P < P_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p} - P_{0}}{\sqrt{\frac{\prob[0]{1-P_{0}}}{n}}} < \zcritlower{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+
+\begin{Exercise}
+	\Question A political candidate wonders if her nationwide support rate falls short of \(50\%\). Among a sample of \(64\) people, we know \(30\) support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: P \geq 0.50\)\\
+			\(\Halt: P < 0.50\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{0.469 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = -0.496 \text{ is not less than} -1.65
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+For:
+\begin{center}
+	\(\Hnull: P = P_{0}\)\\
+	\(\Halt: P \neq P_{0}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p} - P_{0}}{\sqrt{\frac{\prob[0]{1-P_{0}}}{n}}} < \zcritlower{\frac{\alpha}{2}} \text{ or } \frac{\est{p} - P_{0}}{\sqrt{\frac{\prob[0]{1-P_{0}}}{n}}} > \zcrit{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+
+\begin{Exercise}
+	\Question A political candidate wonders if her nationwide support rate is different than \(50\%\). Among a sample of \(64\) people, we know \(35\) support the political candidate. Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: P = 0.50\)\\
+			\(\Halt: P \neq 0.50\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{0.469 - 0.500}{\sqrt{\frac{0.500 \left(1 - 0.500 \right)}{64}}} = -0.496 \text{ is not outside } [-1.96,1.96]
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Variance of a normal population}
+
+Consider:
+\begin{center}
+	\(\Hnull: \sigma^{2} \leq \sigma_{0}^{2}\)\\
+	\(\Halt: \sigma^{2} > \sigma_{0}^{2}\)
+\end{center}
+and \(\seq{x_{i}}{i=1}{n}\), a random sample of \(n\) observations from a normal population \(\Norm(\mu, \sigma^{2})\).\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} > \chicritupper{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+\index{hypothesis testing!variance}
+\index{population variance}
+\index{chi-squared test}
+\index{chi-squared distribution}
+
+\begin{Exercise}
+	\Question A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it exceeds \(1500\). She collects a random sample of temperatures as:
+	\[
+	\begin{array}{rrrr}
+		975 & 1075 & 1050 & 900 \\
+		1000 & 950 & 1025 & 1050 \\
+		975^{\circ} \mathrm{C} & & &
+	\end{array}
+	\]
+	Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \sigma^{2} \leq 1500\)\\
+			\(\Halt: \sigma^{2} > 1500\)
+		\end{center}
+		
+		The relevant distribution is \(\chi^2\) and the degrees of freedom is \(8\).\\
+		Since:
+		\[
+		\frac{\left(9-1\right)3125}{1500} = 16.667 > 15.507
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+For:
+\begin{center}
+	\(\Hnull: \sigma^{2} \geq \sigma_{0}^{2}\)\\
+	\(\Halt: \sigma^{2} < \sigma_{0}^{2}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} < \chicritlower{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it is less than \(2500\). She collects a random sample of temperatures as:
+	\[
+	\begin{array}{rrrr}
+		975 & 1075 & 1050 & 900 \\
+		1000 & 950 & 1025 & 1050 \\
+		975^{\circ} \mathrm{C} & & &
+	\end{array}
+	\]
+	Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \sigma^{2} \geq 2500\)\\
+			\(\Halt: \sigma^{2} < 2500\)
+		\end{center}
+		The relevant distribution is \(\chi^2\) and the degrees of freedom is \(8\).\\
+		Since:
+		\[
+		\frac{\left(9-1\right)3125}{2500} = 10.000 \text{ is not less than } 2.733
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+For:
+\begin{center}
+	\(\Hnull: \sigma^{2} = \sigma_{0}^{2}\)\\
+	\(\Halt: \sigma^{2} \neq \sigma_{0}^{2}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} < \chicrit{n-1}{\frac{\alpha}{2}} \text{ or } \frac{\left(n-1\right)s^{2}}{\sigma_{0}^{2}} > \chicrit{n-1}{1-\frac{\alpha}{2}}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A process engineer is concerned with the variation of temperature in an industrial furnace and wonders if it is different than \(2000\). She collects a random sample of temperatures as:
+	\[
+	\begin{array}{rrrr}
+		975 & 1075 & 1050 & 900 \\
+		1000 & 950 & 1025 & 1050 \\
+		975^{\circ} \mathrm{C} & & &
+	\end{array}
+	\]
+	Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \sigma^{2} = 2000\)\\
+			\(\Halt: \sigma^{2} \neq 2000\)
+		\end{center}
+		The relevant distribution is \(\chi^2\) and the degrees of freedom is \(8\).\\
+		Since:
+		\[
+		\frac{\left(9-1\right)3125}{2000} = 12.500 \text{ is not outside } [2.180,17.535]
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\begin{Exercise}
+	\Question A manufacturer of automobile batteries claim that at least \(80\%\) of the batteries that it produces will last \(36\) months. A consumers' advocate group wants to evaluate this longevity claim and selects a random sample of \(28\) batteries to test. The following data indicate the length of time (in months) that each of these batteries lasted (\ie, performed properly before failure):
+	
+	\begin{center}
+		\(42.3\), \(39.6\), \(25.0\), \(56.2\), \(37.2\), \(47.4\), \(57.5\), \(39.3\), \(39.2\), \(47.0\), \(47.4\), \(39.7\), \(57.3\), \(51.8\), \(31.6\), \(45.1\), \(40.8\), \(42.4\), \(38.9\), \(42.9\), \(34.1\), \(49.0\), \(41.5\), \(60.1\), \(34.6\), \(50.4\), \(30.7\), \(44.1\)
+	\end{center}
+	
+	Now, we would like to test, at a significance level of \(0.05\), if there is a significant evidence that less than \(80\%\) of the batteries will last at least \(36\) months? Conduct and conclude the test.
+	
+	\begin{solution}
+		The critical element of solution is that what we are testing here is not the mean product life, rather it is the proportion of items that last at least \(36\) months. So, begin by counting the product lifetimes (among the given \(28\) measurements), calculate \(\est{p}\) and proceed straightforwardly with the rest. This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Right after the poll stations are closed at 17:00, a political candidate receives the information that out of the \(50\) people interviewed her approval "count" is \(24\). As a statistics lover, she immediately tests the null hypothesis that her population approval rate is less than or equal \(0.50\) against its respective alternative, at the \(5\%\) level of statistical significance. What is the conclusion of this test? Suppose in every consecutive \(15\) minutes, number of people interviewed increases by \(5\) and approval count increases by \(4\). Find the earliest time, \textit{HH:MM}, that she can declare her victory based on her tests of hypotheses. Note that a formal statistical/algebraic solution is expected with proper terminology and notation.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+\end{Exercise}
+
+\section{Hypothesis testing: Two populations}
+
+In this part, you are more than welcome to transfer your earlier, indeed recently acquired, knowledge to understand things better. Except for one case or two, the material remains fairly intact compared to the ones in confidence intervals for two populations.
+\index{hypothesis testing!two populations}
+\index{two-population inference}
+
+
+\subsection{Hypothesis testing \\ Difference between two normal population means \\ Case: Dependent (matched) samples}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \leq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} > 0\)
+\end{center}
+Let \(\seq{x_{i}}{i=1}{n}\) and \(\seq{y_{i}}{i=1}{n}\), be two matched samples.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\bard}{\frac{s_{d}}{\sqrt{n}}} > \tcritupper{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+\index{hypothesis testing!difference between means}
+\index{dependent samples}
+\index{matched samples}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} < 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\bard}{\frac{s_{d}}{\sqrt{n}}} < \tcritlower{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} = 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} \neq 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\bard}{\frac{s_{d}}{\sqrt{n}}} < \tcritlower{n-1}{\frac{\alpha}{2}} \text{ or } \frac{\bard}{\frac{s_{d}}{\sqrt{n}}} > \tcrit{n-1}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A company is about to release a new drug to assist weight loss, and we are in charge of assessing how effective the drug is. We pick a random sample of \(8\) people with the following pre-drug body weights:
+	\[
+	90, 95, 105, 95, 110, 85, 100, 90
+	\]
+	After using the drug for the designated test duration, the post-drug body weights are measured as:
+	\[
+	85, 80, 110, 90, 110, 80, 95, 90
+	\]
+	Conduct and conclude a hypothesis test at the significance level of \(5\%\) to assess if 'pre-drug minus post-drug difference of mean body weights is positive'.
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu_{x} - \mu_{y} \leq 0\)\\
+			\(\Halt: \mu_{x} - \mu_{y} > 0\)
+		\end{center}
+		The difference series (pre-drug minus post-drug) is:
+		\[
+		+5, +15, -5, +5, 0, +5, +5, 0
+		\]
+		The relevant distribution is \(t\) and the degrees of freedom is \(7\).\\
+		Since:
+		\[
+		\frac{3.75}{\frac{5.825}{\sqrt{8}}} = 1.821 \text{ is not greater than } 1.895
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Known population variances}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \leq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} > 0\)
+\end{center}
+Let,
+\begin{center}
+	\(\seq{x_{i}}{i=1}{n_{x}} \subset \seq{x_{i}}{i=1}{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)
+	\(\seq{y_{i}}{i=1}{n_{y}} \subset \seq{y_{i}}{i=1}{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are known.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} > \zcritupper{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+\index{hypothesis testing!difference between means}
+\index{independent samples}
+\index{known variance}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} < 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} < \zcritlower{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} = 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} \neq 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} < \zcritlower{\frac{\alpha}{2}} \text{ or } \frac{\barx - \bary}{\sqrt{\frac{\sigma_{x}^{2}}{n_{x}}} + \frac{\sigma_{y}^{2}}{n_{y}}} > \zcrit{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variance of wages in Ankara and Istanbul are known to be \(640000\) and \(810000\), respectively.
+	Conduct and conclude a hypothesis test at the significance level of \(5\%\) to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+			\(\Halt: \mu_{x} - \mu_{y} < 0\)
+		\end{center}
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{6000 - 7000}{\sqrt{\frac{640000}{49}} + \frac{810000}{81}} = -6.585 < -1.65
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Unknown yet equal population variances}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \leq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} > 0\)
+\end{center}
+Let,
+\begin{center}
+	\(\seq{x_{i}}{i=1}{n_{x}} \subset \seq{x_{i}}{i=1}{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)
+	\(\seq{y_{i}}{i=1}{n_{y}} \subset \seq{y_{i}}{i=1}{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are unknown but assumed to be equal.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} > t_{n_{x} + n_{y} -2, 1-\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+In our formulation:
+\[
+s_{p}^{2} = \frac{\left(n_{x} - 1\right)s_{x}^{2} + \left(n_{y} - 1\right) s_{y}^{2}}{n_{x} + n_{y} -2}
+\]
+and,
+\[
+s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}} \left(x_{i} - \barx\right)^{2}}{n_{x} - 1}
+\]
+\[
+s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}} \left(y_{i} - \bary\right)^{2}}{n_{y} - 1}
+\]
+\index{hypothesis testing!difference between means}
+\index{independent samples}
+\index{pooled variance}
+\index{equal variances}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} < 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} < t_{n_{x} + n_{y} -2, \alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} = 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} \neq 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} < t_{n_{x} + n_{y} -2, \alpha/2} \text{ or } \frac{\barx - \bary}{\sqrt{\frac{s_{p}^{2}}{n_{x}}} + \frac{s_{p}^{2}}{n_{y}}} > t_{n_{x} + n_{y} -2, 1-\alpha/2}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variances of wages in Ankara and Istanbul are unknown but they are assumed to be equal. Sample variance of wages in Ankara and Istanbul are calculated as \(490000\) and \(640000\), respectively. Conduct and conclude a hypothesis test at the significance level of \(5\%\) to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+			\(\Halt: \mu_{x} - \mu_{y} < 0\)
+		\end{center}
+		\[
+		s_{p}^{2} = \frac{\left(49 - 1\right)490000 + \left(81 - 1\right) 640000}{49 +81 -2}
+		\]
+		The relevant distribution is \(t\) and the degrees of freedom is \(128\).\\
+		Since:
+		\[
+		\frac{6000 - 7000}{\sqrt{\frac{583750}{49}} + \frac{583750}{81}} =-7.232 < -1.657
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Difference between two normal population means \\ Case: Independent samples \& Unknown and unequal population variances}
+
+Consider:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \leq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} > 0\)
+\end{center}
+Let,
+\begin{center}
+	\(\seq{x_{i}}{i=1}{n_{x}} \subset \seq{x_{i}}{i=1}{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)
+	\(\seq{y_{i}}{i=1}{n_{y}} \subset \seq{y_{i}}{i=1}{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+where \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are unknown and assumed not to be equal.\\
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} > \tcritupper{\nu}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+In our formulation:
+\[
+\nu = \frac{\left(\left(\frac{s_{x}^{2}}{n_{x}}\right) + \left(\frac{s_{y}^{2}}{n_{y}}\right)\right)^{2}}{\frac{\left(\frac{s_{x}^{2}}{n_{x}}\right)^{2}}{n_{x} - 1} + \frac{\left(\frac{s_{y}^{2}}{n_{y}}\right)^{2}}{n_{y} - 1}}
+\]
+Notice that, if \(n_{x} = n_{y} = n\)
+\[
+\nu = \left(1 + \frac{2}{\frac{s_{x}^{2}}{s_{y}^{2}} + \frac{s_{y}^{2}}{s_{x}^{2}}}\right)\left(n-1\right)
+\]
+\index{hypothesis testing!difference between means}
+\index{independent samples}
+\index{unequal variances}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} < 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} < \tcritlower{\nu}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+For:
+\begin{center}
+	\(\Hnull: \mu_{x} - \mu_{y} = 0\)\\
+	\(\Halt: \mu_{x} - \mu_{y} \neq 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\barx - \bary}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} < \tcritlower{\nu}{\frac{\alpha}{2}} \text{ or } \frac{\barx - \bary}{\sqrt{\frac{s_{x}^{2}}{n_{x}} + \frac{s_{y}^{2}}{n_{y}}}} > \tcrit{\nu}{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A researcher wonders if the mean wage of workers in Ankara falls short of that in Istanbul. She has the following data and information: Mean wage rate of \(49\) workers from Ankara is \(6000\). Mean wage rate of \(81\) workers from Istanbul is \(7000\). Population variances of wages in Ankara and Istanbul are unknown and they are assumed to be unequal. Sample variance of wages in Ankara and Istanbul are calculated as \(490000\) and \(640000\), respectively. Conduct and conclude a hypothesis test at the significance level of \(5\%\) to assess if mean wage rate in Ankara is less than the mean wage rate in Istanbul.
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \mu_{x} - \mu_{y} \geq 0\)\\
+			\(\Halt: \mu_{x} - \mu_{y} < 0\)
+		\end{center}
+		The relevant distribution is \(t\) and the degrees of freedom is \(\nu\):
+		\[
+		\nu = \frac{\left(\left(\frac{490000}{49}\right) + \left(\frac{640000}{81}\right)\right)^{2}}{\frac{\left(\frac{490000}{49}\right)^{2}}{49 - 1} + \frac{\left(\frac{640000}{81}\right)^{2}}{81 - 1}} \rightarrow 112
+		\]
+		Since:
+		\[
+		\frac{6000 - 7000}{\sqrt{\frac{490000}{49} + \frac{640000}{81}}} = -7.474 < -1.659
+		\]
+		we reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Difference between two population proportions}
+
+Consider:
+\begin{center}
+	\(\Hnull: P_{x} - P_{y} \leq 0\)\\
+	\(\Halt: P_{x} - P_{y} > 0\)
+\end{center}
+Let
+\begin{center}
+	\(\seq{x_{i}}{i=1}{n_{x}} \subset \seq{x_{i}}{i=1}{n_{X}} \sim \Bern(P_{x})\)\\
+	\(\seq{y_{i}}{i=1}{n_{y}} \subset \seq{y_{i}}{i=1}{n_{Y}} \sim \Bern(P_{y})\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p}_{x} - \est{p}_{y}}{\sqrt{\frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{x}} + \frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{y}}}} > \zcritupper{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+In our formulation:
+\[
+\est{p}_{0} = \frac{n_{x}\est{p}_{x} + n_{y}\est{p}_{y}}{n_{x} + n_{y}}
+\]
+\index{hypothesis testing!difference between proportions}
+\index{difference between proportions}
+
+For:
+\begin{center}
+	\(\Hnull: P_{x} - P_{y} \geq 0\)\\
+	\(\Halt: P_{x} - P_{y} < 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p}_{x} - \est{p}_{y}}{\sqrt{\frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{x}} + \frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{y}}}} < \zcritlower{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+For:
+\begin{center}
+	\(\Hnull: P_{x} - P_{y} = 0\)\\
+	\(\Halt: P_{x} - P_{y} \neq 0\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{\est{p}_{x} - \est{p}_{y}}{\sqrt{\frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{x}} + \frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{y}}}} < \zcritlower{\frac{\alpha}{2}} \text{ or }  \frac{\est{p}_{x} - \est{p}_{y}}{\sqrt{\frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{x}} + \frac{\est{p}_{0} \left(1-\est{p}_{0}\right)}{n_{y}}}} > \zcrit{\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}
+
+\begin{Exercise}
+	\Question A political candidate wonders if her support rate in Ankara exceeds that in Istanbul. We know that among \(64\) people from Ankara \(35\) supports the candidate and among \(81\) people from Istanbul \(45\) supports the candidate. Conduct and conclude the relevant hypothesis test at the significance level of \(5 \%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: P_{x} - P_{y} \leq 0\)\\
+			\(\Halt: P_{x} - P_{y} > 0\)
+		\end{center}
+		\[
+		\est{p}_{0} = \frac{64 \cdot 0.547 + 81 \cdot 0.556}{64 + 81} \rightarrow 0.552
+		\]
+		The relevant distribution is \(z\).\\
+		Since:
+		\[
+		\frac{0.547 - 0.556}{\sqrt{\frac{0.552 \left(1-0.552\right)}{64} + \frac{0.552 \left(1-0.552 \right)}{81}}} \text{ is not greater than } 1.65
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+
+\subsection{Hypothesis testing \\ Equality of variances of two normal populations}
+
+Consider:
+\begin{center}
+	\(\Hnull: \sigma^{2}_{x} \leq \sigma^{2}_{y}\)\\
+	\(\Halt: \sigma^{2}_{x} > \sigma^{2}_{y}\)
+\end{center}
+Let
+\begin{center}
+	\(\seq{x_{i}}{i=1}{n_{x}} \subset \seq{x_{i}}{i=1}{N_{x}} \sim \Norm(\mu_{x}, \sigma_{x}^{2} )\)
+	\(\seq{y_{i}}{i=1}{n_{y}} \subset \seq{y_{i}}{i=1}{N_{y}} \sim \Norm(\mu_{y}, \sigma_{y}^{2} )\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{s_{x}^{2}}{s_{y}^{2}} > F_{n_{x} - 1, n_{y} - 1, 1 - \alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+\index{hypothesis testing!equality of variances}
+\index{equality of variances}
+\index{F distribution}
+
+In our formulation:
+\[
+s_{x}^{2} = \frac{\sum_{i=1}^{n_{x}} \left(x_{i} - \barx\right)^{2}}{n_{x} - 1}
+\]
+\[
+s_{y}^{2} = \frac{\sum_{i=1}^{n_{y}} \left(y_{i} - \bary\right)^{2}}{n_{y} - 1}
+\]
+
+For:
+\begin{center}
+	\(\Hnull: \sigma^{2}_{x} \geq \sigma^{2}_{y}\)\\
+	\(\Halt: \sigma^{2}_{x} < \sigma^{2}_{y}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{s_{x}^{2}}{s_{y}^{2}} < F_{n_{x} - 1, n_{y} - 1,\alpha}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+
+For:
+\begin{center}
+	\(\Hnull: \sigma^{2}_{x} = \sigma^{2}_{y}\)\\
+	\(\Halt: \sigma^{2}_{x} \neq \sigma^{2}_{y}\)
+\end{center}
+At the statistical significance level \(\alpha\):
+\begin{itemize}
+	\item \(\Hnull\) is rejected if
+	\[
+	\frac{s_{x}^{2}}{s_{y}^{2}} < F_{n_{x} - 1, n_{y} - 1,\alpha/2} \text{ or } \frac{s_{x}^{2}}{s_{y}^{2}} > F_{n_{x} - 1, n_{y} - 1,1-\alpha/2}
+	\]
+	\item and we fail to reject \(\Hnull\) otherwise.
+\end{itemize}	
+
+\begin{Exercise}
+	\Question A process engineer wonders if the temperature variation in Furnace \(X\) exceeds that in Furnace \(Y\). Sample variance of temperatures in Furnace \(X\) is \(1600\) on the basis of \(10\) temperature readings and sample variance of temperatures in Furnace \(Y\) is \(1100\) on the basis of \(8\) temperature readings. Conduct and conclude the relevant hypothesis test at the significance level of \(5\%\).
+	
+	\begin{solution}
+		\begin{center}
+			\(\Hnull: \sigma^{2}_{x} \leq \sigma^{2}_{y}\)\\
+			\(\Halt: \sigma^{2}_{x} > \sigma^{2}_{y}\)
+		\end{center}
+		The relevant distribution is \(F\) with a numerator degrees of freedom of \(9\) and a denominator degrees of freedom of \(7\).\\
+		Since:
+		\[
+		\frac{1600}{1100} = 1.455 \text{ is not greater than } 3.677
+		\]
+		we fail to reject \(\Hnull\) at \(\alpha=0.05\).
+	\end{solution}
+	
+\end{Exercise}
+
+\begin{Exercise}
+	\Question Consider the hypotheses regarding two normal populations \(X\) and \(Y\): 
+	\begin{center}
+		\(\Hnull: \sigma_{x}^{2} \leq \sigma_{y}^{2}\)
+		\(\Halt: \sigma_{x}^{2} > \sigma_{y}^{2}\)
+	\end{center}
+	Sample values for \(X\) and \(Y\) are given as follows:
+	\begin{center}
+		\begin{tabular}{|l|l|l|l|l|l|l|l|l|} \hline
+			\(X\): & \(2\) & \(8\) & \(5\) & \(4\) & \(3\) & \(7\) & \(9\) & \(6\)  \\ \hline
+			\(Y\): & \(26\) & \(24\) & \(23\) & \(25\) & \(22\) & \(27\) &  &   \\ \hline
+		\end{tabular}
+	\end{center}
+	Conduct and conclude the test at \(\alpha = 0.05\). Clearly state the test statistic, the distribution of test statistic and critical value(s). Find the necessary critical values from the end of your textbook or from Internet sources.
+\index{F test}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Consider two populations \(X\) and \(Y\) for which a researcher has estimated the following confidence intervals given that \(\barx = 150\) and \(\bary = 250\).
+	\[
+	\prob{\mu_{x} \in \left[100,\infty} \right) = 0.90
+	\]
+	\[
+	\prob{\mu_{y} \in \left[- \infty, 400} \right) = 0.95
+	\]
+	In her research report, the researcher noted that \textbf{she used an \(\Norm(0,1)\) distribution in her calculations}. Based on these, calculate a \(90\%\) confidence interval for \(\mu_{x} - \mu_{y}\)
+	
+	\begin{solution}
+		This exercise requires some little portion of creative thinking. As the researcher has used the standard normal distribution in her calculations, this means \(\sigma_{x}^{2}\) and \(\sigma_{y}^{2}\) are both known (or given). As the given confidence intervals 'for \(\mu_{x}\) and \(\mu_{y}\) are one-sided, the critical values are \(-1.29\) and \(1.65\), respectively. So,
+		\[
+		\begin{array}{r}
+			\frac{150-100}{1.29}=\frac{\sigma_{x}}{\sqrt{n_{x}}} \\
+			\frac{400-250}{1.65}=\frac{\sigma_{y}}{\sqrt{n_{y}}}
+		\end{array}
+		\]
+		Once these are known, estimation of a \(90\%\) C.I. for \(\mu_{x}-\mu_{y}\) is straightforward.
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{\textit{p-value}}
+
+\textit{p-value} is defined as the \textbf{tail probability} of a test statistic. While conducting hypothesis tests manually, \ie with a pencil on paper, use of a \textit{p-value} is not essential, since calculation of \textit{p-value} already requires a calculated test statistic. In some cases, we may need to do so, though. A \textit{p-value} is especially practical when we do our analysis on a computer using a dedicated software. The rule is simple:
+\begin{center}
+	\(\Hnull\) is rejected if \(p-value < \alpha\)
+\end{center}
+\index{p-value}
+\index{tail probability}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				To calculate the \textit{p-value} of a test statistic:
+				\begin{enumerate}
+					\item Look at \(\Halt\) to see the rejection side \& calculate the test statistic
+					\item Calculate the tail probability according to the distribution of the test statistic. If the rejection side is the right tail, calculate the right tail probability. If the rejection side is the left tail, calculate the left tail probability. If the rejection side is both the right and left tails, calculate the tail probability at either side; multiply the result by \(2\)
+				\end{enumerate}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+A course-related/pedagogical warning about the p-value is that, my expectation (from students) is to see the proper use of 'test score vs critical value' comparisons in concluding hypothesis tests rather than \(p-value\) vs \(\alpha\)' comparisons, unless otherwise stated. In your future/professional practice you will have full freedom to enjoy \(p-value\)s.
+
+
+% GAUSSIANs: p-value
+\begin{tikzpicture}[inner frame sep=0]
+	\message{p-value^^J}
+	
+	\def\N{100}
+	\def\q{5}
+	\def\B{3}
+	\def\S{8}
+	\def\Bs{1.0}
+	\def\Ss{1.5}
+	\def\xmax{\B+3.2*\Bs}
+	\def\normalheight{1/(\Bs*sqrt(2*pi))}
+	\def\ymin{-0.15*\normalheight}
+	
+	\begin{axis}[
+		every axis plot post/.append style={
+			mark=none,
+			domain={-0.05*(\xmax)}:{1.08*\xmax},
+			samples=\N,
+			smooth
+		},
+		xmin={-0.1*(\xmax)}, xmax=\xmax,
+		ymin=\ymin, ymax={1.1*\normalheight},
+		axis lines=middle,
+		axis line style=thick,
+		enlargelimits=upper,
+		ticks=none,
+		xlabel={\(t\)},
+		every axis x label/.style={
+			at={(current axis.right of origin)},
+			anchor=north west
+		},
+		y=250pt
+		]
+		
+		\addplot[
+		name path=B,
+		thick,
+		black!10!blue
+		]
+		{1/(\Bs*sqrt(2*pi))*exp(-((x-\B)^2)/(2*\Bs^2))};
+		
+		\addplot[
+		black,
+		dashed,
+		thick
+		]
+		coordinates {
+			(\q, {-0.03*\normalheight})
+			(\q, {4.0*(1/(\Bs*sqrt(2*pi))*exp(-((\q-\B)^2)/(2*\Bs^2)))})
+		}
+		node[below=-2pt,pos=0] {\(t_c\)};
+		
+		\path[name path=xaxis]
+		(0,0) -- (\xmax,0);
+		
+		\addplot[
+		white!50!blue
+		]
+		fill between[
+		of=xaxis and B,
+		soft clip={domain=\q:\xmax}
+		];
+		
+		\node[
+		above=2pt,
+		black!20!blue
+		]
+		at (
+		\B,
+		{\normalheight}
+		)
+		{\(f(t)\)};
+		
+		\node[
+		left,
+		black!20!blue,
+		scale=1.3
+		]
+		at (
+		{0.98*\q},
+		{0.5*(1/(\Bs*sqrt(2*pi))*exp(-((\q-\B)^2)/(2*\Bs^2)))}
+		)
+		{\(p\)};
+		
+	\end{axis}
+\end{tikzpicture}
+
+
+\section{Type I and Type II errors and the Power of a hypothesis test}
+
+Despite \textit{Power} is not a difficult concept to grasp intuitively, its mathematics is often confusing to students. Patiently go over the following:
+\index{power}
+\index{hypothesis testing!power}
+
+As you may recall, a Type I error occurs if the researcher rejects the null hypothesis in favor of the alternative hypothesis when, in fact, the null hypothesis is true. The probability of Type I error is denoted as \(\alpha\). A Type II error, on the other hand, occurs if the researcher fails to reject the null hypothesis when, in fact, the null hypothesis is false. The probability of Type II error is denoted as \(\beta\). So,
+\index{Type I error}
+\index{Type II error}
+
+\begin{align*}
+	\prob{\text{Reject } \Hnull}{\Hnull\text{ true}} &= \alpha \\
+	\prob{\text{Fail to reject } \Hnull}{\Hnull\text{ true}} &= 1-\alpha \\
+	\prob{\text{Fail to reject } \Hnull}{\Hnull\text{ false}} &= \beta \\
+\end{align*}
+
+\begin{align*}
+	\text{Power}=1-\beta & = 1- \prob{\text{Fail to reject } \Hnull}{\Hnull\text{ false}}\\
+	& = \prob{\text{Reject } \Hnull}{\Hnull\text{ false}}
+\end{align*}
+
+So, in plain language, \(Power\) is the ability of a test to avoid a false null hypothesis.
+
+(As a caution, note that there is no requirement of any sort like \(\alpha+\beta=1\))
+
+% GAUSSIANs: Power
+% GAUSSIANs: Power
+\begin{tikzpicture}
+	\message{Confidence level^^J}
+	
+	\def\N{150}
+	\def\q{5}
+	\def\B{3}
+	\def\S{8}
+	\def\Bs{1.0}
+	\def\Ss{1.5}
+	\def\xmax{\S+3.2*\Ss}
+	\def\nullheight{1/(\Bs*sqrt(2*pi))}
+	\def\althheight{1/(\Ss*sqrt(2*pi))}
+	\def\ymin{-0.15*\nullheight}
+	
+	\begin{axis}[
+		width=16cm,
+		height=8cm,
+		every axis plot post/.append style={
+			mark=none,
+			domain={-0.05*(\xmax)}:{1.08*\xmax},
+			samples=\N,
+			smooth
+		},
+		xmin={-0.1*(\xmax)}, xmax=\xmax,
+		ymin=\ymin, ymax={1.1*\nullheight},
+		axis lines=middle,
+		axis line style=thick,
+		enlargelimits=upper,
+		ticks=none,
+		xlabel={\(t\)},
+		every axis x label/.style={
+			at={(current axis.right of origin)},
+			anchor=north west
+		}
+		]
+		
+		% PLOTS
+		\addplot[
+		name path=B,
+		thick,
+		black!10!blue
+		]
+		{1/(\Bs*sqrt(2*pi))*exp(-((x-\B)^2)/(2*\Bs^2))};
+		
+		\addplot[
+		name path=S,
+		thick,
+		black!10!red
+		]
+		{1/(\Ss*sqrt(2*pi))*exp(-((x-\S)^2)/(2*\Ss^2))};
+		
+		\addplot[
+		black,
+		dashed,
+		thick
+		]
+		coordinates {
+			(\q, {0.95*\nullheight})
+			(\q, \ymin)
+		}
+		node[below=2pt,anchor=south west] {\(t_\text{cut}\)};
+		
+		\draw[->,thick]
+		(axis cs:\q,{0.90*\nullheight})
+		--
+		(axis cs:{\q+1.6*\Ss},{0.90*\nullheight})
+		node[above=4pt] {\footnotesize CRITICAL REGION};
+		
+		% FILL
+		\path[name path=xaxis]
+		(axis cs:0,0) -- (axis cs:\xmax,0);
+		
+		\addplot[
+		white!50!blue
+		]
+		fill between[
+		of=xaxis and B,
+		soft clip={domain=\q:\xmax}
+		];
+		
+		\addplot[
+		white!50!red
+		]
+		fill between[
+		of=xaxis and S,
+		soft clip={domain=0:\q}
+		];
+		
+		% LABELS
+		\node[
+		above=2pt,
+		black!20!blue
+		]
+		at (
+		axis cs:\B,
+		{\nullheight}
+		)
+		{\(f(t|\Hnull)\)};
+		
+		\node[
+		above right,
+		black!20!red
+		]
+		at (
+		axis cs:{1.05*(\S+\Ss)},
+		{1/(\Ss*sqrt(2*pi))*exp(-(((\S+\Ss)-\S)^2)/(2*\Ss^2))}
+		)
+		{\(f(t|\Halt)\)};
+		
+		\node[
+		left,
+		black!20!red,
+		scale=1.3
+		]
+		at (
+		axis cs:{0.88*\q},
+		{1/(\Bs*sqrt(2*pi))*exp(-(((1.0*\q)-\B)^2)/(2*\Bs^2))}
+		)
+		{\strut\(\beta\)};
+		
+		\node[
+		right,
+		black!20!blue,
+		scale=1.3
+		]
+		at (
+		axis cs:{1.12*\q},
+		{1/(\Bs*sqrt(2*pi))*exp(-(((1.0*\q)-\B)^2)/(2*\Bs^2))}
+		)
+		{\strut\(\alpha\)};
+		
+		\node[below=2pt] at (axis cs:{0.4*\q},0) {FAIL TO REJECT};
+		\node[below=2pt] at (axis cs:{\q+0.6*(\xmax-\q)},0) {REJECT};
+		
+	\end{axis}
+\end{tikzpicture}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				To calculate the \textit{Power} of a test:
+				\begin{enumerate}
+					\item Determine the rejection condition and area in terms of the null distribution
+					\item Express the rejection condition in terms of the parameter concerned in the your hypotheses
+					\item Determine the alternative distribution by picking a value for the parameter concerned, in line with the alternative hypothesis
+					\item Calculate the probability of the rejection area according to the alternative distribution
+					\item Now, you have the \textit{Power}.
+				\end{enumerate}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+As you may pick infinitely many alternative values for your parameter of interest, there is a multiplicity of values for \textit{Power}. So, \textit{Power}, is indeed a function. We often write it as a function of the difference between the alternative and hypothesized parameter values.
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textit{Ceteris Paribus} in each case:
+				\begin{itemize}
+					\item If \(\mu_{1} - \mu_{0}\) increases, \textit{Power} increases
+					\item If \(\alpha\) decreases, \textit{Power} decreases
+					\item If \(\sigma^{2}\) increases, \textit{Power} decreases
+					\item If \(n\) increases, \textit{Power} increases
+					\item Fun fact: \textit{Power} is \(0.50\) at the critical value
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+As a closing remark, drawing graphs (rather than calculating) may be very useful to understand the \textit{Type II error} as well as \textit{Power}.
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				The classical theory of hypothesis testing, known as the \textbf{Neyman-Pearson theory}, fixes \(\alpha=\prob{\text{Type I error}} \leq \text{a constant}\) and minimizes \(\beta\) or maximizes \(1-\beta\). \((1-\beta)\) is known as the Power of the test under the alternative hypothesis.
+\index{Neyman-Pearson theory}
+				
+				\textbf{The Neyman-Pearson lemma:} If \(C\) is a critical region of size \(\alpha\) and \(k\) is a constant such that \(\left(L_{0} / L_{1}\right) \leq k\) inside \(C\) and \(\left(L_{0} / L_{1}\right) \geq k\) outside \(C\), then \(C\) is a most powerful critical region of size \(\alpha\) for testing \(\Hnull:\theta=\theta_{0}\) against \(\Halt:\theta=\theta_{1}\). Here,
+				\begin{itemize}
+					\item Likelihood has to be completely specified under the null and alternative hypotheses. So, this lemma applies only to testing a simple hypothesis versus another simple hypothesis.
+					\item \(L_{0}\) is the likelihood under \(\Hnull\) and \(L_{1}\) is the corresponding likelihood function under \(\mathrm{H}_{1}\).
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+\index{Neyman-Pearson lemma}
+
+
+
+
+\begin{Exercise}
+	\Question In a two-sided (two-tailed) hypothesis test, the test statistic was calculated as \(0.18\). We know that the distribution of the test statistic (call this A distribution) has the triangular shaped union of the line segments \([AB]\) and \([BC]\), given \(A(0.00,0.00)\), \(B(2.00,0.50)\) and \(C(4.00,0.00)\). Conclude the test at \(\alpha = 0.005\) by calculating and using p-values only. In your answer, clearly define what p-value is.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Referring to \(\Hnull: \mu = 0\) against \(\Halt: \mu>0\) and using proper drawings of the relevant distributions, demonstrate that
+	\begin{tasks}
+		\task Power of a hypothesis test gets higher as the sample size gets larger
+		\task Power of a hypothesis test gets higher as population variance gets smaller
+	\end{tasks}
+	Make sure your drawings are clear and well-explained.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Consider a large box which contains many white (\(W\)) and black (\(B\)) balls. We have forgotten the percentage of white balls in the box, but remember that it is either \(\frac{1}{3}\) or \(\frac{2}{3}\). Even though we do not know the percentage of white balls in the box we strongly believe that it is \(\frac{1}{3}\) (but still believe that it might be \(\frac{2}{3}\)). Hence we decide to test if the percentage of white balls in the box is \(\frac{2}{3}\). For this purpose we draw \(20\) balls at random with replacement and note their color.
+	\begin{tasks}
+		\task What are the hypotheses of this test?
+		\task If we decide to use the number of white balls as our test statistic, what is the distribution of the test statistic?
+		\task What is the decision rule?
+		\task If the sample you observed was: 
+		\begin{center}
+			\(W\) \(W\) \(W\) \(B\) \(B\) \(W\) \(B\) \(W\) \(B\) \(W\) \(B\) \(B\) \(W\) \(B\) \(W\) \(B\) \(W\) \(W\) \(W\) \(W\)
+		\end{center}
+		what would your conclusion be?
+		\task What is the \textit{p-value} corresponding to the above sample?
+		\task What is the probability of a \textit{Type I error} and the probability of a \textit{Type II error}?	
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question In the investigation of the average performance of produced kettles, a quality control engineer examines \(49\) kettles and measures the mean time to heat \(1\) liter of water from \(25\circ C\) to \(100\circ C\) as \(75 seconds\). Knowing that this had a historical variance of \(100 seconds^{2}\), he wants to test at \(\alpha = 0.05\) whether the population mean time is equal to \(60 seconds\) or not, as the producer's advertisements say "\(1\) liter in \(1\) minute". Help him to correct the mistakes in his statistical test report.
+	\begin{center}
+		\begin{tikzpicture}
+			\node [mybox] (box){
+				\begin{minipage}{1.00\textwidth}
+					\textbf{Statistical test report}\\
+					Engineer's name: Dumb Dumber Jr. \\
+					Date of test: 05 January 2019 \\
+					Hypotheses:	
+					\begin{align*}
+						\Hnull &= 60 \\
+						\Halt &< 60\quad \textit{(He has a problem here …)}
+					\end{align*}
+					Since historical variance is known, I'll use \(t\)-distribution in my assessment. (\textit{… and here)}
+					The test statistic is: 
+					\[
+					t = \frac{\barx - \mu_{0}}{s}\quad \textit{(… and here)}
+					\]
+					and its value is: 
+					\[
+					t = \frac{75-60}{100} = 0.15
+					\]
+					Lower critical t-value is: 
+					\[
+					t_{48,0.05} = -1.684
+					\]
+					Since \(0.15 > -1.684\), I reject \(\Hnull = 60\) \textit{(\ldots and here)}
+					Finally, the mean time to boil water for our heaters is less than \(60\) seconds with some \(95\%\) confidence, as promised in the advertisements. \textit{(… and of course, here.)}	
+				\end{minipage}
+			};
+			
+		\end{tikzpicture}
+	\end{center}
+	
+	\begin{solution}
+		The hypotheses involved should be written as:
+		\begin{align*}
+			&\Hnull: \mu=60 \\
+			&\Halt: \mu>60
+		\end{align*}
+		As the historical variance of temperatures is known to be \(100\), the researcher should use:
+		\[
+		z=\frac{75-60}{10}=1.5
+		\]
+		where the upper-critical z-value is \(1.65\) in this one-sided test.
+		Since \(1.5<1.65\), we fail to reject \(\Hnull\). The mean time to boil water is not longer than \(60\) seconds, as promised in the advertisements.
+		
+	\end{solution}
+	
+	\Question A researcher investigates whether two different teaching methods yield similar impacts on learning of students. After Method \(1\) is used in Section \(1\) and Method \(2\) is used in Section \(2\) of the same course, the same final exam is given to both sections. Then the researcher forms a \(95\%\) confidence interval as \(\left[9.82, 17.30\right]\) for the difference of exam grades (Section \(1\) grade minus Section \(2\) grade). Can you analyze whether there is a difference of \(15 points\) between the grades of two sections?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question The choice of confidence level \(\left(1-\alpha\right)\) for statistical practices depend on the scientific/technical discipline. Referring to an economist/financial analyst (performing portfolio analysis), a computer scientist (designing and coding national payment systems), an international relations specialist (trying to avoid nuclear conflicts) and a physicist working for the CERN (searching for a very rare subatomic particle), explain how the confidence level must be chosen.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+		% HPMK
+		
+	\end{solution}
+	
+	\Question We have the following information:
+	\begin{itemize}
+		\item Researcher A tests \(\Halt:\sigma^{2} > a\) against \(\Hnull:\sigma^{2} \leq a\) at \(\alpha = 0.05\) and she uses in her report the critical value of \(c_{1}\) to conduct and conclude the test, using a sample of size \(n_{1}\).
+		\item Researcher B tests \(\Halt:\sigma^{2} \neq b\) against \(\Hnull:\sigma^{2} = b\) at \(\alpha = 0.10\) and she uses in her report the critical values of \(d_{1}\) and \(d_{2}\), where \(d_{1} < d_{2}\), to conduct and conclude the test, using a sample of size \(n_{2}\).
+		\item Researcher C tries to test \(\Halt:\sigma_{X}^{2} > \sigma_{Y}^{2}\) against \(\Hnull:\sigma_{X}^{2} \leq \sigma_{Y}^{2}\) at \(\alpha = 0.05\), using \(n_{2}\) observations of \(X\) and \(n_{1}\) observations of \(Y\). Unfortunately, he only has his own data of \(X\) and \(Y\) as well as the research reports of Researcher A and Researcher B, but he does not have a computer or any statistical tables.
+	\end{itemize}
+	Help him to find the critical value needed.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+\end{Exercise}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				A \(t\) random variable with \(m\) degrees of freedom, denoted \(t_{\left(m\right)}\) is found by:
+				\[
+				t = \frac{Z}{\sqrt{\frac{\chi_{\left(m\right)}^{2}}{m}}} \sim t_{\left(m\right)}
+				\]
+				if the numerator and denominator are independent random variables. Here, consider the meaning of:
+				\begin{center}
+					\(\frac{\chi_{\left(m\right)}^{2}}{m}\)
+				\end{center}
+				Previously we said \(\chi^{2}\) should be something related to variance. Based on the definition of \(\chi_{\left(m\right)}^{2}\), do you think the fraction above is the variance of \textbf{something}? Reveal what this something is.
+				
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\(V_{1} \sim \chi_{m_{1}}^{2}\) and \(V_{2} \sim \chi_{m_{2}}^{2}\) being two \textit{chi-squared} random variables: 
+				\[
+				F = \frac{\frac{V_{1}}{m_{1}}}{\frac{V_{2}}{m_{2}}} \sim F_{\left(m_{1}, m_{2}\right)}
+				\]
+				Can we say that \(F\) random variable handles the difference between two variances?
+				Recall:
+				\[
+				t_{\left(m\right)} = \frac{Z}{\sqrt{\frac{\chi_{\left(m\right)}^{2}}{m}}} 
+				\]
+				Now, square both sides of the expression:
+				\begin{align*}
+					t_{\left(m\right)}^{2}
+					&= \frac{Z^{2}}{\frac{\chi_{\left(m\right)}^{2}}{m}}\\
+					&\rightarrow \frac{\chi_{1}^{2}}{\frac{\chi_{m}^{2}}{m}}\\
+					&\rightarrow \frac{\frac{\chi_{1}^{2}}{1}}{\frac{\chi_{m}^{2}}{m}}\\
+					&\sim F_{1,m}
+				\end{align*}
+				\(F_{1,m}\) has a numerator degrees of freedom of \(1\) and denominator degrees of freedom of \(m\).
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Just to joyfully remember:
+				\begin{itemize}
+					\item Sum of \textit{Bernoulli}s is \textit{Binomial}
+					\item \textit{Binomial} with a single trial is \textit{Bernoulli}
+					\item \textit{Binomial} with an infinitely many trials and infinitesimal probability of success is \textit{Poisson}
+					\item Sum of \textit{Poisson}s is another \textit{Poisson}
+					\item \textit{Binomial} with a variance greater than \(5\) and infinite trials is \textit{Normal}
+					\item \textit{Normal} with a zero mean and variance of unity is \textit{Standard Normal}
+					\item Sum of squares of \textit{Standard Normal}s is \textit{Chi-Squared}
+					\item \textit{Standard Normal} divided by the square root of a ``\textit{Chi-Squared} corrected for its degrees of freedom'' is \textit{t}
+					\item Ratio of two \textit{Chi-Squared}s each corrected for its degrees of freedom is \textit{F}
+					\item Square of a \textit{t} is \textit{F}
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+%----------------------------------------------------------------------------------------
+%	CHAPTER
+%----------------------------------------------------------------------------------------
+

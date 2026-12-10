@@ -1,0 +1,537 @@
+\begin{theindex}
+
+  \item 68-95-99 rule, \hyperpage{126}
+
+  \indexspace
+
+  \item adjusted R-squared, \hyperpage{261}
+  \item AIC, \hyperindexformat{\see{Akaike information criterion}}{273}
+  \item Akaike information criterion, \hyperpage{273}
+  \item alternative hypothesis, \hyperpage{205}
+  \item arithmetic mean, \hyperpage{21}
+  \item association, \hyperpage{34}
+    \subitem correlation, \hyperpage{34}
+    \subitem covariance, \hyperpage{34}
+
+  \indexspace
+
+  \item Bayes' theorem, \hyperpage{67}
+  \item Bayesian information criterion, \hyperpage{273}
+  \item benchmark model, \hyperpage{250}
+  \item Bernoulli distribution, \hyperpage{99}
+    \subitem animated graph, \hyperpage{153}
+  \item Bernoulli trial, \hyperpage{99}
+  \item Bernoulli trials, \hyperpage{100}, \hyperpage{112}
+  \item best linear unbiased estimator, \hyperpage{268}
+  \item BIC, 
+		\hyperindexformat{\see{Bayesian information criterion}}{273}
+  \item Binomial distribution, \hyperpage{100}
+    \subitem animated graph, \hyperpage{154}
+    \subitem Normal approximation, \hyperpage{129}
+    \subitem Poisson approximation, \hyperpage{105}
+  \item bivariate data, \hyperpage{34}
+  \item bivariate probabilities, \hyperpage{75}
+  \item bivariate random vector, \hyperpage{147}
+  \item BLUE, \hyperpage{268}
+  \item box plot, \hyperindexformat{\see{box-whisker plot}}{29}
+  \item box-whisker plot, \hyperpage{29}
+
+  \indexspace
+
+  \item categorical data, \hyperpage{9}
+  \item categorical determinants, \hyperpage{276}
+  \item CDF, 
+		\hyperindexformat{\see{cumulative distribution function}}{81}
+  \item central limit theorem, \hyperpage{170}
+  \item central moment, \hyperpage{130}
+  \item central tendency, \hyperpage{21}
+    \subitem decile, \hyperpage{24}
+    \subitem mean, \hyperpage{21}
+    \subitem median, \hyperpage{25}
+    \subitem mode, \hyperpage{21}
+    \subitem percentile, \hyperpage{24}
+    \subitem quartile, \hyperpage{24}
+  \item Chebyshev's inequality, \hyperpage{40}, \hyperpage{169}
+  \item Chebyshev's theorem, \hyperpage{41}, \hyperpage{169}
+  \item chi-square distribution
+    \subitem animated graph, \hyperpage{166}
+  \item chi-squared distribution, \hyperpage{172}, \hyperpage{195}, 
+		\hyperpage{214}
+  \item chi-squared test, \hyperpage{214}
+  \item circular permutations, \hyperpage{56}
+  \item class width, \hyperpage{12}
+  \item classical probability, \hyperpage{53}
+  \item CLT, \hyperindexformat{\see{central limit theorem}}{170}
+  \item coefficient estimate, \hyperpage{277}
+  \item coefficient of determination, \hyperpage{260}
+  \item coefficient of variation, \hyperpage{33}
+  \item collectively exhaustive events, \hyperpage{50}
+  \item combinations, \hyperpage{57}
+  \item complement, \hyperpage{49}
+  \item conditional distribution, \hyperpage{149}
+  \item conditional probability, \hyperpage{66}, \hyperpage{76}
+    \subitem Bayes' theorem, \hyperpage{67}
+  \item confidence interval, \hyperpage{192}
+    \subitem difference between means, \hyperpage{198--201}
+    \subitem difference between proportions, \hyperpage{202}
+    \subitem mean, known variance, \hyperpage{193}
+    \subitem mean, unknown variance, \hyperpage{194}
+    \subitem one population, \hyperpage{192}
+    \subitem population proportion, \hyperpage{194}
+    \subitem regression coefficient, \hyperpage{264}
+    \subitem two populations, \hyperpage{197}
+    \subitem variance, \hyperpage{195}
+  \item confidence level, \hyperpage{191}
+  \item consistency, \hyperpage{182}
+  \item continuous data, \hyperpage{10}
+  \item continuous probability laws, \hyperpage{116}
+  \item continuous random variable, \hyperpage{82}
+  \item Continuous Uniform distribution, \hyperpage{116}
+  \item correlation, \hyperpage{34}
+    \subitem random variables, \hyperpage{150}
+  \item correlation coefficient, \hyperpage{34}
+  \item counting, \hyperpage{11}, \hyperpage{54}
+    \subitem circular permutations, \hyperpage{56}
+    \subitem combinations, \hyperpage{57}
+    \subitem multiplication rule, \hyperpage{55}
+    \subitem permutations, \hyperpage{56}
+  \item counting rules, \hyperpage{54}
+  \item covariance, \hyperpage{34}
+    \subitem random variables, \hyperpage{150}
+  \item covariance matrix, \hyperpage{262}
+  \item critical value, \hyperpage{205}
+  \item cross-section data, \hyperpage{277}
+  \item cumulative distribution function, \hyperpage{81}, 
+		\hyperpage{83}
+  \item cumulative frequency distribution, \hyperpage{15}
+  \item curve fitting, \hyperpage{237}
+
+  \indexspace
+
+  \item data
+    \subitem description, \hyperpage{9}
+    \subitem qualitative, \hyperpage{9}
+    \subitem quantitative, \hyperpage{9}
+    \subitem types, \hyperpage{9}
+    \subitem values, \hyperpage{11}
+  \item data moments, \hyperpage{187}
+  \item data set, \hyperpage{11}
+  \item decile, \hyperpage{24}
+  \item degrees of freedom, \hyperpage{172}, \hyperpage{194}, 
+		\hyperpage{210}
+  \item dependent samples, \hyperpage{198}, \hyperpage{217}
+  \item dependent variable, \hyperpage{242}
+  \item derivative, \hyperpage{242}
+  \item descriptive statistics, \hyperpage{9}
+  \item design matrix, \hyperpage{255}
+  \item difference between proportions, \hyperpage{202}, 
+		\hyperpage{224}
+  \item Dirichlet drawer principle, 
+		\hyperindexformat{\see{pigeonhole principle}}{57}
+  \item discrete data, \hyperpage{10}
+  \item discrete probability laws, \hyperpage{98}
+  \item discrete random variable, \hyperpage{82}
+  \item Discrete Uniform distribution, \hyperpage{114}
+  \item discrete uniform distribution
+    \subitem animated graph, \hyperpage{160}
+  \item disjoint events, \hyperpage{49}
+  \item dispersion, \hyperpage{29}
+    \subitem coefficient of variation, \hyperpage{33}
+    \subitem interquartile range, \hyperpage{29}
+    \subitem range, \hyperpage{29}
+    \subitem standard deviation, \hyperpage{31}
+    \subitem variance, \hyperpage{30}
+  \item distribution
+    \subitem representation, \hyperpage{16}
+  \item disturbance term, \hyperindexformat{\see{error term}}{240}
+  \item dummy variables, \hyperpage{277}
+
+  \indexspace
+
+  \item econometrics, \hyperpage{237}
+  \item economic model, \hyperpage{241}
+  \item efficiency, \hyperpage{182}
+  \item elasticity, \hyperpage{242}
+  \item equal variances, \hyperpage{200}, \hyperpage{220}
+  \item equality of variances, \hyperpage{225}
+  \item error term, \hyperpage{242}
+  \item error variance, \hyperpage{262}
+  \item ESS, \hyperindexformat{\see{explained sum of squares}}{259}
+  \item estimate, \hyperpage{181}, \hyperpage{248}
+  \item estimated variance, \hyperpage{263}
+  \item estimator, \hyperpage{181}, \hyperpage{248}
+    \subitem consistency, \hyperpage{182}
+    \subitem efficiency, \hyperpage{182}
+    \subitem unbiasedness, \hyperpage{182}
+  \item Euler's number, \hyperpage{103}
+  \item event, \hyperpage{47}
+  \item events
+    \subitem collectively exhaustive, \hyperpage{50}
+    \subitem independence, \hyperpage{69}, \hyperpage{76}
+    \subitem mutually exclusive, \hyperpage{49}
+  \item exogeneity, \hyperpage{269}
+  \item expected value, \hyperpage{86}
+  \item explained sum of squares, \hyperpage{260}
+  \item explanatory variable, \hyperpage{239}
+  \item explanatory variables, \hyperpage{258}
+  \item Exponential distribution, \hyperpage{122}
+  \item exponential distribution
+    \subitem animated graph, \hyperpage{164}
+
+  \indexspace
+
+  \item F distribution, \hyperpage{225}
+    \subitem animated graph, \hyperpage{167}
+  \item F test, \hyperpage{227}, \hyperpage{267}, \hyperpage{273}
+  \item failure, \hyperpage{99}
+  \item finite population correction, \hyperpage{196}
+  \item first order condition, \hyperpage{186}
+  \item fitted value, \hyperpage{247}, \hyperpage{250}
+  \item five-number summary, \hyperpage{26}
+  \item forecasting, \hyperpage{238}
+  \item FPC, \hyperindexformat{\see{finite population correction}}{196}
+  \item frequency, \hyperpage{11}
+  \item frequency distribution, \hyperpage{12}
+  \item frequency polygon, \hyperpage{16}
+  \item Frisch-Waugh-Lovell theorem, \hyperpage{277}
+  \item functional form, \hyperpage{242}
+  \item FWL theorem, 
+		\hyperindexformat{\see{Frisch-Waugh-Lovell theorem}}{277}
+
+  \indexspace
+
+  \item Gauss-Markov assumptions, \hyperpage{246}, \hyperpage{268}
+  \item Gaussian distribution, 
+		\hyperindexformat{\see{Normal distribution}}{126}
+  \item Geometric distribution, \hyperpage{109}
+    \subitem animated graph, \hyperpage{158}
+  \item German tank problem, \hyperpage{184}
+  \item goodness of fit, \hyperpage{259}
+
+  \indexspace
+
+  \item Hannan-Quinn criterion, \hyperpage{273}
+  \item histogram, \hyperpage{13}, \hyperpage{16}
+  \item home prices, \hyperpage{275}
+  \item homoskedasticity, \hyperpage{268}
+  \item HQ, \hyperindexformat{\see{Hannan-Quinn criterion}}{273}
+  \item Hypergeometric distribution, \hyperpage{106}
+    \subitem animated graph, \hyperpage{156}
+  \item hypothesis, \hyperpage{205}
+  \item hypothesis testing, \hyperpage{205}
+    \subitem difference between means, \hyperpage{217}, 
+		\hyperpage{219, 220}, \hyperpage{222}
+    \subitem difference between proportions, \hyperpage{224}
+    \subitem equality of variances, \hyperpage{225}
+    \subitem mean, known variance, \hyperpage{207}
+    \subitem mean, unknown variance, \hyperpage{210}
+    \subitem one population, \hyperpage{205}
+    \subitem population proportion, \hyperpage{212}
+    \subitem power, \hyperpage{228}
+    \subitem regression coefficient, \hyperpage{264}
+    \subitem two populations, \hyperpage{217}
+    \subitem variance, \hyperpage{214}
+
+  \indexspace
+
+  \item iid, \hyperpage{169}
+  \item independence
+    \subitem events, \hyperpage{69}, \hyperpage{76}
+    \subitem random variables, \hyperpage{149}
+  \item independent and identically distributed, \hyperpage{169}
+  \item independent samples, \hyperpage{199--201}, \hyperpage{219, 220}, 
+		\hyperpage{222}
+  \item information criteria, \hyperpage{273}
+  \item intercept, \hyperpage{250}
+  \item interquartile range, \hyperpage{29}
+  \item intersection, \hyperpage{49}
+  \item interval data, \hyperpage{10}
+  \item interval estimation, \hyperpage{191}
+  \item inverse transformation technique, \hyperpage{123}
+  \item invertibility, \hyperpage{258}
+  \item IQR, \hyperpage{29}
+
+  \indexspace
+
+  \item joint distribution, \hyperpage{148}
+  \item joint hypothesis, \hyperpage{264}
+  \item joint PDF, \hyperpage{148}
+  \item joint probability, \hyperpage{76}
+  \item joint probability density function, \hyperpage{148}
+
+  \indexspace
+
+  \item KISS principle, \hyperpage{240}
+  \item known variance, \hyperpage{193}, \hyperpage{199}, 
+		\hyperpage{207}, \hyperpage{219}
+
+  \indexspace
+
+  \item law of large numbers, \hyperpage{170}
+  \item least squares, \hyperpage{186}, \hyperpage{248}, 
+		\hyperpage{250}
+  \item likelihood function, \hyperpage{187}
+  \item linear combination, \hyperpage{264}
+  \item linear model, \hyperpage{240}
+  \item linear probability model, \hyperpage{276}
+  \item linear regression, \hyperpage{237}
+    \subitem multiple, \hyperpage{256}
+    \subitem simple, \hyperpage{250}
+    \subitem teaching sequence, \hyperpage{246}
+  \item linear-log model, \hyperpage{245}
+  \item linearity in parameters, \hyperpage{240}, \hyperpage{269}
+  \item log-inverse model, \hyperpage{245}
+  \item log-likelihood function, \hyperpage{187}
+  \item log-linear model, \hyperpage{244}
+  \item log-log model, \hyperpage{243}
+  \item loss function, \hyperpage{186}
+  \item lower confidence limit, \hyperpage{193}
+  \item LS, \hyperindexformat{\see{least squares}}{186}
+
+  \indexspace
+
+  \item margin of error, \hyperpage{193}, \hyperpage{196}
+  \item marginal distribution, \hyperpage{148}
+  \item marginal effect, \hyperpage{242}
+  \item marginal PDF, \hyperpage{148}
+  \item marginal probability, \hyperpage{76}
+  \item matched samples, \hyperpage{198}, \hyperpage{217}
+  \item matrix notation, \hyperpage{256}
+  \item maximum, \hyperpage{26}
+  \item maximum likelihood, \hyperpage{186}
+  \item mean, \hyperpage{21}
+    \subitem random variable, \hyperpage{86}
+  \item measurement scale, \hyperpage{34}
+  \item median, \hyperpage{25}
+  \item memoryless property, \hyperpage{111}, \hyperpage{118}
+  \item method of moments, \hyperpage{190}
+  \item MGF, \hyperindexformat{\see{moment generating function}}{130}
+  \item minimum, \hyperpage{26}
+  \item ML, \hyperindexformat{\see{maximum likelihood}}{187}
+  \item MM, \hyperindexformat{\see{method of moments}}{187}
+  \item mode, \hyperpage{21}
+  \item model, \hyperpage{237}
+    \subitem unconditional mean, \hyperpage{250}
+  \item model specification, \hyperpage{246}, \hyperpage{273}
+  \item moment generating function, \hyperpage{130}
+    \subitem selected distributions, \hyperpage{133}
+  \item moments, \hyperpage{130}, \hyperpage{187}
+  \item multicollinearity, \hyperpage{255}
+  \item multiple linear regression, \hyperpage{259}
+  \item multiplication rule, \hyperpage{55}
+  \item mutually exclusive events, \hyperpage{49}
+
+  \indexspace
+
+  \item Negative Binomial distribution, \hyperpage{112}
+  \item negative binomial distribution
+    \subitem animated graph, \hyperpage{159}
+  \item Neyman-Pearson lemma, \hyperpage{230}
+  \item Neyman-Pearson theory, \hyperpage{230}
+  \item no autocorrelation, \hyperpage{268}
+  \item noise-to-signal ratio, \hyperpage{271}
+  \item nominal data, \hyperpage{9}
+  \item non-stochastic regressors, \hyperpage{268}
+  \item Normal approximation, \hyperpage{129}
+  \item Normal distribution, \hyperpage{123}
+  \item normal distribution
+    \subitem animated graph, \hyperpage{165}
+  \item normal equations, \hyperpage{250}, \hyperpage{255}
+  \item normality, \hyperpage{261}, \hyperpage{268}
+  \item null hypothesis, \hyperpage{205}
+
+  \indexspace
+
+  \item O-give, \hyperindexformat{\see{ogive}}{17}
+  \item observation index, \hyperpage{277}
+  \item Occam's razor, \hyperpage{239}
+  \item ogive, \hyperpage{17}
+  \item OLS, \hyperindexformat{\see{ordinary least squares}}{253}
+  \item OLS estimator, \hyperpage{255}
+  \item omitted variables, \hyperpage{276}
+  \item one-tailed test, \hyperpage{207}
+  \item ordinal data, \hyperpage{9}
+  \item ordinary least squares, \hyperpage{250}, \hyperpage{255}
+  \item outcome, \hyperpage{47}
+
+  \indexspace
+
+  \item p-value, \hyperpage{228}
+  \item paired samples, \hyperindexformat{\see{matched samples}}{198}
+  \item parameter, \hyperpage{181}
+  \item parsimonious model, \hyperpage{261}, \hyperpage{273}
+  \item parsimony, \hyperpage{239}, \hyperpage{273}
+  \item partial derivative, \hyperpage{242}
+  \item partial regression, \hyperpage{277}
+  \item partitioned regression, \hyperpage{277}
+  \item PDF, 
+		\hyperindexformat{\see{probability distribution function}}{82}
+  \item percentile, \hyperpage{24}
+  \item permutations, \hyperpage{56}
+  \item pigeonhole principle, \hyperpage{57}
+  \item PMF, \hyperindexformat{\see{probability mass function}}{82}
+  \item point estimation, \hyperpage{181}
+  \item point estimator, \hyperpage{182}
+  \item Poisson approximation, \hyperpage{105}
+  \item Poisson distribution, \hyperpage{105}
+    \subitem animated graph, \hyperpage{155}
+  \item pooled variance, \hyperpage{200}, \hyperpage{220}
+  \item population mean, \hyperpage{193}, \hyperpage{207}
+  \item population proportion, \hyperpage{194}, \hyperpage{212}
+  \item population variance, \hyperpage{195}, \hyperpage{214}
+  \item possibility, \hyperpage{53}
+  \item power, \hyperpage{228}
+  \item primary key, \hyperpage{11}, \hyperpage{277}
+  \item principle of parsimony, \hyperpage{239}
+  \item probability, \hyperpage{47}
+    \subitem assignment methods, \hyperpage{53}
+    \subitem classical, \hyperpage{53}
+    \subitem conditional, \hyperpage{66}
+    \subitem relative frequency, \hyperpage{54}
+    \subitem subjective, \hyperpage{54}
+    \subitem versus possibility, \hyperpage{53}
+  \item probability axioms, \hyperpage{50}
+  \item probability density function, \hyperpage{82, 83}
+  \item probability distribution, \hyperpage{79}
+  \item probability distribution function, \hyperpage{82}
+  \item probability laws
+    \subitem continuous, \hyperpage{116}
+    \subitem discrete, \hyperpage{98}
+  \item probability mass function, \hyperpage{82}
+  \item probability measure, \hyperpage{50}
+  \item probability postulates, \hyperpage{50}
+  \item probability theory, \hyperpage{47}
+  \item product notation, \hyperpage{43}
+  \item public finance model, \hyperpage{274}
+
+  \indexspace
+
+  \item quartile, \hyperpage{24}
+
+  \indexspace
+
+  \item R-squared, \hyperpage{260}
+  \item random experiment, \hyperpage{47}
+  \item random sampling, \hyperpage{269}
+  \item random variable, \hyperpage{79}
+    \subitem continuous, \hyperpage{82}
+    \subitem discrete, \hyperpage{82}
+  \item random variables
+    \subitem independence, \hyperpage{149}
+  \item random vector, \hyperpage{148}
+  \item range, \hyperpage{29}
+  \item ratio data, \hyperpage{10}
+  \item real-valued function, \hyperpage{79}
+  \item reciprocal model, \hyperpage{243}
+  \item regression analysis, \hyperpage{237}
+    \subitem applications, \hyperpage{274}
+  \item regression inference, \hyperpage{264}
+  \item regression line, \hyperpage{250}
+  \item regression toward the mean, \hyperpage{237}
+  \item rejection region, \hyperpage{205}
+  \item relative cumulative frequency distribution, \hyperpage{15}
+  \item relative frequency distribution, \hyperpage{15}
+  \item relative frequency probability, \hyperpage{54}
+  \item residual, \hyperpage{247}, \hyperpage{250}
+  \item residual sum of squares, \hyperpage{260}
+  \item residualization, \hyperpage{277}
+  \item restricted model, \hyperpage{267}
+  \item RSS, \hyperindexformat{\see{residual sum of squares}}{260}
+
+  \indexspace
+
+  \item sample maximum, \hyperpage{184}
+  \item sample mean, \hyperpage{170}, \hyperpage{249}
+  \item sample proportion, \hyperpage{171}, \hyperpage{194}, 
+		\hyperpage{212}
+  \item sample size determination, \hyperpage{196}
+  \item sample space, \hyperpage{47}, \hyperpage{79}
+  \item sample variance, \hyperpage{171}
+  \item sampling distribution, \hyperpage{169}
+    \subitem sample mean, \hyperpage{170}
+    \subitem sample proportion, \hyperpage{171}
+    \subitem sample variance, \hyperpage{171}
+  \item sampling without replacement, \hyperpage{106}
+  \item scale, \hyperpage{34}
+  \item Schwarz criterion, \hyperpage{273}
+  \item Schwarz information criterion, \hyperpage{273}
+  \item semilog model, \hyperpage{245}
+  \item set operations, \hyperpage{47}
+  \item set theory, \hyperpage{47}
+  \item SIC, 
+		\hyperindexformat{\see{Schwarz information criterion}}{273}
+  \item significance level, \hyperpage{206}
+  \item simple linear regression, \hyperpage{250}
+  \item Simpson's paradox, \hyperpage{276}
+  \item skewness, \hyperpage{16}
+  \item slope, \hyperpage{250}
+  \item standard deviation, \hyperpage{31}
+    \subitem random variable, \hyperpage{87}
+  \item standard error, \hyperpage{261}, \hyperpage{267}
+  \item standard normal distribution, \hyperpage{128}, \hyperpage{170}
+  \item standardization, \hyperpage{128}
+  \item statistical inference, \hyperpage{169}, \hyperpage{264}
+  \item statistical model, \hyperpage{241}
+  \item statistical uncertainty, \hyperpage{246}, \hyperpage{261}
+  \item subjective probability, \hyperpage{54}
+  \item success, \hyperpage{99}
+  \item summation notation, \hyperpage{43}
+  \item symmetry, \hyperpage{16}
+
+  \indexspace
+
+  \item t distribution, \hyperpage{194}
+  \item t test, \hyperpage{209}, \hyperpage{264}, \hyperpage{273}
+  \item tail probability, \hyperpage{228}
+  \item test statistic, \hyperpage{205}
+  \item theoretical moments, \hyperpage{187}
+  \item time series data, \hyperpage{277}
+  \item total sum of squares, \hyperpage{259}
+  \item transformation, \hyperpage{242}
+  \item transpose, \hyperpage{257}
+  \item Triangular distribution, \hyperpage{117}
+  \item triangular distribution
+    \subitem animated graph, \hyperpage{162}
+  \item TSS, \hyperindexformat{\see{total sum of squares}}{260}
+  \item two-population inference, \hyperpage{197}, \hyperpage{217}
+  \item two-tailed test, \hyperpage{207}
+  \item Type I error, \hyperpage{205}, \hyperpage{228}
+  \item Type II error, \hyperpage{205}, \hyperpage{228}
+
+  \indexspace
+
+  \item unbiased estimator, \hyperpage{262}
+  \item unbiasedness, \hyperpage{182}
+  \item unconditional mean model, \hyperpage{250}
+  \item unequal variances, \hyperpage{201}, \hyperpage{222}
+  \item Uniform distribution
+    \subitem continuous, \hyperpage{116}
+    \subitem discrete, \hyperpage{114}
+  \item uniform distribution
+    \subitem animated graph, \hyperpage{161}
+  \item union, \hyperpage{49}
+  \item unit, \hyperpage{34}
+  \item unknown variance, \hyperpage{194}, \hyperpage{210}
+  \item unrestricted model, \hyperpage{267}
+  \item upper confidence limit, \hyperpage{193}
+
+  \indexspace
+
+  \item variance, \hyperpage{30}
+    \subitem random variable, \hyperpage{87}
+  \item variance-covariance matrix, \hyperpage{262}
+  \item variation, \hyperpage{29}
+  \item variation in explanatory variables, \hyperpage{268}
+
+  \indexspace
+
+  \item Welch-Satterthwaite degrees of freedom, \hyperpage{201}
+
+  \indexspace
+
+  \item z distribution, \hyperpage{193}
+  \item z test, \hyperpage{207}, \hyperpage{212}
+  \item z-score, \hyperpage{128}
+  \item zero conditional mean, \hyperpage{268}
+
+\end{theindex}

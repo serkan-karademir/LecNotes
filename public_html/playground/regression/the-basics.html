@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en" data-active-page="lab-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The basics - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/playground-01.css">
+  <link rel="stylesheet" href="../assets/css/playground-02.css">
+  <link rel="stylesheet" href="../assets/css/playground-03.css">
+  <link rel="stylesheet" href="../assets/css/playground-04.css">
+  <link rel="stylesheet" href="../assets/css/playground-05.css">
+  <link rel="stylesheet" href="../assets/css/playground-06.css">
+  <link rel="stylesheet" href="../assets/css/playground-07.css">
+  <link rel="stylesheet" href="../assets/css/playground-08.css">
+  <link rel="stylesheet" href="../assets/css/playground-09.css">
+  <script defer src="../assets/js/playground-data.js"></script>
+  <script defer src="../assets/js/core.js"></script>
+  <script defer src="../assets/js/stats.js"></script>
+  <script defer src="../assets/js/theme.js"></script>
+  <script defer src="../assets/js/search.js"></script>
+  <script defer src="../assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="../assets/js/tool-visuals-special.js"></script>
+  <script defer src="../assets/js/tool-visuals-sim.js"></script>
+  <script defer src="../assets/js/tool-visuals.js"></script>
+  <script defer src="../assets/js/distribution-model.js"></script>
+  <script defer src="../assets/js/charts.js"></script>
+  <script defer src="../assets/js/distribution-page.js"></script>
+  <script defer src="../assets/js/sim-common.js"></script>
+  <script defer src="../assets/js/clt-model.js"></script>
+  <script defer src="../assets/js/clt-draw.js"></script>
+  <script defer src="../assets/js/clt.js"></script>
+  <script defer src="../assets/js/lln.js"></script>
+  <script defer src="../assets/js/blue-draw.js"></script>
+  <script defer src="../assets/js/blue.js"></script>
+  <script defer src="../assets/js/regression-math.js"></script>
+  <script defer src="../assets/js/regression-calculations.js"></script>
+  <script defer src="../assets/js/regression-diagnostics.js"></script>
+  <script defer src="../assets/js/regression-data-view.js"></script>
+  <script defer src="../assets/js/regression-ols-line.js"></script>
+  <script defer src="../assets/js/model-calculator-tokens.js"></script>
+  <script defer src="../assets/js/model-calculator-expressions.js"></script>
+  <script defer src="../assets/js/model-calculator-ui.js"></script>
+  <script defer src="../assets/js/model-calculator.js"></script>
+  <script defer src="../assets/js/regression-model.js"></script>
+  <script defer src="../assets/js/regression.js"></script>
+  <script defer src="../assets/js/table-enlarge.js"></script>
+  <script defer src="../assets/js/galton.js"></script>
+  <script defer src="../assets/js/finite-sampling.js"></script>
+  <script defer src="../assets/js/bayes-rng.js"></script>
+  <script defer src="../assets/js/german-tank.js"></script>
+  <script defer src="../assets/js/binomial-birthday.js"></script>
+  <script defer src="../assets/js/election.js"></script>
+  <script defer src="../assets/js/monty.js"></script>
+  <script defer src="../assets/js/airplane-seat-draw.js"></script>
+  <script defer src="../assets/js/airplane-seat.js"></script>
+  <script defer src="../assets/js/workbook-page.js"></script>
+  <script defer src="../assets/js/reference-tables.js"></script>
+  <script defer src="../assets/js/inference-ui.js"></script>
+  <script defer src="../assets/js/cases.js"></script>
+  <script defer src="../assets/js/lookup.js"></script>
+  <script defer src="../assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="../" data-page="regression-basics">
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../../index.html" data-page="index">Home</a>
+<a href="../../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../../course/index.html" data-page="course">Course</a>
+<a href="../../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../index.html" data-page="lab">Lab</a>
+<a href="../index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Regression Analysis</p>
+        <h1>The basics</h1>
+        <p>Regression writes the dependent variable as \(y=X b+e\). Build the columns of \(X\), then inspect how the OLS estimates, fitted values, residuals, and summary tables respond.</p>
+      </div>
+      
+      <aside class="hero-panel">
+        <a class="button button-primary" href="../../course/files/cases/case00.xlsx" download>Download the workbook</a>
+      </aside>
+    
+    </section>
+    <script>window.PG_REGRESSION_BASICS = {"rows": [{"x1": 0.4742679121972424, "x2": 0.44438070877835223, "y": 2.344941838772521, "constant": 1}, {"x1": 0.3494998907341599, "x2": 0.05163813999498362, "y": 1.4027077157898082, "constant": 1}, {"x1": 0.2556631580024744, "x2": 0.9620246753037371, "y": 2.850640291472851, "constant": 1}, {"x1": 0.5082095806373934, "x2": 0.050228783482398676, "y": 1.5383705575458417, "constant": 1}, {"x1": 0.5981768016338274, "x2": 0.7104558445984761, "y": 2.160853911002305, "constant": 1}, {"x1": 0.9893706765278492, "x2": 0.0036430143240533397, "y": 1.9911149794363483, "constant": 1}, {"x1": 0.3144563353495963, "x2": 0.03391743502040012, "y": 1.3790036080425008, "constant": 1}, {"x1": 0.920696373652927, "x2": 0.4004387913016651, "y": 2.569548309649007, "constant": 1}, {"x1": 0.30106905406641205, "x2": 0.14317174850362147, "y": 1.4056408142573027, "constant": 1}, {"x1": 0.20921540156291507, "x2": 0.319417359576577, "y": 1.5999677134856807, "constant": 1}, {"x1": 0.945758884103068, "x2": 0.2712284321234195, "y": 2.2908854143406447, "constant": 1}, {"x1": 0.9116553440008017, "x2": 0.8490683564142145, "y": 2.544228975647696, "constant": 1}, {"x1": 0.4312784235978413, "x2": 0.1570328837616941, "y": 1.6275706854097958, "constant": 1}, {"x1": 0.0033917115682278176, "x2": 0.23610549482858856, "y": 1.1441469207529387, "constant": 1}, {"x1": 0.8108441332238008, "x2": 0.11919351564333813, "y": 1.9680394386585187, "constant": 1}, {"x1": 0.5228761563003059, "x2": 0.06937293036923942, "y": 1.648659331956028, "constant": 1}, {"x1": 0.5432537753719378, "x2": 0.7754130869336495, "y": 2.1895279743653795, "constant": 1}, {"x1": 0.6025397028313697, "x2": 0.08170157954412294, "y": 1.6786958806623644, "constant": 1}, {"x1": 0.46735592073067256, "x2": 0.9454491425436036, "y": 2.8844715971626167, "constant": 1}, {"x1": 0.3103787642156286, "x2": 0.5352916252687319, "y": 1.7650074425575526, "constant": 1}, {"x1": 0.3873565607750864, "x2": 0.5393723683495342, "y": 1.408798913922701, "constant": 1}, {"x1": 0.3554640475215902, "x2": 0.36932533724137273, "y": 1.4039609694713258, "constant": 1}, {"x1": 0.8618431176125276, "x2": 0.05891971450133515, "y": 1.9098482484203791, "constant": 1}, {"x1": 0.523273368628101, "x2": 0.5828644686252549, "y": 2.6354929678304844, "constant": 1}, {"x1": 0.29453511438986, "x2": 0.45108270116224314, "y": 2.0383087830060553, "constant": 1}, {"x1": 0.4988274514303819, "x2": 0.1802553202781214, "y": 1.5318505750016211, "constant": 1}, {"x1": 0.9316716431792389, "x2": 0.2084024381064229, "y": 1.9424463643037706, "constant": 1}, {"x1": 0.9425698161701777, "x2": 0.07094300405418696, "y": 2.0342202101173985, "constant": 1}, {"x1": 0.8716712321012368, "x2": 0.2522818800765809, "y": 2.3635674475189172, "constant": 1}, {"x1": 0.22522674868526504, "x2": 0.8422781692036132, "y": 1.6335894772413297, "constant": 1}], "columns": [{"key": "x1", "label": "x1", "latex": "x_1", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "x2", "label": "x2", "latex": "x_2", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "y", "label": "y", "latex": "y", "numeric": true, "model": true, "dummy": false, "description": ""}], "modelColumns": [{"key": "constant", "label": "constant", "pickerLabel": "constant", "latex": "\\mathrm{constant}", "numeric": true}, {"key": "x1", "label": "x1", "latex": "x_1", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "x2", "label": "x2", "latex": "x_2", "numeric": true, "model": true, "dummy": false, "description": ""}, {"key": "y", "label": "y", "latex": "y", "numeric": true, "model": true, "dummy": false, "description": ""}], "dependentOptions": ["x1", "x2", "y"], "defaultDependent": "y", "fixedDependent": true, "defaultX": "x1", "defaultY": "y", "metadata": {"datafileName": "The Basics", "description": "Regression writes the dependent variable as \\(y=X b+e\\). Build the columns of \\(X\\), then inspect how the OLS estimates, fitted values, residuals, and summary tables respond.", "reference": "", "variables": {}}};</script>
+    <div class="modebar regression-tabs" role="group" aria-label="Regression workspace tabs">
+      <button class="ghost-button is-active" type="button" data-reg-tab="data">Data</button>
+      <button class="ghost-button" type="button" data-reg-tab="model">Model</button>
+      <button class="ghost-button" type="button" data-reg-tab="diagnostics">Distributions</button>
+      <button class="ghost-button" type="button" data-reg-tab="ols">OLS line</button>
+    </div>
+    
+    <section class="regression-tab-panel" data-reg-panel="data">
+      <div class="regression-data-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Data</h2></div>
+          <div id="regression-data-table"></div>
+        </article>
+        <article class="plot-card">
+          <div class="regression-plot-controls">
+            <label>x-axis <select id="regression-x-axis"></select></label>
+            <label>y-axis <select id="regression-y-axis"></select></label>
+          </div>
+          <canvas class="regression-canvas" id="regression-scatter" width="900" height="460"></canvas>
+        </article>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="model" hidden>
+      <article class="control-card regression-equation-card">
+        <div class="plot-card__head"><h2>Model</h2></div>
+        <div class="regression-equation" id="regression-equation"></div>
+        <div class="regression-error" id="regression-model-error" role="status"></div>
+        <div id="regression-model-calculator"></div>
+      </article>
+      <div class="regression-output-buttons" id="regression-output-buttons"></div>
+      <div class="regression-block-grid" id="regression-model-blocks"></div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="diagnostics" hidden>
+      <div class="regression-diagnostic-layout">
+        <article class="table-card">
+          <div class="plot-card__head"><h2>Summary</h2></div>
+          <div id="regression-diagnostic-summary"></div>
+        </article>
+        <div class="regression-chart-stack">
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of \(\hat{y}\)</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-yhat-chart" width="900" height="360"></canvas>
+          </article>
+          <article class="plot-card">
+            <div class="plot-card__head"><h2>Distribution of e</h2></div>
+            <canvas class="regression-canvas regression-histogram" id="regression-e-chart" width="900" height="360"></canvas>
+          </article>
+        </div>
+      </div>
+    </section>
+    
+    
+    <section class="regression-tab-panel" data-reg-panel="ols" hidden>
+      <article class="plot-card">
+        <div class="plot-card__head">
+          <h2>OLS line</h2>
+          <div class="regression-ols-head-controls">
+            <div class="regression-ols-hold-controls" id="regression-ols-hold-controls" hidden></div>
+            <label>x-axis <select id="regression-ols-x-axis"></select></label>
+          </div>
+        </div>
+        
+        <div class="regression-error" id="regression-ols-message" role="status"></div>
+        <canvas class="regression-canvas" id="regression-ols-canvas" width="900" height="460"></canvas>
+      </article>
+    </section>
+    
+    
+    </main>
+  </div>
+</body>
+</html>

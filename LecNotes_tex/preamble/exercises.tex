@@ -1,0 +1,51 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Exercise and answer system
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newboolean{firstanswerofthechapter}
+
+\newlength{\longestlabel}
+\settowidth{\longestlabel}{\bfseries viii.}
+
+\settasks{
+  label=\roman*.,
+  label-format={\bfseries},
+  label-width=\longestlabel,
+  item-indent=0pt,
+  label-offset=2pt,
+  column-sep={10pt}
+}
+
+\counterwithin{Exercise}{chapter}
+\counterwithin{Answer}{chapter}
+\renewcounter{Exercise}[chapter]
+
+\newcommand{\QuestionNB}{\bfseries\arabic{Question}.\ }
+
+\renewcommand{\ExerciseName}{EXERCISES}
+
+\renewcommand{\ExerciseHeader}{%
+  \noindent
+  \def\stackalignment{l}% code from https://tex.stackexchange.com/a/195118/101651
+  \stackunder[0pt]
+    {\colorbox{cyan}{\textcolor{white}{\textbf{\LARGE\ExerciseHeaderNB\;\large\ExerciseName}}}}
+    {\textcolor{lightcyan}{\rule{\linewidth}{2pt}}}%
+  \medskip
+}
+
+\renewcommand{\AnswerName}{Exercises}
+
+\renewcommand{\AnswerHeader}{%
+  \ifthenelse{\boolean{firstanswerofthechapter}}%
+    {%
+      \bigskip
+      \noindent\textcolor{cyan}{\textbf{CHAPTER \thechapter}}\newline%
+      \noindent\bfseries\emph{\textcolor{cyan}{\AnswerName\ \ExerciseHeaderNB, page \pageref{\AnswerRef}}}%
+      \smallskip
+    }%
+    {%
+      \noindent\bfseries\emph{\textcolor{cyan}{\AnswerName\ \ExerciseHeaderNB, page \pageref{\AnswerRef}}}%
+      \smallskip
+    }%
+}
+
+\setlength{\QuestionIndent}{16pt}

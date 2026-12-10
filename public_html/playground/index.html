@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-active-page="lab">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map - Probability and Statistics Lab</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/css/playground-01.css">
+  <link rel="stylesheet" href="assets/css/playground-02.css">
+  <link rel="stylesheet" href="assets/css/playground-03.css">
+  <link rel="stylesheet" href="assets/css/playground-04.css">
+  <link rel="stylesheet" href="assets/css/playground-05.css">
+  <link rel="stylesheet" href="assets/css/playground-06.css">
+  <link rel="stylesheet" href="assets/css/playground-07.css">
+  <link rel="stylesheet" href="assets/css/playground-08.css">
+  <link rel="stylesheet" href="assets/css/playground-09.css">
+  <script defer src="assets/js/playground-data.js"></script>
+  <script defer src="assets/js/core.js"></script>
+  <script defer src="assets/js/stats.js"></script>
+  <script defer src="assets/js/theme.js"></script>
+  <script defer src="assets/js/search.js"></script>
+  <script defer src="assets/js/tool-visuals-analysis.js"></script>
+  <script defer src="assets/js/tool-visuals-special.js"></script>
+  <script defer src="assets/js/tool-visuals-sim.js"></script>
+  <script defer src="assets/js/tool-visuals.js"></script>
+  <script defer src="assets/js/distribution-model.js"></script>
+  <script defer src="assets/js/charts.js"></script>
+  <script defer src="assets/js/distribution-page.js"></script>
+  <script defer src="assets/js/sim-common.js"></script>
+  <script defer src="assets/js/clt-model.js"></script>
+  <script defer src="assets/js/clt-draw.js"></script>
+  <script defer src="assets/js/clt.js"></script>
+  <script defer src="assets/js/lln.js"></script>
+  <script defer src="assets/js/blue-draw.js"></script>
+  <script defer src="assets/js/blue.js"></script>
+  <script defer src="assets/js/regression-math.js"></script>
+  <script defer src="assets/js/regression-calculations.js"></script>
+  <script defer src="assets/js/regression-diagnostics.js"></script>
+  <script defer src="assets/js/regression-data-view.js"></script>
+  <script defer src="assets/js/regression-ols-line.js"></script>
+  <script defer src="assets/js/model-calculator-tokens.js"></script>
+  <script defer src="assets/js/model-calculator-expressions.js"></script>
+  <script defer src="assets/js/model-calculator-ui.js"></script>
+  <script defer src="assets/js/model-calculator.js"></script>
+  <script defer src="assets/js/regression-model.js"></script>
+  <script defer src="assets/js/regression.js"></script>
+  <script defer src="assets/js/table-enlarge.js"></script>
+  <script defer src="assets/js/galton.js"></script>
+  <script defer src="assets/js/finite-sampling.js"></script>
+  <script defer src="assets/js/bayes-rng.js"></script>
+  <script defer src="assets/js/german-tank.js"></script>
+  <script defer src="assets/js/binomial-birthday.js"></script>
+  <script defer src="assets/js/election.js"></script>
+  <script defer src="assets/js/monty.js"></script>
+  <script defer src="assets/js/airplane-seat-draw.js"></script>
+  <script defer src="assets/js/airplane-seat.js"></script>
+  <script defer src="assets/js/workbook-page.js"></script>
+  <script defer src="assets/js/reference-tables.js"></script>
+  <script defer src="assets/js/inference-ui.js"></script>
+  <script defer src="assets/js/cases.js"></script>
+  <script defer src="assets/js/lookup.js"></script>
+  <script defer src="assets/js/main.js"></script>
+  <script>
+    window.MathJax = {
+      loader: { load: ["[tex]/html"] },
+      tex: { packages: {"[+]": ["html"]}, inlineMath: [["\\(", "\\)"]], displayMath: [["\\[", "\\]"]] }
+    };
+  </script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body data-root="" >
+  <header class="topbar">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle dark mode">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <nav class="topnav" aria-label="Lab navigation">
+      <a href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </nav>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Site navigation">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="index.html" data-page="lab">Lab</a>
+<a href="index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="shell">
+      
+    <section class="hero hero-simple">
+      <div>
+        <p class="eyebrow">FOR ECON 221 Probability and Statistical Distributions &amp; ECON 222 Statistical Estimation and Inference</p>
+        <h1>Probability and Statistics Lab</h1>
+      </div>
+    </section>
+
+    <section class="section-head" id="distribution-map">
+      <div>
+        <h2>Distribution Map</h2>
+      </div>
+    </section>
+    <div class="card-grid distribution-card-grid">
+      
+    <a class="dist-card" href="distributions/bernoulli.html">
+      <small>Discrete</small>
+      <h3>Bernoulli distribution</h3>
+      <p>A single trial with two outcomes: success with probability p and failure with probability 1-p.</p>
+      <div class="badge-row">
+        <span class="badge">\(Bernoulli(p)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/binomial.html">
+      <small>Discrete</small>
+      <h3>Binomial distribution</h3>
+      <p>Counts successes in n independent Bernoulli trials with common success probability p.</p>
+      <div class="badge-row">
+        <span class="badge">\(Binomial(n,p)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/poisson.html">
+      <small>Discrete</small>
+      <h3>Poisson distribution</h3>
+      <p>Counts events occurring independently at a constant average rate \(\lambda\) over a fixed interval.</p>
+      <div class="badge-row">
+        <span class="badge">\(Poisson(\lambda)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/hypergeometric.html">
+      <small>Discrete</small>
+      <h3>Hypergeometric distribution</h3>
+      <p>Counts successes in K draws without replacement from a population of size N containing M successes.</p>
+      <div class="badge-row">
+        <span class="badge">\(Hypergeometric(N,M,K)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/geometric.html">
+      <small>Discrete</small>
+      <h3>Geometric distribution</h3>
+      <p>Models the trial number on which the first success occurs.</p>
+      <div class="badge-row">
+        <span class="badge">\(Geometric(p)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/negative-binomial.html">
+      <small>Discrete</small>
+      <h3>Negative binomial distribution</h3>
+      <p>Models the trial number on which the r-th success occurs.</p>
+      <div class="badge-row">
+        <span class="badge">\(Negative Binomial(r,p)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/discrete-uniform.html">
+      <small>Discrete</small>
+      <h3>Discrete uniform distribution</h3>
+      <p>Assigns equal probability to every integer between a and b inclusive.</p>
+      <div class="badge-row">
+        <span class="badge">\(Discrete Uniform(a,b)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/uniform.html">
+      <small>Continuous</small>
+      <h3>Uniform distribution</h3>
+      <p>Chooses a point from an interval so probability is proportional to interval length.</p>
+      <div class="badge-row">
+        <span class="badge">\(Uniform(a,b)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/triangular.html">
+      <small>Continuous</small>
+      <h3>Triangular distribution</h3>
+      <p>A bounded continuous distribution with lower bound a, mode c, and upper bound b.</p>
+      <div class="badge-row">
+        <span class="badge">\(Triangular(a,c,b)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/exponential.html">
+      <small>Continuous</small>
+      <h3>Exponential distribution</h3>
+      <p>A waiting-time distribution for events occurring independently at a constant rate.</p>
+      <div class="badge-row">
+        <span class="badge">\(Exponential(\lambda)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/normal.html">
+      <small>Continuous</small>
+      <h3>Normal distribution</h3>
+      <p>The classic bell curve, symmetric around \(\mu\) with variance \(\sigma^2\).</p>
+      <div class="badge-row">
+        <span class="badge">\(Normal(\mu,\sigma^2)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/chi-square.html">
+      <small>Continuous</small>
+      <h3>Chi-square distribution</h3>
+      <p>A sampling distribution formed by summing squared independent standard normal variables.</p>
+      <div class="badge-row">
+        <span class="badge">\(\chi^2(\nu)\)</span>
+      </div>
+    </a>
+    
+    <a class="dist-card" href="distributions/f.html">
+      <small>Continuous</small>
+      <h3>F distribution</h3>
+      <p>The ratio of two independent chi-square variables scaled by their degrees of freedom.</p>
+      <div class="badge-row">
+        <span class="badge">\(F(\nu_1,\nu_2)\)</span>
+      </div>
+    </a>
+    
+    </div>
+
+    <section class="section-head" id="inference">
+      <div>
+        <h2>Confidence Intervals and Hypothesis Testing</h2>
+      </div>
+    </section>
+    <div class="card-grid">
+      <a class="tool-card" href="inference/confidence-intervals.html"><canvas class="tool-card__viz" data-viz="ci" width="320" height="118"></canvas><h3>Confidence intervals</h3><p>Visualize the sampling uncertainty around the estimate while computing the interval.</p></a>
+      <a class="tool-card" href="inference/hypothesis-tests.html"><canvas class="tool-card__viz" data-viz="ht" width="320" height="118"></canvas><h3>Hypothesis testing</h3><p>See the rejection region, test statistic, p-value, and decision together.</p></a>
+      <a class="tool-card" href="inference/lookup.html"><canvas class="tool-card__viz" data-viz="lookup" width="320" height="118"></canvas><h3>Lookup tables and power</h3><p>Connect critical values and tail areas to the power calculation.</p></a>
+      <a class="tool-card" href="inference/statistical-tables.html"><canvas class="tool-card__viz" data-viz="tables" width="320" height="118"></canvas><h3>Statistical tables</h3><p>Use the Z, t, chi-square, and F tables in the same style as the notes.</p></a>
+    </div>
+
+    <section class="section-head" id="regression-analysis">
+      <div>
+        <h2>Regression Analysis</h2>
+      </div>
+    </section>
+    <div class="card-grid regression-card-grid">
+      <a class="tool-card" href="regression/the-basics.html"><h3>The Basics</h3><p>Inspect the case data and compare variables in a two-dimensional regression workspace.</p></a>
+      <a class="tool-card" href="regression/state-public-expenditures.html"><h3>State public expenditures</h3><p>Model 1960 state spending against economic ability, demographics, growth, and western-state status.</p></a>
+      <a class="tool-card" href="regression/home-prices.html"><h3>Home prices</h3><p>Study Albuquerque resale prices with square footage, age, features, taxes, and missing entries.</p></a>
+      <a class="tool-card" href="regression/cheese-taste.html"><h3>Cheddar cheese taste</h3><p>Model cheddar taste scores against acetic acid, hydrogen sulfide, and lactic acid measurements.</p></a>
+      <a class="tool-card" href="regression/soft-drinks.html"><h3>Soft drinks</h3><p>Study soft drink consumption with age, income, gender, and urban/rural indicators.</p></a>
+      <a class="tool-card" href="regression/soda-promotions.html"><h3>Soda promotions</h3><p>Explore soda consumption, income, work status, and binary consumption outcomes.</p></a>
+      <a class="tool-card" href="regression/homer.html"><h3>Homer</h3><p>Use the main y, x, and D1-D3 indicator data before the richer story is added.</p></a>
+    </div>
+
+    <section class="section-head" id="simulations">
+      <div>
+        <h2>Simulations</h2>
+      </div>
+    </section>
+    <div class="card-grid simulations-grid">
+      <a class="tool-card" href="simulations/random-number-generators.html"><canvas class="tool-card__viz" data-viz="random-numbers" width="320" height="118"></canvas><h3>Random number generators</h3><p>Generate and inspect a linear congruential sequence.</p></a>
+      <a class="tool-card" href="simulations/birthday-paradox.html"><canvas class="tool-card__viz" data-viz="birthday" width="320" height="118"></canvas><h3>Birthday paradox</h3><p>Add people to a calendar heat map and see shared birthdays appear.</p></a>
+      <a class="tool-card" href="simulations/bayes-theorem.html"><canvas class="tool-card__viz" data-viz="bayes" width="320" height="118"></canvas><h3>Bayes theorem simulation</h3><p>Simulate the red-red, white-white, and mixed-card question.</p></a>
+      <a class="tool-card" href="simulations/monty-hall.html"><canvas class="tool-card__viz" data-viz="monty" width="320" height="118"></canvas><h3>Monty Hall</h3><p>Choose the number of doors and compare staying with switching.</p></a>
+      <a class="tool-card" href="simulations/airplane-seat.html"><canvas class="tool-card__viz" data-viz="airplane-seat" width="320" height="118"></canvas><h3>Airplane seat problem</h3><p>Let one passenger lose a ticket, then watch whether the last passenger gets the assigned seat.</p></a>
+      <a class="tool-card" href="simulations/finite-population-sampling.html"><canvas class="tool-card__viz" data-viz="finite-sampling" width="320" height="118"></canvas><h3>Finite population sampling</h3><p>Rank random numbers and return a sample without replacement.</p></a>
+      <a class="tool-card" href="simulations/galton-board.html"><canvas class="tool-card__viz" data-viz="galton" width="320" height="118"></canvas><h3>Galton board</h3><p>Drop animated balls through pegs with a chosen right-move probability.</p></a>
+      <a class="tool-card" href="simulations/binomial-poisson.html"><canvas class="tool-card__viz" data-viz="binomial-poisson" width="320" height="118"></canvas><h3>Poisson approximation</h3><p>Choose n and p, then compare the binomial PMF with Poisson(lambda=np).</p></a>
+      <a class="tool-card" href="simulations/german-tank.html"><canvas class="tool-card__viz" data-viz="german-tank" width="320" height="118"></canvas><h3>German tank problem</h3><p>Sample plate numbers and estimate the hidden population size.</p></a>
+      <a class="tool-card" href="simulations/law-of-large-numbers.html"><canvas class="tool-card__viz" data-viz="lln" width="320" height="118"></canvas><h3>Law of Large Numbers</h3><p>Draw from a chosen distribution and watch the running mean converge to \(\mu\).</p></a>
+      <a class="tool-card" href="simulations/central-limit-theorem.html"><canvas class="tool-card__viz" data-viz="clt" width="320" height="118"></canvas><h3>Central Limit Theorem</h3><p>Choose a distribution, build sums, and watch the standardized sum move toward the normal curve.</p></a>
+      <a class="tool-card" href="simulations/election-disclosure.html"><canvas class="tool-card__viz" data-viz="election-disclosure" width="320" height="118"></canvas><h3>Disclosure of ballot box results</h3><p>Reveal ballot boxes over time and track intervals and a one-sided test.</p></a>
+      <a class="tool-card" href="simulations/blue.html"><canvas class="tool-card__viz" data-viz="blue" width="320" height="118"></canvas><h3>BLUE?</h3><p>Generate random data, move a candidate line, and watch OLS keep the lowest MSE and highest \(R^2\).</p></a>
+    </div>
+
+    <footer class="home-meta">
+      <span>Serkan Karademir &amp; Mustafa Eray Y&uuml;cel</span>
+      <span>Ihsan Dogramaci Bilkent University</span>
+      <a href="https://sites.google.com/view/erayyucel/probability-and-statistics">Course website</a>
+    </footer>
+    
+    </main>
+  </div>
+</body>
+</html>

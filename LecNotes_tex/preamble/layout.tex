@@ -1,0 +1,13 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Chapter heading style and general layout
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\titleformat{\chapter}%
+  {\huge\rmfamily\itshape\color{black}}% format applied to label+text
+  {\llap{\colorbox{lightcyan}{\parbox{1.5cm}{\hfill\itshape\huge\color{white}\thechapter}}}}% label
+  {2pt}% horizontal separation between label and title body
+  {}% before the title body
+  []% after the title body
+
+\setcounter{secnumdepth}{2}
+
+\fvset{fontsize=\normalsize} % The font size of all verbatim text can be changed here

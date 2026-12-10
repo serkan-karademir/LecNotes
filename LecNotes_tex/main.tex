@@ -1,0 +1,46 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% ECON 221 Probability and Statistical Distributions
+% & ECON 222 Statistical Estimation and Inference Lecture Notes
+% Main file
+% File created by Serkan Karademir and Mustafa Eray Yucel, 
+%Bilkent University
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[justified]{tufte-book}
+\input{preamble/packages}
+\input{preamble/tikz-pgfplots}
+\input{preamble/colors}
+\input{preamble/layout}
+\input{preamble/exercises}
+\input{preamble/macros}
+\input{preamble/metadata}
+
+\makeindex
+
+\begin{document}
+
+\frontmatter
+\input{frontmatter/epigraph}
+\maketitle
+\input{frontmatter/copyright-page}
+
+\tableofcontents
+
+\mainmatter
+\input{frontmatter/essence}
+
+\include{chapters/ch01-describing-data}
+\include{chapters/ch02-probability-basics}
+\include{chapters/ch03-random-variables}
+\include{chapters/ch04-more-on-distributions}
+\include{chapters/ch05-sampling-distributions}
+\include{chapters/ch06-point-estimators}
+\include{chapters/ch07-confidence-intervals}
+\include{chapters/ch08-hypothesis-testing}
+\include{chapters/ch09-linear-regression}
+
+\backmatter
+
+\input{backmatter/bibliography}
+\input{backmatter/index}
+\end{document}

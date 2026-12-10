@@ -1,0 +1,1610 @@
+﻿\chapter{Probability basics}
+
+We refrain from giving a crystal-clear and simple definition of probability and provide you with three perspectives to obtain/come up with probabilities. Once we are done with this chapter, you'll understand the reason for our avoidance to give a definition and you'll be able to find/calculate probabilities.
+\index{probability}
+\index{probability theory}
+
+\section{Modeling a Random Experiment}
+
+A random experiment is a process leading to two or more possible and unsure outcomes. The process can be physical/mechanical or purely theoretical or thought-based.
+\index{random experiment}
+\index{outcome}
+
+The set \(S\) of all possible outcomes of a particular experiment is called the ``sample space'' for the experiment.
+\index{sample space}
+
+Then, an event is any collection of possible outcomes of an experiment, that is, any subset of \(S\), including \(S\) itself.
+\index{event}
+
+Once we reduce the description of events into sets, we can enjoy (use) the knowledge of set theory to comprehend what probability is. So, we'll first go over a number of definitions about set operations and some useful properties. At the very beginning, a set is a collection of distinct objects (things). These things can be people, animals, kitchen utensils, countries or most usefully ``numbers''.
+\index{set theory}
+\index{set operations}
+
+Consider the random experiment of tossing a fair coin: the coin will show one of its two faces, i.e., either a Head (H) or a Tail (T). These two are the basic outcomes of our random experiment. So, the sample space \(S\) can be written as \(S = \set{\text{Head}, \text{Tail} }\) or as \(S = \set{H, T }\). It is also possible to use \(0\) to denote a Head and \(1\) to denote a Tail and write the sample space as \(S = \set{0, 1 }\). Then, any of the following is an event in \(S\), as they are all subsets of \(S = \set{\text{Head}, \text{Tail} }\):
+
+\begin{align*}
+	A & = \set{\text{Head} }              \\
+	B & = \set{\text{Tail} }              \\
+	C & = \set{\text{Head}, \text{Tail} } \\
+	D & = \set{ }
+\end{align*}
+
+In the random experiment of tossing two fair coins simultaneously and observing the joint outcome, each coin may yield a H or a T \& we write our sample space as
+
+\begin{align*}
+	S & = \set{(H,H), (H,T), (T,H), (T,T) }
+\end{align*}
+
+or
+
+\begin{align*}
+	S & = \set{(c_1,c_2) \mid c_1, c_2 \in \set{H,T} }
+\end{align*}
+
+Since we observe the joint outcome of the random experiment (this is usually why we toss two coins simultaneously), we define a basic outcome as an ordered pair \((c_1,c_2)\), where \(c_1\) is the first coin outcome and \(c_2\) is the second coin outcome. \textbf{\(c_1\) and \(c_2\) individually `are not' basic outcomes.} For instance, H is not a basic outcome here, nor is T.
+
+Consider the simultaneous toss of a fair coin and a fair die where we write a basic outcome as an ordered pair like (coin outcome, die outcome). As the coin can give us a face in \(\set{H,T}\) and the die can give us a value in \(\set{1,2,3,4,5,6}\), the sample space looks like:
+
+\begin{align*}
+	S & = \set{(H,1), (H,2), (H,3), (H,4), (H,5), (H,6), (T,1), (T,2), (T,3), (T,4), (T,5), (T,6) }
+\end{align*}
+
+or equivalently as:
+
+\begin{align*}
+	S & = \set{(x,y) \mid x \in \set{H,T}, y \in \set{1, 2, 3, 4, 5, 6}}
+\end{align*}
+
+As in the previous example, H itself is not a basic outcome here, nor is \(3\); yet \((H,3)\) is. Since we write a basic outcome as an ordered pair like (coin outcome, die outcome), \((3,H)\) is not a basic outcome, either.
+
+Then, we can define the event \textbf{A: Coin shows H} as:
+
+\begin{align*}
+	A & = \set{(H,1), (H,2), (H,3), (H,4), (H,5), (H,6) }
+\end{align*}
+
+and the event \textbf{B: Die shows an even number} as:
+
+\begin{align*}
+	B & = \set{(H,2), (H,4), (H,6), (T,2), (T,4), (T,6) }
+\end{align*}
+
+and the event \textbf{C: Coin shows H and die shows 4} as:
+
+\begin{align*}
+	C & = \set{(H,4) }
+\end{align*}
+
+
+
+
+Given any two sets (events) \(A\) and \(B\):
+\begin{itemize}
+	\item The union of A and B, written \(A \cup B\), is the set of elements that belong to \textbf{either} \(A\) or \(B\) or both:
+\index{union}
+	
+	\[
+	A \cup B = \set{x \mid x \in A \text{ or } x \in B }
+	\]
+	
+	\item The intersection of A and B, written \(A \cap B\), is the set of elements that belong to \textbf{both} \(A\) and \(B\):
+\index{intersection}
+	
+	\[
+	A \cap B = \set{x \mid x \in A \text{ and } x \in B }
+	\]
+	
+	\item The complement of \(A\), written \(A^c\), is the set of all elements that are not in \(A\):
+\index{complement}
+	
+	\[
+	A^c = \set{x \mid x \notin A }
+	\]
+\end{itemize}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node[mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Properties of Sets}\\
+				For any three events \(A, B\), and \(C\) defined on a sample space \(S\):
+				\begin{itemize}
+					\item Commutativity
+					\begin{itemize}
+						\item \(A \cup B = B \cup A\)
+						\item \(A \cap B = B \cap A\)
+					\end{itemize}
+					\item Associativity
+					\begin{itemize}
+						\item \(A \cup \left( B \cup C \right) = \left( A \cup B \right) \cup C\)
+						\item \(A \cap \left( B \cap C \right) = \left( A \cap B \right) \cap C\)
+					\end{itemize}
+					\item Distributivity
+					\begin{itemize}
+						\item \(A \cup \left( B \cap C \right) = \left( A \cup B \right) \cap \left( A \cup C \right)\)
+						\item \(A \cap \left( B \cup C \right) = \left( A \cap B \right) \cup \left( A \cap C \right)\)
+					\end{itemize}
+					\item De Morgan's laws
+					\begin{itemize}
+						\item \(\left(A \cup B\right)^c = A^c \cap B^c\)
+						\item \(\left(A \cap B\right)^c = A^c \cup B^c\)
+					\end{itemize}
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\subsection{Mutually exclusive events}
+
+Two events \(A\) and \(B\) are mutually exclusive (or disjoint) if
+\[
+A \cap B = \emptyset
+\]
+\index{events!mutually exclusive}
+\index{mutually exclusive events}
+\index{disjoint events}
+
+The events \(A_1, A_2, \ldots\) are pairwise mutually exclusive (or pairwise disjoint) if
+\[
+A_i \cap A_j = \emptyset, \forall i \neq j
+\]
+
+\subsection{Collectively exhaustive events}
+
+Given the \(K\) events \(E_1, E_2,\ldots, E_K\) in the sample space \(S\), if
+\[
+E_1 \cup E_2 \cup \cdots \cup E_K = S
+\]
+these \(K\) events are collectively exhaustive events.
+\index{events!collectively exhaustive}
+\index{collectively exhaustive events}
+
+
+\section{Properties of a probability measure: Probability postulates}
+
+\(S\) being the sample space, \(O_i\) the basic outcomes, and \(A\) an event, if \(\prob{A}\) is defined, it obeys the following:
+\begin{itemize}
+	\item \(A \subset S \implies 0 \leq \prob{A} \leq 1\)
+	\item \(\prob{A} = \sum_{A}\prob{O_i}\)
+	\item \(\prob{S} = 1\)
+\end{itemize}
+where these three statements are called the probability postulates. Here, the first defines the boundaries of any probability measure, the second states that probability of any event is the sum of the probabilities of basic outcomes making the event, and the third ensures that the sample space has a probability of \(1\).
+\index{probability measure}
+\index{probability postulates}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node[mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				When we are given
+				\begin{center}
+					\begin{itemize}
+						\item[] \(A \subset S \implies 0 \leq \prob{A} \leq 1\)
+						\item[] \(\prob{A} = \sum_{A}\prob{O_i}\)
+						\item[] \(\prob{S} = 1\)
+					\end{itemize}
+				\end{center}
+				we simply take them as granted universally. This is as we do to any scientific postulates anywhere. The simple reason for this is ``postulates are the basis of our scientific study''. Without them, we lack the suitable environment to work in. Putting it differently, we never try to and not required to prove the postulates, but we can establish and prove anything starting from them. In some books, probability postulates are called \textbf{probability axioms}.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+\index{probability axioms}
+
+
+\begin{Exercise}
+	\Question The sample space \(S\) for an experiment is	\(S = \set{a, b, c}\). Is it possible for a probability measure to have values
+	\begin{center}
+		\(\prob{\set{a, b}} = \frac{2}{3}\),
+		\(\prob{\set{a, c}} = \frac{1}{3}\),
+		\(\prob{\set{b, c}} = \frac{1}{3}\)
+	\end{center}
+	Why or why not?
+	
+	\begin{solution}
+		\begin{center}
+			\(\prob{\set{a, b}} = \frac{2}{3}\) implies \(\prob{\set{a}} + \prob{\set{b}} = \frac{2}{3}\)\\
+			\(\prob{\set{a, c}} = \frac{1}{3}\) implies \(\prob{\set{a}} + \prob{\set{c}} = \frac{1}{3}\)\\
+			\(\prob{\set{b, c}} = \frac{1}{3}\) implies \(\prob{\set{b}} + \prob{\set{c}} = \frac{1}{3}\)
+		\end{center}
+		
+		Then,
+		\begin{center}
+			\(2\cdot \prob{\set{a}} +2\cdot \prob{\set{b}} + 2\cdot \prob{\set{c}} = \frac{2}{3}+\frac{1}{3}+\frac{1}{3}\)
+		\end{center}
+		
+		and,
+		\begin{center}
+			\(\prob{\set{a}} +\prob{\set{b}} + \prob{\set{c}} = \frac{2}{3}\)
+		\end{center}
+		
+		Since \(S = \set{a, b, c}\), this sum cannot have a value other than \(1\).
+		
+	\end{solution}
+	
+	\Question Given an experiment such that \(\prob{A^c \cap B} = 0.1\), \(\prob{A \cap B^c} = 0.4\), and \(\prob{\left(A \cap B\right)^c} = 0.6\).
+	\begin{tasks}
+		\task Compute \(\prob{A}\)
+		\task Compute \(\prob{B}\)
+		\task Compute \(\prob{A \cup B}\)
+		\task Compute \(\prob{A^c \cup B}\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item Using a Venn diagram, see the answer is 0.8.
+			\item Using a Venn diagram, see the answer is 0.5.
+			\item Using a Venn diagram, see the answer is 0.9.
+			\item Using a Venn diagram, see the answer is 0.6.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Suppose events \(A\) and \(B\) are such that \(\prob{A} = \frac{2}{5}\), \(\prob{B} = \frac{2}{5}\), and \(\prob{A \cup B} = \frac{1}{2}\). Find \(\prob{A \cap B}\).
+	
+	\begin{solution}
+		Solve on your own.
+		
+	\end{solution}
+	
+	\Question If \(\prob{A} = \frac{1}{3}\), \(\prob{A \cup B} = \frac{1}{2}\), and \(\prob{A \cap B} = \frac{1}{4}\). Find \(\prob{B}\).
+	
+	\begin{solution}
+		Solve on your own.
+		
+	\end{solution}
+	
+	\Question Two mutually exclusive and collectively exhaustive events are complementary. True or false? Explain.
+	
+	\begin{solution}
+		Solve on your own.
+		
+	\end{solution}
+	
+	\Question The events \(A\), \(B\), and  \(C\) are such that \(\prob{A} = 0.43\), \(\prob{C} = 0.45\), \(\prob{B \cap C} = 0.12\), \(\prob{A \cup C} = 0.75\), and \(\prob{A \cup \left(B \cap C\right)} = 0.45\). Find \(\prob{\left(A \cup B\right) \cap C}\).
+	
+	\begin{solution}
+		\(\prob{A}=0.43\), \(\prob{C}=0.45\), \(\prob{A \cup C}=0.75\). Then,
+		\begin{center}
+			\(\prob{A \cap C} = 0.43+0.45-0.75 = 0.13\)
+		\end{center}
+		\(\prob{B \cap C} = 0.12\), \(\prob{A \cup (B \cap C)} = 0.45\). Then,
+		\begin{center}
+			\(\prob{A \cap B \cap C} = 0.43 + 0.12 - 0.45 = 0.10\)
+		\end{center}
+		Finally,
+		\begin{align*}
+			\prob{(A \cup B) \cap C} & = \prob{(A \cap C) \cup (B \cap C)}                         \\
+			& =\prob{A \cap C} + \prob{B \cap C} - \prob{A \cap B \cap C} \\
+			& =0.13 + 0.12 - 0.10                                         \\
+			& =0.15
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question ``I don't know half of you half as well as I should like; and I like less than half of you half as well as you deserve'' says Bilbo Baggins in the Fellowship of the Ring by J.R.R. Tolkien. Try to present Bilbo's saying using sets.
+	
+	\begin{solution}
+		Try on your own if you have time, and just for fun.
+		
+	\end{solution}
+	
+	\Question Consider the following children's game: each child, \(C_1\), \(C_2\), \(C_3\), \(C_4\), \(C_5\), begins crawling from her/his spot and moves forward (``up'' in the chart), at each turn she/he faces she/he has to take the turn until reaching one of the gifts \(G_1\), \(G_2\), \(G_3\), \(G_4\), \(G_5\).
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.50,yscale=1.00]
+			\draw [<->] (0,6) node [above right] {}
+			|-%
+			(4,0) node [above right] {};%
+			\coordinate (z00) at (0,0);%
+			\coordinate (z01) at (0,1);%
+			\coordinate (z02) at (0,2);%
+			\coordinate (z03) at (0,3);%
+			\coordinate (z04) at (0,4);%
+			\coordinate (z05) at (0,5);%
+			\coordinate (z06) at (0,6);%
+			\coordinate (z10) at (1,0);%
+			\coordinate (z11) at (1,1);%
+			\coordinate (z12) at (1,2);%
+			\coordinate (z13) at (1,3);%
+			\coordinate (z14) at (1,4);%
+			\coordinate (z15) at (1,5);%
+			\coordinate (z16) at (1,6);%
+			\coordinate (z20) at (2,0);%
+			\coordinate (z21) at (2,1);%
+			\coordinate (z22) at (2,2);%
+			\coordinate (z23) at (2,3);%
+			\coordinate (z24) at (2,4);%
+			\coordinate (z25) at (2,5);%
+			\coordinate (z26) at (2,6);%
+			\coordinate (z30) at (3,0);%
+			\coordinate (z31) at (3,1);%
+			\coordinate (z32) at (3,2);%
+			\coordinate (z33) at (3,3);%
+			\coordinate (z34) at (3,4);%
+			\coordinate (z35) at (3,5);%
+			\coordinate (z36) at (3,6);%
+			\coordinate (z40) at (4,0);%
+			\coordinate (z41) at (4,1);%
+			\coordinate (z42) at (4,2);%
+			\coordinate (z43) at (4,3);%
+			\coordinate (z44) at (4,4);%
+			\coordinate (z45) at (4,5);%
+			\coordinate (z46) at (4,6);%
+			%
+			\draw [thick] (z00)--(z01)--(z02)--(z03)--(z04)--(z05)--(z06);%
+			\draw [thick] (z10)--(z11)--(z12)--(z13)--(z14)--(z15)--(z16);%
+			\draw [thick] (z20)--(z21)--(z22)--(z23)--(z24)--(z25)--(z26);%
+			\draw [thick] (z30)--(z31)--(z32)--(z33)--(z34)--(z35)--(z36);%
+			\draw [thick] (z40)--(z41)--(z42)--(z43)--(z44)--(z45)--(z46);%
+			\draw [thick] (z06)--(z16)--(z26)--(z36)--(z46);%
+			\draw [thick] (z02)--(z12);%
+			\draw [thick] (z03)--(z13);%
+			\draw [thick] (z11)--(z21);%
+			\draw [thick] (z15)--(z25);%
+			\draw [thick] (z22)--(z32);%
+			\draw [thick] (z24)--(z34);%
+			\draw [thick] (z31)--(z41);%
+			\draw [thick] (z33)--(z43);%
+			\node (mark) at (-0.1,-0.15) [draw, red, minimum size = 3pt] {\(C_1\)};%
+			\node (mark) at (0.9,-0.15) [draw, red, minimum size = 3pt] {\(C_2\)};%
+			\node (mark) at (1.9,-0.15) [draw, red, minimum size = 3pt] {\(C_3\)};%
+			\node (mark) at (2.9,-0.15) [draw, red, minimum size = 3pt] {\(C_4\)};%
+			\node (mark) at (3.9,-0.15) [draw, red, minimum size = 3pt] {\(C_5\)};%
+			\node (mark) at (-0.1,6.15) [draw, circle, red, minimum size = 3pt] {\(G_1\)};%
+			\node (mark) at (0.9,6.15) [draw, circle, red, minimum size = 3pt] {\(G_2\)};%
+			\node (mark) at (1.9,6.15) [draw, circle, red, minimum size = 3pt] {\(G_3\)};%
+			\node (mark) at (2.9,6.15) [draw, circle, red, minimum size = 3pt] {\(G_4\)};%
+			\node (mark) at (3.9,6.15) [draw, circle, red, minimum size = 3pt] {\(G_5\)};%
+		\end{tikzpicture}
+	\end{center}
+	\begin{tasks}
+		\task Defining an event as ``a certain kid having reached a certain gift'', write the sample space for this setup.
+		\task Is there a random nature here?
+	\end{tasks}
+	
+	\begin{solution}
+		A careful examination would reveal that there is no randomness in this setup. Everything is deterministic, i.e., each child reaches a different gift by design.
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{Probability versus possibility}
+
+A clear distinction is needed between the two terms before our scientific study of probabilities. While possibility is an expression of whether something may happen, probability is a numerical assessment of this happening. Putting it right, ``calculation of a probability is based on counting the possibilities.''
+\index{probability!versus possibility}
+\index{possibility}
+
+
+\section{Methods of assigning probability}
+
+In our study of the probabilistic universe, we can mainly resort to three definitions of or approaches to probability, namely Classical probability, Relative frequency probability \& Subjective probability. Keeping the order intact, these are also called the Classical view, the Frequentist view \& the Subjective view.
+\index{probability!assignment methods}
+
+\subsection{Classical probability}
+
+Assuming that all outcomes in a sample space are equally likely to occur, classical probability is the proportion of times that an event will occur. So, the typical approach to problem is to count the members of the event \(A\), then to count the members of the sample space \(S\), and finally to divide the former by the latter:
+\begin{itemize}
+	\item Number of members of \(A\) (cardinality of \(A\)):
+	\[
+	n\left(A\right)=\card{A}
+	\]
+	\item Number of members of \(S\) (cardinality of \(S\)):
+	\[
+	n\left(S\right)=\card{S}
+	\]
+	\item Probability of event \(A\):
+	\[
+	\prob{A}= \frac{n\left(A\right)}{n\left(S\right)} = \frac{\card{A}}{\card{S}}
+	\]
+\end{itemize}
+\index{probability!classical}
+\index{classical probability}
+
+The essence of classical probability is that one can develop a probability from fundamental reasoning about the process. In practical terms, the classical statement of probability is based on the requirement that we are able to (or we can) count outcomes in the sample space. This also indicates that we have the full comprehension of the random experiment of interest.
+
+
+\subsection{Relative frequency probability}
+
+The relative frequency probability is the limit of the proportion of times that event \(A\) occurs in a large number of trials.
+Number of \(A\) outcomes:
+\index{probability!relative frequency}
+\index{relative frequency probability}
+
+\begin{itemize}
+	\item Number of \(A\) outcomes:
+	\[
+	n_{A}
+	\]
+	\item Total number of outcomes (trials):
+	\[
+	n
+	\]
+	\item Probability of event \(A\):
+	\[
+	\prob{A} = \frac{n_{A}}{n}, n \to \infty
+	\]
+\end{itemize}
+Note that $n$ tends to infinity points at a ``sufficiently large number of replications'' in everyday implementation of the approach. Think about what the role of data is in forming/stating relative frequency probabilities.
+
+
+\subsection{Subjective probability}
+
+Subjective probability expresses an individual's degree of belief about the chance that an event will occur. These subjective probabilities are used in certain management decision procedures. Think about what the role of experience is in forming/stating subjective probabilities.
+\index{probability!subjective}
+\index{subjective probability}
+
+Think about what the role of data is in forming/stating subjective probabilities. Is this something ``judgmental''?
+
+\section{Counting}
+
+As said before, classical probability perspective is built upon the notion of counting. Due to the complexity of the problems at hand, simple counting by index finger as in our everyday lives is not the notion of counting we are talking about.
+\index{counting}
+\index{counting rules}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node[mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{A hypothetical shepherd boy's counting problem}\\
+				Suppose the boy has a bag, empty at the beginning. In the morning, when emptying the barn, for each sheep going out he puts a little stone into his bag. When the barn gets empty, there are as many stones as the sheep. May be the boy cannot even explicitly write this as many as a number. In the evening, he removes one stone per sheep returning to barn. If there is no unmatched sheep or stones, he is alright. Otherwise, he may be in some trouble. What the shepherd boy facilitates here is called \textbf{one-to-one correspondence} and it has strong implications for our scientific/technical practices.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\subsection{Multiplication rule}
+
+Going beyond the shepherd boy's problem, we fulfill practically all our counting needs in our study of probability and statistics using the \textbf{multiplication rule}, also called \textbf{product rule}.
+\index{counting!multiplication rule}
+\index{multiplication rule}
+
+Multiplication rule says, if there are \(K\) stages of a task and if we have \(x_i\) ways to complete each stage \(i=1, 2, \ldots, K\), then the whole task can be completed in
+\begin{center}
+	\(x_1 \cdot x_2 \cdots x_K\)
+\end{center}
+different ways. If we can go to library from faculty in \(2\) ways and can go to supermarket from library in \(3\) ways, then we can go to supermarket from faculty in \(2 \cdot 3 = 6\) ways.
+
+\subsection{Permutations}
+
+The multiplication principle is useful, as we can find the number of different orderings of \(n\) distinct objects. So, in how many different ways can we order \(n\) distinct objects?
+
+Let's show the \(n\) orders using \(n\) slots:
+\begin{center}
+	\begin{tabular}{c|c|c|c|c}
+		Slot 1 & Slot 2 & Slot 3 & \(\ldots\) & Slot n \\ \hline
+		&        &        &            &        \\
+	\end{tabular}
+\end{center}
+
+We can place now \(n\) objects into Slot 1, then we can place only \(\left(n-1\right)\) objects into Slot 2, then only \(\left(n-2\right)\) into Slot 3, and so forth. Continuing till the end, the picture will look like:
+\begin{center}
+	\begin{tabular}{c|c|c|c|c}
+		Slot 1 & Slot 2 & Slot 3 & \(\ldots\) & Slot n \\ \hline
+		n      & n-1    & n-2    &            & 1      \\
+	\end{tabular}
+\end{center}
+
+Now, using the multiplication rule, we have
+\[
+n \cdot \left(n-1\right) \cdot \left(n-2\right) \cdots 2 \cdot 1
+\]
+different orderings. This is what we call \(\perm{n}{n}\), which is read as \textbf{permutation-n-n}, and as you've seen is given by:
+\[
+\perm{n}{n} = n!
+\]
+\index{counting!permutations}
+\index{permutations}
+
+So, \(5\) distinct things can be ordered in \(5!=120\) ways; \(4\) things in \(4!=24\) ways; \(3\) things in \(3!=6\) ways, and so forth. \(1\) thing can be ordered in \(1!=1\) way, and finally \(0\) things can also be ordered in \(0!=1\) way, however awkward it sounds.
+
+Next, consider the \(n\) distinct objects again and answer: in how many different ways can I order \(n\) distinct objects in ranks of \(r \leq n\)? You'll now see the very same multiplication rule will happily help us to build and answer.
+
+Consider the \(r \leq n\) slots below and the allocation of objects:
+\begin{center}
+	\begin{tabular}{c|c|c|c|c}
+		Slot 1 & Slot 2 & Slot 3 & \(\ldots\) & Slot r \\ \hline
+		n      & n-1    & n-2    & \(\ldots\) & n-r+1  \\
+	\end{tabular}
+\end{center}
+We can place now \(n\) objects into Slot 1, then I can place only \(\left(n-1\right)\) objects into Slot 2, only \(\left(n-2\right)\) into Slot 3, and so forth. Finally, \(\left(n-r+1\right)\) objects into Slot \(r\). So, I'll have
+\[
+n \cdot (n-1) \cdot (n-2) \cdots (n-r+1)
+\]
+different orderings.
+
+This is what we call \(\left(\perm{n}{r}\right)\), which is read as \textbf{permutation-n-r}, and as you've seen it is given by:
+\[
+\perm{n}{r} = n \cdot \left(n-1\right) \cdots \left(n-r+1\right)
+\]
+But wait, this can be written in a simpler way as:
+\[
+\perm{n}{r} = \frac{n!}{\left(n-r\right)!}
+\]
+Notice that:
+\[
+\perm{n}{n} = \frac{n!}{\left(n-n\right)!} = \frac{n!}{0!} = n!
+\]
+
+\subsection{Circular Permutations}
+
+Now, consider a slightly different problem: in how many different ways can we order \(n\) distinct objects in \(n\) ranks arranged on a circle? It seems again that we have \(n!\) different orderings. Yet, this is incorrect! Incorrect, simply because we can start counting the orderings from any of the \(n\) positions (slots). This reveals every possible ordering is repeated \(n\) times. So, the correct count must be \textbf{\(n!\) divided by \(n\)}, which is \(\left(n-1\right)!\).
+\index{counting!circular permutations}
+\index{circular permutations}
+
+\subsection{Combinations}
+
+Now, we move to another problem in which we are interested in different ways to select objects without paying any attention to ordering. Notice that, this problem is equivalent to finding the \(r \leq n\) member subsets of a set of \(n\) members. Why not to use a thing we've derived earlier? Let's begin with permutations \(\perm{n}{r}\). We know that
+\[
+\perm{n}{r} = \frac{n!}{\left(n-r\right)!}
+\]
+What if we can remove/discount the different number of orderings of the \(r\) objects from this formula? Yes, this must work, and we'll come up with the number of selections:
+\[
+\frac{\perm{n}{r}}{\perm{r}{r}} = \frac{\frac{n!}{\left(n-r\right)!}}{r!}
+\]
+This is called \(\comb{n}{r}\), and is read as \textbf{combination-n-r}, and is given by:
+\[
+\comb{n}{r} = \frac{n!}{r!\left(n-r\right)!}
+\]
+As you'll see soon in your studies, this short list of formulas will do all the job when they're used wisely. A useful suggestion is: when confused with permutations and combinations, retreat back to multiplication rule, and study everything from scratch. After all, this principle was our point of departure. Another advice is: in every problem, ask yourself the question: \textbf{Am I ordering or selecting?}
+\index{counting!combinations}
+\index{combinations}
+
+
+\subsection{Pigeonhole principle (Dirichlet drawer principle)}
+
+For any function \(f: D \rightarrow R\), there exists \(i\) elements \(d_1, d_2, \ldots, d_i \in D\),
+\[
+i = \ceil{\frac{\card{D}}{\card{R}}}
+\]
+such that
+\[
+f\left(d_1\right) = f\left(d_2\right) = \ldots = f\left(d_i\right)
+\]
+Intuitively, the Pigeonhole principle says, \textbf{if there are more pigeons than the holes, at least one hole will be occupied by more than one pigeon.} Keep this in mind as a life saving mathematical construct.
+\index{pigeonhole principle}
+\index{Dirichlet drawer principle|see{pigeonhole principle}}
+
+
+\begin{Exercise}
+	\Question In how many different ways can one order \(n\) distinct objects in \(r \leq n\) ranks arranged on a circle?
+	
+	\begin{solution}
+		Divide the question into two steps: (1) In how many different ways can I pick \(r \leq n\) objects out of \(n\)? (2) In how many different ways can I order \(r\) different objects in \(r\) ranks arranged on a circle? Once you have the answers for both parts, use the multiplication rule.
+		
+		
+	\end{solution}
+	
+	\Question Consider the experiment of tossing a fair coin until two heads or two tails appear in succession.
+	\begin{tasks}
+		\task Describe the sample space.
+		\task What is the probability that the experiment ends before the sixth toss?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A die is rolled and a coin is tossed. We observe the number of dots on the face of the die that turns up and the faces of the coin that turns up.
+	\begin{tasks}
+		\task Write the sample space of this random experiment.
+		\task Write using mathematical notation the event of observing a head.
+		\task Write using mathematical notation the event of observing an odd number of dots on the die and a head on the coin.
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item The die yields a number from \(\set{1,2,3,4,5,6}\) and the coin yields a letter from \(\set{H, T}\). So,
+			\[
+			S=\set{(d, c) \mid d \in\set{1,2,3,4,5,6}, c \in\set{H, T}}
+			\]
+			\item
+			\[
+			A=\set{(1, H),(2, H),(3, H),(4, H),(5, H),(6, H)}
+			\]
+			
+			or
+			
+			\[
+			A=\set{(d, c) \mid d \in\set{1,2,3,4,5,6}, c=H}
+			\]
+			\item
+			\[
+			A=\set{(1, H),(3, H),(5, H)}
+			\]
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question We first choose a number from the interval \(\left[0,1\right]\) at random. Let \(x_1\) be the number we choose. Then we choose a number from the interval \(\left[x_1,1\right]\) at random.
+	\begin{tasks}
+		\task Write the sample space of this random experiment of choosing two numbers as described above.
+		\task Write the event which describes the situation where the second number is twice the first number.
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A salesperson makes contact with two customers. Each contact results with a sale, a request for a return call later, or no sale. Hence the salesperson is involved in a random experiment.
+	\begin{tasks}
+		\task Write the sample space of this experiment.
+		\task Let \(A\) be the event that contact with customer \(1\) results with a sale and \(B\) be the event that contact with customer \(2\) results in a sale. List the elements of \(A\) and \(B\).
+		\task Let \(A\) and \(B\) be as above. Describe in plain English the event \(A \cap B^c\).
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item Denote ``Sale'' with \(2\), ``Request for a return call'' with \(1\), and ``No sale'' with \(0\). Let \(x_{1}\) be the customer \(1\) outcome and \(x_{2}\) be the customer \(2\) outcome. Then,
+			\begin{align*}
+				S & =\set{\left(x_{1}, x_{2}\right) \mid x_{1}, x_{2} \in\set{0,1,2}} \\
+			\end{align*}
+			\item
+			\begin{align*}
+				A & =\set{(2,0),(2,1),(2,2)} \\
+				B & =\set{(0,2),(1,2),(2,2)}
+			\end{align*}
+			
+			\item \(A \cap B^{c}\) is the event that call to customer \(1\) results in a sale \textbf{and} the call to customer \(2\) results in anything but a sale.
+			\begin{align*}
+				A            & =\set{(2,0),(2,1),(2,2)}                   \\
+				B^{c}        & =\set{(0,0),(1,0),(2,0),(0,1),(1,1),(2,1)} \\
+				A \cap B^{c} & =\set{(2,0),(2,1)}
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Let \(S = \set{\left(x,y\right) \mid 21 \leq x \leq 25, 21 \leq y  \leq 25}\).
+	\[
+	\prob{x,y} = \begin{cases}
+		\frac{kx}{y} & x\leq y  \\
+		\frac{ky}{x} & y \leq x \\
+	\end{cases}
+	\]
+	Determine the value of \(k\).
+	
+	\begin{solution}
+		\begin{align*}
+			k & \left(\frac{21}{21}+\frac{21}{22}+\frac{21}{23}+\frac{21}{24}+\frac{21}{25}+\right.     \\
+			& \frac{21}{22}+\frac{22}{22}+\frac{22}{23}+\frac{22}{24}+\frac{22}{25}+                  \\
+			& \frac{21}{23}+\frac{22}{23}+\frac{23}{23}+\frac{23}{24}+\frac{23}{25}+                  \\
+			& \frac{21}{24}+\frac{22}{24}+\frac{23}{24}+\frac{24}{24}+\frac{24}{25}+                  \\
+			& \left.\frac{21}{25}+\frac{22}{25}+\frac{23}{25}+\frac{24}{25}+\frac{25}{25}\right)=1    \\
+			k & \left(\frac{21}{21}+\frac{64}{22}+\frac{109}{23}+\frac{156}{24}+\frac{205}{25}\right)=1 \\
+			k & \left(1+\frac{32}{11}+\frac{109}{23}+\frac{13}{2}+\frac{41}{5}\right)=1                 \\
+			k & \left(\frac{2530+7360+11990+16445+20746}{2530}\right)=1                                 \\
+			k & =\frac{2530}{59071}=0.04283
+		\end{align*}
+		
+		
+	\end{solution}
+	
+	\Question Ali and Berna are taking a mathematics course. The course has only three grades: \(A\), \(B\), and \(C\). The probability that Ali gets a \(B\) is \(0.3\). The probability that Berna gets a \(B\) is \(0.4\). The probability that neither gets an \(A\) but at least one gets a \(B\) is \(0.1\). What is the probability that at least one gets a \(B\) but neither gets a \(C\)?
+	
+	\begin{solution}
+		Let \((a, b)\) denote the grade outcomes of Ali and Berna as an ordered pair. So,
+		\[
+		S=\set{(a, b) \mid a, b \in\set{A, B, C}}
+		\]
+		
+		or
+		
+		\[
+		S=\set{(A, A),(A, B),(A, C),(B, A),(B, B),(B, C),(C, A),(C, B),(C, C)}
+		\]
+		
+		It is given that
+		
+		\[
+		\prob{\set{(B, A),(B, B),(B, C)}}=0.3
+		\]
+		
+		and
+		
+		\[
+		\prob{\set{(A, B),(B, B),(C, B)}}=0.4
+		\]
+		
+		and
+		
+		\[
+		\prob{\set{(B, B),(B, C),(C, B)}}=0.1
+		\]
+		
+		Then,
+		
+		\begin{align*}
+			\prob{\set{(B, A),(A, B),(B, B)}} & =0.3+0.4-0.1 \\
+			& =0.6
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question An urn contains five red balls and four white balls. We select three balls at random, without replacement, from the urn.
+	\begin{tasks}
+		\task What is the probability that the first ball we selected is a red ball?
+		\task What is the probability that all three balls are of the same color?
+		\task What is the probability that we have selected more red balls than white balls?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question There are \(4\) women and \(3\) men working for a company. The boss selects \(4\) people at random for a holiday bonus. What is the probability that at least one of the bonus winners is a woman? Explain your steps clearly.
+	
+	\begin{solution}
+		The number of ways the boss picks at least one woman is:
+		\begin{align*}
+			& =\comb{4}{1}\comb{3}{3}+\comb{4}{2}\comb{3}{2}+\comb{4}{3}\comb{3}{1}+\comb{4}{4}\comb{3}{0} \\
+			& =4 \cdot 1+6 \cdot 3+4 \cdot 3+1 \cdot 1                                                                                                                                                             \\
+			& =4+18+12+1                                                                                                                                                                                           \\
+			& =35
+		\end{align*}
+		
+		The number of ways the boss picks \(4\) people among \(7\) is:
+		
+		\[
+		=\comb{7}{4}=35
+		\]
+		
+		So, the requested probability is \(1\).
+		
+		Alternatively: as there are only \(3\) men in the company, after selecting all of them, the boss \emph{must} pick one woman. So, the requested probability is \(1\).
+		
+	\end{solution}
+	
+	\Question The following is a local map of streets:
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.00,yscale=1.00]
+			\draw [<->] (0,3) node [above right] {}
+			|-%
+			(4,0) node [above right] {};%
+			\coordinate (z00) at (0,0);%
+			\coordinate (z01) at (0,1);%
+			\coordinate (z02) at (0,2);%
+			\coordinate (z03) at (0,3);%
+			\coordinate (z04) at (0,4);%
+			\coordinate (z10) at (1,0);%
+			\coordinate (z11) at (1,1);%
+			\coordinate (z12) at (1,2);%
+			\coordinate (z13) at (1,3);%
+			\coordinate (z14) at (1,4);%
+			\coordinate (z20) at (2,0);%
+			\coordinate (z21) at (2,1);%
+			\coordinate (z22) at (2,2);%
+			\coordinate (z23) at (2,3);%
+			\coordinate (z24) at (2,4);%
+			\coordinate (z30) at (3,0);%
+			\coordinate (z31) at (3,1);%
+			\coordinate (z32) at (3,2);%
+			\coordinate (z33) at (3,3);%
+			\coordinate (z34) at (3,4);%
+			\coordinate (z40) at (4,0);%
+			\coordinate (z41) at (4,1);%
+			\coordinate (z42) at (4,2);%
+			\coordinate (z43) at (4,3);%
+			\coordinate (z44) at (4,4);%
+			\coordinate (z50) at (5,0);%
+			\coordinate (z51) at (5,1);%
+			\coordinate (z52) at (5,2);%
+			\coordinate (z53) at (5,3);%
+			\coordinate (z54) at (5,4);%
+			%
+			\draw [thick] (z03)--(z13)--(z23)--(z33)--(z43);%
+			\draw [thick] (z02)--(z12)--(z22)--(z32)--(z42);%
+			\draw [thick] (z01)--(z11)--(z21)--(z31)--(z41);%
+			\draw [thick] (z00)--(z10)--(z20)--(z30)--(z40);%
+			\draw [thick] (z00)--(z01)--(z02)--(z03);%
+			\draw [thick] (z10)--(z11)--(z12)--(z13);%
+			\draw [thick] (z20)--(z21)--(z22)--(z23);%
+			\draw [thick] (z30)--(z31)--(z32)--(z33);%
+			\draw [thick] (z40)--(z41)--(z42)--(z43);%
+			\node (mark) at (-0.1,-0.1) [draw, red, minimum size = 3pt] {O};%
+			\node (mark) at (0.9,0.9) [draw, red, circle, minimum size = 3pt] {a};%
+			\node (mark) at (2.9,0.9) [draw, red, circle, minimum size = 3pt] {b};%
+			\node (mark) at (4.1,3.1) [draw, red, minimum size = 3pt] {D};%
+		\end{tikzpicture}
+	\end{center}
+	You choose a random shortest path from the lower left to upper right corner. That is, at each intersection you either move north or east, unless you are at a boundary.
+	\begin{tasks}
+		\task Write a sample space for this random experiment.
+		\task What is the probability that your path will pass through \(a\)?
+		\task What is the probability that your path will pass through \(b\)?
+		\task What is the probability that your path will pass through \(a\) and \(b\)?
+		\task What is the probability that your path will pass through \(a\) or \(b\)?
+	\end{tasks}
+	
+	\begin{solution}
+		
+		i. Finding the total count of shortest paths is enough:
+		
+		\[
+		\frac{(4+3)!}{4! 3!}=\frac{7 \cdot 6 \cdot 5}{3 \cdot 2 \cdot 1}=35=n(S)
+		\]
+		
+		ii. \(O\) to \(a\): \(2!/1!1!=2\); \(a\) to \(D\): \(5!/3!2!=10\); so, \(O\) to \(D\) through \(a\): 20; \(\prob{\text{pass through }a}=20/35\)
+		
+		iii. \(O\) to \(b\): \(4!/3!1!=4\); \(b\) to \(D\): \(3!/1!2!=3\); so, \(O\) to \(D\) through \(b\): 12; \(\prob{\text{pass through }b}=12/35\)
+		
+		iv. \(O\) to \(a\): \(2!/1!1!=2\); \(a\) to \(b\): \(2!/2!0!=1\); \(b\) to \(D\): \(3!/1!2!=3\); so, \(O\) to \(D\) through \(a\) and \(b\): 6; \(\prob{\text{pass through }a\text{ and }b}=6/35\)
+		
+		v. \(\prob{\text{through }a\text{ or }b}\)
+		
+		\begin{align*}
+			= & \prob{\text{through }a}+\prob{\text{through }b} \\
+			& -\prob{\text{through }a \text{ and } b}         \\
+			= & \frac{20}{35}+\frac{12}{35}-\frac{6}{35}        \\
+			= & \frac{26}{35}
+		\end{align*}
+		
+		
+	\end{solution}
+	
+	\Question From a group of five students, all with different CGPA's, we will select three at random. What is the probability that the student with the highest CGPA, \ie the student who is ranked first with respect to CGPA's, is among the selected students?
+	
+	\begin{solution}
+		Label the highest GPA student with \(H\) and the other four with four \(L\)'s (\(L_1\),\(L_2\),\(L_3\) and \(L_4\)). So, we are selecting \(3\) among \((H,L_1,L_2,L_3,L_4)\). There are
+		\[
+		\comb{5}{3}=\frac{5!}{3! 2!}=10
+		\]
+		
+		ways of making this selection.
+		
+		One \(H\) can be selected in \(1\) way out of one \(H\). Two \(L\)'s can be selected in
+		\[
+		\comb{4}{2}=\frac{4!}{2! 2!}=6
+		\]
+		
+		ways.
+		
+		So, the probability that \(H\) will be among the selected students is:
+		\[
+		\frac{6}{10}=\frac{3}{5}=0.60
+		\]
+		
+		To verify, consider \(S\) that consists of \(\left(H, L_{1}, L_{2}\right)\), \(\left(H, L_{1}, L_{3}\right)\), \(\left(H, L_{1}, L_{4}\right)\), \(\left(H, L_{2}, L_{3}\right)\), \(\left(H, L_{2}, L_{4}\right)\), \(\left(H, L_{3}, L_{4}\right)\), \(\left(L_{1}, L_{2}, L_{3}\right)\), \(\left(L_{1}, L_{2}, L_{4}\right)\), \(\left(L_{1}, L_{3}, L_{4}\right)\), \(\left(L_{2}, L_{3}, L_{4}\right)\).
+		
+	\end{solution}
+	
+	\Question If we toss a fair coin \(n\) times, what is the probability of observing exactly \(k\) heads, \(k \in \set{0,1, \ldots, n}\)?
+	
+	\begin{solution}
+		\(\prob{k\text{ heads}}=\comb{n}{k}0.5^{k}0.5^{n-k}=\comb{n}{k}0.5^{n}\)
+		
+	\end{solution}
+	
+	\Question We have two urns such that, the first urn contains \(n_1\) balls of which \(m_1\) of them are white and the rest is black. The second urn contains \(n_2\) balls, of which \(m_2\) are white and the rest are black. A ball is chosen at random from the first urn. Without observing the color of the ball we transfer it to the second urn. After that a ball is drawn from the second urn. What is the probability that the ball (the ball drawn from the second urn) is white?
+	
+	\begin{solution}
+		The answer is:
+		\[
+		=\frac{m_{1}}{n_{1}} \cdot \frac{m_{2}+1}{n_{2}+1}+\frac{n_{1}-m_{1}}{n_{1}} \cdot \frac{m_{2}}{n_{2}+1}.
+		\]
+		
+	\end{solution}
+	
+	\Question A coin is tossed until a head is observed. Given that the probability of observing a head in any toss of the coin is \(p\), what is the probability that the coin will be tossed \(k \in N\) times?
+	
+	\begin{solution}
+		As the coin is tossed until a \(H\) is observed and as we want to calculate the probability that the experiment will end at \(k\)-th toss, in the first \(k-1\) tosses no \(H\) is observed. So, the probability requested is
+		\[
+		=\left(1-p\right)^{k-1} \cdot p
+		\]
+		\noindent where, \(\left(1-p\right)^{k-1}\) is the probability of no \(H\) in the first \(k-1\) tosses and \(p\) is the probability of a \(\mathrm{H}\) in the \(k\)-th toss.
+		
+	\end{solution}
+	
+	\Question A manager has available a pool of \(6\) employees who could be assigned to a project-monitoring task. \(3\) of the employees are women and \(3\) are men. \(2\) of the men are brothers. The manager is to make the assignment at random so that each of the \(6\) employees is equally likely to be chosen. Let \(A\) be the event chosen employee is a man and \(B\) the event chosen employee is one of the brothers.
+	\begin{tasks}
+		\task Calculate \(\prob{A}\)
+		\task Calculate \(\prob{B}\)
+		\task Calculate \(\prob{A \cap B}\)
+		\task Calculate \(\prob{A \cup B}\)
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question An experimenter rolls a fair die twice and records the resulting numbers as \(x\) and \(y\). Calculate the probability that \(x^y\) is less than or equal \(y^x\). Show your sample space and event sets explicitly.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Two integers are randomly selected from the integers \(1,2,\ldots,100\). Calculate the probability that their difference is \textbf{exactly seven}.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Seven distinct car accidents occurred in a week. What is the probability that they all occurred on the same day?
+	
+	\begin{solution}
+		\(\frac{7}{7^7}\)
+		
+	\end{solution}
+	
+	\Question There are \(M\) people attending a party. What is the probability that \textbf{at least} \(2\) people among them have the same birthday (month and day)?
+	
+	\begin{solution}
+		This question is reserved for in-class discussions. The answer is:
+		\begin{align*}
+			& =1-\frac{365 \cdot 364 \cdots(365-M+1)}{365^{M}} \\
+			& =1-\frac{365!}{(365-M)!365^{M}}
+		\end{align*}
+		\noindent for \(M \leq 365\). If \(M>365\), the requested probability becomes \(1\).
+		
+	\end{solution}
+	
+	\Question Ten distinct passengers got into an elevator on the ground floor of a \(20\)-story building. What is the probability that they will all get off at different floors?
+	
+	\begin{solution}
+		This is just a re-worded version of the birthday question.
+		
+	\end{solution}
+	
+	\Question A project-based course has \(20\) students. Each student should choose a topic from a given list of topics. Students choose the topic at random from the list without knowing which topic their classmates choose. How many topics should there be in the list so that the probability that at least one pair of students choosing the same topic drops below \(0.5\)?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+		
+	\end{solution}
+	
+	\Question Two integers are selected from \(1,2,\ldots,n-1\). What is the probability that their sum is larger than \(n\)?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A box has \(10\) balls numbered \(1,2,\ldots,10\). A ball is picked at random and then a second ball is picked at random from the remaining nine balls. Find the probability that the numbers on the two selected balls differ by \textbf{two or more}.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A box has \(10\) balls numbered \(1,2,\ldots,10\). Two balls are picked simultaneously, and randomly from the box. Find the probability that the numbers on the two selected balls differ by  \textbf{two or more}.
+	
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A box has \(10\) balls, \(6\) of which are black, and \(4\) of which are white. Three balls are removed from the box, their color unnoted. Find the probability that a fourth ball removed from the box is white.
+	
+	\begin{solution}
+		Solution requires a careful examination of the first three balls removed. The answer is:
+		\begin{align*}
+			& =\frac{\comb{6}{3}\comb{4}{0}}{\comb{10}{3}} \cdot \frac{4}{7}+\frac{\comb{6}{2}\comb{4}{1}}{\comb{10}{3}} \cdot \frac{3}{7}+\frac{\comb{6}{1}\comb{4}{2}}{\comb{10}{3}} \cdot \frac{2}{7}+\frac{\comb{6}{0}\comb{4}{3}}{\comb{10}{3}} \cdot \frac{1}{7} \\
+			& =\frac{2}{5}.
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question A machine consists of \(4\) components linked in parallel, so that the machine fails only if all four components fail. Assume component failures are independent of each other. If the components have probabilities \(0.1\), \(0.2\), \(0.3\) \& \(0.4\) of failing when the machine is turned on, what is the probability that the machine will function when turned on?
+	
+	\begin{solution}
+		The answer is:
+		\begin{align*}
+			& =1-(0.1)(0.2)(0.3)(0.4) \\
+			& =1-0.0024               \\
+			& =0.9976
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question If Sam and Peter are among \(n\) men who are arranged at random in a line, what is the probability that exactly \(k\) men stand between them?
+	
+	\begin{solution}
+		Sam, Peter and the other \(n-2\) men (totalling to \(n\)) can arrange in \(n!\) different ways.
+		\(k\) can be at least 0 (no others between Sam and Peter) and at most \(n-2\) (all others are between Sam and Peter). Use \(K\) to denote the \(k\)-people sequence between \(S\) and \(P\).
+		
+		Consider the group \(S-K-P\) when \(S\) is the first person in the line. This pattern can shift \((n-k-2)\) times until \(P\) becomes the last person in the line. So, the group \(S-K-P\) can be located in a total of \(1+(n-k-2)\) \(=\) \(n-k-1\) ways across the line.
+		
+		\(S\) and \(P\) among themselves can be ordered in \(2!\) ways.
+		
+		\((n-2)\) people (those who are not \(S\) and \(P\)) can be ordered in \((n-2)!\) ways.
+		
+		So, \(S\) and \(P\) and \(k\) people in between can be ordered in:
+		
+		\[
+		(n-k-1) \cdot 2! \cdot (n-2)!
+		\]
+		
+		ways.
+		
+		So, the probability asked is:
+		
+		\[
+		\frac{2(n-k-1)(n-2)!}{n!}, 0 \leq k \leq n-2
+		\]
+		
+		which is equal to:
+		
+		\[
+		\frac{2(n-k-1)}{n(n-1)}, \quad 0 \leq k \leq n-2.
+		\]
+		
+		Some selected cases will be covered in class for further clarification.
+		
+		
+		
+	\end{solution}
+	
+	\Question A business person lives near a subway station. She has two offices: \(A\) and \(B\). To go to \(A\), she takes a train on the uptown side of the platform; to go to \(B\), she takes a train on the downtown side of the platform. Since she is indifferent between the two offices, she simply takes the first train that comes along. In this way she lets chance determine whether she goes to \(A\) or to \(B\). She reaches the subway platform at a random moment every day. \(A\) and \(B\) trains arrive at the station equally often, which is every \(10\) minutes. Yet for some obscure reason she finds herself spending most of her time at \(A\): in fact, on the average she goes there nine out of every ten times. Can you think of a reason why the chance factor so heavily favors \(A\)? Explain in sufficient detail using a proper terminology and mathematical expressions when needed.
+	
+	\begin{solution}
+		Consider the possibility that one of the trains is passing at 09:00, 09:10, 09:20, \ldots and the other at 09:09, 09:19, 09:29, \ldots
+		
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{Conditional probability}
+
+Let \(A\) and \(B\) be two events. The conditional probability of event \(A\) given that \(B\) has occurred is denoted by \(\prob{A}{B}\), and is defined as:
+\[
+\prob{A}{B} = \frac{\prob{A \cap B}}{\prob{B}}, \textit{if } \prob{B} > 0
+\]
+Similarly,
+\[
+\prob{B}{A} = \frac{\prob{A \cap B}}{\prob{A}}, \textit{if } \prob{A} > 0
+\]
+The information that ``given that event B has occurred'' is called the \textbf{prior information}. Availability of prior information restricts our sample space from \(S\) to \(B\); so, when we study the probability of ``\(A\) given \(B\)'' we simply consider the part of \(A\) that is also in \(B\).
+\index{conditional probability}
+\index{probability!conditional}
+
+Based on our new definition and the earlier knowledge of probability calculations:
+\[
+\prob{A}{B} = \frac{\prob{A \cap B}}{\prob{B}} = \frac{\frac{n\left(A \cap B \right)}{n\left(S\right)}}{\frac{n\left(B\right)}{n\left(S\right)}} = \frac{n\left(A \cap B\right)}{n\left(B\right)}
+\]
+Also notice \& establish:
+\[
+\prob{A}{B}\prob{B} = \prob{A \cap B} = \prob{B}{A}\prob{A}
+\]
+
+Let \(E_1, E_2, \ldots, E_K\) be \(K\) mutually exclusive \& collectively exhaustive events. This means:
+\begin{itemize}
+	\item \(E_i \cap E_j = \emptyset, \forall i \neq j\)
+	\item \(E_1 \cup E_2 \cup \cdots \cup E_K = S\)
+\end{itemize}
+Then, probability of any event A can be written as:
+\begin{align*}
+	\prob{A} & = \prob{A \cap S}                                                                                       \\
+	& = \prob{A \cap \left(E_1 \cup E_2 \cup \cdots \cup E_K\right)}                                          \\
+	& = \prob{\left(A \cap E_1\right) \cup \left(A \cap E_2\right) \cup \cdots \cup \left(A \cap E_K \right)} \\
+	& = \prob{A \cap E_1} + \prob{A \cap E_2} + \cdots + \prob{A \cap E_K}                                    \\
+	& = \prob{A}{E_1}\prob{E_1} + \prob{A}{E_2}\prob{E_2} + \cdots + \prob{A}{E_K}\prob{E_K}
+\end{align*}
+Think about why \textbf{mutual exclusion} is a key property while establishing this result. Think also about the essence of \textbf{collective exhaustion}.
+
+\section{Bayes' Theorem}
+
+Let \(A\) and \(B\) be two events. Then,
+\[
+\prob{A}{B} = \frac{\prob{B}{A}\prob{A}}{\prob{B}}, \textit{if } \prob{B} > 0
+\]
+\[
+\prob{B}{A} = \frac{\prob{A}{B}\prob{B}}{\prob{A}}, \textit{if } \prob{A}> 0
+\]
+Indeed, this is very intuitive. Bayes' theorem provides a way of revising conditional probabilities by using available information. It also provides a procedure for determining how probabilities should be adjusted in the light of additional information. If you're interested in machine learning, note that one of its sub-branches is built solely on this theorem.
+\index{Bayes' theorem}
+\index{conditional probability!Bayes' theorem}
+
+Let \(E_1, E_2, \ldots, E_K\) be \(K\) mutually exclusive \& collectively exhaustive events \& let \(A\) be another event of interest. Then,
+\[
+\prob{E_i}{A} = \frac{\prob{A}{E_i}\prob{E_i}}{\prob{A}}
+\]
+or, equivalently:
+\[
+\prob{E_i}{A} = \frac{\prob{A}{E_i}\prob{E_i}}{\prob{A}{E_1}\prob{E_1} + \prob{A}{E_2}\prob{E_2} + \cdots + \prob{A}{E_K}\prob{E_K}}
+\]
+Regarding the denominator of the previous expression, remember that:
+
+\begin{align*}
+	& \prob{A}{E_1}\prob{E_1} + \prob{A}{E_2}\prob{E_2} + \cdots + \prob{A}{E_K}\prob{E_K}                    \\
+	& = \prob{A \cap E_1} + \prob{A \cap E_2} + \cdots + \prob{A \cap E_K}                                    \\
+	& = \prob{\left(A \cap E_1\right) \cup \left(A \cap E_2\right) \cup \cdots \cup \left(A \cap E_K \right)} \\
+	& = \prob{A \cap \left(E_1 \cup E_2 \cup \cdots \cup E_K\right)}                                          \\
+	& = \prob{A \cap S}                                                                                       \\
+	& = \prob{A}
+\end{align*}
+
+\begin{Exercise}
+	\Question Consider an epidemic where \(K\) out of every \(100\) people in the community is infected. Since the symptoms are not openly manifesting, a blood test is necessary to diagnose whether a given person is infected or not, and we know \(L\) out of every \(100\) people in the community has been tested in a perfectly random fashion. We also know that the test gives an erroneous result \(1\) out of every \(20\) times. The District Governor has made a press release today saying that the infection rate in the community is found to be \(10\)\% after some testing. \textbf{Given} this information, what is the rate of actual infections? How does your estimate depend on \(K\) and \(L\)? Answer using your knowledge of conditional probabilities and Bayes theorem.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Below is the map of a city in which tourists are trying to go from the lower-left corner to upper-right corner via a shortest path, where line segments are the streets to be followed.
+	\begin{center}
+		\begin{tikzpicture}[xscale=1.00,yscale=1.00]
+			\draw [<->] (0,4) node [above right] {}
+			|-%
+			(5,0) node [above right] {};%
+			\coordinate (z00) at (0,0);%
+			\coordinate (z01) at (0,1);%
+			\coordinate (z02) at (0,2);%
+			\coordinate (z03) at (0,3);%
+			\coordinate (z04) at (0,4);%
+			\coordinate (z10) at (1,0);%
+			\coordinate (z11) at (1,1);%
+			\coordinate (z12) at (1,2);%
+			\coordinate (z13) at (1,3);%
+			\coordinate (z14) at (1,4);%
+			\coordinate (z20) at (2,0);%
+			\coordinate (z21) at (2,1);%
+			\coordinate (z22) at (2,2);%
+			\coordinate (z23) at (2,3);%
+			\coordinate (z24) at (2,4);%
+			\coordinate (z30) at (3,0);%
+			\coordinate (z31) at (3,1);%
+			\coordinate (z32) at (3,2);%
+			\coordinate (z33) at (3,3);%
+			\coordinate (z34) at (3,4);%
+			\coordinate (z40) at (4,0);%
+			\coordinate (z41) at (4,1);%
+			\coordinate (z42) at (4,2);%
+			\coordinate (z43) at (4,3);%
+			\coordinate (z44) at (4,4);%
+			\coordinate (z50) at (5,0);%
+			\coordinate (z51) at (5,1);%
+			\coordinate (z52) at (5,2);%
+			\coordinate (z53) at (5,3);%
+			\coordinate (z54) at (5,4);%
+			%
+			\draw [thick] (z04)--(z14)--(z24)--(z34)--(z44)--(z54);%
+			\draw [thick] (z03)--(z13)--(z23)--(z33)--(z43)--(z53);%
+			\draw [thick] (z02)--(z12)--(z22)--(z32)--(z42)--(z52);%
+			\draw [thick] (z01)--(z11)--(z21)--(z31)--(z41)--(z51);%
+			\draw [thick] (z00)--(z10)--(z20)--(z30)--(z40)--(z50);%
+			\draw [thick] (z00)--(z01)--(z02)--(z03)--(z04);%
+			\draw [thick] (z10)--(z11)--(z12)--(z13)--(z14);%
+			\draw [thick] (z20)--(z21)--(z22)--(z23)--(z24);%
+			\draw [thick] (z30)--(z31)--(z32)--(z33)--(z34);%
+			\draw [thick] (z40)--(z41)--(z42)--(z43)--(z44);%
+			\draw [thick] (z50)--(z51)--(z52)--(z53)--(z54);%
+			\node (mark) at (-0.1,-0.1) [draw, red, minimum size = 3pt] {O};%
+			\node (mark) at (1.9,1.9) [draw, red, circle, minimum size = 3pt] {1};%
+			\node (mark) at (2.9,2.9) [draw, red, circle, minimum size = 3pt] {2};%
+			\node (mark) at (5.1,4.1) [draw, red, minimum size = 3pt] {D};%
+		\end{tikzpicture}
+	\end{center}
+	Supposing that a selected tourist knows very well what a shortest path is, what is the probability that his shortest path will pass through the point marked with (1)  given that his shortest path passes through the point marked with (2)? In your solution, make sure you have clearly shown the sample space, the events of interest, cardinalities of the sets involved and calculations.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{Independence of events}
+
+Let \(A\) and \(B\) be two events. If
+\[
+\prob{A} = \prob{A}{B}, \textit{when } \prob{B}>0
+\]
+or
+\[
+\prob{B} = \prob{B}{A}, \textit{when } \prob{A}>0
+\]
+then \(A\) and \(B\) are statistically independent events, and vice versa.
+\index{independence!events}
+
+If \(A\) and \(B\) are independent events, then
+\[
+\prob{A} = \prob{A}{B} = \frac{\prob{A \cap B}}{\prob{B}}
+\]
+and
+\[
+\prob{B} = \prob{B}{A} = \frac{\prob{A \cap B}}{\prob{A}}
+\]
+both of which to yield:
+\[
+\prob{A \cap B} = \prob{A}\prob{B}
+\]
+Checking for either the first two expressions or the third one, we can test for the independence of two events.
+\index{events!independence}
+
+The events \(E_1\), \(E_2\), \ldots, \(E_K\) are mutually statistically independent if and only if
+\[
+\prob{E_1 \cap E_2 \cap \cdots \cap E_K} = \prob{E_1}\prob{E_2} \cdots \prob{E_K}
+\]
+
+\begin{center}
+	\begin{tikzpicture}
+		\node[mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				When two events are independent, \textbf{we say they are independent}; when they are not independent, \textbf{we say `they are not independent'}, but \textbf{not say `they are dependent'}. The reason for such a naming is that \textbf{independence} is a mathematically defined property where \textbf{dependence} is not.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\begin{Exercise}
+	\Question Let \(S=\set{1,2,3,4}\) and assume each point has a probability of \(\frac{1}{4}\). Set \(A=\set{1,2}\), \(B=\set{1,3}\), \(C=\set{1,4}\). Show that the pairs of events \(A\) and \(B\), \(A\) and \(C\) \& \(B\) and \(C\) are independent.
+	
+	\begin{solution}
+		\begin{align*}
+			& S=\set{1,2,3,4}                                            \\
+			& \prob{\set{1}}=\prob{\set{2}}=\prob{\set{3}}=\prob{\set{4}}=1/4.
+		\end{align*}
+		
+		Consider \(A=\set{1,2}\) and \(B=\set{1,3}\).
+		
+		check whether \(\prob{A}{B}=\prob{A}\).
+		
+		\begin{align*}
+			& \prob{A}{B}=\frac{\prob{A \cap B}}{\prob{B}}                           \\
+			& A \cap B=\set{1}, \prob{A \cap B}=1 / 4, \prob{B}=1 / 2                  \\
+			& \text{So, } \prob{A}{B}=\frac{1/4}{1/2}=1 / 2\text{. }                 \\
+			& \prob{A}=1 / 2 \text{. So, } \prob{A}{B}=\prob{A} \text{, indicating }
+		\end{align*}
+		that events \(A\) and \(B\) are independent.
+		
+		Checking for the pairs \(A\) and \(C\) and \(B\) and \(C\) are straightforward.
+		
+		Lesson out of this exercise is not to confuse the concepts of independence and mutual exclusion.
+		
+	\end{solution}
+	
+	\Question Assume that, for a given family, any birth is equally likely to be a girl or boy. Given this, answer the following questions:
+	\begin{tasks}
+		\task If the family has \(3\) kids, what is the probability that exactly one of them is a girl?
+		\task If the family has \(3\) kids, what is the probability that at least one of them is a girl?
+		\task If the family would like to have at least one girl with probability \(0.95\) (or more), at least how many kids should they plan on having?
+	\end{tasks}
+	
+	\begin{solution}
+		Regarding 3 kids, all possible gender configurations can be listed as \((B, B, B)\), \((B, B, G)\), \((B, G, B)\), \((G, B, B)\), \((B, G, G)\), \((G, B, G)\), \((G, G, B)\), \((G, G, G)\), \(B\) denoting a boy and \(G\) denoting a girl.
+		\begin{enumerate}
+			\item In three out of these 8 configurations, the family has exactly one baby girl. So, the answer is \(3/8\).
+			\item \(7/8\)
+			\item Suppose the family will have at least one baby girl among \(n\) kids. Then,
+			\begin{align*}
+				1-\frac{1}{2^{n}} & \geq 0.95            \\
+				0.05              & \geq \frac{1}{2^{n}} \\
+				2^{n}             & \geq 20
+			\end{align*}
+			is found; indicating that \(n\) must be at least \(5\).
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Forty-four percent of the students at a given university are males. Ten percent of the students are engineering students. Two percent of the students are men in engineering. If a student is selected at random, find the conditional probability that:
+	\begin{tasks}
+		\task the student is male given that the student is an engineering student
+		\task the student is an engineering student given that the student is male
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Two fair dice are rolled. What is the probability that at least one lands on 6 given that the dice land on different numbers?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Consider an urn containing \(8\) white and \(4\) red balls. Four balls are to be drawn with replacement. What is the conditional probability that the first and third balls drawn will be white given that the sample drawn contains exactly \(3\) white balls?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question The probability that a new machine functions for over \(30\) months is \(0.8\), the probability that it functions for over \(60\) months is \(0.4\). If a new machine is still working after \(30\) months, what is the probability that its total life will exceed \(60\) months?
+	
+	\begin{solution}
+		\(T\) denoting the duration of time during which the machine functions, we are given that \(\prob{T>30}=0.8\) and \(\prob{T>60}=0.4\).
+		\begin{align*}
+			\prob{T>60}{T>30} & =\frac{\prob{T>60}}{\prob{T>30}} \\
+			& =\frac{0.4}{0.8}                 \\
+			& =0.5
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question Let \(A\), \(B\), and \(C\) be three events such that \(A\) and \(B\) are independent, \(A\) and \(C\) are mutually exclusive, \ie \(A \cap C = \emptyset\), and \(\prob{A}=0.4\), \(\prob{B}=0.3\), \(\prob{C}=0.2\), \(\prob{C}{B}=1/3\). Find:
+	\begin{tasks}
+		\task \(\prob{A \cup C}\)
+		\task \(\prob{A \cup B}\)
+		\task \(\prob{B \cup C}\)
+		\task \(\prob{A \cup B \cup C}\)
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question We have \(3\) boxes. Box labeled \(1\) contains \(3\) white and \(5\) black balls. Box labeled \(2\) contains \(2\) white and \(6\) black balls and box labeled \(3\) contains \(4\) white and \(4\) black balls. We first select a box at random, then choose a ball from that box at random.
+	\begin{tasks}
+		\task What is the probability that the chosen ball is white.
+		\task Given that the ball chosen is white, what is the probability that the ball was chosen from box 1.
+		\task Are the events of choosing a white ball and choosing box \(1\) independent?
+		\task Are the events of choosing a white ball and choosing box \(2\) independent?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A red die and a white die are rolled.
+	\begin{tasks}
+		\task Are the event that the sum of the numbers is equal to \(7\) and the event the red die is \(1\) independent?
+		\task Are the event that the sum of the numbers is equal to \(7\) and the event that at least one of the dice turned up \(1\) independent?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question An Economics instructor would like to find out the percentage of students who cheat in a homework. Since students do not like to look like a cheater in the eye of the instructor, the instructor constructed the following procedure in order to eliminate the incentive to misreport:
+	
+	\textit{The student is asked to roll a die and without showing the result to the instructor answer the question ``Did you cheat in the homework?'' as YES or NO as follows:
+		If the number shown is \(1\), then answer as NO, no matter what the true answer is. If the number shown is \(6\), then answer as YES, no matter what the true answer is. If the number shown is \(2\), \(3\), \(4\) or \(5\), then answer truthfully.}
+	
+	After surveying a large group of students, using this method, the instructor calculated that \(60\)\% of the students answered ``yes. What can you say about the percentage of students who cheated in the homework? That is, what is the probability that a randomly selected student has cheated?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question In a simple experimental setup, the subjects (individuals) roll a fair die and toss a coin in a hidden chamber. If the number shown by die is \(1\), they report the coin toss as Head regardless of the actual outcome. If the number shown by die is \(2\) or \(3\), they report the coin toss as Tail regardless of the actual outcome. If the number shown by die is \(4\), \(5\) or \(6\), they report the coin toss result truthfully. After experimenting with a large number of subjects, we observe that \(47\)\% of the subjects reported Head. Based on this information, can we say that the coin is fair?
+	
+	\begin{solution}
+		\(H\): Head event
+		\(T\): Tail event
+		\(D_{1}\): Die shows \(1\) event
+		\(D_{23}\): Die shows \(2\) or \(3\)
+		\(D_{456}\): Die shows \(4\), \(5\) or \(6\)
+		\(x\): True probability of a Head.
+		The question gives us:
+		\begin{align*}
+			\prob{H} & =\prob{H}{D_{1}} \prob{D_{1}}+\prob{H}{D_{23}} \prob{D_{23}}+\prob{H}{D_{456}} \\
+			0.47     & =1 \cdot \frac{1}{6}+0 \cdot \frac{2}{6}+x \cdot \frac{3}{6}                   \\
+			0.5x     & =0.47-\frac{1}{6}                                                              \\
+			x        & =0.61
+		\end{align*}
+		Since \(0.61 \neq 0.5\), the coin is not fair.
+		
+	\end{solution}
+	
+	\Question Firm \(A\) is considering whether it should submit a bid for a new shopping center. In the past, Firm \(A\)'s competitor, Firm \(B\), has submitted bids \(70\)\% of the time. If Firm \(B\) does not bid, the probability that Firm \(A\) will get the job is \(0.5\). If Firm \(B\) does bid, the probability that Firm \(A\) will get the job is \(0.25\).
+	\begin{tasks}
+		\task What is the probability that Firm A will get the job?
+		\task If we are told that Firm \(A\) got the job what is the probability that Firm \(B\) did not bid?
+	\end{tasks}
+	
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question \(90\)\% of students who have not properly prepared for an exam receive a low grade. \(10\)\% of students who prepared well also receive a low grade. We know that \(3\) out of every \(4\) students in a college do prepare well for their exams.
+	\begin{tasks}
+		\task What is the probability that a randomly selected student in this university is a low-scorer?
+		\task If we know a student is a low-scorer, what is the probability that she/he has not properly prepared for her/his exam?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question We have \(3\) boxes. Box labeled \(1\) contains \(3\) white and \(5\) black balls. Box labeled \(2\) contains \(2\) white and \(6\) black balls and box labeled \(3\) contains \(4\) white and \(4\) black balls. We first select a box at random, then choose a ball from that box at random.
+	\begin{tasks}
+		\task What is the probability that the chosen ball is white?
+		\task Given that the ball chosen is white, what is the probability that the ball was chosen from box \(1\)?
+	\end{tasks}
+	
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A certain disease is seen in \(1\) out of every \(M\) people in a society. Luckily, there is a diagnostic blood test to detect the disease which yields a wrong result in \(1\) out of every \(N\) applications.
+	\begin{tasks}
+		\task If a person is said to have had the disease after the blood test, what is the probability that she/he actually is sick? Express your answer in terms of \(M\) and \(N\).
+		\task Under which configuration of \(M\) and \(N\) the test is more reliable?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Three students are given the same problem to solve. They work on the problem independently and student \(1\), \(2\), and \(3\) have probabilities \(0.8\), \(0.7\), and \(0.6\) of solving it, respectively.
+	\begin{tasks}
+		\task What is the probability that none of them solves the problem?
+		\task What is the probability that the problem will be solved (that is, by at least one of them)?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question There is a \(30\)\% chance that it rains on any particular day.
+	What is the probability that there is at least one rainy day within a \(7\)-day period?
+	Given that there is at least one rainy day, what is the probability that there are at least two rainy days?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A symmetric die is rolled \(3\) times. If it is known that face \(1\) appeared at least once, what is the probability that it appeared exactly once?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Suppose two identical and perfectly balanced coins are tossed once:
+	\begin{tasks}
+		\task Find the conditional probability that both coins show a head given that the first shows a head.
+		\task Find the conditional probability that both are heads given that at least one of them is a head.
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Suppose that the population of a certain city is \(40\)\% male and \(60\)\% female. Suppose also that \(50\)\% of the males and \(30\)\% of the females smoke. Find the probability that a smoker is male.
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question Winner, Loser and Tailung are three cats. Winner jumps on the kitchen table \(5\) times in a typical day, Loser \(10\) times and Tailung \(15\) times. Each time Winner jumps on the table, there is a \(50\)\% probability that she will push something off to floor. For Loser and Tailung this probability is \(30\)\% and \(10\)\%, respectively. Suppose now, I've been watching TV in the living room armchair when I heard the noise of something fell from the kitchen table. What is the probability that Winner has done it?
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+\end{Exercise}
+
+
+\section{Bivariate probabilities}
+
+Consider \(A_1\), \(A_2\), \ldots, \(A_K\) which are \(K\) mutually exclusive and collectively exhaustive events in a random experiment. Consider also \(B_1\), \(B_2\), \ldots, \(B_L\) which are \(L\) mutually exclusive and collectively exhaustive events in another random experiment. Now, consider the simultaneous happenings from the two random experiments; this is nothing but a joint view of the two random experiments \& by definition another random experiment. In this joint random experiment, an event \(C_{ij}\) is defined as:
+\[
+C_{ij} = A_i \cap B_j, i = 1, 2, \ldots K; j = 1, 2, \ldots, L
+\]
+Of course,
+\[
+\sum_{i} \sum_{j} \prob{C_{ij}} = 1
+\]
+As there are two variables here, namely \(A_i\)'s and \(B_i\)'s, this setup is called a bivariate probability setup. Considering all its outcomes, we'll have:
+\begin{center}
+	\begin{tabular}{|c|c|c|c|c|} \hline
+		& \(B_1\)                 & \(B_2\)                 & \(\ldots\) & \(B_L\)                 \\ \hline
+		\(A_1\)    & \(\prob{A_1 \cap B_1}\) & \(\prob{A_1 \cap B_2}\) & \(\ldots\) & \(\prob{A_1 \cap B_L}\) \\ \hline
+		\(A_2\)    & \(\prob{A_2 \cap B_1}\) & \(\prob{A_2 \cap B_2}\) & \(\ldots\) & \(\prob{A_2 \cap B_L}\) \\ \hline
+		\(\ldots\) & \(\ldots\)              & \(\ldots\)              & \(\ldots\) & \(\ldots\)              \\ \hline
+		\(A_K\)    & \(\prob{A_K \cap B_1}\) & \(\prob{A_K \cap B_2}\) & \(\ldots\) & \(\prob{A_K \cap B_L}\) \\ \hline
+	\end{tabular}
+\end{center}
+As noted earlier, \(\sum_{i} \sum_{j} \prob{C_{ij}} = 1\); so, the probabilities given in the table add up to \(1\).
+\index{bivariate probabilities}
+
+
+\section{Joint, marginal and conditional probabilities}
+
+In the bivariate setup:
+\[
+\prob{A_i \cap B_j}
+\]
+are the \textbf{joint probabilities}.
+\[
+\prob{A_i} = \sum_{j=1}^{L} \prob{A_i \cap B_j}, \forall i
+\]
+\[
+\prob{B_j} = \sum_{i=1}^{K} \prob{A_i \cap B_j}, \forall j
+\]
+are the \textbf{marginal probabilities}.
+\[
+\prob{A_i}{B_j} = \frac{\prob{A_i \cap B_j}}{\prob{B_j}}
+\]
+and,
+\[
+\prob{B_j}{A_i} = \frac{\prob{A_i \cap B_j}}{\prob{A_i}}
+\]
+are the \textbf{conditional probabilities}, using our previous knowledge, and notations.
+Referring to our table of bivariate probabilities:
+\begin{itemize}
+	\item Joint probabilities are the figures given in the table
+	\item Column and row sums are the marginal probabilities
+	\item To calculate the conditional probabilities for a column or row, we divide the joint probabilities in the column or row by the respective marginal probability of the column or row
+\end{itemize}
+\index{joint probability}
+\index{marginal probability}
+\index{conditional probability}
+
+
+\section{Independence of Events}
+
+Let \(A\) and \(B\) be a pair of events, where \(A\) is broken into \(K\) mutually exclusive and collectively exhaustive events
+\begin{center}
+	\(A_1\), \(A_2\), \ldots, \(A_K\)
+\end{center}
+and \(B\) is broken into \(L\) mutually exclusive and collectively exhaustive events
+\begin{center}
+	\(B_1\), \(B_2\), \ldots, \(B_L\)
+\end{center}
+If every \(A_i\) is statistically independent of every \(B_j\), then \(A\) and \(B\) are independent events.
+\index{events!independence}
+\index{independence!events}
+
+\begin{Exercise}
+	\Question The following cross tabulation has been formed using a corporation's data:
+	\begin{center}
+		\begin{tabular}{|l|c|c|} \hline
+			(Frequency) &                            &                            \\ \hline
+			& Promotion status last year & Promotion status last year \\ \hline
+			Gender      & Promoted                   & Not promoted               \\ \hline
+			Male        & \(60\)                     & \(30\)                     \\ \hline
+			Female      & \(70\)                     & \(105\)                    \\ \hline
+		\end{tabular}
+	\end{center}
+	\begin{tasks}
+		\task Are gender events and promotion events independent?
+		\task Are gender and promotion independent?
+	\end{tasks}
+	\begin{solution}
+		The following cross tabulation has been formed using a corporation's data:
+		\begin{center}
+			\begin{tabular}{|l|c|c|} \hline
+				(Frequency) &                            &                            \\ \hline
+				& Promotion status last year & Promotion status last year \\ \hline
+				Gender      & Promoted                   & Not promoted               \\ \hline
+				Male        & \(60\)                     & \(30\)                     \\ \hline
+				Female      & \(70\)                     & \(105\)                    \\ \hline
+			\end{tabular}
+		\end{center}
+		\begin{enumerate}
+			\item Are gender events and promotion events independent?
+			\item Are gender and promotion independent?
+		\end{enumerate}
+	\end{solution}
+	
+\end{Exercise}
+\newpage

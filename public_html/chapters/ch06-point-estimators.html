@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en" data-active-page="ch06-point-estimators">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Point estimators - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 6</p>
+        <h1>Point estimators</h1>
+      </header>
+      <div class="content">
+        <h2 id="point-estimation">Point estimation</h2>
+<p>Based on our earlier studies and practice, we now move toward the study of estimating population parameters. Let’s use <span class="math inline">\(\theta\)</span> to denote, generally speaking, our parameter of interest. Very first of all, we don’t know the value of <span class="math inline">\(\theta\)</span>. That’s why we are estimating it. All we know/have is a sequence of values which are coming out of the population. Formally, <span class="math inline">\(\left\{x_{i}\right\}_{i = 1}^{N}\)</span> is the population and <span class="math inline">\(\left\{x_{i}\right\}_{i = 1}^{n}\)</span> is our sample. Naturally the second one is a subset of the first. As we’ll discuss in detail later, our sample is better to be a random and large enough sample. So, our problem is to come up with a formula to find <span class="math inline">\(\theta\)</span>; using a function notation <span class="math display">\[\hat{\theta} = \hat{\theta}\left(\left\{x_{i}\right\}_{i=1}^{n}\right)\]</span></p>
+<p>In the expression <span class="math inline">\(\hat{\theta}\left(\left\{x_{i}\right\}_{i=1}^{n}\right)\)</span>, the <span class="math inline">\(\hat{\theta}\left(.\right)\)</span> is our <strong>estimator</strong>, <em>i.e.</em>, our formula to find a value for the unknown <span class="math inline">\(\theta\)</span>. The <span class="math inline">\(\hat{\theta}\)</span> on the left hand side is called an <strong>estimate</strong> of <span class="math inline">\(\theta\)</span>. <strong>Estimation</strong> is the name of the thing we are doing in here.</p>
+<p>So, in the task of <strong>estimation</strong>, we use an <strong>estimator</strong> to obtain an <strong>estimate</strong>.</p>
+<p>As we are seeking for a single value as an estimate here, what we do fall into the category of <strong>point estimation</strong>.</p>
+<p>Notice that <span class="math inline">\(\theta\)</span> is unknown. <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> is our data set, at hand and is known, possibly we collect or gather. <span class="math inline">\(\hat{\theta}\)</span> as a function of <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> is an estimator, possibly we derive. <span class="math inline">\(\hat{\theta}\)</span> as a numerical result is an estimate, possibly we calculate. The task to find a value <span class="math inline">\(\hat{\theta}\)</span> for <span class="math inline">\(\theta\)</span> is estimation, possibly we perform.</p>
+<p>Note that, while studying the properties of <span class="math inline">\(\theta\left(.\right)\)</span>, we prefer writing it as <span class="math display">\[\hat{\theta}\left(\left\{X_i\right\}_{i=1}^{n}\right)\]</span> rather than <span class="math display">\[\hat{\theta}\left(\left\{x_i\right\}_{i=1}^{n}\right)\]</span> as this practice allows us to refer to statistical properties of <span class="math inline">\(X_i\)</span>.</p>
+<p>For our point estimators, we seek to attain three important properties which are <strong>Unbiasedness</strong>, <strong>Consistency</strong> and <strong>Efficiency</strong>.</p>
+<h3 id="unbiasedness">Unbiasedness</h3>
+<p><span class="math display">\[\operatorname{E}\!\left(\hat{\theta}\right) = \theta\]</span> Unbiasedness is an individual property. If <span class="math inline">\(\hat{\theta}\)</span> is an unbiased estimator, repeating the task of estimation several times, using a different random sample of <span class="math inline">\(n\)</span> observations each time, we come up with <span class="math inline">\(\theta\)</span>, on average. That is <span class="math inline">\(\operatorname{E}\!\left(\hat{\theta}\left(\left\{X_{i}\right\}_{i=1}^{n}\right)\right) = \theta\)</span></p>
+<h3 id="efficiency">Efficiency</h3>
+<p>Efficiency is a comparative property. <span class="math inline">\(\hat{\theta}_{1}\)</span> and <span class="math inline">\(\hat{\theta}_{2}\)</span> being two estimators of <span class="math inline">\(\theta\)</span>, if <span class="math display">\[\operatorname{Var}\left(\hat{\theta}_{1}\right) &lt; \operatorname{Var}\left(\hat{\theta}_{2}\right)\]</span> then <span class="math inline">\(\hat{\theta}_{1}\)</span> is a <strong>more efficient</strong> estimator than <span class="math inline">\(\hat{\theta}_{2}\)</span>. Notice that <span class="math inline">\(\operatorname{Var}\left(\hat{\theta}_{1}\left(\left\{X_{i}^{n}\right\}\right)\right) &lt; \operatorname{Var}\left(\hat{\theta}_{2}\left(\left\{X_{i}^{n}\right\}\right)\right)\)</span> inequality must hold at all times, <em>i.e.</em>, for all <span class="math inline">\(n\)</span>.</p>
+<h3 id="consistency">Consistency</h3>
+<p><span class="math display">\[\lim_{n \to \infty} \operatorname{Var}\left(\hat{\theta}\right) = 0\]</span> Consistency is an individual property. Consider <span class="math inline">\(\hat{\theta} = \hat{\theta}\left(\left\{X_{i}\right\}_{i = 1}^{n}\right)\)</span>. If <span class="math inline">\(\hat{\theta}\)</span> is a consistent estimator, repeating the task of estimation with larger samples reduces the error of estimation. That is, <span class="math display">\[\operatorname{Var}\left(\hat{\theta}\left(\left\{X_{i}\right\}_{i = 1}^{n}\right)\right) \xrightarrow{n \rightarrow \infty} 0\]</span></p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Consider a population that is uniformly distributed over the interval <span class="math inline">\(\left[0,\beta\right]\)</span> where <span class="math inline">\(\beta\)</span> is an unknown positive number that we want to estimate. Three alternative estimators are given to serve our purpose as:</p>
+<p><span class="math inline">\(\hat{\beta}_{1} = \max \left\{X_{1}, X_{2}, \ldots, X_{n}\right\}\)</span> <span class="math inline">\(\hat{\beta}_{1} =\left(\frac{\left(n+1\right)}{n}\right) \max \left\{X_{1}, X_{2}, \ldots, X_{n}\right\}\)</span> <span class="math inline">\(\hat{\beta}_{3} = 2\left(\frac{X_{1}, X_{2}, \ldots, X_{n}}{n}\right)\)</span></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Estimator</th>
+<th style="text-align: center;">Expected value</th>
+<th style="text-align: center;">Variance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hat{\beta}_{1}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{n}{n+1}\beta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{n\beta^{2}}{\left(n+2\right)\left(n+1\right)^{2}}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hat{\beta}_{2}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{\beta^{2}}{\left(n+2\right)n}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\hat{\beta}_{3}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\frac{\beta^{2}}{3n}\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>If you had to choose one of these estimators, which one would you pick? Why?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Among the three rival estimators, <span class="math inline">\(\hat{\beta}_{1}\)</span>, <span class="math inline">\(\hat{\beta}_{2}\)</span> and <span class="math inline">\(\hat{\beta}_{3}\)</span>; <span class="math inline">\(\hat{\beta}_{2}\)</span> and <span class="math inline">\(\hat{\beta}_{3}\)</span> are unbiased as: <span class="math display">\[\begin{align*}
+            &amp; \operatorname{E}\!\left(\hat{\beta}_{2}\right)=\beta \\
+            &amp; \operatorname{E}\!\left(\hat{\beta}_{3}\right)=\beta
+\end{align*}\]</span> Both <span class="math inline">\(\hat{\beta}_{2}\)</span> and <span class="math inline">\(\hat{\beta}_{3}\)</span> are consistent as: <span class="math display">\[\lim _{n \rightarrow \infty} \operatorname{Var}\left(\hat{\beta}_{2}\right)=\lim _{n \rightarrow \infty} \frac{\beta^{2}}{(n+2) n}=0\]</span> and <span class="math display">\[\lim _{n \rightarrow \infty} \operatorname{Var}\left(\hat{\beta}_{3}\right)=\lim _{n \rightarrow \infty} \frac{\beta^{2}}{3 n}=0\]</span> For <span class="math inline">\(n&gt;1, \operatorname{Var}\left(\hat{\beta}_{2}\right)&lt;\operatorname{Var}\left(\hat{\beta}_{3}\right)\)</span>. So, <span class="math inline">\(\hat{\beta}_{2}\)</span> is more efficient than <span class="math inline">\(\hat{\beta}_{3}\)</span>. So, we choose <span class="math inline">\(\hat{\beta}_{2}\)</span>.</p>
+</blockquote>
+<p>Consider a population that is uniformly distributed over an interval <span class="math inline">\(\left[0, \beta\right]\)</span> where <span class="math inline">\(\beta\)</span> is an unknown positive number that we would like to estimate. We take a sample of size <span class="math inline">\(3\)</span> from this population and use the <strong>sample maximum</strong> as an estimate for the population maximum.</p>
+<div class="enumerate">
+<p>What is the PDF of this estimator, <em>i.e.</em>, what is the sampling distribution of the sample maximum? What is the expected value of this estimator? Is this estimator an unbiased estimator for <span class="math inline">\(\beta\)</span>? Suggest one more estimator for <span class="math inline">\(\beta\)</span> which is unbiased.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p><span class="math inline">\(\hat{\beta}\)</span> is defined as: <span class="math display">\[\hat{\beta}=\max \left\{x_{1}, x_{2}, x_{3}\right\}\]</span> Where <span class="math inline">\(x_{1}, x_{2}\)</span> and <span class="math inline">\(x_{3}\)</span> are the sample observations. Representing each observation <span class="math inline">\(x_{i}\)</span> as a random variable <span class="math inline">\(X_{i}\)</span>: <span class="math display">\[\hat{\beta}=\max \left\{X_{1}, X_{2}, X_{3}\right\}\]</span> is attained, which is to be used in the subsequent computations. <span class="math inline">\(CDF\)</span> of <span class="math inline">\(\hat{\beta}\)</span>, <span class="math inline">\(F_{\hat{\beta}}\!\left(t\right)\)</span> is defined as a function of <span class="math inline">\(t\)</span> as follows: <span class="math display">\[F_{\hat{\beta}}\!\left(t\right)=\operatorname{P}\!\left(\hat{\beta} \leq t\right)=\operatorname{P}\!\left(\max \left\{X_{1}, X_{2}, X_{3}\right\} \leq t\right) .\]</span> Assuming that <span class="math inline">\(X_{1}, X_{2}\)</span> and <span class="math inline">\(X_{3}\)</span> are independent random variables, <span class="math display">\[\begin{align*}
+                &amp; \operatorname{P}\!\left(\max \left\{X_{1}, X_{2}, X_{3}\right\} \leq t\right) \\
+                =&amp; \operatorname{P}\!\left(X_{1} \leq t \text{ and } X_{2} \leq t \text{ and } X_{3} \leq t\right) \\
+                =&amp; \operatorname{P}\!\left(X_{1} \leq t\right) \cdot \operatorname{P}\!\left(X_{2} \leq t\right) \cdot \operatorname{P}\!\left(X_{3} \leq t\right)
+\end{align*}\]</span> can be written. Since <span class="math inline">\(X_{1}\)</span>, <span class="math inline">\(X_{2}\)</span> and <span class="math inline">\(X_{3}\)</span> come from a <span class="math inline">\(\operatorname{Uniform}(0, \beta)\)</span> distribution: <span class="math display">\[\begin{align*}
+                &amp;\operatorname{P}\!\left(X_{1} \leq t\right)=\frac{t}{\beta}, \\
+                &amp;\operatorname{P}\!\left(X_{2} \leq t\right)=\frac{t}{\beta}, \\
+                &amp;\operatorname{P}\!\left(X_{3} \leq t\right)=\frac{t}{\beta}
+\end{align*}\]</span> Then, <span class="math inline">\(F_{\hat{\beta}}\!\left(t\right)=\frac{t^{3}}{\beta^{3}}\)</span> is obtained and it further yields: <span class="math display">\[f_{\hat{\beta}}\!\left(t\right)=\frac{d F_{\hat{\beta}}\!\left(t\right)}{d t}=\frac{3 t^{2}}{\beta^{3}} .\]</span></p></li>
+<li><p><span class="math inline">\(\operatorname{E}\!\left(\hat{\beta}\right)=\int_{-\infty}^{\infty} t f_{\hat{\beta}}\!\left(t\right) d t=\int_{0}^{\beta} t \frac{3 t^{2}}{\beta^{3}} d t\)</span> <span class="math display">\[\begin{align*}
+                &amp;=\left.\frac{3}{4} \frac{t^{4}}{\beta^{3}}\right|_{0} ^{3} \\
+                &amp;=\frac{3}{4} \beta
+\end{align*}\]</span></p></li>
+<li><p>As <span class="math inline">\(\operatorname{E}\!\left(\hat{\beta}\right)=\frac{3}{4} \beta&lt;\beta\)</span>, <span class="math inline">\(\hat{\beta}\)</span> is not an unbiased estimator of <span class="math inline">\(\beta\)</span>.</p></li>
+<li><p><span class="math inline">\(\tilde{\beta}=\frac{4}{3} \max \left\{x_{1}, x_{2}, x_{3}\right\}\)</span> is an unbiased estimator of <span class="math inline">\(\beta\)</span>. Check why/how.</p></li>
+</ol>
+</blockquote>
+<p>In a pasta factory, due to a miscalibration of the machinery, all spaghetti sticks produced had different lengths on a given day, then randomly packed and shipped to different locations and consumers. We wonder the length of the longest spaghetti stick produced that day. Offer a good statistical estimator to address this problem and discuss/evaluate its properties.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p><span id="german-tank-problem" class="note-target"></span>German tank problem</p>
+<p>The problem is named after its use by Allied forces in World War II to estimate the monthly rate of German tank production from limited data. The approach enjoys the manufacturing practice of assigning and attaching ascending sequences of serial numbers to tank components, with some tanks being captured in battle by Allied forces. <span class="math inline">\(N\)</span> being the total number of tanks produced, <span class="math inline">\(m\)</span> being the highest serial number observed and <span class="math inline">\(k\)</span> being the number of tanks captured, the estimator for <span class="math inline">\(N\)</span> is given by: <span class="math display">\[\hat{N} = m + \frac{m}{k} - 1\]</span> Examine and explain each term in the formula.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The purpose in the German tank problem is to estimate the population size <span class="math inline">\(N\)</span>. Supposing that German tank manufacturers number their tanks in an intuitive fashion, estimation of population size and estimation of population maximum are similar problems. <span class="math inline">\(m\)</span> being the highest (largest) serial number among the captured tanks and <span class="math inline">\(k\)</span> being the number of tanks captured (i.e., sample size), the estimator for <span class="math inline">\(N\)</span> is given by: <span class="math display">\[\hat{N}=m+\frac{m}{k}-1\]</span> In the formula, the first term (<span class="math inline">\(m\)</span>) reflects the intuition that "sample maximum" is a good estimator of population maximum. However, when <span class="math inline">\(k\)</span> is so small, it is not likely to observe higher serial numbers in the sample (among the captured tanks). To account for this, the <span class="math inline">\(m / k\)</span> term is added to the first one. This term, for small k, yields a substantial addition to <span class="math inline">\(\hat{N}\)</span>. For large <span class="math inline">\(k\)</span>, the addition to <span class="math inline">\(\hat{N}\)</span> is limited. At the extreme, if <span class="math inline">\(k=N\)</span>, then <span class="math inline">\(m\)</span> is also equal to N. Such a configuration yields: <span class="math display">\[\hat{N}=N+\frac{N}{N}-1=N\]</span> indicating that ’when we capture all tanks, we, by definition know the total number of tanks.</p>
+</blockquote>
+</blockquote>
+<p>Previously, we’ve studied the properties of point estimators in a thorough manner. However, we didn’t devote any efforts to derivation of the estimators. In this chapter, we do it. This chapter introduces three techniques to yield point estimators of distributional parameters of populations or data generating processes. We’ll consider three techniques (estimation criteria, estimation rules, or principles):</p>
+<ul>
+<li><p>Least squares (<em>LS</em>) technique</p></li>
+<li><p>Maximum likelihood (<em>ML</em>) technique</p></li>
+<li><p>Method of moments (<em>MM</em>) technique</p></li>
+</ul>
+<p>We are now taking into consideration the problem of estimating distributional parameters. Our task here is to derive the relevant mathematical formulas to generate numerical estimates. Recall that these formulas are called <strong>estimators</strong>.</p>
+<h2 id="least-squares-technique-ls">Least squares technique: LS</h2>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n} \subset \left\{x_{i}\right\}_{i=1}^{N} \sim \operatorname{Normal}(\mu, \sigma^{2})\)</span> where we want to estimate unknown <span class="math inline">\(\mu\)</span> using our data. If we define a function <span class="math inline">\(S\)</span> like: <span class="math display">\[S\left(\hat{\mu}|\left\{x_{i}\right\}_{i=1}^{n}\right) = \sum_{i = 1}^{n}\left(x_{i} - \hat{\mu}\right)^{2}\]</span> we can easily see it as a loss (or punishment) function. Solving: <span class="math display">\[\min_{\hat{\mu}} \sum_{i=1}^{n}\left(x_{i} - \hat{\mu}\right)^{2}\]</span> we find our estimator. <span class="math display">\[\begin{align*}
+    \frac{dS\left(.\right)}{d\hat{\mu}} = \sum_{i=1}^{n} 2\left(x_{i} - \hat{\mu}\right)\left(-1\right) &amp;= 0 \text{ (\text{F.O.C.})} \\
+    -2 \sum_{i=1}^{n}\left(x_{i} - \hat{\mu}\right) &amp;= 0 \\
+    \sum_{i=1}^{n}\left(x_{i} - \hat{\mu}\right) &amp;= 0 \\
+    \sum_{i=1}^{n} x_{i} &amp;= \sum_{i=1}^{n} \hat{\mu}\\
+    n \hat{\mu} &amp; = \sum_{i=1}^{n} x_{i}
+\end{align*}\]</span> So, <span class="math display">\[\hat{\mu} = \frac{\sum_{i=1}^{n} x_{i}}{n} = \bar{x}\]</span> is found. By minimizing the loss function, we’ve obtained the <em>LS</em> estimator for <span class="math inline">\(\mu\)</span>, which is <span class="math inline">\(\hat{\mu}\)</span>. Notice that, minimization of <span class="math inline">\(S\)</span> here is equivalent to minimization of the unknown variance.</p>
+<h2 id="maximum-likelihood-technique-ml">Maximum likelihood technique: ML</h2>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n} \subset \left\{x_{i}\right\}_{i=1}^{N} \sim \operatorname{Poisson}(\lambda)\)</span> where we want to estimate unknown <span class="math inline">\(\lambda\)</span> using our data. Let’s denote the estimator as <span class="math inline">\(\hat{\lambda}\)</span>. So, the likelihood of any <span class="math inline">\(x_{i}\)</span> in our data set is: <span class="math display">\[f\!\left(x_{i}\right) = \frac{\mathrm{e}^{-\hat{\lambda}}\hat{\lambda}^{x_{i}}}{x_{i}!}\]</span> Then, the likelihood of the whole data set becomes: <span class="math display">\[L\!\left(\hat{\lambda} | \left\{x_{i}\right\}_{i=1}^{n}\right) = \prod_{i=1}^{n} \frac{\mathrm{e}^{-\hat{\lambda}}\hat{\lambda}^{x_{i}}}{x_{i}!}\]</span> which is to be maximized to find <span class="math inline">\(\hat{\lambda}\)</span>.</p>
+<p>For computational ease, we take the natural logarithm of the likelihood function and call it <strong>log-likelihood function</strong>, denoted <span class="math inline">\(LogL\)</span>. <span class="math display">\[\begin{align*}
+    \operatorname{LogL}\!\left(\hat{\lambda} | \left\{x_{i}\right\}_{i=1}^{n}\right) 
+    &amp; = \sum_{i=1}^{n}\left(\ln \mathrm{e}^{-\hat{\lambda}} + \ln \hat{\lambda}^{x_{i}} - \ln x_{i}! \right) \\
+    &amp; = \sum_{i=1}^{n}\left(-\hat{\lambda}\right) + \sum_{i=1}^{n}\left(x_{i} \ln \hat{\lambda}\right) - \sum_{i=1}^{n}\left( \ln x_{i}! \right)
+\end{align*}\]</span> Thus, <span class="math display">\[\operatorname{LogL}\!\left(.\right) = -n\hat{\lambda} + \ln \hat{\lambda} \sum_{i=1}^{n} x_{i} - \sum_{i=1}^{n} \ln x_{i} !\]</span> Solving, <span class="math display">\[\max_{\hat{\lambda}}\left(-n\hat{\lambda} + \ln \hat{\lambda} \sum_{i=1}^{n} x_{i} - \sum_{i=1}^{n} \ln x_{i} !\right)\]</span> <span class="math display">\[\begin{align*}
+    \frac{d\operatorname{LogL}\!\left(.\right)}{d\hat{\lambda}} = -n + \frac{1}{\hat{\lambda}}\sum_{i=1}^{n} x_{i} &amp;= 0\left(\text{F.O.C.}\right) \\
+    \frac{1}{\hat{\lambda}}\sum_{i=1}^{n} x_{i}&amp;= n\\
+    \hat{\lambda} &amp;= \frac{\sum_{i=1}^{n} x_{i}}{n}
+\end{align*}\]</span> is found. By maximizing the likelihood function, we’ve obtained the <em>ML</em> estimator for <span class="math inline">\(\lambda\)</span>, which is <span class="math inline">\(\hat{\lambda}\)</span>.</p>
+<h2 id="method-of-moments-technique-mm">Method of moments technique: MM</h2>
+<p>Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n} \subset \left\{x_{i}\right\}_{i=1}^{N} \sim \operatorname{Normal}(\mu, \sigma^{2})\)</span> where we want to estimate unknown <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^{2}\)</span> using our data. Remember that the theoretical moments for the population are: <span class="math display">\[\begin{align*}
+    \mu_{1}^{&#39;} &amp;= \mu \\
+    \mu_{2}^{&#39;} &amp;= \sigma^{2} + \mu^{2}
+\end{align*}\]</span> Numerical values of each are all unknown. Yet, we know the values of data moments as: <span class="math display">\[\begin{align*}
+    M_{1} &amp;= \frac{\sum_{i=1}^{n} x_{i}}{n} \\
+    M_{2} &amp;= \frac{\sum_{i=1}^{n} x_{i}^{2}}{n}
+\end{align*}\]</span> Now, all we need to do is to match population moments with data moments: <span class="math display">\[\begin{align*}
+    \mu_{1}^{&#39;} = M_{1} &amp;\rightarrow \mu = \frac{\sum_{i=1}^{n} x_{i}}{n}\\
+    \mu_{2}^{&#39;} = M_{2} &amp;\rightarrow \sigma^{2} + \mu^{2} = \frac{\sum_{i=1}^{n} x_{i}^{2}}{n}
+\end{align*}\]</span> As we have a system of two equations with two unknowns, if it exists, the solution is: <span class="math display">\[\begin{align*}
+    \hat{\mu} &amp;= M_{1}\\
+    \hat{\sigma^{2}} &amp;= M_{2} - M_{1}^{2}
+\end{align*}\]</span> <span class="math inline">\(\hat{\mu}\)</span> and <span class="math inline">\(\hat{\sigma^{2}}\)</span> are the <em>MM</em> estimators of <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^{2}\)</span>, respectively.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Derive the <strong>Least Squares</strong> estimator for the mean of a population out of which you are given a data set of <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>. Analyze the unbiasedness and consistency of the estimator you’ve derived.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Follow the replicate the solution given in the chapter. It simply yields: <span class="math display">\[\hat{\mu} = \frac{\sum_{i=1}^{n} x_{i}}{n} = \bar{x}\]</span> Writing our estimator <span class="math inline">\(\hat{\mu}\)</span> as a random variable <span class="math inline">\(\bar{X}_{n}\)</span>, it is easy to compute <span class="math inline">\(\operatorname{E}\!\left(\bar{X}_{n}\right)\)</span> and <span class="math inline">\(\operatorname{Var}\left(\bar{X}_{n}\right)\)</span>: <span class="math display">\[\bar{X}_{n} = \frac{X_{1} + X_{2} + \cdots + X_{n}}{n}\]</span></p>
+<p><span class="math display">\[\operatorname{E}\!\left(\bar{X}_{n}\right) = \mu\]</span></p>
+<p><span class="math display">\[\operatorname{Var}\left(\bar{X}_{n}\right) = \frac{\sigma^2}{n}\]</span> So, <span class="math inline">\(\hat{\mu}\)</span> is an unbiased and consistent estimator.</p>
+</blockquote>
+<p>We want to estimate <span class="math inline">\(\lambda\)</span> for a <span class="math inline">\(Poisson\)</span> population. However, we have only data on interarrival times of occurrences rather than the count of occurrences per unit time. Denoting this data set as <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span>, try to estimate <span class="math inline">\(\lambda\)</span> using the <strong>Maximum Likelihood</strong> technique.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Since <span class="math inline">\(Poisson\)</span> and <span class="math inline">\(Exponential\)</span> are sister distributions (sharing the same parameter <span class="math inline">\(\lambda\)</span> as we have maintained in these Lecture Notes), we can use the interarrival time data <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> via Maximum Likelihood technique to estimate <span class="math inline">\(\lambda\)</span>.<br />
+Consider <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n} \subset \left\{x_{i}\right\}_{i=1}^{N} \sim \operatorname{Exponential}(\lambda)\)</span> where we want to estimate unknown <span class="math inline">\(\lambda\)</span> using our data. Let’s denote the estimator as <span class="math inline">\(\hat{\lambda}\)</span>. So, the likelihood of any <span class="math inline">\(x_{i}\)</span> in our data set is: <span class="math display">\[f\!\left(x_{i}\right) = \hat{\lambda}\mathrm{e}^{-\hat{\lambda}x_{i}}\]</span> Then, the likelihood of the whole data set becomes: <span class="math display">\[L\!\left(\hat{\lambda} | \left\{x_{i}\right\}_{i=1}^{n}\right) = \prod_{i=1}^{n} \hat{\lambda}\mathrm{e}^{-\hat{\lambda}x_{i}}\]</span> which is to be maximized to find <span class="math inline">\(\hat{\lambda}\)</span>. Then, the log-likelihood function, <span class="math inline">\(LogL\)</span> becomes: <span class="math display">\[\begin{align*}
+            \operatorname{LogL}\!\left(\hat{\lambda} | \left\{x_{i}\right\}_{i=1}^{n}\right) 
+            &amp; = \sum_{i=1}^{n}\left(\ln\hat{\lambda}-\hat{\lambda}{x_{i}} \right) \\
+            \operatorname{LogL}\!\left(.\right) &amp; = n\ln\hat{\lambda}-\hat{\lambda}\sum_{i=1}^{n} x_{i}
+\end{align*}\]</span> Solving, <span class="math display">\[\max_{\hat{\lambda}}\left(n\ln\hat{\lambda}-\hat{\lambda}\sum_{i=1}^{n} x_{i}\right)\]</span> <span class="math display">\[\begin{align*}
+            \frac{d\operatorname{LogL}\!\left(.\right)}{d\hat{\lambda}} = \frac{n}{\hat{\lambda}}-\sum_{i=1}^{n} x_{i} &amp;= 0\left(\text{F.O.C.}\right) \\
+            \frac{n}{\hat{\lambda}}&amp;=\sum_{i=1}^{n} x_{i} \\
+            \hat{\lambda} &amp;= \frac{1}{\frac{\sum_{i=1}^{n} x_{i}}{n}}
+\end{align*}\]</span></p>
+</blockquote>
+<p>We believe the monthly book expenditures by students of a college has a <strong>normal distribution</strong>, yet we don’t know <span class="math inline">\(\mu\)</span> and <span class="math inline">\(\sigma^{2}\)</span>. Luckily, we have the following data on book expenditures:</p>
+<p><span class="math inline">\(5\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(45\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(55\)</span></p>
+<p>Using the <strong>Methods of Moments</strong>, estimate the population mean and variance.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The theoretical moments are: <span class="math display">\[\begin{align*}
+            \mu_{1}^{&#39;} &amp;= \mu \\
+            \mu_{2}^{&#39;} &amp;= \sigma^{2} + \mu^{2}
+\end{align*}\]</span> We calculate the data moments for <span class="math inline">\(5\)</span>, <span class="math inline">\(15\)</span>, <span class="math inline">\(20\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(40\)</span>, <span class="math inline">\(45\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(50\)</span>, <span class="math inline">\(55\)</span> as: <span class="math display">\[\begin{align*}
+            M_{1} &amp;= \frac{\sum_{i=1}^{n} x_{i}}{n} = 37 \\
+            M_{2} &amp;= \frac{\sum_{i=1}^{n} x_{i}^{2}}{n} =1640
+\end{align*}\]</span> Matching the population (theoretical) moments with data moments: <span class="math display">\[\begin{align*}
+            \mu_{1}^{&#39;} = M_{1} &amp;\rightarrow \mu = 37\\
+            \mu_{2}^{&#39;} = M_{2} &amp;\rightarrow \sigma^{2} + \mu^{2} = 1640
+\end{align*}\]</span> Finally, the solution is: <span class="math display">\[\begin{align*}
+            \hat{\mu} &amp;= M_{1}=37\\
+            \hat{\sigma^{2}} &amp;= M_{2} - M_{1}^{2}=1640-37^2 = 271
+\end{align*}\]</span></p>
+</blockquote>
+<p>Given a sample data set <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> out of a <span class="math inline">\(\operatorname{Uniform}(a,b)\)</span> population, estimate <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> using:</p>
+<div class="enumerate">
+<p>The <em>Least Squares</em> technique The <em>Maximum Likelihood</em> technique The <em>Method of Moments</em> technique</p>
+</div>
+<p>In which cases you are successful? Why?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+<p>We know that a population of values (<span class="math inline">\(X\)</span>) has a <span class="math inline">\(Funny\left(a,b\right)\)</span> distribution. We also know that PDF of the <span class="math inline">\(Funny\left(a,b\right)\)</span> distribution is defined properly as: <span class="math display">\[f\!\left(x\right) = \binom{a}{x} b^{x}\left(1-b\right)^{a-x}, x = 0,1,2, \ldots, a; a \in \mathbb{Z}^+\]</span> First reveal and write the properties of <span class="math inline">\(b\)</span>. Then, supposing a random sample of <span class="math inline">\(\left\{x_{i}\right\}_{i=1}^{n}\)</span> is available, derive the <em>Method of Moments</em> estimator of distributional parameters <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span>. Explain whether you require any specific features for your sample so that you will be able to obtain numerically consistent estimates.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> This exercise is left as self-study.</p>
+</blockquote>
+</blockquote>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch05-sampling-distributions.html"><span>Previous</span><strong>Sampling distributions</strong></a><a class="pager-link pager-link-next" href="ch07-confidence-intervals.html"><span>Next</span><strong>Confidence intervals</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

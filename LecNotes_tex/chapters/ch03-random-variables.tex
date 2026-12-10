@@ -1,0 +1,3473 @@
+\chapter{Random variables}
+
+Earlier we entered the world of data and learned a rich collection of descriptive statistics, followed by developing a solid understanding of the probability theory. The knowledge of this chapter will now allow us to understand and practice the probability theory by means of the standard tools of calculus.
+\index{random variable}
+\index{probability distribution}
+
+\section{Random Variables}
+
+Formally, \textbf{a random variable is a function from a sample space \(S\) to the set of real numbers \(\R\)}. Note at the very beginning that we denote random variables with uppercase letters and their particular values with the corresponding lowercase letters. So, a random variable \(X\) can take a value \(x\).
+\index{random variable}
+\index{sample space}
+\index{real-valued function}
+
+When we define the outcomes of a random experiment via a random variable, we can generalize the very structure of the experiment and get rid of our context-dependence.
+
+After internalizing the knowledge of this chapter, we will be able to state and solve a long array of problems with more formalism. In the rest of this chapter, we will first study the concepts of 'Cumulative distribution function' (\(CDF\)) and 'Probability distribution function' (\(PDF\)). At the cost of a spoiler, we can say that \(CDF\) and \(PDF\) are the theoretical counterparts of \textbf{O-give} and \textbf{histogram}, respectively. Secondly, we will study the concepts of the \textbf{Expected value} and \textbf{Variance} along with their key properties. While doing so, we will create and refer to a number of \textit{ad hoc} random variables. \textit{Ad hoc} is a Latin phrase meaning literally  '\textbf{to this}'. In English, it is used to describe 'something that has been formed or used for a special and immediate purpose, without previous planning'. In that, until we reach the section entitled 'Random variables and distributions: Discrete probability laws', we will be creating, using and disposing several random variables that serve our specific scientific/ technical purposes.
+
+On one hand, our discussion and use of those \textit{ad hoc} random variables and distributions will prove quite useful to handle a long list of probabilistic or statistical cases/problems. On the other hand, staying '\textit{ad hoc}' is not good for a full-fledged practice of science, as our journey will reveal. As a matter of fact, a rich set of probability laws (Discrete probability laws and Continuous probability laws) will allow us to categorize, model and solve a variety of real-world statistical problems in a sound as well as practical fashion. Note that the use of the term '\textbf{Law}' may not be the best alternative available in scientific nomenclature; yet, it is part of the tradition. Those who are not comfortable with the use of the term 'Law' may replace it with the term '\textbf{Distribution}'. As an example, 'Uniform probability, law' and 'Uniform probability distribution' are simply the same thing as each other.
+
+Now, we can proceed with our quest to learn things. Recall our repeatedly used random experiment of 'tossing a fair coin'. Head and Tail (or, \(H\) and \(T\)) being the two sides of a coin, we already know the following:
+
+\begin{align*}
+	& S=\set{H, T}                                    \\
+	& \prob{\text {Coin shows a Head}}=\prob{H}=1 / 2 \\
+	& \prob{\text {Coin shows a Tail}}=\prob{T}=1 / 2
+\end{align*}
+
+Upon these, we are allowed to define and study everything that is relevant. Despite its simplicity, such an approach lacks one important feature: mathematical generalization. Indeed, the real-world hosts a bunch of random experiments with two basic outcomes; a student to pass or to fail an exam, a patient to survive or not survive a sickness, an asteroid to hit or not to hit our planet Earth, and so on. Notice that each of these experiments look like tossing a coin. Furthermore, if the probability of passing the exam, the probability to survive and the probability to hit the Earth are equal to \(1/2\), these random experiments are 'identical' with tossing a coin, except for the details of naming. So, why not to suggest a random variable \(X\) along with its probability distribution to address all these random experiments?
+
+Consider \(X \in\set{0,1}\) (or \(x \in [0,1])\) for which \(\prob{x=0}=1/2\) and \(\prob{x=1}=1/2\). This is nothing but a direct equivalent of the random experiment of tossing a coin, without referring to coin explicitly. Let us leave this discussion for a while to consider another random experiment.
+
+Now consider (or recall from our in-class discussions) the random experiment of drawing a number from the interval \([1,5]\) in a fully blind-folded fashion; so, there are infinitely many basic outcomes, which are the real numbers from \(1\) to \(5\) (as one cannot guarantee to pick integers only, when blind-folded). With regard to this case, we already know the following:
+
+\[
+S=\set{x \mid x \in[1,5], x \in \R}
+\]
+
+or simply,
+
+\[
+S=[1,5]
+\]
+
+and
+
+\[
+\prob{\text{The number picked is } x}=0, \forall x
+\]
+
+The final statement should trivially follow from chapter 4 (and should not sound weird to your ears anymore).
+
+Following a similar agenda, to what we used in the case of tossing a fair coin above, we can say that the random experiment of picking a real number from \([1,5]\), from \([2,6]\), from \([3,7]\) or from \([1001,1005]\) should not differ. You may confirm this expectation once you have measured the length (size) of each of these intervals as \(4\) .
+
+Define now \(Y \in[1,5]\) and leave this discussion aside until we cover the following definitions. Each of these definitions is crucial for our subsequent study of probability theory and statistics. Combining/pairing with your in-class notes, use these definitions to come up with a holistic picture of the things (objects) involved.
+
+
+
+\section{Cumulative distribution function: CDF}
+
+The cumulative distribution function or \textbf{CDF} of a random variable \(X\) is denoted by \(\cdf[X]{x}\) or \(\cdf{x}\), and is defined as:
+\[
+\cdf[X]{x} = \prob[X]{X \leq x}
+\]
+or
+\[
+\cdf{x} = \prob{X \leq x}
+\]
+\index{cumulative distribution function}
+\index{CDF|see{cumulative distribution function}}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				The function \(\cdf{x}\) is a CDF if and only if it satisfies the following conditions:
+				\begin{itemize}
+					\item \(\lim_{x \to -\infty} \cdf{x} = 0\) and \(\lim_{x \to \infty} \cdf{x} = 1\)
+					\item \(\cdf{x}\) is \textbf{non-decreasing} in \(x\)
+					\item \(\cdf{x}\) is \textbf{right-continuous}, \ie\\
+					\(\lim_{x \to x_{0}^{+}} \cdf{x} = \cdf{x_0}, \forall x_0\)
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+
+\section{Continuous and discrete random variables}
+
+A random variable \(X\) is continuous if \(\cdf{x}\) is a continuous function of \(x\). A random variable \(X\) is discrete if \(\cdf{x}\) is a step function of \(x\).
+\index{random variable!continuous}
+\index{random variable!discrete}
+\index{continuous random variable}
+\index{discrete random variable}
+
+Additionally, the random variables \(X\) and \(Y\) are identically distributed if for every set \(A\),
+\[
+\prob{X \in A} = \prob{Y \in A}
+\]
+where this does not necessarily mean \(X = Y\).
+If \(X\) and \(Y\) are identically distributed,
+\[
+\cdf[X]{x} = \cdf[Y]{x}, \forall x
+\]
+
+
+
+\section{Probability distribution functions}
+
+\subsection{Probability distribution function: Case of discrete random variables}
+
+The probability distribution function \textbf{PDF} of a discrete random variable \(X\) is given by:
+\index{probability distribution function}
+\index{PDF|see{probability distribution function}}
+\[
+\pdf[X]{x} = \prob{X = x}, \forall x
+\]
+or
+\[
+\pdf{x} = \prob{X = x}, \forall x
+\]
+\index{discrete random variable}
+
+For discrete random variables, probability distribution function is also called the probability mass function.
+\index{probability mass function}
+\index{PMF|see{probability mass function}}
+
+\subsection{Probability distribution function: Case of continuous random variables}
+
+The probability distribution function \textbf{PDF} of a continuous random variable \(X\) is the function \(\pdf[X]{x}\) that satisfies:
+\[
+\cdf[X]{x} = \int_{-\infty}^{x} \pdf[X]{t} dt, \forall x
+\]
+For continuous random variables, probability distribution function is also called the probability density function.
+\index{probability density function}
+\index{continuous random variable}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\(X\) has a distribution given by \(\pdf{x}\) is abbreviated by \(X \sim \pdf{x}\), where we read the symbol "\(\sim\)" as \textbf{is distributed as}.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				The function \(\pdf{x}\) is a PDF if and only if it satisfies the following conditions:
+				\begin{itemize}
+					\item \(\pdf{x} \geq 0, \forall x\)
+					\item \(\sum_{x} \pdf{x} = 1\), \textit{(Discrete X)} \\
+					\(\int_{-\infty}^{\infty} \pdf{x} dx = 1\), \textit{(Continuous X)}
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+\subsection{Connection between CDF and PDF}
+
+Using the Fundamental Theorem of Calculus, if \(\pdf{x}\) is continuous
+\[
+\frac{d}{dx} \cdf{x} = \pdf{x}
+\]
+The analogy with the discrete case is almost exact. We ``add up'' the point probabilities \(\pdf{x}\) to obtain interval probabilities \(\cdf{x}\). With a slight abuse of the notation:
+\[
+\Delta \cdf{x} = \pdf{x}
+\]
+\index{cumulative distribution function}
+\index{probability density function}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Numerical meaning of PDF:
+				Values of \(\pdf[X]{x}\) or \(\pdf{x}\) are the probabilities if \(X\) is discrete. However, when \(X\) is continuous,  \(\pdf[X]{x}\) or \(\pdf{x}\) values are \textbf{not} probabilities. They are, rather, likelihoods or density ordinates. So, notice that:
+				\[
+				\prob{X=x} = \pdf[X]{x}, \textit{ (Discrete X)}
+				\]
+				and
+				\[
+				\prob{X=x} = 0, \textit{ (continuous X)}
+				\]
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+Having been exposed to formal definitions of the functions and operators involved, now we will reconsider the random experiment of tossing a fair coin (discrete random variable case) and random experiment of picking a number from \([1,5]\) (continuous random variable case), in that order.
+
+
+
+Using our newly acquired knowledge, we can now define the following:
+
+\begin{align*}
+	& X \sim \pdf{x}              \\
+	& \pdf{x}=\begin{cases}
+		1 / 2, & x=0 \\
+		1 / 2, & x=1
+	\end{cases}        \\
+	& \cdf{x}=\begin{cases}
+		0,     & x<0        \\
+		1 / 2, & 0 \leq x<1 \\
+		1,     & x \leq 1
+	\end{cases}
+\end{align*}
+
+Here, \(X\) is nothing but the random variable that describes the outcomes of the random experiment of tossing a fair coin.
+
+Consider also:
+
+\begin{align*}
+	& Y \sim g(y)                           \\
+	& g(y)=\begin{cases}
+		1 / 4, & 1 \leq y \leq 5     \\
+		0,     & \text { otherwise }
+	\end{cases}     \\
+	& G(y)=\begin{cases}
+		0,             & y<1             \\
+		\frac{y-1}{4}, & 1 \leq y \leq 5 \\
+		1              & 5 \leq y
+	\end{cases}
+\end{align*}
+
+You must have noticed that \(Y\) is the random variable that describes the outcomes of the random experiment of picking a number from \([1,5]\).
+
+Since \(\cdf{x}\) is a discrete function, \(X\) is a discrete random variable and since \(G(y)\) is a continuous function, \(Y\) is a continuous random variable.
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				A function \(\pdf{x}\) is a continuous function of \(x\) if:
+				
+				\[
+				\lim _{x \rightarrow x_{0}^{-}} \pdf{x}=\lim _{x \rightarrow x_{0}^{+}} \pdf{x}=\pdf{x_{0}}, \forall x_{0}
+				\]
+				
+				A function \(\pdf{x}\) is a left-continuous function of \(x\) if:
+				
+				\[
+				\lim _{x \rightarrow x_{0}^{-}} \pdf{x}=\pdf{x_{0}}, \forall x_{0}
+				\]
+				
+				A function \(\pdf{x}\) is a right-continuous function of \(x\) if:
+				
+				\[
+				\lim _{x \rightarrow x_{0}^{+}} \pdf{x}=\pdf{x_{0}}, \forall x_{0}
+				\]
+				
+				A function \(\pdf{x}\) which is both left-continuous and right-continuous in its domain is a continuous function.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+In the cases of \(X \sim \pdf{x}\) and \(Y \sim g(y)\) above, observe that:
+
+\begin{align*}
+	& \pdf{-0.5}=0 \\
+	& \pdf{0.5}=0  \\
+	& \pdf{1.5}=0  \\
+	& g(-0.5)=0    \\
+	& g(0)=0       \\
+	& g(1.5)=1 / 4 \\
+	& g(2.5)=1 / 4 \\
+	& g(5.1)=0     \\
+	& g(10)=0
+\end{align*}
+
+Also, notice that:
+
+\[
+\prob{X=0}=\pdf{0}=1 / 2
+\]
+
+and
+
+\[
+\prob{Y=3}=0
+\]
+
+while
+
+\[
+g(3)=1 / 4
+\]
+
+Your mind should be crystal clear in this distinction of probabilities and likelihoods for continuous random variables.
+
+But, how we define/refer to probabilities and calculate them in the case of continuous random variables? The answer should be trivial to you: since the point probabilities are all zero for a continuous random variable, we can talk about the 'probabilities of intervals' only. Then, the following calculation for the random variable \(Y\) above is legitimate:
+
+\begin{align*}
+	\prob{2 \leq Y \leq 4} & =\int_{2}^{4} g(y) d y             \\
+	& =\int_{2}^{4} \frac{1}{4} d y      \\
+	& =\left.\frac{y}{4}\right|_{2} ^{4} \\
+	& =\frac{4}{4}-\frac{2}{4}           \\
+	& =\frac{2}{4}                       \\
+	& =\frac{1}{2}
+\end{align*}
+
+Alternatively,
+
+\begin{align*}
+	\prob{2 \leq Y \leq 4} & =G(4)-G(2)                   \\
+	& =\frac{4-1}{4}-\frac{2-1}{4} \\
+	& =\frac{3}{4}-\frac{1}{4}     \\
+	& =\frac{2}{4}                 \\
+	& =\frac{1}{2}
+\end{align*}
+
+yields the same solution. Now, give an effort to show these solutions on the graphs of \(g(y)\) and \(G(y)\).
+
+
+
+\section{Expected Value}
+
+The expected value or mean of a random variable \(X\) is:
+\[
+\ev{X} = \sum_{x} x f \left(x\right), \textit{if X is discrete}
+\]
+and
+\[
+\ev{X} = \int_{-\infty}^{\infty} x f \left(x\right)dx, \textit{if X is continuous}
+\]
+provided that the sum or integral exists.
+\index{expected value}
+\index{mean!random variable}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				The expected value or mean of a random variable \(g\left(X\right)\) is:
+				\[
+				\ev{g \left(X\right)} = \sum_{x} g\left(x\right) f \left(x\right), \textit{if X is discrete}
+				\]
+				and
+				\[
+				\ev{g \left(X\right)} = \int_{-\infty}^{\infty} g\left(x\right) f \left(x\right)dx, \textit{if X is continuous}
+				\]
+				provided that the sum or integral exists.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Let \(X\) be a random variable and \(a\), \(b\) and \(c\) be constants. Then, for any \(g_1 \left(x\right)\) and \(g_2 \left(x\right)\) whose expectations exist:
+				\begin{itemize}
+					\item \(\ev{a g_1\left(x\right) + b g_2\left(x\right) + c} = a\ev{g_1\left(x\right)} + b\ev{g_2\left(x\right)} + c\)
+					\item If \(g_1\left(x\right) \geq 0, \forall x\), then \(\ev{g_1\left(x\right)} \geq 0\)
+					\item If \(g_1\left(x\right) \geq g_2\left(x\right)\), \(\forall x\), then \(\ev{g_1\left(x\right)} \geq \ev{g_2\left(x\right)}\)
+					\item If \(a \leq g_1\left(x\right) \leq b, \forall x\), then \(a \leq \ev{g_1\left(x\right)} \leq b\)
+				\end{itemize}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+
+\section{Variance and standard deviation}
+
+The variance of a random variable \(X\) is defined as:
+\[
+\Var\left(X\right) = \ev{X - \ev{X}}^2
+\]
+\index{variance!random variable}
+\index{standard deviation!random variable}
+
+For a discrete random variable \(X\):
+\[
+\Var\left(X\right) = \sum_{x} \left(x - \ev{X}\right)^2 \pdf{x}
+\]
+where
+\[
+\ev{X} = \sum_{x} x f \left(x\right)
+\]
+For a continuous random variable \(X\):
+\[
+\Var\left(X\right) = \int_{-\infty}^{\infty} \left(x - \ev{X}\right)^2 \pdf{x}dx
+\]
+where
+\[
+\ev{X} = \int_{-\infty}^{\infty} x f \left(x\right) dx
+\]
+
+The positive square root of \(\Var\left(X\right)\) is the standard deviation of \(X\). If \(X\) is a random variable with finite variance, then for any constants \(a\) and \(b\):
+\[
+\Var\left(aX+b\right) = a^2 \Var\left(X\right)
+\]
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				An alternative and easier formula for the variance is given by:
+				\[
+				\Var\left(X\right) = \ev{X^2} - \left(\ev{X}\right)^2
+				\]
+				The simple proof is as follows:
+				\begin{align*}
+					\Var\left(X\right) = \ev{X - \ev{X}}^2
+					& = \ev{X^2 - 2X\ev{X} + \left(\ev{X}^2\right)}      \\
+					& = \ev{X^2} - 2\ev{X\ev{X}} + \ev{\ev{X}}^2         \\
+					& = \ev{X^2} - 2\ev{X}\ev{X} + \left(\ev{X}\right)^2 \\
+					& = \ev{X^2} - \left(\ev{X}\right)^2
+				\end{align*}
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+Regarding the same \(X\) and \(Y\) defined above, we can now study/compute the Expected value and the Variance:
+
+\begin{align*}
+	& \ev{X}=\sum_{x} x \pdf{x}                \\
+	& =0 \cdot \frac{1}{2}+1 \cdot \frac{1}{2} \\
+	& =\frac{1}{2}
+\end{align*}
+
+\begin{align*}
+	& \Var\left(X\right)=\sum_{x}(x-\ev{X})^{2} \pdf{x}                                                  \\
+	& =\left(0-\frac{1}{2}\right)^{2} \cdot \frac{1}{2}+\left(1-\frac{1}{2}\right)^{2} \cdot \frac{1}{2} \\
+	& =\frac{1}{4} \cdot \frac{1}{2}+\frac{1}{4} \cdot \frac{1}{2}                                       \\
+	& =\frac{1}{4}
+\end{align*}
+
+\begin{align*}
+	& \ev{X^{2}}=\sum_{x} x^{2} \pdf{x}                \\
+	& =0^{2} \cdot \frac{1}{2}+1^{2} \cdot \frac{1}{2} \\
+	& =\frac{1}{2}
+\end{align*}
+
+\begin{align*}
+	& \Var\left(X\right)=\ev{X^{2}}-(\ev{X})^{2} \\
+	& =\frac{1}{2}-\left(\frac{1}{2}\right)^{2}  \\
+	& =\frac{1}{2}-\frac{1}{4}                   \\
+	& =\frac{1}{4}
+\end{align*}
+
+\begin{align*}
+	\ev{Y} & =\int_{-\infty}^{\infty} y g(y) d y \\
+	& =\int_{1}^{5} y  \frac{1}{4} d y    \\
+	& =\left.\frac{y^{2}}{8}\right|^{5}   \\
+	& =\frac{25}{8}-\frac{1}{8}           \\
+	& =\frac{24}{8}                       \\
+	& =3
+\end{align*}
+
+\begin{align*}
+	\Var\left(Y\right) & =\int_{-\infty}^{\infty}(y-\ev{Y})^{2} g(y) d y \\
+	& =\int_{1}^{5}(y-3)^{2} \frac{1}{4} d y          \\
+	& =\left.\frac{(y-3)^{3}}{12}\right|_{1} ^{5}     \\
+	& =\frac{8}{12}-\left(-\frac{8}{12}\right)        \\
+	& =\frac{16}{12}                                  \\
+	& =\frac{4}{3}
+\end{align*}
+
+\begin{align*}
+	\ev{Y^{2}} & =\int_{-\infty}^{\infty} y^{2} g(y) d y \\
+	& =\int_{1}^{5} y^{2} \frac{1}{4} d y     \\
+	& =\left.\frac{y^{3}}{12}\right|_{1} ^{5} \\
+	& =\frac{125}{12}-\frac{1}{12}            \\
+	& =\frac{124}{12}                         \\
+	=          & \frac{31}{3}
+\end{align*}
+
+\begin{align*}
+	\Var\left(Y\right) & =\ev{Y^{2}}-(\ev{Y})^{2} \\
+	& =\frac{31}{3}-3^{2}      \\
+	& =\frac{31-27}{3}         \\
+	& =\frac{4}{3}
+\end{align*}
+
+\begin{Exercise}
+	\Question Let \(X\) be a random variable with the following cumulative distribution function \(F\):
+	
+	\begin{center}
+		\begin{tikzpicture}[x=2.0cm,y=4.5cm]
+			\coordinate (p0)  at (0,0);
+			\coordinate (p1)  at (0.5,0);
+			\coordinate (p2)  at (1,0.1);
+			\coordinate (p3)  at (2,0.2);
+			\coordinate (p4)  at (2,0.3);
+			\coordinate (p5)  at (3,0.4);
+			\coordinate (p6)  at (3,0.6);
+			\coordinate (p61) at (3.5,0.7);
+			\coordinate (p62) at (4,0.7);
+			\coordinate (p7)  at (4,0.8);
+			\coordinate (p8)  at (5,1);
+			\coordinate (p9)  at (5.5,1);
+			
+			\draw[very thick, blue]
+			(p0) to[out=0,in=180]
+			(p1) to[out=0,in=210]
+			(p2) to[out=30,in=220]
+			(p3)
+			(p4) to[out=30,in=197]
+			(p5)
+			(p6) to[out=30,in=230]
+			(p61) --
+			(p62)
+			(p7) to[out=50,in=180]
+			(p8) to[out=0,in=180]
+			(p9);
+			
+			\fill[blue]  (p3)  circle (2.5pt);
+			\fill[white] (p3)  circle (1.5pt);
+			
+			\fill[blue]  (p4)  circle (2.5pt);
+			
+			\fill[blue]  (p5)  circle (2.5pt);
+			\fill[white] (p5)  circle (1.5pt);
+			
+			\fill[blue]  (p6)  circle (2.5pt);
+			
+			\fill[blue]  (p62) circle (2.5pt);
+			\fill[white] (p62) circle (1.5pt);
+			
+			\fill[blue]  (p7)  circle (2.5pt);
+			
+			\draw[dotted, thin, xstep=0.5, ystep=0.1] (0,0) grid (5.5,1.01);
+			
+			\draw[<->] (0,1.1) node[above right] {\(F\)}
+			|- (5.6,0) node[above right] {\(x\)};
+			
+			\foreach \t in {1,2,...,5} {
+				\node[below] at (\t,0) {\small \(\t\)};
+			}
+			
+			\foreach \t in {0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9,1} {
+				\node[left] at (0,\t) {\small \(\t\)};
+			}
+		\end{tikzpicture}
+	\end{center}
+	
+	Calculate the following probabilities:
+	\begin{tasks}
+		\task \(\prob{X \leq 4}\)
+		\task \(\prob{2 < X \leq 4}\)
+		\task \(\prob{2 \leq X \leq 4}\)
+		\task \(\prob{3.5 \leq X < 4}\)
+		\task \(\prob{X = 4}\)
+		\task \(\prob{X > 3}\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item[i.] \(\prob{x \leq 4}=0.8\)
+			\item[ii.] \(\prob{2<x \leq 4}=0.5\)
+			\item[iii.] \(\prob{2 \leq x \leq 4}=0.6\)
+			\item[iv.] \(\prob{3.5 \leq x<4}=0\)
+			\item[v.] \(\prob{x=4}=0.1\)
+			\item[vi.] \(\prob{x>3}=0.4\)
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Let \(X\) be a discrete random variable with the following PDF, \(f\):
+	\begin{center}
+		\begin{tabular}{c|lllll}
+			\(x\)       & \(1\)   & \(3\)   & \(5\)   & \(7\)   & \(9\)   \\ \hline
+			\(\pdf{x}\) & \(0.4\) & \(0.1\) & \(0.2\) & \(0.2\) & \(0.1\) \\
+		\end{tabular}
+	\end{center}
+	\begin{tasks}
+		\task \(\prob{3 < X < 7}\)
+		\task \(\prob{3 < X < 7}{X > 5}\)
+		\task Draw the graph of the CDF of \(X\). Find the expected value of \(X\).
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\prob{3<x<7}=\pdf{5}=0.2\)
+			\item \(\prob{3<x<7}{x>5}=0\)
+			\item This exercise is left as self-study.
+			\begin{align*}
+				\ev{X}=\sum_{x} x \pdf{x} & =1 \cdot 0.4+3 \cdot 0.1+5 \cdot 0.2+7.0 .2+9 \cdot 0.1 \\
+				& =0.4+0.3+1.0+1.4+0.9                                    \\
+				& =4
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Explain why each of the following is or is not a valid probability distribution for a discrete random variable \(X\):
+	\begin{tasks}
+		\task
+		\begin{center}
+			\begin{tabular}{c|llll}
+				\(x\)       & \(0\)   & \(1\)   & \(2\)   & \(3\)   \\ \hline
+				\(\pdf{x}\) & \(0.1\) & \(0.3\) & \(0.3\) & \(0.2\) \\
+			\end{tabular}
+		\end{center}
+		\task
+		\begin{center}
+			\begin{tabular}{c|lll}
+				\(x\)       & \(-2\)   & \(-1\)   & \(0\)    \\ \hline
+				\(\pdf{x}\) & \(0.25\) & \(0.50\) & \(0.25\) \\
+			\end{tabular}
+		\end{center}
+		\task
+		\begin{center}
+			\begin{tabular}{c|lll}
+				\(x\)       & \(4\)    & \(9\)   & \(20\)  \\ \hline
+				\(\pdf{x}\) & \(-0.3\) & \(0.4\) & \(0.3\) \\
+			\end{tabular}
+		\end{center}
+		\task
+		\begin{center}
+			\begin{tabular}{c|llll}
+				\(x\)       & \(2\)    & \(3\)    & \(5\)    & \(6\)    \\ \hline
+				\(\pdf{x}\) & \(0.15\) & \(0.15\) & \(0.45\) & \(0.35\) \\
+			\end{tabular}
+		\end{center}
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\sum_{x} \pdf{x}=0.1+0.3+0.3+0.2\) \(=0.9<1.0\) (not valid).
+			\item \(\pdf{x} \geq 0\) for all \(x\) values.
+			\begin{align*}
+				\sum_{x} \pdf{x} & =0.25+0.50+0.25                   \\
+				& =1.0=1.0 \quad \text { (valid). }
+			\end{align*}
+			\item \(\pdf{4}=-0.3<0 \quad\) (not valid).
+			\item
+			\begin{align*}
+				& \sum_{x} \pdf{x}=0.15+0.15+0.45+0.35>1 \\
+				& (\text { not valid). }
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question The random variable \(X\) has the following discrete probability distribution:
+	\begin{center}
+		\begin{tabular}{c|lllll}
+			\(x\)       & \(1\)   & \(3\)   & \(5\)   & \(7\)   & \(9\)   \\ \hline
+			\(\pdf{x}\) & \(0.1\) & \(0.2\) & \(0.4\) & \(0.2\) & \(0.1\) \\
+		\end{tabular}
+	\end{center}
+	\begin{tasks}
+		\task List the values \(x\) may assume.
+		\task What value of \(x\) is the most probable?
+		\task Graph the probability distribution.
+		\task Find \(\prob{X = 7}\)
+		\task Find \(\prob{X \geq 5}\)
+		\task Find \(\prob{X > 2}\)
+		\task Find \(\ev{X}\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(x\) can take any of the values from \(\set{1,3,5,7,9}\).
+			\item \(\pdf{5}\) is greater than all other \(\pdf{x}\) values; so, \(x=5\) is the most probable.
+			\item This exercise is left as self-study.
+			\item \(\prob{x=7}=\pdf{7}=0.2\)
+			\item \(\prob{x \geq 5}=\pdf{5}+\pdf{7}+\pdf{9}\)
+			\(=0.4+0.2+0.1\)
+			\(=0.7\)
+			\item
+			\begin{align*}
+				\prob{x>2} & =\pdf{3}+\pdf{5}+\pdf{7}+\pdf{9} \\
+				& =0.2+0.4+0.2+0.1                 \\
+				& =0.9
+			\end{align*}
+			\item \(\ev{X}=\sum_{x} x \pdf{x}=5\).
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Consider the probability distributions,
+	\begin{center}
+		\begin{tabular}{c|lll}
+			\(x\)       & \(0\)   & \(1\)   & \(2\)   \\ \hline
+			\(\pdf{x}\) & \(0.3\) & \(0.4\) & \(0.3\) \\
+		\end{tabular}
+	\end{center}
+	
+	\noindent and
+	
+	\begin{center}
+		\begin{tabular}{c|lll}
+			\(y\)       & \(0\)   & \(1\)   & \(2\)   \\ \hline
+			\(\pdf{y}\) & \(0.1\) & \(0.8\) & \(0.1\) \\
+		\end{tabular}
+	\end{center}
+	\begin{tasks}
+		\task Use your intuition to find the mean for each distribution.
+		\task Which distribution appears to be more variable? Why?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\pdf{x}\) is symmetric around \(x=1\). \(\pdf{y}\) is symmetric around \(y=1\). So, \(\ev{X}=1\) and \(\ev{Y}=1\).
+			\item \(X\) displays higher variation. Intuitively, "its values that are away from the expected value are more probable" compared to the case of \(Y\).
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Every morning, my mother gives me a random amount of money according to the following PDF, where \(X\) is the random variable that measures the amount of money:
+	\begin{center}
+		\begin{tabular}{c|llll}
+			\(x\)       & \(20\)   & \(30\)   & \(40\)   & \(50\)   \\ \hline
+			\(\pdf{x}\) & \(0.10\) & \(0.20\) & \(0.30\) & \(0.40\) \\
+		\end{tabular}
+	\end{center}
+	Right after that, my sister takes out of my pocket a random amount of money according to the following CDF, where \(Y\) is the random variable that measures the amount of money:
+	\begin{center}
+		\begin{tabular}{c|lll}
+			\(y\)       & \(5\)    & \(10\)   & \(15\)   \\ \hline
+			\(\cdf{y}\) & \(0.30\) & \(0.70\) & \(1.00\) \\
+		\end{tabular}
+	\end{center}
+	Then I leave home and spend all my money before the day ends. Create a random variable \(W\) which shows the net amount of money before I leave home in the morning. Calculate \(\cdf{w}\) and present it in tabular format. Using these functions:
+	\begin{tasks}
+		\task Calculate \(\ev{X}\)
+		\task Calculate \(\ev{Y}\)
+		\task Verify that \(\ev{W}\) = \(\ev{X} - \ev{Y}\)
+		\task Draw the graph of \(\pdf{w}\) and mark the value of \(\ev{W}\) on it
+		\task Calculate \(\Var\left(W\right)\)
+	\end{tasks}
+	
+	\begin{solution}
+		i.
+		\begin{align*}
+			\ev{x} & =\sum x \pdf{x}                                          \\
+			& =20 \cdot 0.10+30 \cdot 0.20+40 \cdot 0.30+50 \cdot 0.40 \\
+			& =2+6+12+20                                               \\
+			& =40
+		\end{align*}
+		
+		ii. First, we need to find \(g(y)\) :
+		
+		\begin{align*}
+			& g(y)=\Delta G(y)                \\
+			& g(5)=0.30 \leftarrow 0.30       \\
+			& g(10)=0.40 \leftarrow 0.70-0.30 \\
+			& g(15)=0.30 \leftarrow 1.00-0.70
+		\end{align*}
+		
+		\begin{align*}
+			\ev{Y}=\sum y g(y) & =5 \cdot 0.30+10 \cdot 0.40+15 \cdot 0.30 \\
+			& =1.5+4+4.5                                \\
+			& =10
+		\end{align*}
+		
+		iii. First, we need to find the PDF of \(W\), call it \(h(w)\). Find the possible values of \(W\) and calculate the probability for each \(w\). Those values are
+		
+		\begin{align*}
+			& w \in\set{5,10,15,20,25,30,35,40,45}                                  \\
+			& h(5)=\pdf{20}g(15)=0.10 \cdot 0.30=0.03                               \\
+			& h(10)=\pdf{20}g(10)=0.10 \cdot 0.40=0.04                              \\
+			& h(15)=\pdf{20}g(5)+\pdf{30}g(15)=0.10 \cdot 0.30+0.20 \cdot 0.30=0.09 \\
+			& h(20)=\pdf{30}g(10)=0.20 \cdot 0.40=0.08                              \\
+			& h(25)=\pdf{30}g(5)+\pdf{40}g(15)=0.20 \cdot 0.30+0.30 \cdot 0.30=0.15 \\
+			& h(30)=\pdf{40}g(10)=0.30 \cdot 0.40=0.12                              \\
+			& h(35)=\pdf{40}g(5)+\pdf{50}g(15)=0.30 \cdot 0.30+0.40 \cdot 0.30=0.21 \\
+			& h(40)=\pdf{50}g(10)=0.40 \cdot 0.40=0.16                              \\
+			& h(45)=\pdf{50}g(5)=0.40 \cdot 0.30=0.12
+		\end{align*}
+		
+		Then,
+		
+		\begin{align*}
+			\ev{w}= & \sum w h(w)                                              \\
+			=       & 5 \cdot 0.03+10 \cdot 0.04+15 \cdot 0.09+20 \cdot 0.08   \\
+			& +25 \cdot 0.15+30 \cdot 0.12+35 \cdot 0.21+40 \cdot 0.16 \\
+			& +45 \cdot 0.12                                           \\
+			=       & 0.15+0.4+1.35+1.6                                        \\
+			& +3.75+3.6+7.35+6.4                                       \\
+			& +5.4                                                     \\
+			=       & 30
+		\end{align*}
+		
+		From the previous parts we know that \(\ev{X}=40\) and \(\ev{Y}=10\). In this part, we found \(\ev{W}=30\). So, \(\ev{X}-\ev{Y}=40-10=30=\ev{W}\) \(\rightarrow\) verification done.
+		
+		iv. Do on your own.
+		
+		v. Calculate \(\Var\left(W\right)\) as:
+		
+		\begin{align*}
+			\Var\left(W\right) & =\sum(w-\ev{w})^{2} h(w)                       \\
+			& =(5-30)^{2} \cdot 0.03+(10-30)^{2} \cdot 0.04  \\
+			& +(15-30)^{2} \cdot 0.09+(20-30)^{2} \cdot 0.08 \\
+			& +(25-30)^{2} \cdot 0.15+(30-30)^{2} \cdot 0.12 \\
+			& +(35-30)^{2} \cdot 0.21+(40-30)^{2} \cdot 0.16 \\
+			& +(45-30)^{2} \cdot 0.12                        \\
+			& =115
+		\end{align*}
+		
+		As an alternative:
+		
+		\begin{align*}
+			\ev{W^{2}}= & \sum w^{2} h(w)                                  \\
+			& =25 \cdot 0.03+100 \cdot 0.04+225 \cdot 0.09     \\
+			& +400 \cdot 0.08+625 \cdot 0.15+900 \cdot 0.12    \\
+			& +1225 \cdot 0.21+1600 \cdot 0.16+2025 \cdot 0.12 \\
+			=           & 1015
+		\end{align*}
+		
+		\begin{align*}
+			\Var\left(W\right) & =\ev{W^{2}}-(\ev{W})^{2} \\
+			& =1015-30^{2}             \\
+			& =1015-900                \\
+			& =115
+		\end{align*}
+		
+		(As a follow-up exercise: calculate \(\Var\left(X\right)\) and \(\Var\left(Y\right)\) on your own, and verify that \(\Var\left(W\right)=\Var\left(X\right)+\Var\left(Y\right))\).
+		
+		
+	\end{solution}
+	
+	\Question Consider \(X \sim \pdf{x}=\frac{1}{4}, 4 \leq x \leq 8\), \(\quad Y \sim g(y)=\frac{1}{3}, 0 \leq y \leq 3\) and another random variable \(W\) which is defined as \(W=X-Y\). Calculate \(\ev{X}, \ev{Y}, \ev{W}\), \(\Var\left(X\right), \Var\left(Y\right), \Var\left(W\right)\).
+	
+	\begin{solution}
+		
+		\begin{align*}
+			\ev{X}=\int_{-\infty}^{\infty} x \pdf{x} d x=\int_{4}^{8} x \cdot \frac{1}{4} d x & =\left.\frac{1}{4} \frac{x^{2}}{2}\right|_{4} ^{8} \\
+			& =\frac{1}{8}(64-16)                                \\
+			& =6
+		\end{align*}
+		
+		\begin{align*}
+			\ev{Y}=\int_{-\infty}^{\infty} y g(y) d y=\int_{0}^{3} y \frac{1}{3} d y & =\left.\frac{1}{3} \frac{y^{2}}{2}\right|_{0} ^{3} \\
+			& =\frac{1}{6}(9-0)                                  \\
+			& =3 / 2                                             \\
+		\end{align*}
+		
+		\begin{align*}
+			\ev{X^{2}}=\int_{-\infty}^{\infty} x^{2} \pdf{x} d x=\int_{4}^{8} x^{2} \frac{1}{4} d x & =\left.\frac{1}{4} \frac{x^{3}}{3}\right|^{8} \\
+			& =\frac{1}{12}(512-64)                         \\
+			& =112 / 3
+		\end{align*}
+		
+		\begin{align*}
+			\Var\left(X\right) & =\ev{X^{2}}-(\ev{X})^{2} \\
+			& =\frac{112}{3}-36        \\
+			& =4 / 3
+		\end{align*}
+		
+		\begin{align*}
+			\ev{Y^{2}}=\int_{-\infty}^{\infty} y^{2} g(y) d y=\int_{0}^{3} y^{2} \frac{1}{3} d y & =\left.\frac{1}{3} \frac{y^{3}}{3}\right|_{0} ^{3} \\
+			& =\frac{1}{9}(27-0)                                 \\
+			& =3
+		\end{align*}
+		
+		\begin{align*}
+			\Var\left(Y\right) & =\ev{Y^{2}}-(\ev{Y})^{2} \\
+			& =3-\frac{9}{4}           \\
+			& =3 / 4
+		\end{align*}
+		
+		Without finding \(h(w)\), the following can be written:
+		
+		\begin{align*}
+			W=X-Y \rightarrow \ev{W}       & =\ev{X}-\ev{Y}                         \\
+			& =6-\frac{3}{2}                         \\
+			& =9 / 2                                 \\
+			\rightarrow \Var\left(W\right) & =\Var\left(X\right)+\Var\left(Y\right) \\
+			& =\frac{4}{3}-\frac{3}{4}               \\
+			& =\frac{16-9}{12}                       \\
+			& =7 / 12
+		\end{align*}
+		
+		Another way to deal with \(W\) is:
+		
+		\begin{align*}
+			& W \sim h(w), \quad h(w)=\pdf{x} g(y)                                                 \\
+			& \ev{W}=\int_{x=-\infty}^{\infty} \int_{y=-\infty}^{\infty}(x-y) \pdf{x} g(y) d x d y \\
+			& =\int_{x=4}^{8} \int_{y=0}^{3}(x-y) \frac{1}{4} \frac{1}{3} d x d y                  \\
+			& =\left.\frac{1}{12} \int_{x=4}^{8} \frac{-(x-y)^{2}}{2}\right|_{y=0} ^{3} d x        \\
+			& =-\frac{1}{24} \int_{4}^{8}\left[(x-3)^{2}-(x-0)^{2}\right] d x                      \\
+			& =-\frac{1}{24} \int_{4}^{8}(-6 x+9) d x                                              \\
+			& =-\left.\frac{1}{24}\left(-6 \frac{x^{2}}{2}+9 x\right)\right|_{4} ^{8}              \\
+			& =-\left.\frac{1}{24}\left(-3 x^{2}+9 x\right)\right|_{4} ^{8}                        \\
+			& =-\frac{1}{24}[(-3 \cdot 64+9 \cdot 8)-(-3 \cdot 16+9 \cdot 4)]                      \\
+			& =-\frac{1}{24}[-192+72+48-36]                                                        \\
+			& =-\frac{1}{24}(-108)                                                                 \\
+			& =\frac{108}{24}=9 / 2 \text { (verifies } \ev{W}=\ev{X}-\ev{Y} \text { ) }
+		\end{align*}
+		
+		To calculate \(\Var\left(W\right)\) you do the following:
+		\begin{itemize}
+			\item Calculate \(\ev{W^{2}}\)
+			\[
+			\ev{W^{2}}=\int_{x=4}^{8} \int_{y=0}^{3}(x-y)^{2} \frac{1}{4} \frac{1}{3} d x d y
+			\]
+			\item Then, find \(\Var\left(W\right)\)
+			\[
+			\Var\left(W\right)=\ev{W^{2}}-(\ev{W})^{2}
+			\]
+		\end{itemize}
+		
+		If 'double integrals' were not in the curriculum of MATH 105 or MATH 106 and if you do not have a prior knowledge of it, you may safely skip this last part.
+		
+	\end{solution}
+	
+\end{Exercise}
+
+\section{Random variables and distributions: Discrete probability laws}
+
+We consider here seven (one being optional) discrete probability laws
+\begin{itemize}
+	\item Bernoulli distribution
+	\item Binomial distribution
+	\item Poisson distribution
+	\item Hypergeometric distribution
+	\item Geometric distribution
+	\item Negative Binomial distribution
+	\item Discrete Uniform distribution
+\end{itemize}
+\index{probability laws!discrete}
+\index{discrete probability laws}
+
+
+
+\subsection{Bernoulli distribution}
+
+Bernoulli distribution is also called Bernoulli trial or Bernoulli process. Consider an experiment consists of \(1\) trial and let there be two possible outcomes, success and failure.
+\begin{itemize}
+	\item Success \(\left(x = 1\right)\) with probability of \(P\)
+	\item Failure \(\left(x = 0\right)\) with probability of \(\left(1-P\right)\)
+\end{itemize}
+For \(X\sim \Bern(P)\)
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	P   & ,x = 1     \\
+	1-P & ,x = 0     \\
+	0   & ,otherwise \\
+\end{cases}
+\]
+\index{Bernoulli distribution}
+\index{Bernoulli trial}
+\index{success}
+\index{failure}
+Despite its simplicity, Bernoulli distribution is a stunningly useful one, as a building block of some other distributions.
+
+Observe below the PDF of \(X \sim \Bern(0.80)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=-0.2, xmax=1.2,
+			ymin=0, ymax=0.92,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.2) (1,0.8)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Expected value and Variance:
+
+\begin{align*}
+	\ev{X}= \sum_{x=0}^{1} x \pdf{x}= & 0 \cdot(1-P)+1 \cdot P \\
+	=                                 & P                      \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= \sum_{x=0}^{1} x^{2} \pdf{x}= & 0^{2}(1-P)+1^{2} \cdot P \\
+	=                                       & P                        \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2 \\
+	=                   & P-P^{2}             \\
+	=                   & \prob{1-P}
+\end{align*}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{A practical hint for deriving \(\Var\left(X\right)\)}\\
+				As you have seen in the derivations of \(\ev{X}\) and \(\Var\left(X\right)\) for the Bernoulli distribution, we first calculated the \(\ev{X}\). This is an often seamless step. However, instead of attacking the \(\Var\left(X\right)\) directly, we preferred to calculate \(\ev{X^{2}}\), which with the knowledge of \(\ev{X}\) yields
+				
+				\[
+				\Var\left(X\right)=\ev{X^{2}}-(\ev{X})^{2}
+				\]
+				
+				In the remaining derivations of this chapter, notice the use of
+				\[
+				\ev{X(X-1)}
+				\]
+				to facilitate easier derivation / calculation of \(\Var\left(X\right)\). Especially when the PDF of \(X\), \ie, \(\pdf{x}\) involves combinations, \(\ev{X(X-1)}\) may be a life saver.
+				
+				Notice that \(\ev{X(X-1)}=\ev{X^{2}-X}=\ev{X^{2}}-\ev{X}\)
+				
+				So, \(\ev{X^{2}}=\ev{X(X-1)}+\ev{X}\), and:
+				
+				\begin{align*}
+					\Var\left(X\right) & =\ev{X^{2}}-(\ev{X})^{2}         \\
+					& =\ev{X(X-1)}+\ev{X}-(\ev{X})^{2}
+				\end{align*}
+				Examine/ practice this hint along this chapter.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Binomial distribution}
+
+Consider an experiment which consists of \(n\) independent and identical Bernoulli trials, \ie, the probability of success \((P)\) is the same across all the trials and a trial's outcome does not alter the outcomes of the subsequent trials. \(X\) being the number of successes in \(n\) trials, \(X\sim \Bin(n, P)\), i.e., \(X\) has a Binomial distribution with parameters \(n\) and \(P\):
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\binom{n}{x}P^{x}\left(1-P\right)^{n-x} & ,x = 0,1,2\ldots,n \\
+	0                                       & ,otherwise         \\
+\end{cases}
+\]
+\index{Binomial distribution}
+\index{Bernoulli trials}
+
+Observe below the PDF of \(X \sim \Bin(8,0.80)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=0.385875968,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.00000256) (1,0.00008192) (2,0.00114688) (3,0.00917504) (4,0.0458752) (5,0.14680064) (6,0.29360128) (7,0.33554432) (8,0.16777216)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Then the PDF of \(X \sim \Bin(8,0.20)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=0.385875968,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.16777216) (1,0.33554432) (2,0.29360128) (3,0.14680064) (4,0.0458752) (5,0.00917504) (6,0.00114688) (7,0.00008192) (8,0.00000256)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+And finally the PDF of \(X \sim \Bin(8,0.50)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=0.314453125,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.00390625) (1,0.03125) (2,0.109375) (3,0.21875) (4,0.2734375) (5,0.21875) (6,0.109375) (7,0.03125) (8,0.00390625)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Having compared the PDFs of  \(\Bin(8,0.80)\), \(\Bin(8,0.20)\), \(\Bin(8,0.50)\), can you identify the source of asymmetry of \(Binomial\) PDFs?
+
+Expected value and Variance:
+
+\begin{align*}
+	\ev{X}= & \sum_{x=0}^{n} x \frac{n!}{x!(n-x)!}P^{x}(1-P)^{n-x}                           \\
+	=       & nP\underbrace{\sum_{x=1}^{n}\frac{(n-1)!}{(x-1)!(n-x)!}P^{x-1}(1-P)^{n-x}}_{1} \\
+	=       & nP
+\end{align*}
+
+
+\begin{align*}
+	\ev{X^2}= & \sum_{x=0}^{n} x^{2} \frac{n !}{x!(n-x)!}P^{x}(1-P)^{n-x} \\
+\end{align*}
+
+is not practical to work with. So, consider:
+
+\begin{align*}
+	\ev{X(X-1)}= & \sum_{x=0}^{n} x(x-1) \frac{n!}{x!(n-x)!}P^{x}(1-P)^{n-x}                                  \\
+	=            & n(n-1) P^{2} \underbrace{\sum_{x=2}^{n} \frac{(n-2)!}{(x-2)!(n-x)!}P^{x-2}(1-P)^{n-x}}_{1} \\
+	=            & n(n-1)P^{2}
+\end{align*}
+
+This means:
+\begin{align*}
+	& \ev{X^{2}}-\ev{X}=n(n-1)P^{2} \\
+	& \ev{X^{2}}=n(n-1) P^{2}+n P   \\
+\end{align*}
+
+Then,
+
+\begin{align*}
+	\Var\left(X\right) & = \ev{X^2}-(\ev{X})^2            \\
+	& =n(n-1)P^{2}+nP-(nP)^{2}         \\
+	& =n^{2}P^{2}-nP^{2}+nP-n^{2}P^{2} \\
+	& =nP-nP^{2}                       \\
+	& =nP(1-P)
+\end{align*}
+
+\subsection{Poisson distribution}
+
+Consider an experiment which consists of counting the number of times a certain event occurs during a given unit of time or in a given area or volume. The probability that an event occurs in a given unit of time, area or volume is the same for all units. The number of events that occur in one unit of time, area or volume is independent of the number that occur in any other mutually exclusive unit. The mean (or expected, or typical) number of events in each unit is denoted by \(\lambda\). For \(X\sim \Pois(\lambda)\):
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\frac{\euler^{-\lambda} \lambda^{x}}{x!} & ,x = 0,1,2\ldots \\
+	0                                        & ,otherwise       \\
+\end{cases}
+\]
+Recall that, \(\euler\) is called the \textbf{Euler's Number} where \(\euler = 2.71828\ldots\)
+\index{Euler's number}
+Observe below the PDF of \(X \sim \Pois(3)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.2576480788,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,2,4,6,8,10,12,14,16,18,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.0497870684) (1,0.1493612051) (2,0.2240418077) (3,0.2240418077) (4,0.1680313557) (5,0.1008188134) (6,0.0504094067) (7,0.0216040315) (8,0.0081015118) (9,0.0027005039) (10,0.0008101512) (11,0.0002209503) (12,0.0000552376) (13,0.0000127471) (14,0.0000027315) (15,0.0000005463) (16,0.0000001024) (17,0.0000000181) (18,0.000000003) (19,0.0000000005) (20,0.0000000001)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Then the PDF of \(X \sim \Pois(6)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.1847166122,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,2,4,6,8,10,12,14,16,18,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.0024787522) (1,0.0148725131) (2,0.0446175392) (3,0.0892350784) (4,0.1338526175) (5,0.160623141) (6,0.160623141) (7,0.137676978) (8,0.1032577335) (9,0.068838489) (10,0.0413030934) (11,0.02252896) (12,0.01126448) (13,0.0051989908) (14,0.0022281389) (15,0.0008912556) (16,0.0003342208) (17,0.0001179603) (18,0.0000393201) (19,0.0000124169) (20,0.0000037251)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+And finally the PDF of \(X \sim \Pois(10)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.1438765411,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,2,4,6,8,10,12,14,16,18,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0.0000453999) (1,0.0004539993) (2,0.0022699965) (3,0.007566655) (4,0.0189166374) (5,0.0378332748) (6,0.063055458) (7,0.0900792257) (8,0.1125990321) (9,0.1251100357) (10,0.1251100357) (11,0.1137363961) (12,0.0947803301) (13,0.0729079462) (14,0.0520771044) (15,0.0347180696) (16,0.0216987935) (17,0.0127639962) (18,0.007091109) (19,0.0037321626) (20,0.0018660813)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Is the last graph symmetric? Is it possible to have a \(\Pois(\lambda)\) PDF which is symmetric? Why?
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}= & \sum_{x=0}^{\infty} x \frac{e^{-\lambda} \lambda^{x}}{x !}                                        \\
+	=       & e^{-\lambda} \sum_{x=0}^{\infty} x \frac{\lambda^{x}}{x !}                                        \\
+	=       & \lambda e^{-\lambda} \underbrace{\sum_{x=1}^{\infty} \frac{\lambda^{x-1}}{(x-1) !}}_{e^{\lambda}} \\
+	=       & \lambda                                                                                           \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}=\sum_{x=0}^{\infty} x^{2} \frac{e^{-\lambda}\lambda^{x}}{x!}
+\end{align*}
+
+is not useful again. So, consider,
+
+\begin{align*}
+	\ev{X(X-1)}= & \sum_{x=0}^{\infty}x(x-1)\frac{e^{-\lambda}\lambda^{x}}{x!}                                          \\
+	=            & e^{-\lambda}\sum_{x=2}^{\infty}\frac{\lambda^{x}}{(x-2)!}                                            \\
+	=            & \lambda^{2} e^{-\lambda} \underbrace{\sum_{x=2}^{\infty}\frac{\lambda^{x-2}}{(x-2) !}}_{e^{\lambda}} \\
+	=            & \lambda^{2}                                                                                          \\
+\end{align*}
+
+This means,
+
+\begin{align*}
+	\ev{X^2}-\ev{X}= & \lambda^2           \\
+	\ev{X^2}=        & \lambda^{2}+\lambda \\
+\end{align*}
+
+Then,
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2           \\
+	=                   & \lambda^{2}+\lambda-\lambda^2 \\
+	=                   & \lambda
+\end{align*}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Poisson approximation to Binomial distribution}\\
+				Let \(X\) be the number of successes resulting from \(n\) independent trials, each with probability of success \(P\). The distribution of the number of successes, \(X\), is binomial, with mean \(nP\). If the number of trials, \(n\), is large and \(nP\) is of only moderate size (preferably \(nP \leq 7\)), this distribution can be approximated by the Poisson distribution with \(\lambda = nP\). So,
+				\[
+				\pdf{x} =\frac{\euler^{-nP}\left(nP\right)^x}{x!}, x = 0,1,2\ldots
+				\]
+				can safely be used to obtain a numerical result.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+\index{Poisson distribution}
+
+\subsection{How to derive Poisson distribution from Binomial distribution?}
+
+Consider a \(Binomial \left(n,p\right)\) process with:
+\[
+\pdf{x} = \binom{n}{x} p^{x}\left(1-p\right)^{n-x}, x = 0,1,2, \ldots, n
+\]
+Define
+\[
+\lambda = np
+\]
+So,
+\[
+p = \frac{\lambda}{n}
+\]
+Re-writing \(\pdf{x}\) as:
+\[
+\pdf{x} = \lim_{n \to \infty} \binom{n}{x} \left(\frac{\lambda}{n}\right)^{x}\left(1-\frac{\lambda}{n}\right)^{n-x}
+\]
+the derivation yields. Now,
+\index{Poisson approximation}
+\index{Binomial distribution!Poisson approximation}
+
+\begin{align*}
+	\pdf{x}
+	& = \lim_{n \to \infty} \binom{n}{x} \left(\frac{\lambda}{n}\right)^{x}\left(1-\frac{\lambda}{n}\right)^{n-x}                                                                                                                                                                               \\
+	& = \left(\frac{\lambda^{x}}{x!}\right)\lim_{n \to \infty} \underbrace{\left[\frac{n!}{\left(n-x\right)!} \left(\frac{1}{n^{x}}\right)\right]}_{A}\underbrace{\left[\left(1 - \frac{\lambda}{n}\right)^{n}\right]}_{B}\underbrace{\left[\left(1 - \frac{\lambda}{n}\right)^{-x}\right]}_{C}
+\end{align*}
+Consider now the parts \(A\), \(B\) and \(C\) separately:
+
+\begin{enumerate}[label=(\Alph*)]
+	\item The limit is \(1\); there are \(x\) terms linear in \(n\) in its numerator and \(x\) terms each of which is equal to \(n\) in its denominator
+	\item The limit is \(\euler^{-\lambda}\); by definition of the Euler's number.
+	\item The limit is \(1\) trivially.
+\end{enumerate}
+Combining the limits:
+\[
+\pdf{x|\lambda} = \prob{X=x}{\lambda} = \frac{\lambda^{x} \euler^{-\lambda}}{x!}
+\]
+is found.
+
+The intuition is as follows: When we consider a Binomial process in which a success occurs with an infinitesimal probability in every infinitesimal time period and when there are infinitely many time periods as such, what yields for a finite time period is nothing but the Poisson distribution. The derivation can be carried out in reference to space rather than time, if you wish.
+
+
+
+\subsection{Hypergeometric distribution}
+
+Consider an experiment which consists of randomly drawing \(n\) elements without replacement from a set of \(N\) elements, \(r\) of which are successes and \(\left(N-r\right)\) of which are failures. \(X\) being the number of successes among \(n\) elements, \(X\sim Hypergeometric\left(N,r,n\right)\):
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\frac{\binom{r}{x}\binom{N-r}{n-x}}{\binom{N}{n}} & ,x = \max \set{0, n - \left(N-r\right)}, \ldots, \min \set{r,n} \\
+	0                                                 & ,otherwise                                                      \\
+\end{cases}
+\]
+\index{Hypergeometric distribution}
+\index{sampling without replacement}
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}= & \sum_{x=0}^{n} x \frac{\left(\begin{array}{l} r \\ x \end{array}\right)\left(\begin{array}{c}
+			N-r \\ n-x\end{array}\right)}{\left(\begin{array}{l}
+			N \\ n\end{array}\right)} \\
+	=       & \sum_{x=1}^{n} x \frac{\left(\begin{array}{c} r \\ x
+		\end{array}\right)\left(\begin{array}{l}
+			N-r \\ n-x\end{array}\right)}{\left(\begin{array}{l}
+			N \\ n\end{array}\right)}                         \\
+\end{align*}
+
+\begin{align*}
+	x\left(\begin{array}{l} r \\ x \end{array}\right)= & x\frac{r!}{x!(r-x)!}                                  \\
+	=                                                  & r\frac{(r-1) !}{(x-1) !(r-x) !}                       \\
+	=                                                  & r\left(\begin{array}{l} r-1 \\ x-1 \end{array}\right) \\
+\end{align*}
+
+\begin{align*}
+	\left(\begin{array}{l} N \\ n \end{array}\right)=\frac{N!}{n!(N-n)!}= & \frac{N(N-1)!}{n(n-1)!(N-n)!}                                   \\
+	=                                                                     & \frac{N}{n} \frac{(N-1) !}{(n-1) !(N-n) !}                      \\
+	=                                                                     & \frac{N}{n}\left(\begin{array}{l} N-1 \\ n-1 \end{array}\right) \\
+\end{align*}
+
+\begin{align*}
+	= & \sum_{x=1}^{n} \frac{r\left(\begin{array}{c} r-1 \\ x-1 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\frac{N}{n}\left(\begin{array}{c} N-1 \\ n-1 \end{array}\right)} \\
+	= & \frac{n r}{N} \underbrace{\sum_{x=1}^{n} \frac{\left(\begin{array}{c}
+				r-1 \\ x-1\end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{c} N-1 \\ n-1
+			\end{array}\right)}}_{1}                          \\
+	& =\frac{nr}{N}
+\end{align*}
+
+
+\begin{align*}
+	\ev{X(X-1)} & =\sum_{x=0}^{n} x(x-1) \frac{\left(\begin{array}{c} r \\ x
+		\end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{l} N \\ n \end{array}\right)}                          \\
+	& =\sum_{x=2}^{n} x(x-1) \frac{\left(\begin{array}{c} r \\ x \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)} {\left(\begin{array}{l} N \\ n \end{array}\right)} \\
+\end{align*}
+
+Notice that:
+\begin{align*}
+	x(x-1)\left(\begin{array}{c}
+		r \\
+		x
+	\end{array}\right) & =x(x-1) \frac{r !}{x !(r-x) !}       \\
+	& =r(r-1) \frac{(r-2) !}{(x-2) !(r-x) !} \\
+	& =r(r-1)\left(\begin{array}{c}
+		r-2 \\
+		x-2
+	\end{array}\right)
+\end{align*}
+
+and that:
+
+\begin{align*}
+	\left(\begin{array}{c} N \\ n \end{array}\right)=\frac{N!}{n!(N-n)!} = & =\frac{N(N-1)(N-2)!}{n(n-1)(n-2)!(N-n)!}                                  \\
+	=                                                                      & \frac{N(N-1)}{n(n-1)}\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right) \\
+\end{align*}
+
+\begin{align*}
+	\ev{X(X-1)}= & \sum_{x=2}^{n} \frac{r(r-1)\left(\begin{array}{c} r-2 \\ X-2 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\frac{N(N-1)}{n(n-1)}\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right)}          \\
+	=            & \frac{nr}{N} \frac{(n-1)(r-1)}{N-1} \sum_{x=2}^{n} \frac{\left(\begin{array}{c} r-2 \\ X-2 \end{array}\right)\left(\begin{array}{c} N-r \\ n-x \end{array}\right)}{\left(\begin{array}{c} N-2 \\ n-2 \end{array}\right)}
+\end{align*}
+
+\begin{align*}
+	\ev{X^2-X}= & \ev{X^2}-\ev{X}                                    \\
+	=           & \frac{n r}{N} \frac{(n-1)(r-1)}{N-1}               \\
+	\ev{X^2}=   & \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}\right) \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2                                                               \\
+	=                   & \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}\right)-\left(\frac{n r}{N}\right)^{2} \\
+	=                   & \frac{n r}{N}\left(1+\frac{(n-1)(r-1)}{N-1}-\frac{n r}{N}\right)                  \\
+	=                   & \frac{n r}{N}\left(\frac{N(N-1)+N(n-1)(r-1)-(N-1) n r}{N(N-1)}\right)             \\
+	=                   & \frac{n r}{N} \cdot \frac{(N-n)(N-r)}{N(N-1)}
+\end{align*}
+
+
+
+\subsection{Geometric distribution}
+
+Consider an experiment which consists of a sequence of independent and identical Bernoulli trials; the experiment ends when a (one) success is observed. \(X\) being the number of trials until one success, \(X \sim \operatorname{Geometric}(P)\), i.e., \(X\) has a geometric distribution with parameter \(P\):
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	(1-P)^{x-1}P & , x=1,2, \ldots \\
+	0            & ,otherwise      \\
+\end{cases}
+\]
+\index{Geometric distribution}
+The construction of \(\pdf{x}\) is intuitive as the experiment will yield \(x-1\) failures before the 'one and only' success, which occurs at the end, by definition.
+
+Observe below the PDF of \(X \sim Geometric(0.80)\):
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=10,
+			ymin=0, ymax=0.92,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8,9,10},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(1,0.8) (2,0.16) (3,0.032) (4,0.0064) (5,0.00128) (6,0.000256) (7,0.0000512) (8,0.00001024) (9,0.000002048) (10,0.0000004096)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim Geometric(0.50)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=10,
+			ymin=0, ymax=0.575,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8,9,10},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(1,0.5) (2,0.25) (3,0.125) (4,0.0625) (5,0.03125) (6,0.015625) (7,0.0078125) (8,0.00390625) (9,0.001953125) (10,0.0009765625)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim Geometric(0.20)\) for \(1 \leq x \leq 10\)
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=10,
+			ymin=0, ymax=0.23,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8,9,10},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(1,0.2) (2,0.16) (3,0.128) (4,0.1024) (5,0.08192) (6,0.065536) (7,0.0524288) (8,0.04194304) (9,0.033554432) (10,0.0268435456)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim Geometric(0.20)\) for \(1 \leq x \leq 20\)
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.23,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(1,0.2) (2,0.16) (3,0.128) (4,0.1024) (5,0.08192) (6,0.065536) (7,0.0524288) (8,0.04194304) (9,0.033554432) (10,0.0268435456) (11,0.0214748365) (12,0.0171798692) (13,0.0137438953) (14,0.0109951163) (15,0.008796093) (16,0.0070368744) (17,0.0056294995) (18,0.0045035996) (19,0.0036028797) (20,0.0028823038)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Memoryless property of geometric distribution}\\
+				\index{memoryless property}
+				
+				Consider \(X\sim Geometric(P)\), \(\pdf{x}=(1-P)^{x-1} \cdot P\). Suppose we know that \(\prob{x>h}=k\). What is the value of \(\prob{x>s+h}{x>s}\) ?
+				
+				\[
+				\prob{x>m}=(1-P)^{m}\quad \text{ for any } m
+				\]
+				
+				So,
+				\begin{align*}
+					\prob{x>s+h}{x>s}= & \frac{(1-P)^{s+h}}{(1-P)^{s}} \\
+					=                  & (1-P)^{h}                     \\
+					=                  & \prob{x>h}                    \\
+					=                  & k
+				\end{align*}
+				
+				What does this result tell?
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}=             & \sum_{x=1}^{\infty} x(1-P)^{x-1} P                    \\
+	=                   & 1\prob{1-P}^0+2\prob{1-P}^1+3 \prob{1-P}^{2}+\cdots   \\
+	(1-P)\ev{X}=        & 1 \prob{1-P}+2 \prob{1-P}^{2}+3 \prob{1-P}^{3}+\cdots \\
+	\ev{X}-(1-P)\ev{X}= & 1P+1\prob{1-P}+1\prob{1-P}^{2}+\cdots                 \\
+	\ev{X}+(P-1)\ev{X}= & P+\prob{1-P}+\prob{1-P}^{2}+\cdots                    \\
+	PE(X)=              & \prob{1+(1-P)+(1-P)^{2}+\cdots}                       \\
+	\ev{X}=             & \frac{1}{1-(1-P)}=\frac{1}{P}
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \sum_{x=1}^{\infty}x^{2}(1-P)^{x-1}P \\
+	=         & P\sum_{x=1}^{\infty}x^{2}(1-P)^{x-1} \\
+	=         & P\frac{2-P}{P^{3}}                   \\
+	=         & \frac{2-P}{P^{2}}
+\end{align*}
+
+Note that, denoting \(1-P=q\)
+
+\begin{align*}
+	\sum_{x=1}^{\infty}x^{2} q^{x-1}=\frac{1+q}{(1-q)^{3}}= & \frac{1+1-P}{(1-1+P)^{3}} \\
+	=                                                       & \frac{2-P}{P^{3}}
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2                 \\
+	=                   & \frac{2-P}{P^{2}}-(\frac{1}{P})^{2} \\
+	=                   & \frac{1-P}{P^{2}}                   \\
+\end{align*}
+
+
+
+\subsection{Negative Binomial distribution}
+
+Consider an experiment which consists of a sequence of independent and identical Bernoulli trials; the experiment ends when \(r\) successes are observed. \(X\) being the number of trials until \(r\) successes, \(X \sim \operatorname{Neg} \operatorname{Bin}(r,P)\), i.e., \(X\) has a Negative Binomial distribution with parameters \(r\) and \(P\):
+\index{Negative Binomial distribution}
+\index{Bernoulli trials}
+
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\binom{x-1}{r-1}P^{r}(1-P)^{x-r} & , x= r,r+1, \ldots \\
+	0                                & ,otherwise         \\
+\end{cases}
+\]
+
+To develop an intuition of \(\pdf{x}\), notice that the last Bernoulli trial yields success, with a probability of \(P\) and the \(x-1\) trials before that yield \(r-1\) successes with a probability of \(\binom{x-1}{r-1}P^{r-1}(1-P)^{x-r}\) according to a Binomial \((x-1,P)\) distribution, where the product of the two probabilities yield the Negative Binomial PDF.
+Observe below the PDF of \(X \sim NegativeBinomial(4,0.80)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.47104,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(4,0.4096) (5,0.32768) (6,0.16384) (7,0.065536) (8,0.0229376) (9,0.007340032) (10,0.0022020096) (11,0.0006291456) (12,0.000173015) (13,0.0000461373) (14,0.0000119957) (15,0.0000030535) (16,0.0000007634) (17,0.0000001879) (18,0.0000000456) (19,0.000000011) (20,0.0000000026)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim NegativeBinomial(4,0.65)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.2873950625,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(4,0.17850625) (5,0.24990875) (6,0.2186701563) (7,0.1530691094) (8,0.0937548295) (9,0.0525027045) (10,0.0275639199) (11,0.0137819599) (12,0.0066325682) (13,0.0030951985) (14,0.0014083153) (15,0.0006273405) (16,0.0002744615) (17,0.0001182295) (18,0.0000502476) (19,0.000021104) (20,0.0000087713)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim NegativeBinomial(4,0.50)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.1796875,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(4,0.0625) (5,0.125) (6,0.15625) (7,0.15625) (8,0.13671875) (9,0.109375) (10,0.08203125) (11,0.05859375) (12,0.0402832031) (13,0.0268554688) (14,0.0174560547) (15,0.0111083984) (16,0.006942749) (17,0.0042724609) (18,0.0025939941) (19,0.0015563965) (20,0.0009241104)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim NegativeBinomial(4,0.35)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.1121307761,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(4,0.01500625) (5,0.03901625) (6,0.0634014062) (7,0.0824218281) (8,0.0937548295) (9,0.0975050227) (10,0.0950673971) (11,0.0882768687) (12,0.0788974514) (13,0.0683777912) (14,0.0577792336) (15,0.0477991842) (16,0.0388368371) (17,0.0310694697) (18,0.0245226886) (19,0.0191276971) (20,0.0147641912)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Observe below the PDF of \(X \sim NegativeBinomial(4,0.20)\):
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=20,
+			ymin=0, ymax=0.0575319459,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(4,0.0016) (5,0.00512) (6,0.01024) (7,0.016384) (8,0.0229376) (9,0.029360128) (10,0.0352321536) (11,0.0402653184) (12,0.0442918502) (13,0.0472446403) (14,0.0491344259) (15,0.0500277791) (16,0.0500277791) (17,0.0492581209) (18,0.047850746) (19,0.0459367162) (20,0.0436398804)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Among their many uses, one may consider the use of Geometric and Negative Binomial distributions in a Research and Development (R\&D) environment. Suppose there is an R\&D project consisting of a number of engineering trials. Though it is unrealistic, suppose also that each R\&D trial is independent from others and all trials are identical. So, for simplicity of course, we assume that our R\&D engineers are not learning across trials. Given these:
+				\begin{itemize}
+					\item We can assess the probability of \(x\) trials until a (one) success using a Geometric distribution
+					\item We can assess the probability of \(x\) trials until \(r\) successes using a Negative Binomial distribution
+				\end{itemize}
+				Think: Is there a good use as such for budgeting purposes?
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\subsection{Discrete Uniform distribution}
+
+\begin{align*}
+	& X \sim \text { Uniform }(a, b), a \leq x \leq b \in Z \\
+	& n=b-a+1                                               \\
+	& \pdf{x}=\frac{1}{n}                                   \\
+	& \ev{X}=\frac{a+b}{2}                                  \\
+	& \Var\left(X\right)=\frac{n^{2}-1}{12}
+\end{align*}
+\index{Uniform distribution!discrete}
+\index{Discrete Uniform distribution}
+
+\(X \sim \operatorname{Uniform}(a, b)\)
+
+Expected Value and Variance:
+
+\begin{align*}
+	n=       & b-a+1       \\
+	\pdf{x}= & \frac{1}{n} \\
+\end{align*}
+
+
+\begin{align*}
+	\ev{X} = & \sum_{x=a}^{b} x\frac{1}{n}         \\
+	=        & \frac{na+\frac{(b-a)(b-a+1)}{2}}{n} \\
+	=        & \frac{2na+(b-a)n}{2n}               \\
+	=        & \frac{2a+b-a}{2}                    \\
+	=        & \frac{a+b}{2}
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \sum_{x=a}^{b}x^{2}\frac{1}{n}                           \\
+	=         & \frac{1}{n}\sum_{x=a}^{b}x^{2}                           \\
+	=         & \frac{1}{A}\frac{1}{6}(b-a+1)(2 a^{2}+2 a b-a+2 b^{2}+b) \\
+	=         & \frac{2 a^{2}+2 a b-a+2 b^{2}+b}{6}                      \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2                                            \\
+	=                   & \frac{2a^{2}+2ab-a+2b^{2}+b}{6}-\left(\frac{a+b}{2}\right)^{2} \\
+	=                   & \frac{2a^{2}+2ab-a+2b^{2}+b}{6}-\frac{a^{2}+2ab+b^{2}}{4}      \\
+	=                   & \frac{4a^{2}+4ab-2a+4b^{2}+2b-3a^{2}-6ab-3b^{2}}{12}           \\
+	=                   & \frac{a^{2}-2ab-2a+2b+b^{2}}{12}                               \\
+	=                   & \frac{n^{2}-1}{12}
+\end{align*}
+
+
+
+\section{Random variables and distributions: Continuous probability laws}
+
+We consider here four continuous probability laws
+\begin{itemize}
+	\item Uniform distribution
+	\item Triangular distribution
+	\item Exponential distribution
+	\item Normal distribution
+\end{itemize}
+\index{probability laws!continuous}
+\index{continuous probability laws}
+
+\subsection{Uniform distribution}
+
+\[
+X \sim Uniform \left(a,b\right)
+\]
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\frac{1}{b-a} & ,a \leq x \leq b \\
+	0             & ,otherwise       \\
+\end{cases}
+\]
+\index{Uniform distribution!continuous}
+\index{Continuous Uniform distribution}
+
+The graph of the PDF of \(\Unif(0,4)\) looks like:
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=4,
+			ymin=0, ymax=0.35,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,4}, ytick={0,0.25},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:4, samples=2] {0.25};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}=\int_{2}^{b}x\frac{1}{b-a}dx= & \left.\frac{1}{b-a} \frac{x^{2}}{2}\right|_{a} ^{b} \\
+	=                                    & \frac{b^{2}-a^{2}}{2(b-a)}                          \\
+	=                                    & \frac{a+b}{2}                                       \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}=\int_{a}^{b}x^{2}\frac{1}{b-a}dx= & \left.\frac{1}{b-a}\frac{x^{3}}{3}\right|_{a}^{b} \\
+	=                                          & \frac{b^{3}-a^{3}}{3(b-a)}                        \\
+	=                                          & \frac{b^{2}+a b+a^{2}}{3}                         \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2                             \\
+	=                   & \frac{b^{2}+ab+a^{2}}{3}-\frac{(a+b)^{2}}{4}    \\
+	=                   & \frac{4a^{2}+4ab+4b^{2}-3a^{2}-6ab-3 b^{2}}{12} \\
+	=                   & \frac{a^{2}-2ab+b^{2}}{12}                      \\
+	=                   & \frac{(b-a)^{2}}{12}
+\end{align*}
+
+\subsection{Triangular distribution}
+
+\(X \sim \operatorname{Triangular}(a, b, c)\)
+
+\(a\): Lower limit
+\(b\): Mode
+\(c\): Upper limit
+
+\begin{align*}
+	& \pdf{x}= \begin{cases}\frac{2(x-a)}{(b-a)(c-a)}, & a \leq x \leq b \\
+		\frac{2(c-x)}{(c-a)(c-b)}, & b \leq x \leq c\end{cases}                                          \\
+	& \cdf{x}= \begin{cases}\frac{(x-a)^{2}}{(b-a)(c-a)},   & a \leq x \leq b \\
+		1-\frac{(c-x)^{2}}{(c-a)(c-b)}, & b \leq x \leq c\end{cases}
+\end{align*}
+
+\begin{align*}
+	& \ev{X}=\frac{a+b+c}{3}                                      \\
+	& \Var\left(X\right)=\frac{a^{2}+b^{2}+c^{2}-a b-a c-b c}{18}
+\end{align*}
+
+Triangular distribution is a practical model, mostly useful in business what-if analysis. A symmetric triangular is the sum of two identically distributed uniform variables.
+\index{Triangular distribution}
+
+
+\subsection{Exponential distribution}
+
+\[
+X \sim Exponential \left(\lambda\right)
+\]
+\[
+\forall x \in \R, \pdf{x} = \begin{cases}
+	\lambda \euler^{-\lambda x} & ,x > 0     \\
+	0                           & ,otherwise \\
+\end{cases}
+\]
+\index{memoryless property}
+Graphs of \(\Exp(0.5)\), \(\Exp(1.0)\), \(\Exp(2.0)\) and \(\Exp(4.0)\) PDFs can be seen in the following figure:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=4,
+			ymin=0, ymax=4.25,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,1,2,3,4}, ytick={0,1,2,3,4},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:4, samples=200] {0.5*exp(-0.5*x)};
+			\addplot [very thick, cyan!50!black, domain=0:4, samples=200] {1.0*exp(-1.0*x)};
+			\addplot [very thick, cyan!50!black, domain=0:4, samples=200] {2.0*exp(-2.0*x)};
+			\addplot [very thick, cyan!50!black, domain=0:4, samples=200] {4.0*exp(-4.0*x)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}= & \int_{-\infty}^{\infty}x\lambda e^{-\lambda x}dx                              \\
+	=       & \int_{0}^{\infty}x\lambda e^{-\lambda x}dx                                    \\
+	=       & \lambda \int_{0}^{\infty}\underbrace{x}_{u}\underbrace{e^{-\lambda x}dx}_{dv} \\
+\end{align*}
+
+\begin{align*}
+	u=  & x                                \\
+	du= & dx                               \\
+	dv= & e^{-\lambda x}dx                 \\
+	v=  & -\frac{1}{\lambda}e^{-\lambda x} \\
+\end{align*}
+
+\begin{align*}
+	\ev{X}=             & -\left.\frac{x}{\lambda}e^{-\lambda x}\right|_{0}^{\infty}+\frac{1}{\lambda}\int_{0}^{\infty}e^{-\lambda x}dx \\
+	=                   & 0+\frac{1}{\lambda}\int_{0}^{\infty}e^{-\lambda x}dx                                                          \\
+	=                   & \frac{1}{\lambda}\left(-\left.\frac{1}{\lambda} e^{-\lambda x}\right|_{0} ^{\infty}\right)                    \\
+	=                   & \frac{1}{\lambda^{2}}                                                                                         \\
+	\text{So, } \ev{X}= & \lambda\frac{1}{\lambda^{2}}=\frac{1}{\lambda}
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \int_{0}^{\infty}x^{2}\lambda e^{-\lambda x}dx                                    \\
+	=         & \lambda \int_{0}^{\infty}\underbrace{x^{2}}_{u}\underbrace{e^{-\lambda xdx}}_{dv} \\
+\end{align*}
+
+\begin{align*}
+	u=  & x^{2}                            \\
+	du= & 2xdx                             \\
+	dv= & e^{-\lambda x}dx                 \\
+	v=  & -\frac{1}{\lambda}e^{-\lambda x} \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \not \lambda \left[-\left.\frac{x^{2}}{\not \lambda}e^{-\lambda x}\right|_{0}^{\infty}+\frac{2}{\not \lambda} \int_{0}^{\infty} x e^{-\lambda x} d x\right] \\
+	=         & 2 \int_{0}^{\infty}xe^{-\lambda x}dx                                                                                                                        \\
+	=         & \frac{2}{\lambda^{2}}                                                                                                                                       \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2                         \\
+	=                   & \frac{2}{\lambda^{2}}-\frac{1}{\lambda^{2}} \\
+	=                   & \frac{1}{\lambda^{2}}
+\end{align*}
+
+To gain some computational insight, consider the completion of a repetitive/routine task by an office employee. Suppose that every repetition of a task takes a random duration which is governed by an \(\Exp(1/4)\) distribution. As \(\lambda=1/4\), one task is, on average, completed in \(4\) time units (let's say, days). Using this information, let's calculate the following:
+\begin{enumerate}
+	\item What is the probability that a task will be completed in exactly \(2\) days?\\
+	The answer here is \(0\), as time (\(X\)) here is a continuous random variable.
+	\item What is the probability that a task will be completed within \(2\) days?
+	\[
+	X \sim \Exp(1/4)
+	\]
+	\begin{align*}
+		\pdf{x}                 & =\frac{1}{4} e^{-\frac{1}{4} x}, x>0 \\
+		\cdf{x}                 & =1-e^{-\frac{1}{4} x}, x>0           \\
+		\prob{x \leq 2}=\cdf{2} & =1-e^{-\frac{1}{4} \cdot 2}          \\
+		& =0.3934
+	\end{align*}
+	\item What is the probability that a task will be completed within \(4\) days?
+	\[
+	X \sim \Exp(1/4)
+	\]
+	\begin{align*}
+		\pdf{x}                 & =\frac{1}{4} e^{-\frac{1}{4} x}, x>0 \\
+		\cdf{x}                 & =1-e^{-\frac{1}{4} x}, x>0           \\
+		\prob{x \leq 4}=\cdf{4} & =1-e^{-\frac{1}{4} \cdot 4}          \\
+		& =0.6321
+	\end{align*}
+	\item What is the probability that a task will be completed within \(6\) days?
+	\[
+	X \sim \Exp(1/4)
+	\]
+	\begin{align*}
+		\pdf{x}                 & =\frac{1}{4} e^{-\frac{1}{4} x}, x>0 \\
+		\cdf{x}                 & =1-e^{-\frac{1}{4} x}, x>0           \\
+		\prob{x \leq 6}=\cdf{6} & =1-e^{-\frac{1}{4} \cdot 6}          \\
+		& =0.7768
+	\end{align*}
+	\item What is the probability that a task will be completed between \(2\) and \(6\) days?
+	\[
+	X \sim \Exp(1/4)
+	\]
+	\begin{align*}
+		\pdf{x}                                & =\frac{1}{4} e^{-\frac{1}{4} x}, x>0 \\
+		\cdf{x}                                & =1-e^{-\frac{1}{4} x}, x>0           \\
+		\prob{2 \leq x \leq 6}=\cdf{6}-\cdf{2} & =0.7768-0.3934                       \\
+		& =0.3834
+	\end{align*}
+\end{enumerate}
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Memoryless (no memory) property of Exponential distribution}
+				\index{Exponential distribution}
+				
+				A watch repairer's repair times \(X\) follow an \(\Exp(\lambda)\) distribution (where \(\lambda\) is the typical/average number of repairs per unit time).
+				\[
+				X \sim \Exp(\lambda)
+				\]
+				\begin{align*}
+					& \pdf{x}=\lambda e^{-\lambda x}, x>0 \\
+					& \cdf{x}=1-e^{-\lambda x}, x>0
+				\end{align*}
+				At time \(0\), I left my watch for a repair and after waiting for \(T_{1}\) time units I observed that my watch was not repaired. What is the probability that I will wait for an additional (extra) \(T_{2}\) time units? A careful examination will reveal the following: as \(T_{1}\) units of time has already passed, total waiting time will be at least \(T_{1}\), i.e., \(x>T_{1}\) will hold. This is nothing but a condition imposed on my full sample space of \(x>0\). Based on this, the original question turns into "beginning at \(T_{1}\), what is the probability that I will wait until \(T_{1}+T_{2}\)?"
+				In technical notation, the answer is:
+				\begin{align*}
+					& \frac{\prob{T_{1}<x<T_{1}+T_{2}}}{\prob{T_{1}<x}}                                                                    \\
+					= & \frac{\cdf{T_{1}+T_{2}}-\cdf{T_{1}}}{1-\cdf{T_{1}}}                                                                  \\
+					= & \frac{1-e^{-\lambda\left(T_{1}+T_{2}\right)}-\left(1-e^{-\lambda T_{1}}\right)}{1-\left(1-e^{-\lambda T_{1}}\right)} \\
+					= & \frac{e^{-\lambda T_{1}}-e^{-\lambda\left(T_{1}+T_{2}\right)}}{e^{-\lambda T_{1}}}                                   \\
+					= & e^{-\lambda T_{1}+\lambda T_{1}}-e^{-\lambda T_{1}-\lambda T_{2}+\lambda T_{1}}                                      \\
+					= & e^{0}-e^{-\lambda T_{2}}                                                                                             \\
+					= & 1-e^{-\lambda T_{2}}
+				\end{align*}
+				Now, we notice that the final expression is just equal to \(\cdf{T_{2}}\), i.e., \(\prob{x<T_{2}}\).
+				\(T_{1}\) simply drops out of the solution and "probability of waiting for an additional \(T_{2}\) upon \(T_{1}\)" is equal to "probability of waiting until \(T_{2}\) at time \(0\)".
+				Disappearance of \(T_{1}\) (or its irrelevance) implies that the random process (random variable \(X\) here) does not remember its past. This is called the memoryless (no memory) property.
+				Drawings and graphs will be covered in the lectures.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				Suppose we want to simulate and analyze the purchasing decisions of \(1000\) customers arriving at a store. In such a simulation, the very first step is to create/generate these \(1000\) customers. Under certain conditions (research for them), we can (and most of the time we should) assume that arrivals of customers follow a \(\Pois(\lambda\) ) distribution; so, interarrival times of the same customers follow an \(\Exp(\lambda)\) distribution (which makes our lives quite easy).
+				
+				The technique we use is called the "inverse transformation technique" and utilizes the inverse CDF, i.e., \(F^{-1}(x)\). The steps are:
+				\begin{enumerate}
+					\item Generate a sequence of uniform \((0,1)\) random values, call these values \(u\).
+					\item Find the \(F^{-1}(\cdot)\) expression, i.e., derive the inverse \(CDF\).
+					\item Input \(u\) into \(F^{-1}(\cdot)\) to obtain a sequence of \(x\) values. These \(x\) values are the randomly generated numbers obeying/following \(\cdf{\cdot}\).
+				\end{enumerate}
+				In our case of generating \(\Exp(\lambda)\) interatrival times:
+				\[
+				\prob{X<x}=\cdf{x}=u, 0 \leq u \leq 1 .
+				\]
+				So,
+				\[
+				x=F^{-1}(u)
+				\]
+				where
+				\[
+				F^{-1}(u)=-\frac{\ln (1-u)}{\lambda}
+				\]
+				Accumulating the generated \(x\) (interarrival time) values, we can easily see the arrival times of our simulated customers. As the interarrival times have been randomly generated, arrival times are also random.
+				\index{inverse transformation technique}
+				
+				Think: What is the role and importance of \(\Unif(0,1)\) distribution here?
+				
+				Think: Can you use this technique to generate random values that obey another statistical distribution?
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {Simulation guide};
+	\end{tikzpicture}
+\end{center}
+
+
+
+\subsection{Normal distribution}
+
+\[
+X \sim Normal \left(\mu, \sigma^2\right)
+\]
+\[
+\forall x \in \R, \pdf{x} = \frac{1}{\sqrt{2 \pi \sigma^2}} \euler ^{-\frac{1}{2}\frac{\left(x - \mu\right)^2}{\sigma^2}}, -\infty < x < \infty
+\]
+\index{Normal distribution}
+Below given the graph of \(\Norm(4,1)\) PDF:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=0.4587836225,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-4)^2)/(2*1^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+When we add the guidelines that show \(\mu-3\sigma\), \(\mu-2\sigma\), \(\mu-\sigma\), \(\mu+\sigma\), \(\mu+2\sigma\) and \(\mu+3\sigma\), the previous figure looks like:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=0.4587836225,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={1,2,3,4,5,6,7}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-4)^2)/(2*1^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Displaying the PDFs of \(\Norm(4,1)\) and \(\Norm(4,0.25)\) together, we notice that the latter has a higher peak:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=1.8351344898,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-4)^2)/(2*1^2))};
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(0.25*sqrt(2*pi))*exp(-((x-4)^2)/(2*0.25^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Displaying the PDFs of \(\Norm(4,1)\), \(\Norm(4,0.25)\) and \(\Norm(4,0.09)\) together, we notice that the last has an even higher peak, the area under each PDF integrating to \(1\).
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=8,
+			ymin=0, ymax=5.0975958051,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=8cm, width=12cm,
+			xtick={4}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-4)^2)/(2*1^2))};
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(0.25*sqrt(2*pi))*exp(-((x-4)^2)/(2*0.25^2))};
+			\addplot [very thick, cyan!50!black, domain=0:8, samples=250] {1/(0.09*sqrt(2*pi))*exp(-((x-4)^2)/(2*0.09^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+Keeping the variance \(\sigma^2\) the same, a change in mean \(\mu\) results in a shift of the PDF. Compare \(\Norm(4,1)\) and \(\Norm(6,1)\) below:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=10,
+			ymin=0, ymax=0.4587836225,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={4,6}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=0:10, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-4)^2)/(2*1^2))};
+			\addplot [very thick, cyan!50!black, domain=0:10, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-6)^2)/(2*1^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% From: Izaak Neutelings (August, 2017)
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% GAUSSIANs: 68-95-99 rule
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			domain=-4:4,
+			samples=250,
+			smooth,
+			axis lines=middle,
+			axis line style=thick,
+			xmin=-4, xmax=4,
+			ymin=-0.04, ymax=0.45,
+			ticks=none,
+			xlabel={\(x\)},
+			every axis x label/.style={at={(current axis.right of origin)},anchor=north},
+			width=12cm, height=6cm,
+			clip=false
+			]
+			\addplot[blue, thick, name path=B] {1/sqrt(2*pi)*exp(-(x^2)/2)};
+			\path[name path=xaxis] (axis cs:-4,0) -- (axis cs:4,0);
+			\addplot[blue!50] fill between[of=xaxis and B, soft clip={domain=-3:3}];
+			\addplot[blue!25] fill between[of=xaxis and B, soft clip={domain=-2:2}];
+			\addplot[blue!10] fill between[of=xaxis and B, soft clip={domain=-1:1}];
+			\addplot[black,dashed,thick] coordinates {(-3,0) (-3,0.01)} node[below=-3pt,scale=0.8] {\strut\(\mu-3\sigma\)};
+			\addplot[black,dashed,thick] coordinates {(-2,0) (-2,0.08)} node[below=-3pt,scale=0.8] {\strut\(\mu-2\sigma\)};
+			\addplot[black,dashed,thick] coordinates {(-1,0) (-1,0.25)} node[below=-3pt,scale=0.8] {\strut\(\mu-\sigma\)};
+			\addplot[black,dashed,line width=0.7pt] coordinates {(0,0) (0,0.42)} node[below=-3pt,scale=0.8] {\strut\(\mu\)};
+			\addplot[black,dashed,thick] coordinates {(1,0) (1,0.25)} node[below=-3pt,scale=0.8] {\strut\(\mu+\sigma\)};
+			\addplot[black,dashed,thick] coordinates {(2,0) (2,0.08)} node[below=-3pt,scale=0.8] {\strut\(\mu+2\sigma\)};
+			\addplot[black,dashed,thick] coordinates {(3,0) (3,0.01)} node[below=-3pt,scale=0.8] {\strut\(\mu+3\sigma\)};
+			\addplot[<->, mydarkblue, thick] coordinates {(-1,0.24) (1,0.24)};
+			\addplot[<->, mydarkblue, thick] coordinates {(-2,0.16) (2,0.16)};
+			\addplot[<->, mydarkblue, thick] coordinates {(-3,0.08) (3,0.08)};
+			\node[mydarkblue, fill=blue!10, inner xsep=3pt, inner ysep=1pt] at (axis cs:0,0.24) {68.3\%};
+			\node[mydarkblue, fill=blue!10, inner xsep=3pt, inner ysep=1pt] at (axis cs:0,0.16) {95.5\%};
+			\node[mydarkblue, fill=blue!10, inner xsep=3pt, inner ysep=1pt] at (axis cs:0,0.08) {99.7\%};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+
+
+Expected Value and Variance:
+
+\begin{align*}
+	\ev{X}=\int_{-\infty}^{\infty}x\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}dx \\
+\end{align*}
+
+\begin{align*}
+	z=  & \frac{x-\mu}{\sigma} \\
+	x=  & \sigma z+\mu         \\
+	dx= & \sigma dz            \\
+\end{align*}
+
+\begin{align*}
+	\ev{X}= & \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}\left(\sigma z+\mu\right)e^{-\frac{z^{2}}{2}}\sigma dz                                                                                  \\
+	=       & \frac{1}{\sqrt{2\pi}\sigma^{2}}\int_{-\infty}^{\infty}\left(\sigma^{2} z+\sigma\mu\right)e^{-\frac{z^{2}}{2}}dz                                                                               \\
+	=       & \underbrace{\frac{\sigma}{\sqrt{2 \pi}}\int_{-\infty}^{\infty}{ze^{-\frac{z^{2}}{2}}dz}}_{0}+\frac{\mu}{\sqrt{2 \pi}}\underbrace{\int_{-\infty}^{\infty}e^{-\frac{z^{2}}{2}}dz}_{\sqrt{2\pi}} \\
+	=       & 0+\frac{\mu}{\sqrt{2\pi}}\sqrt{2\pi}                                                                                                                                                          \\
+	=       & \mu                                                                                                                                                                                           \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \int_{-\infty}^{\infty}x^{2}\frac{1}{\sqrt{2\pi\sigma^{2}}}e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}dx \\
+\end{align*}
+
+\begin{align*}
+	z=  & \frac{x-\mu}{\sigma} \\
+	x=  & \sigma z+\mu         \\
+	dx= & \sigma dz            \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}(\sigma z+\mu)^{2}e^{-\frac{z^{2}}{2}}\sigma dz                                                                                                                                                                           \\
+	=         & \frac{1}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}(\sigma^{2} z^{2}+2\sigma\mu z+\mu^{2})\sigma e^{-\frac{z^{2}}{2}}dz                                                                                                                                                      \\
+	=         & \frac{\sigma^{3}}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}z^{2}e^{-\frac{z^{2}}{2}}dz+\frac{2\sigma^{2}\mu}{\sqrt{2\pi\sigma^{2}}}\int_{-\infty}^{\infty}ze^{-\frac{z^{2}}{2}}dz+\frac{\mu^{2}\sigma}{\sqrt{2\pi \sigma^{2}}}\int_{-\infty}^{\infty}e^{-\frac{z^{2}}{2}}dz \\
+	=         & \frac{\sigma^{2}}{\sqrt{2 \pi}} \int_{-\infty}^{\infty} z^{2} e^{-\frac{z^{2}}{2}}dz+\frac{2\sigma\mu}{\sqrt{2\pi}}\int_{-\infty}^{\infty}z e^{-\frac{z^{2}}{2}}dz+\frac{\mu^{2}}{\sqrt{2 \pi}}\sqrt{2\pi}                                                                      \\
+\end{align*}
+
+\begin{align*}
+	\ev{X^2}= & \frac{\sigma^{2}}{\sqrt{2\pi}}\sqrt{2\pi}+0+\mu^{2} \\
+	=         & \sigma^{2}+\mu^{2}                                  \\
+\end{align*}
+
+\begin{align*}
+	\Var\left(X\right)= & \ev{X^2}-(\ev{X})^2        \\
+	=                   & \sigma^{2}+\mu^{2}-\mu^{2} \\
+	=                   & \sigma^{2}
+\end{align*}
+
+Consider \(\int_{-\infty}^{\infty} z^{2} e^{-\frac{z^{2}}{2}}dz\). For \(\alpha=\frac{1}{2}\):
+
+\begin{align*}
+	\int_{-\infty}^{\infty}z^{2}e^{-\frac{z^{2}}{2}}dz= & \int_{-\infty}^{\infty} z^{2}e^{-\alpha z^{2}}dz             \\
+	=                                                   & -\int_{-\infty}^{\infty}\frac{d}{d\alpha}e^{-\alpha z^{2}}dz \\
+	=                                                   & -\frac{d}{d\alpha}\int_{-\infty}^{\infty}e^{-\alpha z^{2}}dz
+\end{align*}
+
+Set \(\omega=\frac{z}{\sqrt{2\alpha}}\):
+
+\begin{align*}
+	\int_{-\infty}^{\infty}e^{-\alpha z^{2}}dz= & \frac{1}{\sqrt{2 \alpha}} \underbrace{\int_{-\infty}^{\infty} e^{-\frac{\omega^{2}}{2}}d\omega}_{\sqrt{2\pi}} \\
+	=                                           & -\frac{d}{d\alpha}\sqrt{\frac{\pi}{\alpha}}                                                                   \\
+	=                                           & -\sqrt{\pi}\frac{d}{d\alpha}\alpha^{-1/2}                                                                     \\
+	=                                           & \frac{\sqrt{\pi}}{2}\alpha^{-3/2}                                                                             \\
+	=                                           & \frac{\sqrt{\pi}}{2}\left(\frac{1}{2}\right)^{-3/2}                                                           \\
+	=                                           & \frac{\sqrt{\pi}}{2}2^{3/2}                                                                                   \\
+	=                                           & \sqrt{2\pi}
+\end{align*}
+
+\subsection{Standard normal distribution}
+
+\(Z \sim Normal \left(0, 1\right)\) has the standard normal distribution. If \(X \sim Normal \left(\mu, \sigma ^2\right)\), the random variable \(Z\) defined as:
+\[
+Z = \frac{X - \mu}{\sigma}
+\]
+has a \(\Norm(0,1)\) distribution. A casual naming is \textbf{z-distribution}, and
+\[
+\pdf{z} = \frac{1}{\sqrt{2 \pi}}\euler^{-\frac{1}{2}z^2}, -\infty < z < \infty
+\]
+Recall that, \(\euler\) is called the \textbf{Euler's Number} where \(\euler = 2.71828\ldots\) and \(\pi = 3.14159\ldots\)
+\index{standard normal distribution}
+\index{z-score}
+\index{standardization}
+
+Notice/recall that the PDF of the Standard Normal (\(Z\)) random variable has a unique parametrization. Its PDF with the guidelines that show \(\mu-3\sigma=-3\), \(\mu-2\sigma=-2\), \(\mu-\sigma=-1\), \(\mu=0\), \(\mu+\sigma=1\), \(\mu+2\sigma=2\) and \(\mu+3\sigma=3\) look like:
+
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			no markers,
+			axis lines*=left,
+			xlabel={\(z\)}, ylabel={\(\pdf{x}\)},
+			xmin=-4, xmax=4,
+			ymin=0, ymax=0.4587836225,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={-4,-3,-2,-1,0,1,2,3,4}, ytick={0},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot [very thick, cyan!50!black, domain=-4:4, samples=250] {1/(1*sqrt(2*pi))*exp(-((x-0)^2)/(2*1^2))};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				\textbf{Normal approximation to Binomial distribution}\\
+				Let \(X\) be the number of successes resulting from \(n\) independent trials, each with probability of success \(P\). The distribution of the number of successes, \(X\), is binomial, with mean \(nP\). If the number of trials, \(n\), is large and \(nP\left(1-P\right) > 5\), this distribution can be approximated by the Normal distribution with \(\mu = nP\) and \(\sigma^2 = nP\left(1-P\right)\). So,
+				\[
+				\pdf{x} = \frac{1}{\sqrt{2 \pi \sigma^2}}\euler^{-\frac{1}{2}\frac{\left(x-\mu\right)^2}{\sigma^2}}, -\infty < x < \infty
+				\]
+				can safely be used to obtain a numerical result, where
+				\[
+				Z=\frac{X-nP}{\sqrt{nP(1-P)}}
+				\]
+				has a Standard Normal distribution.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+		\index{Normal approximation}
+		\index{Binomial distribution!Normal approximation}
+		
+	\end{tikzpicture}
+\end{center}
+
+
+
+To see how/why the Normal approximation to Binomial works, consider the PDF of \(X \sim \Bin(80,0.80)\) over the domains of \(0,1,\ldots,80\) and \(55,56,\ldots,75\) below:
+
+PDF of \(X \sim \Bin(80,0.80)\) plotted over \(0,1,\ldots,80\) looks like:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=0, xmax=80,
+			ymin=0, ymax=0.1275346427,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={0,5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(0,0) (1,0) (2,0) (3,0) (4,0) (5,0) (6,0) (7,0) (8,0) (9,0) (10,0) (11,0) (12,0) (13,0) (14,0) (15,0) (16,0) (17,0) (18,0) (19,0) (20,0) (21,0) (22,0) (23,0) (24,0) (25,0) (26,0) (27,0) (28,0) (29,0) (30,0) (31,0) (32,0) (33,0) (34,0) (35,0) (36,0) (37,0) (38,0.0000000001) (39,0.0000000004) (40,0.0000000016) (41,0.0000000061) (42,0.0000000228) (43,0.0000000805) (44,0.0000002708) (45,0.0000008665) (46,0.0000026373) (47,0.0000076312) (48,0.0000209858) (49,0.0000548202) (50,0.000135954) (51,0.0003198918) (52,0.0007136047) (53,0.0015079949) (54,0.0030159897) (55,0.0057029624) (56,0.0101838614) (57,0.0171517666) (58,0.0272062505) (59,0.0405788143) (60,0.0568103401) (61,0.074505364) (62,0.0913291559) (63,0.1043761782) (64,0.1108996893) (65,0.1091935403) (66,0.0992668548) (67,0.0829693115) (68,0.0634471205) (69,0.0441371273) (70,0.0277433372) (71,0.0156300491) (72,0.0078150246) (73,0.0034257642) (74,0.0012962351) (75,0.0004147952) (76,0.0001091566) (77,0.0000226819) (78,0.0000034895) (79,0.0000003534) (80,0.0000000177)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+PDF of \(X \sim \Bin(80,0.80)\) plotted over \(55,56,\ldots,75\)  looks like:
+
+\begin{center}
+	\begin{tikzpicture}
+		\begin{axis}[
+			axis lines*=left,
+			xlabel={\(x\)}, ylabel={\(\pdf{x}\)},
+			xmin=55, xmax=75,
+			ymin=0, ymax=0.1275346427,
+			every axis y label/.style={at=(current axis.above origin),anchor=south},
+			every axis x label/.style={at=(current axis.right of origin),anchor=west},
+			height=5cm, width=12cm,
+			xtick={55,60,65,70,75},
+			enlargelimits=false, clip=false, axis on top,
+			grid=major
+			]
+			\addplot+[very thick, ycomb, mark=*, blue] coordinates {(55,0.0057029624) (56,0.0101838614) (57,0.0171517666) (58,0.0272062505) (59,0.0405788143) (60,0.0568103401) (61,0.074505364) (62,0.0913291559) (63,0.1043761782) (64,0.1108996893) (65,0.1091935403) (66,0.0992668548) (67,0.0829693115) (68,0.0634471205) (69,0.0441371273) (70,0.0277433372) (71,0.0156300491) (72,0.0078150246) (73,0.0034257642) (74,0.0012962351) (75,0.0004147952)};
+		\end{axis}
+	\end{tikzpicture}
+\end{center}
+
+Do you see the Normal-like behavior of \(X \sim \Bin(80,0.80)\) around its mean, i.e., \(nP=80\cdot0.80=64\)? Can you obtain the same with \(X \sim \Bin(8,0.80)\)? Why?
+
+
+\section{Random variables and distributions: Moments of distributions [Optional material]}
+
+For each integer \(k\), the \(k^{th}\) moment of \(X\) is denoted as \(\mu_{K}^{'}\) and is defined as:
+\[
+\mu_{K}^{'} = \ev{X^{k}}
+\]
+The \(k^{th}\) central moment of \(X\) is denoted as \(\mu_{k}\) and is defined as:
+\[
+\mu_{K} = \ev{\left(X-\mu\right)^{k}}
+\]
+Notice that \(\mu = \mu_{1}^{'} = \ev{X}\).
+
+In addition to the mean (expected value) of a random variable, another important moment is the second central moment, as you've known as variance.
+\index{moments}
+\index{central moment}
+
+\section{Moment generating functions [Optional material]}
+
+\(X\) being a random variable with CDF \(\cdf{x}\), the moment generating function (\textbf{MGF}) of \(X\) is denoted by \(M_{X}\left(t\right)\) and is defined as:
+\[
+M_{X}\left(t\right) = \ev{\euler^{tX}}
+\]
+provided that the expected value exists for \(t\) in some neighborhood of zero. That is, there exists \(h >0\) such that for all \(-h<t<h\), \(\ev{\euler^{eX}}\) exists. Otherwise, the MGF is said not to exist. Explicitly,
+\[
+M_{X}\left(t\right) = \int_{-\infty}^{\infty} \euler^{tX} \pdf{x}dx, \textit{continuous X}
+\]
+or
+\[
+M_{X}\left(t\right) = \sum_{x} \euler^{tX} \pdf{x}, \textit{discrete X}
+\]
+\index{moment generating function}
+\index{MGF|see{moment generating function}}
+
+\subsection{Moment generating functions for selected distributions [Optional material]}
+
+\begin{center}
+	\begin{tabular}{|l|l|} \hline
+		Distribution            & \(M_{X}\left(t\right)\)                                      \\ \hline
+		\(\Bern(p)\)            & \(\left(1-p\right) + p\euler^{t}\)                           \\ \hline
+		\(\Bin(n,p)\)           & \(\left(\left(1-p\right) + p\euler^{t}\right)^{n}\)           \\ \hline
+		\(\Pois(\lambda)\)      & \(\euler^{\lambda\left(\euler^{t}-1\right)}\)                 \\ \hline
+		\(\chisq{n}\)           & \(\left(\frac{1}{1-2t}\right)^{\frac{n}{2}},\ t<\frac{1}{2}\) \\ \hline
+		\(\Exp(\lambda)\)       & \(\frac{1}{1-\frac{t}{\lambda}},\ t<\lambda\)                 \\ \hline
+		\(F_{n_{1}, n_{2}}\)    & \textit{Does not exist}                                      \\ \hline
+		\(\Norm(\mu,\sigma^2)\) & \(\euler^{\mu t + \frac{\sigma^2 t^2}{2}}\)                  \\ \hline
+		\(t_{n}\)               & \textit{Does not exist}                                      \\ \hline
+		\(\Unif(a,b)\)          & \(\frac{\euler^{bt} - \euler^{at}}{\left(b-a\right)t}\)      \\ \hline
+	\end{tabular}
+\end{center}
+If a random variable \(X\) has the MGF \(M_{X}\left(t\right)\), then
+\[
+\ev{X^{n}} = \frac{d^{n}}{dt^{n}}M_{X}\left(t\right|_{t=0}
+\]
+That is, the \(n^{th}\) moment of \(X\) is equal to the \(n^{th}\) derivative of \(M_{X}\left(t\right)\) evaluated at \(t=0\).
+See after five years: convergence of MGF's.
+
+
+
+\begin{Exercise}
+	\Question We roll a pair of fair dice. Let \(X\) be the random variable that assigns the minimum of the two numbers that turn up to each outcome.
+	\begin{tasks}
+		\task Tabulate the probability density function and cumulative distribution function of \(X\).
+		\task If we know that one of the dice turned up a number less than or equal to \(3\), what is the probability that \(X\) takes a value greater than or equal to \(2\)?
+		\task If we know that one of the dice turned up a number less than or equal to \(3\), what is the probability that \(X\) takes a value equal to \(3\)?
+		\task Find the expected value of \(X\).
+		\task Find the variance of \(X\).
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item PDF is tabulated as follows:
+			\begin{center}
+				\begin{tabular}{|c|c|} \hline
+					\(x\) & \(\pdf{x}\) \\ \hline
+					\(1\) & \(\frac{11}{36}\) \\ \hline
+					\(2\) & \(\frac{9}{36}\)  \\ \hline
+					\(3\) & \(\frac{7}{36}\)  \\ \hline
+					\(4\) & \(\frac{5}{36}\)  \\ \hline
+					\(5\) & \(\frac{3}{36}\)  \\ \hline
+					\(6\) & \(\frac{1}{36}\)  \\ \hline
+				\end{tabular}
+			\end{center}
+			
+			\item This is a conditional probability question that you already are familiar with.
+			
+			\item This is a conditional probability question that you already are familiar with.
+			
+			\item
+			\begin{align*}
+				\ev{X}
+				&= \sum_{x} x \pdf{x} \\
+				&= 1 \cdot \frac{11}{36}
+				+ 2 \cdot \frac{9}{36}
+				+ 3 \cdot \frac{7}{36}
+				+ 4 \cdot \frac{5}{36}
+				+ 5 \cdot \frac{3}{36}
+				+ 6 \cdot \frac{1}{36} \\
+				&= \frac{11+18+21+20+15+6}{36} \\
+				&= \frac{91}{36}
+				= 2.53
+			\end{align*}
+			
+			\item
+			\begin{align*}
+				\Var\left(X\right)
+				&= \sum_{x} \left(x-\ev{X}\right)^{2} \pdf{x} \\
+				&= \left(1-2.53\right)^{2} \cdot \frac{11}{36}
+				+ \cdots
+				+ \left(6-2.53\right)^{2} \cdot \frac{1}{36} \\
+				&= 1.97
+			\end{align*}
+		\end{enumerate}
+		
+		
+	\end{solution}
+	
+	\Question Two balls are simultaneously chosen (\ie,, chosen without replacement) from an urn containing \(3\) white, \(2\) black, and \(1\) red balls. You are given \(2\)\textit{TL} for each white ball chosen, you have to pay \(1\)\textit{TL} for each black ball chosen, and you neither pay nor receive any money for a red ball that is chosen. For example if you have chosen \(1\) white and \(1\) black ball, you net winning is \(2+ \left(-1\right) =1\) \textit{TL}. Let \(X\) be the random variable that gives your net winnings.
+	
+	\begin{tasks}
+		\task Construct a table that shows the possible values of \(X\) and the probabilities associated with each value, \ie,, tabulate the probability density (mass) function of \(X\).
+		\task Find the expected value of \(X\).
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item PDF is tabulated as follows:
+			\begin{center}
+				\begin{tabular}{|c|c|} \hline
+					\(x\)  & \(\pdf{x}\) \\ \hline
+					\(-2\) & \(\frac{2}{30}\)  \\ \hline
+					\(-1\) & \(\frac{4}{30}\)  \\ \hline
+					\(1\)  & \(\frac{12}{30}\) \\ \hline
+					\(2\)  & \(\frac{6}{30}\)  \\ \hline
+					\(4\)  & \(\frac{6}{30}\)  \\ \hline
+				\end{tabular}
+			\end{center}
+			
+			\item
+			\begin{align*}
+				\ev{X}
+				&= \sum_{x} x \pdf{x} \\
+				&= (-2) \cdot \frac{2}{30}
+				+ (-1) \cdot \frac{4}{30}
+				+ 1 \cdot \frac{12}{30}
+				+ 2 \cdot \frac{6}{30}
+				+ 4 \cdot \frac{6}{30} \\
+				&= \frac{-4-4+12+12+24}{30} \\
+				&= \frac{40}{30}
+				= 1.33
+			\end{align*}
+		\end{enumerate}
+	\end{solution}
+	
+	\Question A class in statistics has \(20\) students. In the first midterm \(2\) students scored \(50\), \(10\) scored \(60\), \(1\) scored \(70\), \(5\) scored \(80\), and \(2\) scored \(100\). Three students are selected at random without replacement. Let \(X\) be the median score of the three students.
+	\begin{tasks}
+		\task Tabulate the probability density function of \(X\).
+		\task Find the probability of the median score being greater or equal to \(80\).
+		\task Given that the median of the scores of the three students selected is greater than or equal to \(70\), what is the probability that their median is equal to \(80\)?
+		\task Find the expected value and variance of \(X\).
+	\end{tasks}
+	\index{moment generating function!selected distributions}
+	
+	\begin{solution}
+		Try on your own if you have time, and just for fun.
+		
+	\end{solution}
+	
+	\Question We have three coins such that when coin \(1\) is tossed the probability of observing a head is \(0.4\), when coin \(2\) is tossed the probability of observing a head is \(0.7\), and when coin \(3\) is tossed the probability of observing a head is \(0.2\). We first toss coin \(1\). If we observe a head we toss coin \(2\) otherwise we choose coin \(1\) or coin \(3\) at random and toss it.
+	\begin{tasks}
+		\task What is the probability of observing a head on the second toss?
+		\task Are the events of observing a head on the second toss and observing a head on the first toss independent?
+	\end{tasks}
+	
+	\begin{solution}
+		This question is reserved for in-class discussions.
+		
+	\end{solution}
+	
+	\Question A fair die is rolled ten times. We are interested in the number of times \(6\) is obtained.
+	\begin{tasks}
+		\task Given our interest, can we think of this experiment as a binomial experiment. If so describe each Bernoulli trial, \ie, verbally describe the Bernoulli trial, state the outcome that you will call success and the probability of success in each trial.
+		\task Let \(X\) be the random variable which assigns, to each outcome, the number of times \(6\) is obtained in the outcome. What is the distribution of \(X\)?
+		\task With what probability will \(X\) take the value \(1\)?
+		\task With what probability will \(X\) take a value greater than or equal to \(4\)?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item Success is observing a \(6\), failure is observing any of \(\set{1,2,3,4,5}\). Since the die is fair, the probability of success is \(1/6\) . \(X\) being the random variable indicating the outcome of experiment,
+			\[
+			\pdf{x}= \begin{cases}1 / 6, & x=1 \\ 5 / 6, & x=0\end{cases}
+			\]
+			that is, \(X \sim\) Bernoulli \((1/6)\).
+			\item Considering the whole experiment, \(X \sim \operatorname{Binomial}(10,1 / 6)\).
+			\[
+			\pdf{x}=\left(\begin{array}{c} 10 \\
+				x
+			\end{array}\right)(1 / 6)^{x}(5 / 6)^{10-x}, x=0,1,2, \ldots, 10 .
+			\]
+			\item
+			\[
+			\pdf{1}=\left(\begin{array}{c}
+				10 \\
+				1
+			\end{array}\right)(1 / 6)^{1}(5 / 6)^{9}=0.3230
+			\]
+			\item
+			\begin{align*}
+				\prob{x \geq 4} & =1-\pdf{0}-\pdf{1}-\pdf{2}-\pdf{3} \\
+				& =0.0697
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question It is known that \(40\)\% of all students of Economics are male. Independent observers note the gender of \(12\) random Economics students (a student's gender might be noted more than once) and we count the number of males observed.
+	\begin{tasks}
+		\task What is the probability that \textbf{exactly} \(2\) of the observed students are male?
+		\task What is the probability that the number of male students, in the group observed, is \(5\) \textbf{or less}?
+		\task You have been told that \textbf{at least} \(2\) of the students that has been observed are female. What is the probability that the number of male students, in the observed group, is \(5\) \textbf{or less}?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\(X \sim \operatorname{Binomial}(12,0.40)\)
+			\begin{align*}
+				\pdf{2} & =\left(\begin{array}{c}
+					12 \\
+					2
+				\end{array}\right) 0.40^{2} 0.60^{10} \\
+				& =0.0639
+			\end{align*}
+			\item
+			\(x \sim \operatorname{Binomial}(12,0.40)\)
+			\begin{align*}
+				\prob{X \leq 5} & =\pdf{0}+\pdf{1}+\pdf{2}+\pdf{3}+\pdf{4}+\pdf{5} \\
+				& =\cdf{5}                                         \\
+				& =0.6652
+			\end{align*}
+			\item This question is reserved for in-class discussions.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Consider a game where a round of the game consists of rolling a fair die \(10\) times. Each time a \(1\) or \(6\) comes you win \(1\)\textit{TL}.
+	\begin{tasks}
+		\task What is the probability that you will win \(5\) \textit{TL} or less, if you played this game for one round?
+		\task What is the probability that you will win exactly \(5\) \textit{TL}, if you played this game for one round?
+		\task You have learned that two of the rolls of the die resulted with a number different than \(1\) or \(6\), but you do not know what the result of the other rolls of the die was. What is the probability that you will win \textbf{more than} \(5\)\textit{TL}?
+		\task What would your average (mean) winnings be if you played this game indefinitely?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\(X \sim \Bin(10,1 / 3)\)
+			\begin{align*}
+				\prob{X \leq 5} & =\cdf{5} \\
+				& =0.9234
+			\end{align*}
+			\item
+			\(X \sim \Bin(10,1 / 3)\)
+			\begin{align*}
+				\pdf{5} & =\left(\begin{array}{c}
+					10 \\
+					5
+				\end{array}\right)(1 / 3)^{5}(2 / 3)^{5} \\
+				& =0.1366
+			\end{align*}
+			\item This question is reserved for in-class discussions.
+			\item
+			\(X \sim \Bin(10,1/3)\)
+			\begin{align*}
+				\ev{X} & =n P=10 \cdot \frac{1}{3} \\
+				& =3.33
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Based on past data, we know that, on average, \(6\) customers enter Coffee Break every \(20\) minutes.
+	\begin{tasks}
+		\task What is the probability that \textbf{at least} \(2\) customers will enter Coffee Break during a given \(20\)-minute time period?
+		\task Define the probability of \(k\) customers entering Coffee Break in \(20\) minutes as a mathematical function. Describe what is what in your function clearly.
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\quad X \sim\) Poisson (6)
+			\(\prob{\text{At least 2 customers}} = 1 - \prob{\text{At most 1 customer}}\) \(=1-\frac{e^{-6} 6^{0}}{0 !}-\frac{e^{-6} 6^{1}}{1 !}=0.9826\)
+			\item \(\quad X \sim\) Poisson (6)
+			\[
+			\pdf{x}=\frac{e^{-6} 6^{x}}{x !}, x=0,1,2, \ldots
+			\]
+			\(X\) being the random variable that shows the number of customers arriving every 20 minutes. The rate of arriving customers is \(\lambda=6\). \(X\) is a Poisson random variable.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question On an ordinary day, on average \(3\) white and \(1\) blue cars pass through a certain cross-section of a road every \(5\) minutes.
+	\begin{tasks}
+		\task What is the probability that \(6\) white cars will pass in a \(5\)-minute interval?
+		\task What is the probability that \(6\) white cars will pass in a \(10\)-minute interval?
+		\task What is the probability that \(3\) cars (blue or white) will pass in a \(5\)-minute interval?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\quad W \sim \Pois(3)\)
+			\[
+			\pdf{6} = \frac{\euler^{-3}3^{6}}{6!} = 0.0504
+			\]
+			
+			\item \(\quad W \sim \Pois(6)\)
+			\[
+			\pdf{6} = \frac{\euler^{-6}6^{6}}{6!} = 0.1606
+			\]
+			
+			\item
+			\begin{align*}
+				X & = W+B \\
+				W & \sim \Pois(3) \\
+				B & \sim \Pois(1)
+			\end{align*}
+			As Poisson \(\lambda\)'s are additive, \(X \sim \Pois(4)\).
+			\[
+			\pdf{3} = \frac{\euler^{-4}4^{3}}{3!} = 0.1954
+			\]
+		\end{enumerate}
+		
+		
+	\end{solution}
+	
+	\Question A Hypergeometric story: In a corporation, promotion decisions for employees are made by a committee of \(5\) people. The decision making procedure has the following steps:
+	\begin{enumerate}
+		\item Each of the \(5\) writes her vote (either 'Promote' or 'Not promote') on a piece of paper, folds the paper twice and casts the paper into a bowl.
+		\item Another person from outside the committee randomly picks \(3\) out of the \(5\) votes. (This is a step taken to anonymize votes).
+		\item The \(3\) picked papers are opened. If the employee gets \(2\) or \(3\) votes, then she is promoted. If she gets \textbf{no} votes or \(1\) vote, she is not promoted.
+	\end{enumerate}
+	
+	Consider Employee \(A\) for whom the chance of a promotion is \(P\) in the eyes of each committee member. That is, each committee member has a chance of \(P\) to promote Employee \(A\). Also, preferences of committee members are independent from each other's. Is there a chance to be accidentally or unfairly promoted (or not promoted) in this kind of scheme?
+	
+	\begin{solution}
+		The solution involves some steps:
+		
+		First, a 'Promotion' vote being marked as Success, each committee member's vote is a Bernoulli trial:
+		
+		\[
+		X_{i} \sim \text { Bernoulli }(P), i=1,2,3,4,5
+		\]
+		
+		Then, total votes (total of successes) (\(Y\)) is a Binomial process:
+		
+		\begin{align*}
+			& Y=X_{1}+X_{2}+X_{3}+X_{4}+X_{5}                           \\
+			& Y \sim \operatorname{Binomial}(5, P), \quad y=0,1,2,3,4,5
+		\end{align*}
+		
+		Then, \(W\) being the number of 'Promotion' votes among the final \(3\), \(W\) has a Hypergometric distribution:
+		
+		\(W \sim Hypergeometric(5,Y,5-Y)\)
+		
+		So,
+		
+		\begin{align*}
+			& \pdf{x_{i}}=\begin{cases}
+				P, x_{i}=1 \\
+				1-P, x_{i}=0
+			\end{cases}                                                               \\
+			& g(y)=\left(\begin{array}{l}
+				5 \\
+				y
+			\end{array}\right) P^{y}(1-P)^{5-y}                                         \\
+			& h(w)=\frac{\left(\begin{array}{l}
+					y \\
+					w
+				\end{array}\right)\left(\begin{array}{l}
+					5-y \\
+					3-w
+				\end{array}\right)}{\left(\begin{array}{l}
+					5 \\
+					3
+				\end{array}\right)}
+		\end{align*}
+		
+		Now, your task is to find \(g(y)\) for each value of \(y\). Then you will calculate \(h(w)\) for each different value of \(y\). At the end, you will compare Employee \(A\)'s chance to promote with and without the \textbf{Step 2\&3} of the promotion procedure. Note that the result may be a little surprising.
+		
+		
+	\end{solution}
+	
+	\Question Let \(X_1\) be the random variable that gives the number of phone calls that you get between \(1\) \textit{PM} and \(2\) \textit{PM}. Let \(X_2\) be the random variable that gives the number of phone calls that you get between \(2\)\textit{PM} and \(4\)\textit{PM}. Assume that \(X_1\) is Poisson distributed with parameter \(5\) and \(X_2\) is Poisson distributed with parameter \(12\). Let \(X\) be the random variable that gives the number of phone calls that you get between \(1\)\textit{PM} and \(4\)\textit{PM}. Find the PDF of \(X\).
+	
+	
+	\begin{solution}
+		\(X_{1} \sim\) Poisson (5) and \(X_{2} \sim\) Poisson (12). \(X=X_{1}+X_{2}, X \sim\) Poisson (17). Make sure you have obtained this result by following the chapter's instructions.
+		
+	\end{solution}
+	
+	\Question Let \(X_1\) be the random variable that gives the number of phone calls that you get between \(1\)\textit{PM} and \(2\)\textit{PM}. Let \(X_2\) the random variable that gives the number of phone calls that your friend gets between \(1\)\textit{PM} and \(2\)\textit{PM}. Assume that \(X_1\) is Poisson distributed with parameter \(\lambda_1\) and \(X_2\) is Poisson distributed with parameter \(\lambda_2\). Find the distribution of \(X=X_1+X_2\), \ie,, the PDF of the random variable that gives the total number of phone calls that you and your friend receive between \(1\)\textit{PM} and \(2\)\textit{PM}.
+	
+	\begin{solution}
+		The solution method is already arailable in the chapter.
+		
+		
+	\end{solution}
+	
+	\Question Suppose that you buy \(40\) lottery tickets. Using the Poisson approximation find the probability of having \textbf{at least} \(2\) winning tickets, given that the probability of any ticket being a winning ticket is \(0.02\).
+	
+	\begin{solution}
+		This is self-study for those who are interested. Not to appear in any examination.
+		
+		
+	\end{solution}
+	
+	\Question Let \(X\) be a random variable that is uniformly distributed over \(\left(-1, 3\right)\). Answer the following questions:
+	\begin{tasks}
+		\task Find \(P \left(X<0\right) \)
+		\task Find \(P \left(\frac{1}{2} < X<1\right) \)
+		\task Find \(P \left(X > 2\right)\)
+		\task What is the expected value and variance of \(X\)?
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\(X \sim \Unif(-1,3)\)
+			\begin{align*}
+				& \pdf{x}=\frac{1}{3-(-1)}=\frac{1}{4},-1 \leq x \leq 3                       \\
+				& \prob{X<0}=\int_{-1}^{0} \frac{1}{4} d x=\left.\frac{x}{4}\right|_{-1} ^{0} \\
+				& =\frac{0}{4}-\frac{-1}{4}                                                   \\
+				& =1/4                                                                        \\
+			\end{align*}
+			\item
+			\begin{align*}
+				& \quad \prob{1 / 2<x<1}=\int_{1 / 2}^{1} \frac{1}{4} dx \\
+				& =\left.\frac{x}{4}\right|_{1 / 2} ^{1}                 \\
+				& =\frac{1}{4}-\frac{1}{8}                               \\
+				& =1 / 8                                                 \\
+			\end{align*}
+			\item
+			\begin{align*}
+				& \quad \prob{X>2}=\int_{2}^{3} \frac{1}{4} d x \\
+				& =\left.\frac{x}{4}\right|_{2} ^{3}            \\
+				& =\frac{3}{4}-\frac{2}{4}                      \\
+				& =1 / 4
+			\end{align*}
+			\item
+			\begin{align*}
+				\quad \ev{X}       & =\frac{-1+3}{2}          \\
+				& =1                       \\
+				\Var\left(X\right) & =\frac{(3-(-1))^{2}}{12} \\
+				& =\frac{16}{12}           \\
+				& =4 / 3
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question A potato chips producer starts a promotion program in an effort to boost its sales. In that, gift tickets are placed in every \(25\) out of \(100\) chip bags in sale and the customers are required to collect \textbf{two} tickets to win a free soft drink. By the nature of such promotions, gift tickets are invisible from outside prior to purchase. In order to attain a probability of \(90\)\% at minimum to win a soft drink, how many bags of potato chips should an average customer buy?
+	\textbf{Notes}:
+	\begin{itemize}
+		\item In case a manual solution for this problem is not feasible, you are required to provide a good mathematical formulation of the solution approach along with proper explanations.
+		\item  In a real life setting it is not likely to observe a high prize ratio like \(\frac{25}{100}\). Instead, one may observe ratios even lower than \(\frac{1}{100}\).
+		
+	\end{itemize}
+	
+	\begin{solution}
+		This is to be discussed in class only along with a computer demo.
+		
+	\end{solution}
+	
+	\Question Let \(X\) be a random variable with the following PDF:
+	\begin{center}
+		\begin{tabular}{c|llllll}
+			\(x\)       & \(-3\)   & \(-1\)   & \(0\)    & \(1\)    & \(2\)    & \(3\)    \\ \hline
+			\(\pdf{x}\) & \(0.25\) & \(0.10\) & \(0.05\) & \(0.20\) & \(0.30\) & \(0.10\) \\
+		\end{tabular}
+	\end{center}
+	Define a new random variable \(Y\) as
+	\[
+	Y = X^2 + 1
+	\]
+	\begin{tasks}
+		\task Find the PDF of \(Y\)
+		\task Find the CDF of \(Y\)
+		\task Find the expected value of \(Y\) and show that it is equal to \(\sum \left(x^2 +1\right) \pdf[X]{x}\), where \(\pdf{x}\) is the PDF of \(X\)
+		\task Find the variance of \(Y\)
+	\end{tasks}
+	
+	\begin{solution}
+		This question is reserved for in-class discussions.
+		
+	\end{solution}
+	
+	\Question Let \(X\) be a random variable normally distributed with expected value of \(2\) and variance of \(9\). Answer the following questions:
+	\begin{tasks}
+		\task Find \(\prob{X<5.15}\)
+		\task Find \(\prob{X<-1}\)
+		\task Find \(\prob{X>4}\)
+		\task Find \(\prob{1.04<X<3.5}\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\begin{align*}
+				& X \sim \operatorname{Normal}(2,9)                   \\
+				& \prob{x<5.15}=\prob{\frac{x-2}{3}<\frac{5.15-2}{3}} \\
+				& =\prob{Z<1.05}                                      \\
+				& =0.85314
+			\end{align*}
+			\item
+			\begin{align*}
+				\prob{X<-1} & =\prob{\frac{x-2}{3}<\frac{-1-2}{3}} \\
+				& =\prob{Z<-1}                         \\
+				& =\prob{Z>1}                          \\
+				& =1-\cdf{1}                           \\
+				& =1-0.84134                           \\
+				& =0.15866
+			\end{align*}
+			Reveal how symmetry property is used here.
+			\item
+			\[
+			\begin{array}{rl}
+				\prob{X>4} & =\prob{\frac{x-2}{3}>\frac{4-2}{3}} \\
+				& =\prob{Z>0.66}                      \\
+				& =1-\cdf{0.66}                       \\
+				& =1-0.74537                          \\
+				& =0.25463                            \\
+			\end{array}
+			\]
+			\item
+			\[
+			\begin{array}{rl}
+				& \prob{1.04<X<3.5}                                     \\
+				= & \prob{\frac{1.04-2}{3}<\frac{x-2}{3}<\frac{3.5-2}{3}} \\
+				= & \prob{-0.32<z<0.50}                                   \\
+				= & \cdf{0.50}+\cdf{0.32}-1                               \\
+				= & 0.69146+0.62552-1                                     \\
+				= & 0.31698
+			\end{array}
+			\]
+			Study this solution by drawing proper graphs of the PDF of the Standard normal distribution.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question It is estimated that \(45\)\% of the freshmen entering a particular college will graduate from that college in four years.
+	\begin{tasks}
+		\task For a random sample of \(5\) entering freshmen, what is the probability that exactly \(3\) will graduate in four years?
+		\task For a random sample of \(5\) entering freshmen, what is the probability that a majority (more than half) will graduate in four years?
+		\task \(80\) entering freshmen are chosen at random. Find the mean and variance of the number of these \(80\) that will graduate in four years.
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item \(\quad X \sim \operatorname{Binomial}(5,0.45)\)
+			\[
+			\pdf{3}=\left(\begin{array}{l}
+				5 \\
+				3
+			\end{array}\right) 0.45^{3} 0.55^{2}=0.2757
+			\]
+			\item \(X \sim \operatorname{Binomial}(5,0.45)\)
+			\[
+			\pdf{3}+\pdf{4}+\pdf{5}=0.4069
+			\]
+			\item \(X \sim \operatorname{Binomial}(80,0.45)\)
+			\begin{align*}
+				& \ev{X}=n P=80 \cdot 0.45=36                                   \\
+				& \Var\left(X\right)=n \prob{1-P}=80 \cdot 0.45 \cdot 0.55=19.8
+			\end{align*}
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question Bags of our packed by a particular machine have weights which are normally distributed with mean of \(500\)\textit{gr} and standard deviation of \(20\)\textit{gr}.
+	\begin{tasks}
+		\task What is the probability that a bag weights more than \(515\)\textit{gr} or less than \(490\)\textit{gr}?
+		\task If \(2\)\% of the bags are rejected for being underweight, what is the maximum weight for a bag to be rejected as underweight?
+		\task Find an interval \(\left[l,u\right]\) symmetric around the mean and the probability of the weight of a randomly selected bag being in the interval is \(0.90\).
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\(\quad X \sim \operatorname{Normal}(500,400)\)
+			\begin{align*}
+				& \prob{X<490}+\prob{X>515}                               \\
+				= & \prob{Z<\frac{490-500}{20}}+\prob{Z>\frac{515-500}{20}} \\
+				= & \prob{Z<-0.50}+\prob{Z>0.75}
+			\end{align*}
+			Use your \(z\) table, the answer is \(0.30853+0.22662\), i.e., \(0.53516\).
+			\item This question is reserved for in-class discussions.
+			\item This question is reserved for in-class discussions.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question \(X\) is distributed as \(Bin \left(100,0.04\right)\). Describe the steps to calculate \(\prob{X > k}\) for a given \(k\) by using a Poisson approximation.
+	
+	\begin{solution}
+		This is self-study for thase who are interested. Not to appear in any examination.
+		
+	\end{solution}
+	
+	\Question We know that the number of vampires killed by Dean in a typical fight has a \(\Pois(5)\) distribution and the number of vampires killed by Sam in a typical fight has a \(\Pois(3)\) distribution. Show that the total number of vampires killed in a typical fight follows a \(\Pois(8)\) distribution.
+	
+	\begin{solution}
+		The solution method is already available in the chapter.
+		
+	\end{solution}
+	
+	\Question \(X\) has a \(\Unif(0,100)\) distribution. Calculate \(\prob{33<X<67}\), \(\ev{X}\) and \(\Var\left(X\right)\).
+	
+	\begin{solution}
+		\(\quad X \sim \Unif(0,100)\)
+		\begin{align*}
+			\pdf{x} & =\frac{1}{100-0}, 0 \leq x \leq 100 \\
+			\cdf{x} & =\frac{x}{100}, 0 \leq x \leq 100   \\
+		\end{align*}
+		
+		\begin{align*}
+			\prob{33<X<67} & =\cdf{67}-\cdf{33}             \\
+			& =\frac{67}{100}-\frac{33}{100} \\
+			& =\frac{34}{100}                \\
+		\end{align*}
+		
+		\[
+		\ev{X}=\frac{0+100}{2}=50
+		\]
+		
+		\[
+		\Var\left(X\right)=\frac{(100-0)^{2}}{12}=833.33
+		\]
+		
+	\end{solution}
+	
+	\Question Assume that the number of phone calls that you receive in a day is governed by a \textit{Poisson} process. Answer the following questions assuming that on average you receive \(3.4\) phone calls in a day.
+	\begin{tasks}
+		\task What is the probability that you will receive \textbf{at least}\(3\) phone calls in a day?
+		\task Given that you have already received a phone call, what is the probability that you will receive \textbf{at least}\(3\) phone calls? [This part is a little annoying.]
+	\end{tasks}
+	
+	\begin{solution}
+		This question is left as self-study.
+		
+	\end{solution}
+	
+	\Question The probability density function for a random variable \(X\) is defined as:
+	\[
+	\pdf{x} =  \begin{cases}
+		0.5x & 0<x<a     \\
+		0    & elsewhere \\
+	\end{cases}
+	\]
+	\begin{tasks}
+		\task Find the value of \(a\) that makes \(\pdf{x}\) a well-defined probability function.
+		\task Calculate \(\ev{X}\) and \(\Var\left(X\right)\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\(\int_{0}^{a} 0.5 x d x=1\)
+			\(\left.0.5 \frac{x^{2}}{2}\right|_{0} ^{a}=1\)
+			\(a^{2}-0^{2}=4\)
+			\(a^{2}=4\)
+			\(a=2\).
+			When \(a\) equals \(2\), the given \(\pdf{x}\) becomes a well-defined probability (distribution) function.
+			\item
+			\begin{align*}
+				\ev{X}             & =\int_{0}^{2} x 0.5 x d x                  \\
+				& =0.5 \int_{0}^{2} x^{2} d x                \\
+				& =\left.0.5 \frac{x^{3}}{3}\right|_{0} ^{2} \\
+				& =4 / 3                                     \\
+				\Var\left(X\right) & =\int_{0}^{2}(x-4 / 3)^{2} 0.5 x d x
+			\end{align*}
+			Try on your own.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question I roll a die repeatedly. In each roll, if the outcome is \(3\), my score increases by \(1\); nothing happens otherwise. Knowing that my score was initially zero, what are the expected value and variance of my score right after the \(10000^{th}\) roll?
+	
+	\begin{solution}
+		Reveal that this physical experiment generates a random variable \(X\) with \(X \sim \Bin(10000,1 / 6)\). Then,
+		\(\ev{X}=10000 \cdot(1 / 6)=1666.7\) and \(\Var\left(X\right)=10000 \cdot(1 / 6) \cdot(5 / 6)=1388.9\)
+		
+	\end{solution}
+	
+	\Question Suppose that you're in charge of marketing airline seats for a major carrier. Four days before the flight date you've \(16\) seats remaining on the aircraft. You know from the past experience that \(80\)\% of the people that purchase tickets in this time period will actually show up for the flight.
+	\begin{tasks}
+		\task If you sell \(20\) tickets, what is the probability that you'll overbook the flight or have at least one empty seat?
+		\task What if you sell \(18\) tickets?
+	\end{tasks}
+	
+	\begin{solution}
+		This exercise is left as self-study.
+		
+	\end{solution}
+	
+	\Question A machine that produces stampings for automobile engines is malfunctioning and producing \(10\)\% defectives. The defective and nondefective stampings proceed from the machine in a random manner. If the next five stampings are tested, find the probability that three of them are defective.
+	
+	\begin{solution}
+		This question is reserved for in-class discussions.
+		
+	\end{solution}
+	
+	\Question The variance of a \textit{Poisson} random variable \(X\) is known to be \(4\). Calculate manually the probability that \(X\) takes a value of \textbf{at least}\(2\). For ease, take \(\euler = 3\).
+	
+	\begin{solution}
+		\(\quad X \sim \operatorname{Poisson}(\lambda)\), \(\Var\left(X\right)=4\). Since for a Poisson random variable \(X\sim \Pois(\lambda), \Var\left(X\right)=\lambda\), \(\lambda=4\) here.
+		\begin{align*}
+			\prob{x \geq 2} & =1-\prob{x \leq 1}                                   \\
+			& =1-\pdf{0}-\pdf{1}                                   \\
+			& =1-\frac{3^{-4} 4^{0}}{0 !}-\frac{3^{-4} 4^{1}}{1 !} \\
+			& =1-\frac{1}{81}-\frac{4}{81}                         \\
+			& =\frac{76}{81}
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question Median and the coefficient of variation for a random variable \(X \sim N\left(\mu, \sigma^2 \right)\) are given as \(100\) and \(0.25\), respectively. Given \(\cdf{-0.84}=0.20\) for the standard normal distribution, calculate the \(80^{th}\) pecentile of \(X\).
+	
+	\begin{solution}
+		Median of a Normal random variable is equal to \(\mu\), so \(\mu=100\).
+		\begin{align*}
+			& CV=\frac{\sigma}{\mu}   \\
+			& 0.25=\frac{\sigma}{100} \\
+			& \sigma=25               \\
+			& \sigma^{2}=625
+		\end{align*}
+		So, \(X \sim\) Normal \((100,625)\).
+		\(\cdf{-0.84}=0.20\) implies \(\cdf{0.84}=1-0.20=0.80\) by the symmetry of the Standard normal distribution. Based on these, the \(80th\) percentile of \(X\) is found as:
+		\begin{align*}
+			\prob[80]{X} & =100+0.84 \cdot 25 \\
+			& =121
+		\end{align*}
+		Self-practice this solution by drawing the Normal and Standard normal PDFs.
+		
+	\end{solution}
+	
+	\Question Find the value of
+	\[
+	\int_{-2}^{1} \frac{1}{\sqrt{2 \pi}} \euler^{-\frac{1}{2}z^2}dz
+	\]
+	with proper explanations.
+	
+	\begin{solution}
+		Notice that the question requires the calculation of \(\cdf{1}-\cdf{-2}\) for the Standard normal random variable. It is nothing but the area under the standard normal PDF from \(-2\) to \(1\). The answer is \(0.8186\).
+		
+	\end{solution}
+	
+	\Question Calculate \(P \leq 8\) for \(X \sim Bin\left(1000, 0.010\right)\) using the \textit{Normal} approximation to \textit{Binomial} distribution.
+	
+	\begin{solution}
+		\(X \sim Bin(1000,0.010)\) has \(\ev{X}=10\) and \(\Var\left(X\right)=9.9\). So, \(X\) can be approximated by \(X \sim \operatorname{Normal}(10,9.9)\). Calculation of \(\prob{X \leq 8}\) is then:
+		\begin{align*}
+			\prob{X \leq 8} & =\prob{\frac{X-10}{\sqrt{9.9}} \leq \frac{8-10}{\sqrt{9.9}}} \\
+			& =\prob{Z \leq-0.64}                                          \\
+			& =0.262
+		\end{align*}
+		
+	\end{solution}
+	
+	\Question We make \(100\) independent observations from a normal population with mean \(40\) and standard deviation \(20\). Approximately, what is the probability that the mean of these observations will be less than or equal \(37\)?
+	
+	\begin{solution}
+		Indeed, this question is an early reference to sampling distributions. Each of the 100 observations has a Normal \((40,400)\) distribution, name them as \(X_{1}, X_{2}, \ldots, X_{100}\). Try to see \(\xbar \sim \operatorname{Normal}(40,4)\). Calculation of \(\prob{\xbar \leq 37}\) is then straightforward.
+		
+	\end{solution}
+	
+	\Question Suppose the PDF of a logistic random variable \(X\) is given by
+	\[
+	\pdf{x} = \frac{\euler^{-x}}{\left(1 + \euler^{-x}\right)^2}, -\infty <x< \infty
+	\]
+	Among the many of its parametrizations, this simple function is something you are familiar from your lab work during the semester.
+	\begin{tasks}
+		\task Find \(\cdf{x}\) for the random variable \(X\) by performing the necessary calculus operations.
+		\task Verify that the \(\cdf{x}\) you have found possesses the properties of a CDF
+		\task Using the graph of \(\cdf{x}\) only, find the value of \(\ev{X}\)
+	\end{tasks}
+	
+	\begin{solution}
+		\begin{enumerate}
+			\item
+			\begin{align*}
+				\cdf{x} & =\int_{-\infty}^{x} \frac{e^{-x}}{\left(1+e^{-x}\right)^{2}} dx \\
+				& =\left.\frac{1}{1+e^{-x}}\right|_{-\infty} ^{x}                 \\
+				\cdf{x} & =\frac{1}{1+e^{-x}},-\infty<x<\infty
+			\end{align*}
+			\item \(\cdf{-\infty}=0\), \(\cdf{\infty}=1\) and \(\cdf{\cdot}\) is nondecreasing. \(F\) is a proper CDF here.
+			\item Try it using WolframAlpha or GeoGebra.
+		\end{enumerate}
+		
+	\end{solution}
+	
+	\Question The class grades after an exam has a normal distribution with a mean of \(50\) and a variance of \(144\). If a student is known to have a grade less than \(70\), what is the probability that she has received a grade between \(40\) and \(60\)?
+	
+	\begin{solution}
+		Except for the use of conditional probatrilities, this is a trivial question. Try on your own.
+		
+	\end{solution}
+	
+	\Question An experimenter tosses a coin (with \(\prob{Tail}=P\)) until obtaining \(r\) successes (tails). What is the distribution of the number of tosses (\(X\)) to get \(r\) successes? Derive its PDF. Hint: \(X=x\) can occur only if there are exactly \(r-1\) successes in the first \(x-1\) trials. When you notice the first \(x-1\) trials have a Binomial structure, the rest is trivial.
+	
+	\begin{solution}
+		\(\prob[r]{x}=\prob{\text{r-1 successes in the first x-1 trials}} \times \prob{\text{a success at the x-th trial}}\). The first term is nothing but the Binomial PDF \& the second term is simply \(P\). So,
+		\begin{align*}
+			\prob[r]{x} & =\left(\begin{array}{c}x-1 \\ r-1\end{array}\right) P^{r-1}(1-P)^{x-1-(r-1)} \times P \\
+			& =\underbrace{\left(\begin{array}{c}
+					x-1 \\
+					r-1
+				\end{array}\right) P^{r}(1-P)^{x-r}}, x=r, r+1, r+2, \ldots
+		\end{align*}
+		This is the PDF of the random variable described.
+		
+	\end{solution}
+	
+	\Question Consider a random variable \(x\) with \(\pdf{x}=\frac{k}{\sqrt{2 \pi}} e^{-\frac{1}{2} x^{2}}, 0 \leq x<\infty\). Notice the resemblance of this PDF of the standard Normal PDF. Though, domain of \(\pdf{x}\) spans the nonnegative real numbers. What should \(k\) be to make \(\pdf{x}\) a proper PDF? Plot \(\pdf{x}\) using your solution for \(k\).
+	
+	\begin{solution}
+		See the past exam questions for a solution.
+		
+	\end{solution}
+	
+\end{Exercise}
+
+\section{Random vectors [Optional material]}
+
+Earlier we have studied the bivariate probabilities, yet we haven't described bivariate probabilities referring to random variables and distribution functions. This chapter provides a calculus-based treatment of the same topic in an attempt to complete our knowledge of the topic.
+\index{bivariate random vector}
+
+In our earlier study, we've discussed probability models and computation of probability for events involving one variable mostly. These were the univariate models. Now, we are diving into models that involve more than one random variable, called multivariate models. As we are talking about more than one random variables, they are best represented as an \(n\)-dimensional random vector. This random vector is a function from a sample space \(S\) into \(\R^{n}\), \ie, \(n\)-dimensional Euclidean space.
+\index{random vector}
+
+\subsection{Joint Distributions}
+
+Let \(\left(X,Y\right)\) be a random vector. The function \(\pdf{x,y}: \R^2 \rightarrow \R\) defined by
+\[
+\pdf{x,y} = \prob{X=x, Y=y}
+\]
+is called the joint probability distribution function or \textbf{joint pdf} of \(\left(X,Y\right)\) if \(X\) and \(Y\) are discrete. We denote the function as \(f_{X,Y} \left(x,y\right)\)
+\index{joint distribution}
+\index{joint PDF}
+
+If \(\left(X,y\right)\) is a continuous random vector, if for every \(A \subset \R^2\)
+\[
+\prob{\left(X,Y\right) \in A} = \iint\limits_A \pdf{x,y}dxdy
+\]
+\(\pdf{x,y}: \R^2 \rightarrow \R\) is called a joint probability density function or \textbf{joint PDF} of \(\left(X,Y\right)\).
+\index{joint probability density function}
+
+Note that the following are to hold for properly defining \textbf{joint PDF}'s:
+Discrete case:
+\[
+\pdf[X,Y]{x,y} \geq 0, \forall \left(x,y\right) \in \R^2
+\]
+\[
+\sum_{\left(x,y\right)\in \R^2} \pdf[X,Y]{x,y} = \prob{\left(X,Y\right) \in \R^2} = 1
+\]
+Continuous case:
+\[
+\pdf[X,Y]{x,y} \geq 0, \forall \left(x,y\right) \in \R^2
+\]
+\[
+\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} \pdf{x,y} dxdy = 1
+\]
+
+\subsection{Marginal distributions}
+
+Let \(\left(X,Y\right)\) be a discrete bivariate random vector with joint PDF \(f_{X} \left(x,y\right)\). Then, the marginal PDFs of \(X\) and \(Y\) are:
+\[
+\pdf[X]{x} = \prob{X = x} = \sum_{y \in \R} f_{X,Y} \left(x,y\right)
+\]
+and
+\[
+\pdf[Y]{Y} = \prob{Y = y} = \sum_{x \in \R} f_{X,Y} \left(x,y\right)
+\]
+\index{marginal distribution}
+\index{marginal PDF}
+
+Let \(\left(X,Y\right)\) be a continuous bivariate random vector with joint PDF \(f_{X} \left(x,y\right)\). Then, the marginal PDFs of \(X\) and \(Y\) are:
+\[
+\pdf[X]{x} = \int_{-\infty}^{\infty} f_{X,Y} \left(x,y\right), \infty <x< \infty
+\]
+and
+\[
+\pdf[Y]{y} = \sum_{x \in \R} f_{X,Y} \left(x,y\right), \infty <y< \infty
+\]
+
+\subsection{Conditional distributions}
+
+Let \(\left(X,Y\right)\) be a discrete bivariate random vector with \(\pdf[X,Y]{x,y}\), \(\pdf[X]{x}\), and \(\pdf[Y]{y}\). Then,
+\[
+\pdf[X|Y]{x|y} = \prob{X =x}{Y=y} = \frac{\pdf[X,Y]{x,y}}{\pdf[Y]{y}}, \pdf[Y]{y} \neq 0
+\]
+and
+\[
+\pdf[Y|X]{y|x} = \prob{Y =y}{X=x} = \frac{\pdf[X,Y]{x,y}}{\pdf[X]{x}}, \pdf[X]{x} \neq 0
+\]
+\index{conditional distribution}
+
+Let \(\left(X,Y\right)\) be a continuous bivariate random vector with \(f_{X,Y} \left(x,y\right)\), \(\pdf[X]{x}\), and \(\pdf[Y]{y}\). Then,
+\[
+\pdf[X|Y]{x|y} = \frac{\pdf[X,Y]{x,y}}{\pdf[Y]{y}}, \pdf[Y]{y} \neq 0
+\]
+and
+\[
+\pdf[Y|X]{y|x} = \frac{\pdf[X,Y]{x,y}}{\pdf[X]{x}}, \pdf[X]{x} \neq 0
+\]
+
+\subsection{Independence of random variables}
+
+Let \(\left(X,Y\right)\) be a bivariate random vector with \(f_{X,Y} \left(x,y\right)\), \(\pdf[X]{x}\). Then, \(X\) and \(Y\) are called independent random variables if, for every \(x \in \R\) and \(y \in \R\)
+\[
+f_{X,Y} \left(x,y\right) = \pdf[X]{x}\pdf[Y]{y}
+\]
+If \(X\) and \(Y\) are independent
+\[
+\pdf[X|Y]{x|y} = \frac{\pdf[X,Y]{x,y}}{\pdf[Y]{y}} = \pdf[X]{x},
+\]
+and
+\[
+\pdf[Y|X]{y|x} = \frac{\pdf[X,Y]{x,y}}{\pdf[X]{x}} = \pdf[Y]{y},
+\]
+Notice that, except for the minor changes in notation, these definitons are the same as before.
+\index{independence!random variables}
+\index{random variables!independence}
+
+\subsection{Covariance and correlation}
+
+The covariance of \(X\) and \(Y\) is the number defined by:
+\[
+Cov\left(X,Y\right) = \sigma_{XY} = \ev{\left(X - \mu_{X}\right)\left(Y - \mu_{Y}\right)}
+\]
+The correlation of \(X\) and \(Y\) is the number defined by:
+\[
+\rho\left(X,Y\right) = \frac{\sigma_{XY}}{\sigma_{X}\sigma_{Y}}
+\]
+This value is also called the correlation coefficient. Note that, \(-1 \leq \rho_{XY} \leq 1\).
+
+For any random variables \(X\) and \(Y\),
+\begin{align*}
+	\sigma_{XY}
+	& = \ev{\left(X - \mu_{X}\right)\left(Y - \mu_{Y}\right)}         \\
+	& = \ev{XY - X\mu_{Y} - Y\mu_{X} + \mu_{X} \mu_{Y}}               \\
+	& = \ev{XY} - \mu_{Y}\ev{X} - \mu_{Y}\ev{Y} + \mu_{X} \mu_{Y}     \\
+	& = \ev{XY} - \mu_{X} \mu_{Y} - \mu_{X} \mu_{Y} + \mu_{X} \mu_{Y} \\
+	& = \ev{XY} - \mu_{X} \mu_{Y}
+\end{align*}
+So,
+\[
+\sigma_{XY} = \ev{XY} -  \mu_{X} \mu_{Y}
+\]
+\index{covariance!random variables}
+\index{correlation!random variables}
+
+If \(X\) and \(Y\) are independent random variables, then
+\[
+Cov \left(X,Y\right) = 0
+\]
+and
+\[
+\rho_{XY} = 0
+\]
+
+Let \(X\) and \(Y\) be any two random variables, also let  \(a\) and \(b\) are any two constants, then
+\[
+\Var\left(ax + bY\right) = a^{2} \Var\left(X\right) + 2ab Cov\left(X,Y\right) + b^{2}\Var\left(Y\right)
+\]
+or
+\[
+\sigma_{aX + bY}^{2} = a^{2} \sigma_{X}^{2} + 2ab \sigma_{XY} + b^{2} \sigma_{Y}^2
+\]
+If \(X\) and \(Y\) are independent random variables with moment generating functions \(M_{X}\left(t\right)\) and \(M_{Y}\left(t\right)\), then the moment generating function of \(X+Y\) is given by:
+\[
+M_{X + Y}\left(t\right) = M_{X}\left(t\right) M_{Y}\left(t\right)
+\]
+
+
+
+\begin{Exercise}
+	
+	\Question Fill the empty cells in the tables, which are tables of joint CDF and joint PDF of the random variables \(\left(X_{1}, X_{2}\right)\).
+	\begin{center}
+		\begin{tabular}{|l|l|l|l|} \hline
+			\(\pdf{x_{1}, x_{2}}\) & \(0.0\) & \(0.5\) & \(1.0\) \\ \hline
+			\(1\)                  &         & \(0.1\) &         \\ \hline
+			\(2\)                  &         &         & \(0.1\) \\ \hline
+			\(3\)                  &         &         &         \\ \hline
+		\end{tabular}
+	\end{center}
+	
+	\begin{center}
+		\begin{tabular}{|l|l|l|l|} \hline
+			\(\cdf{x_{1}, x_{2}}\) & \(0.0\) & \(0.5\)  & \(1.0\)  \\ \hline
+			\(1\)                  & \(0.2\) &          &          \\ \hline
+			\(2\)                  & \(0.5\) & \(0.65\) & \(0.75\) \\ \hline
+			\(3\)                  & \(0.5\) & \(0.8\)  &          \\ \hline
+		\end{tabular}
+	\end{center}
+	
+	\Question Let \(X\) and \(Y\) be two discrete random variables with joint density function \(\pdf{x,y} \in \R^{2}\) such that
+	\[
+	\pdf{x,y}=
+	\begin{cases}
+		cxy, & x\in\set{1,2,3}\text{ and }y\in\set{1,2}, \\
+		0,   & \text{otherwise}.
+	\end{cases}
+	\]
+	\begin{tasks}
+		\task Find the value of \(c\)
+		\task Find \(\prob{Y < X}\)
+		\task Find \(\prob{Y = X}\)
+		\task Find the PDF of \(X\) and PDF of \(Y\)
+		\task Find the conditional distribution of \(Y\) given \(x=1\)
+		\task Are the random variables \(X\) and \(Y\) independent?
+		\task Find the expected value of \(X\)
+		\task Find the variance of \(X\)
+	\end{tasks}
+	
+	\Question First we pick a number, at random, from the interval \(\left(0,1\right)\), then we pick a number, at random, from the interval \(\left(0,x_{1}\right)\). Let \(X_1\) be the random variable that gives the value of the first number and \(X_2\) the random variable of the second number. The distribution of \(X_1\) is \textbf{uniform} over \(\left(0,1\right)\) and the distribution of \(X_2\) given that \(x_1 = x_1\) is \textbf{uniform} over \(\left(0,x_{1}\right)\)
+	\begin{tasks}
+		\task Find the joint PDF of \(\left(X_{1}, X_{2}\right)\).
+		\task Find the PDF of \(X_2\) (the second marginal distribution of \(\left(X_{1}, X_{2}\right)\)).
+		\task Find the conditional distribution of \(X_1\) given \(X_2 = x_2\).
+	\end{tasks}
+\end{Exercise}
+
+\begin{center}
+	\begin{tikzpicture}
+		\node [mybox] (box){
+			\begin{minipage}{1.00\textwidth}
+				In ECON 221 and ECON 222 we introduce the following statistical distributions:
+				\begin{itemize}
+					\item \textbf{ECON 221 Probability and Statistical Distributions:}
+					\begin{itemize}
+						\item In full detail: Bernoulli, Binomial, Poisson, Discrete Uniform, Continuous Uniform, Exponential, Normal, Standard Normal
+						\item In exercises: Hypergeometric, Geometric, Negative Binomial, Triangular, Half Normal
+					\end{itemize}
+					\item \textbf{ECON 222 Statistical Estimation and Inference:}
+					\begin{itemize}
+						\item In full detail: \(t\), \(\chi^{2}\), \(F\)
+					\end{itemize}
+				\end{itemize}
+				This is only a selection of essential distributions out of tens of them available. Learning how to acquire the knowledge of other distributions is a valuable asset.
+			\end{minipage}
+		};
+		\node[fancytitle, right=10pt] at (box.north west) {In a nutshell};
+	\end{tikzpicture}
+\end{center}
+
+\newpage
+
+%----------------------------------------------------------------------------------------
+%	CHAPTER
+%----------------------------------------------------------------------------------------

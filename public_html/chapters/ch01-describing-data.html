@@ -1,0 +1,1296 @@
+<!doctype html>
+<html lang="en" data-active-page="ch01-describing-data">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Describing data - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 1</p>
+        <h1>Describing data</h1>
+      </header>
+      <div class="content">
+        <p>As discussed in the opening lectures, an analytical and evidence-based approach to policymaking is a must for the modern &amp; complex societies. As the famous engineer Edwards Deming put it, “Without data, you’re just another person with an opinion.” Data and its analysis are what distinguish well-designed policies from arbitrary and/or flawed ones. So, understanding the features &amp; structure of data is an indispensable step of analysis.</p>
+<h2 id="a-taxonomy-of-data-types">A taxonomy of data types</h2>
+<p>Practically every sort of empirical analysis begins with a need to describe a data set &amp; its various elements. So, we begin our journey to learn probability theory &amp; statistics from this simple yet crucial task. Recall from the class discussion that data may come in two main forms: qualitative and quantitative. While qualitative data qualifies ‘things’, quantitative data quantifies ‘things’, as the terms suggest. In that, qualitative data often have a categorical nature. If the values of a categorical variable are orderable (sortable) then this categorical variable is called an ‘ordinal’ categorical variable. Otherwise, it is a ‘nominal’ categorical variable. While the responses in a satisfaction survey are ordinal (consider 1: least liked to 5: most liked), indicators of gender are nominal (F: female and M: male). Note that it is not always trivial to come up with a judgment: while we can treat age categories of ‘young, middle-aged and old’ for people or class/year categories of ‘freshman, sophomore, junior and senior’ for students as ‘ordinal’, another researcher may choose to treat them as nominal. All we need to reveal is our capability to sort a categorical variable with a clear understanding stripped of value-judgments. For instance, one cannot simply put one of the genders on top of others, regardless of the underlying way of thinking.</p>
+<p>Quantitative data is by definition numerical. It can be either discrete ‘as in the case of number of automobiles owned by households’ (one cannot own fractional automobiles) or continuous ‘as in the case of daily spending by households’. Household size, i.e., the number of people forming the household is discrete, number of cities in a country is discrete, etc. The case of people’s ages measured in years can be a little confusing: think about it.</p>
+<div class="frame">
+<p><strong>Classifying data</strong><br />
+<img src="../assets/figures/ch01-describing-data-b41f3061295c3b.png" alt="image" /></p>
+</div>
+<p>An important point regarding the continuous data is the distinction between ‘interval data’ and ‘ratio data’. A simple rule of thumb is: if there is an ‘absolute zero’ of the possible values of a data series, it is ‘ratio data’ &amp; in the absence of an ‘absolute zero’ it is named ‘interval data’. A trivial example of this is the temperature measurements using the Kelvin (<span class="math inline">\(K\)</span>) versus Celsius scale (<span class="math inline">\(^{\circ}C\)</span>). While the Kelvin scale has an absolute zero, i.e. <span class="math inline">\(0 K\)</span>, the Celsius scale does not. Freezing point of pure water (under certain conditions) is <span class="math inline">\(0^{\circ}C\)</span>, yet this is not the lowest attainable temperature. Indeed, there are some <span class="math inline">\(273.15^{\circ}C\)</span> more to go down until that point &amp; <span class="math inline">\(-273.15^{\circ}C\)</span> is defined as <span class="math inline">\(0 K\)</span> and it is the lowest possible temperature in the Universe. While <span class="math inline">\(200 K\)</span> is two times <span class="math inline">\(100 K\)</span>, <span class="math inline">\(200^{\circ}C\)</span> is not two times <span class="math inline">\(100^{\circ}C\)</span>.</p>
+<p>An easier example to understand the ratio data is the measurement of ‘mass’ (in kilograms, let’s say). Mass has an absolute zero, which is ‘<span class="math inline">\(0\)</span> Kg’ &amp; a <span class="math inline">\(20\)</span> Kg object is two times as heavy as a <span class="math inline">\(10\)</span> Kg object (assuming there is gravity).</p>
+<h2 id="what-is-a-data-set">What is a “data set”?</h2>
+<ul>
+<li><p>A data set is composed of one or more data items (series, variables) for use in analysis (in our case statistical analysis)</p></li>
+<li><p>Each individual sub-item in a series is called a data value</p></li>
+<li><p>There is often a clear correspondence between the data values of different data items involved, controlled by a primary key (observation number, date or a combination of both)</p></li>
+</ul>
+<p>It is possible and often necessary to convert one data series ‘from numerical to categorical’. For instance, age data measured in ‘years lived’ can be expressed in terms of the qualifiers ‘young, middle-aged &amp; old’. Note that, this transformation results in some loss of information. Clearly, a numerical age series tells more about the people surveyed compared to simple categorization. Still, when properly made, a good categorization of numerical values may prove very useful in statistical (or in econometric) analysis.</p>
+<aside class="nutshell-block"><div class="nutshell-title">Search &amp; explore</div><div class="nutshell-content"><p>Conversion ‘from categorical to numerical’ may not be so straightforward: come up with your cases/examples.</p></div></aside>
+<h2 id="frequency">Frequency</h2>
+<p>In the Oxford English Dictionary, ‘frequency’ is defined as “the rate at which something occurs over a particular period of time or in a given sample”. Our understanding covers the cases of ‘being’ in addition to ‘occurring’ or happening: Frequency is the numerical measure of ‘how often something happens or how often some specific way of being is observed’. In that, as we can count car accidents in a certain hour, we can also count the people that survived a certain accident. So, we can count ‘things’ in time (we can call this temporal counting) and in space (we can call this spatial counting).</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>In our learning and practice of the Probability theory and Statistics we will be ‘counting the things’, simply using our fingertips at the beginning, and using more sophisticated techniques then.</p></div></aside>
+<h3 id="frequency-distribution">Frequency distribution</h3>
+<p>A frequency distribution is a tabular summary of how numerical values are distributed to classes in a data series.</p>
+<p>First, determine the number of classes k, according to:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Number of observations</th>
+<th style="text-align: left;"><span class="math inline">\(k\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">&lt;<span class="math inline">\(50\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(5-7\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(50-100\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(7-8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(101-500\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(8-10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(501-1,000\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10-11\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(1,001-5,000\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(11-14\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">&gt;<span class="math inline">\(5,000\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(14-20\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The table gives a rule of thumb and requires often your professional attention.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>A ‘rule of thumb’ is a broadly accurate guide or principle, based on practice rather than theory.</p></div></aside>
+<p>Second, determine the class width, <span class="math inline">\(w\)</span>:</p>
+<p><span class="math display">\[w = \frac{Maximum - Minimum}{k}\]</span> where <span class="math inline">\(Maximum\)</span> is the ‘largest observation’ and <span class="math inline">\(Minimum\)</span> is the ‘smallest observation’. Always round the formula result up, to find <span class="math inline">\(w\)</span>.</p>
+<p>Third, construct the <span class="math inline">\(k\)</span> classes; they are to be inclusive and non-overlapping.</p>
+<p>Fourth, allocate your observations to classes and get the count of each class.</p>
+<p>At the end, present your result as a table. What is obtained is a “frequency distribution table”.</p>
+<p>Consider the age data of <span class="math inline">\(20\)</span> people (<span class="math inline">\(20\)</span> subjects) measured in years: <span class="math display">\[\begin{array}{ccccc}
+    12 &amp; 11 &amp; 19 &amp; 20 &amp; 20 \\
+    15 &amp; 15 &amp; 24 &amp; 15 &amp; 12 \\
+    20 &amp; 18 &amp; 17 &amp; 20 &amp; 20 \\
+    20 &amp; 22 &amp; 24 &amp; 12 &amp; 14
+\end{array}\]</span></p>
+<p>While summarizing the age data, it seems appropriate to use <span class="math inline">\(5\)</span> classes following the rule of thumb given before. The <span class="math inline">\(max\)</span> of our data series is <span class="math inline">\(24\)</span> and the <span class="math inline">\(min\)</span> is <span class="math inline">\(11\)</span>. Class width <span class="math inline">\(w\)</span>, then, is calculated as: <span class="math display">\[w=\frac{24-11}{5}=2.6 \text{, always rounding up}\hat{\mid} w=3\]</span> Having calculated the class width, beginning from the <span class="math inline">\(min\)</span> value (<span class="math inline">\(11\)</span> here) we establish our classes as <span class="math inline">\([11,14)\)</span>, <span class="math inline">\([14,17)\)</span>, <span class="math inline">\([17,20)\)</span>, <span class="math inline">\([20,23)\)</span> and <span class="math inline">\([23,26]\)</span>. Pay attention to openness and closedness of classes (intervals) on the left and on the right.</p>
+<p>Once the classes are ready, we carefully count the data values falling into each interval and prepare the following table, a table that we call the ‘frequency table’. <span class="math display">\[\begin{array}{lc}
+    Class &amp; Frequency \\
+    {[11,14)} &amp; 4 \\ 
+    {[14,17)} &amp; 4 \\ 
+    {[17,20)} &amp; 3 \\ 
+    {[20,23)} &amp; 7 \\
+    {[23,26] } &amp; 2
+\end{array}\]</span></p>
+<p>The final step is to prepare (draw) the histogram of our data.</p>
+<p><img src="../assets/figures/ch01-describing-data-9195e5592d8517.png" alt="image" /></p>
+<p>Consider another researcher who prefers arbitrarily to use <span class="math inline">\(2\)</span> classes. In this case, the class width (<span class="math inline">\(w\)</span>) will be: <span class="math display">\[w=\frac{24-11}{2}=6.5 \text{, always rounding up}\hat{\mid} w=7\]</span> The classes will be <span class="math inline">\([11,18)\)</span> and <span class="math inline">\([18,25)\)</span>, so our resulting frequency table will look like: <span class="math display">\[\begin{array}{lc}
+    Class &amp; Frequency \\
+    {[11,18)} &amp; 9 \\ 
+    {[18,25] } &amp; 11
+\end{array}\]</span></p>
+<p><img src="../assets/figures/ch01-describing-data-e0ac33e41b7333.png" alt="image" /></p>
+<p>The final step is to prepare (draw) the histogram of our data again.</p>
+<p>Which histogram (or frequency table) gives a better summary of the data? Avoid any confusions: the first histogram is the winner of the contest. It summarizes our data and conveys a tangible message. The second histogram, on the other hand, suffers from ‘oversummarizing’. Here we take our discussion to its limits and consider a third researcher who prefers to use <span class="math inline">\(1\)</span> class only. Why would that be nonsense?</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>In order to summarize numerical (quantitative) data we use ‘frequency tables’ and ‘histograms’. The columns belonging to consecutive nonempty classes must touch each other while drawing a histogram</p></div></aside>
+<p>What about categorical (qualitative) data? Consider the following data series which consists category markings for <span class="math inline">\(20\)</span> people (<span class="math inline">\(20\)</span> subjects), where <span class="math inline">\(Y\)</span>, <span class="math inline">\(M\)</span> and <span class="math inline">\(O\)</span> stand for ‘young’, ‘middle-aged’ and ‘old’, respectively.</p>
+<p><span class="math display">\[\begin{array}{ccccc}
+    Y &amp; Y &amp; O &amp; M &amp; Y \\
+    O &amp; Y &amp; O &amp; O &amp; Y \\
+    M &amp; M &amp; Y &amp; M &amp; O \\
+    O &amp; M &amp; Y &amp; Y &amp; M
+\end{array}\]</span></p>
+<p>This time, forming a frequency table must be easier: we do not (indeed, we cannot) establish classes &amp; simply count the frequency of each category:</p>
+<p><span class="math display">\[\begin{array}{cc}
+    Category &amp; Frequency \\
+    {Y}      &amp; 8         \\
+    {M}      &amp; 6         \\
+    {O}      &amp; 6
+\end{array}\]</span></p>
+<p>The final step is to prepare (draw) the bar chart of our data. It is more than trivial; do it yourself.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>In order to summarize categorical (qualitative) data we use ‘frequency tables’ and ‘bar charts’. The bars will never touch each other while drawing a bar chart.</p></div></aside>
+<h3 id="relative-frequency-distribution">Relative frequency distribution</h3>
+<p>Once the counts in a frequency distribution table are divided by the total number of observations &amp; expressed as “percentages” or as ‘fractions between <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span>’, the resulting table is called a “relative frequency distribution table”. By construction, relative frequencies of all classes add up to <span class="math inline">\(100\)</span>% or <span class="math inline">\(1\)</span>.</p>
+<h3 id="cumulative-frequency-distribution">Cumulative frequency distribution</h3>
+<p>Once the frequencies (counts) in a frequency distribution table are accumulated across classes, one row at a time and from the smallest to largest class, the resulting table is called a ‘cumulative frequency distribution table’.</p>
+<h3 id="relative-cumulative-frequency-distribution">Relative cumulative frequency distribution</h3>
+<p>Once the relative frequencies in a relative frequency distribution table are accumulated across classes, one row at a time and from the smallest to largest class, the resulting table is called a ‘relative cumulative frequency distribution table’.</p>
+<p>In order to see the linkages between ‘frequency’, ‘relative frequency’, ‘cumulative frequency’ and ‘cumulative relative frequency’, examine the following table:</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td style="text-align: center;">Class</td>
+<td style="text-align: center;">Frequency</td>
+<td style="text-align: center;">Relative</td>
+<td style="text-align: center;">Cumulative</td>
+<td style="text-align: center;">Cumulative</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">frequency</td>
+<td style="text-align: center;">frequency</td>
+<td style="text-align: center;">relative</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">frequency</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\([10,17)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.333\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(500\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.333\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\([17,24)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(250\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.167\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(750\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.500\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\([24,31)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(150\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.100\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(900\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.600\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\([31,38]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(600\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.400\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\textbf{1500}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\textbf{1.000}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">Total</td>
+<td style="text-align: center;"><span class="math inline">\(\textbf{1500}\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\textbf{1.000}\)</span></td>
+<td style="text-align: center;">N.A.</td>
+<td style="text-align: center;">N.A.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="representation-of-distributions">Representation of distributions</h2>
+<h3 id="histogram-and-relative-frequency-polygon">Histogram and relative frequency polygon</h3>
+<p>A histogram is a graph that consists of vertical bars constructed on a horizontal line on which intervals are marked for the variable being displayed.</p>
+<ul>
+<li><p>Horizontal intervals are the classes of a frequency or relative frequency distribution table</p></li>
+<li><p>Height of each bar is the frequency or relative frequency associated</p>
+<ul>
+<li><p>Warning: not the cumulative figures</p></li>
+<li><p>Warning: consecutive bars for non-empty classes are to touch each other, <em>i.e.</em>, no gaps</p></li>
+</ul></li>
+</ul>
+<p>Histograms are traditionally used for continuous numerical data. When the midpoints of the top segment of each bar in a histogram are connected with line segments, what we obtain is called a frequency polygon. Note that a ‘bar chart’ resembles a histogram yet it differs in two main aspects: first, it is for categorical data &amp; second, the bars in a bar chart are separated by a visible gap. Examples are provided in the upcoming exercises.</p>
+<h3 id="symmetry-and-skewness">Symmetry and skewness</h3>
+<p>The shape of a distribution is said to be symmetric if the observations are balanced, or approximately evenly distributed, about its center. A distribution is skewed, or asymmetric, if the observations are not symmetrically distributed on either side of the center. A skewed-right distribution (sometimes called positively skewed) has a tail that extends farther to the right. A skewed-left distribution (sometimes called negatively skewed) has a tail that extends farther to the left.</p>
+<h3 id="o-give">O-give</h3>
+<p>An O-give, also called a cumulative line graph, is a line that connects points that are the cumulative percent of observations below the upper limit of each class (interval) in a cumulative frequency distribution. Even when not said so, an O-give is to present cumulative percentage figures. Beginning vertical value in an O-give is always <span class="math inline">\(0\)</span> and ending vertical value is <span class="math inline">\(1\)</span>. Examples are provided in the upcoming exercises.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Fill the empty cells in following table:<br />
+</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Interval</th>
+<th style="text-align: left;">Freq.</th>
+<th style="text-align: left;">Rel. freq.(%)</th>
+<th style="text-align: left;">Cum. freq.</th>
+<th style="text-align: left;">Rel. cum. freq.(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([0,20]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((20,40]\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((40,60]\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((60,80]\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((80,100]\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"><span class="math inline">\(80\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((100,120]\)</span></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> The complete table is as follows:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Interval</th>
+<th style="text-align: center;">Freq.</th>
+<th style="text-align: center;">Rel. freq.(%)</th>
+<th style="text-align: center;">Cum. freq.</th>
+<th style="text-align: center;">Rel. cum. freq.(%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([0,20]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((20,40]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(60\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(80\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((40,60]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(110\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(55\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((60,80]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(120\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(60\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((80,100]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(160\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(80\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\((100,120]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(40\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(200\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(100\)</span></td>
+</tr>
+</tbody>
+</table></div>
+</blockquote>
+<p>Consider the frequency histogram displayed below:</p>
+<p><img src="../assets/figures/ch01-describing-data-41781d7bcb3eca.png" alt="image" /></p>
+<p>Draw the corresponding (relative frequency) o-give.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Prepare your Cartesian plane. The origin is <span class="math inline">\((0,0)\)</span>. Mark the following points on your graph space by paying attention to proportions: <span class="math inline">\((0,0)\)</span>, <span class="math inline">\((1.5,0.22)\)</span>, <span class="math inline">\((3.0,0.57)\)</span>, <span class="math inline">\((4.5,0.68)\)</span>, <span class="math inline">\((6.0,0.73)\)</span>, <span class="math inline">\((7.5,0.95)\)</span>, <span class="math inline">\((9.0,1.00)\)</span>. Then, connect these points with line segments from left to right. Once it is done, you will observe a properly drawn O-give. Make sure you have named the axes.</p>
+</blockquote>
+<p>Consider the relative frequency o-give displayed below:</p>
+<p><img src="../assets/figures/ch01-describing-data-d8e139001f8144.png" alt="image" /></p>
+<div class="enumerate">
+<p>Draw the corresponding histogram. What can you say about the percentage of observations that takes a value less than or equal to <span class="math inline">\(6.5\)</span> (if you need to estimate it what would be a reasonable estimate)? What can you say about the percentage of observations that takes a value greater than or equal to <span class="math inline">\(4.3\)</span> (if you need to estimate it what would be a reasonable estimate)?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>Consider the classes of <span class="math inline">\([0,2]\)</span>, <span class="math inline">\((2,4]\)</span>, <span class="math inline">\((4,6]\)</span>, <span class="math inline">\((6,8]\)</span> and <span class="math inline">\((8,10]\)</span>. Taking simple differences, reveal that relative frequencies of these classes are <span class="math inline">\(0\)</span>, <span class="math inline">\(0.3\)</span>, <span class="math inline">\(0\)</span>, <span class="math inline">\(0.6\)</span> and <span class="math inline">\(0.1\)</span>. Locate these numbers on cartesian plane to obtain the histogram. Recall that for two successive classes which are non-empty, the bars must touch each other.</p></li>
+<li><p>Relative frequency of <span class="math inline">\((6,8]\)</span> is <span class="math inline">\(0.6\)</span>. <span class="math inline">\((6.5-6) /(8-6)=0.25\)</span>. So, approximately <span class="math inline">\(0.25 \times 0.6\)</span>, i.e., <span class="math inline">\(0.15\)</span> is the frequency (relative) of <span class="math inline">\((6,6.5]\)</span>. Since the relative frequency of <span class="math inline">\([0,6]\)</span> is <span class="math inline">\(0.3\)</span>, the frequency of <span class="math inline">\([0,6.5]\)</span> becomes <span class="math inline">\(0.45\)</span>. If the given 0 -give has been drawn properly, then we expect our estimate to be reliable.</p></li>
+<li><p>Use the same approach. The solution should yield <span class="math inline">\(0.70\)</span>.</p></li>
+</ol>
+</blockquote>
+<p>Consider the relative frequency o-give displayed below:</p>
+<p><img src="../assets/figures/ch01-describing-data-a50a23c539c857.png" alt="image" /></p>
+<p>What can you say about the percentage of observations that takes a value between <span class="math inline">\(4.5\)</span> and <span class="math inline">\(9.5\)</span>?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Use the same approach. <span class="math inline">\(0.4/4+0.1+0+0.3/4\)</span> yields <span class="math inline">\(0.275\)</span>.</p>
+</blockquote>
+<p>A doctor’s office staff studied the waiting times for patients who arrive at the office with a request for emergency service. The following data with waiting times in minutes were collected over a one-month period:</p>
+<p><span class="math inline">\(2\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(17\)</span>, <span class="math inline">\(11\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(21\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(13\)</span>, <span class="math inline">\(18\)</span>, <span class="math inline">\(117\)</span></p>
+<div class="enumerate">
+<p>Construct a histogram for this data set by including all observations. Construct a histogram for this data set after excluding the value of <span class="math inline">\(117\)</span>. Note that you still have to show it on your histogram (but how?) Which histogram is more informative? Why?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>For ease in processing data sort/order the values as <span class="math inline">\(2\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(5\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(11\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(12\)</span>, <span class="math inline">\(13\)</span>, <span class="math inline">\(17\)</span>, <span class="math inline">\(18\)</span>, <span class="math inline">\(21\)</span> and <span class="math inline">\(117\)</span>. The minimum is <span class="math inline">\(2\)</span>, the maximum is <span class="math inline">\(117\)</span> and <span class="math inline">\(N\)</span> is <span class="math inline">\(20\)</span>. <span class="math inline">\(5\)</span> classes would work well here. Then, the class width becomes <span class="math inline">\((117-2) / 5=23\)</span>, rounding up always, <span class="math inline">\(24\)</span>. This means that our classes will be <span class="math inline">\([2,26]\)</span>, <span class="math inline">\((26,50]\)</span>, <span class="math inline">\((50,74]\)</span>, <span class="math inline">\((74,98]\)</span> and <span class="math inline">\((98,122]\)</span>. When drawn (do it), this will turn out to be a funny histogram, as <span class="math inline">\(19\)</span> observations will fall into the first class and only one observation (<span class="math inline">\(117\)</span>) will fall into the last one.</p></li>
+<li><p>When <span class="math inline">\(117\)</span> is kept aside, the maximum becomes <span class="math inline">\(21\)</span>. Using <span class="math inline">\(5\)</span> classes again, the class width becomes <span class="math inline">\((21-2) / 5\)</span>, which is <span class="math inline">\(3.8\)</span>, rounding up always, <span class="math inline">\(4\)</span>. Our classes will be <span class="math inline">\([2,6]\)</span>, <span class="math inline">\((6,10]\)</span>, <span class="math inline">\((10,14]\)</span>, <span class="math inline">\((14,18]\)</span> and <span class="math inline">\((18,22]\)</span>. Respective frequencies of these will be <span class="math inline">\(6\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(2\)</span> and <span class="math inline">\(1\)</span>. When drawn we will observe a neatly drawn histogram. (What about <span class="math inline">\(117\)</span>?)</p></li>
+<li><p>The second histogram is more informative. It gives us more details, like the shape of the distribution.</p></li>
+</ol>
+</blockquote>
+<p>Consider the relative frequency o-give displayed below:</p>
+<p><img src="../assets/figures/ch01-describing-data-eda31359268faa.png" alt="image" /></p>
+<p>Based on the information above estimate the median and the 3rd quartile (<span class="math inline">\(Q_{3}\)</span>).</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Hint: For the median, find the horizontal value at which the O-give has the value of <span class="math inline">\(50\)</span>. For <span class="math inline">\(Q_{3}\)</span>, find the horizontal value at which the O-give has the value of <span class="math inline">\(75\)</span>.</p>
+</blockquote>
+<p>In a data set, the frequency of the interval <span class="math inline">\((0,10]\)</span> is <span class="math inline">\(0.10\)</span>, frequency of the interval <span class="math inline">\((10,20]\)</span> is <span class="math inline">\(0.20\)</span>, frequency of the interval <span class="math inline">\((20,30]\)</span> is <span class="math inline">\(0.30\)</span> and frequency of the interval <span class="math inline">\((30,40]\)</span> is <span class="math inline">\(0.40\)</span>. Construct the relative frequency O-give and calculate <span class="math inline">\(Q_{3}\)</span> for this data set.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solving this must be straightforward now. Do it and discuss with classmates.</p>
+</blockquote>
+</blockquote>
+<h2 id="measures-of-central-tendency">Measures of central tendency</h2>
+<p>Measures of central tendency or measures of concentration indicate ‘where’ on the real number line our data series is. The three terms connotate:</p>
+<ul>
+<li><p>Central tendency</p></li>
+<li><p>Concentration</p></li>
+<li><p>Location</p></li>
+</ul>
+<p>As you’ll see in the upcoming classes, the knowledge of this is critically important to make several statistical assessments.</p>
+<h3 id="measures-of-central-tendency-mode">Measures of central tendency: Mode</h3>
+<p>The “mode”, whenever exists, is the most frequently occurring value in a data series.</p>
+<ul>
+<li><p>If the series has one mode, it is called “unimodal”.</p></li>
+<li><p>If the series has two modes, it is called “bimodal”.</p></li>
+<li><p>If the series has three modes, it is called “trimodal”.</p></li>
+<li><p>If the series has more than two modes, it may simply be called “multimodal”, use of the term “trimodal” is not that widespread in everyday professional use.</p></li>
+</ul>
+<p>Note that, the mode is commonly used with (but not restricted to) categorical data.</p>
+<p>Consider, <span class="math display">\[X: 1, 2, 3, 3, 3, 4, 4, 5, 6, 7\]</span> where <span class="math inline">\(N=10\)</span>. Among the values of <span class="math inline">\(X\)</span>, the most frequent (mostly repeated) value is <span class="math inline">\(3\)</span>, so we say <span class="math inline">\(Mode=3\)</span>. If X included another <span class="math inline">\(4\)</span> like: <span class="math display">\[X: 1, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7\]</span> where <span class="math inline">\(N=11\)</span>, then we would say the Modes are <span class="math inline">\(3\)</span> and <span class="math inline">\(4\)</span>.</p>
+<h3 id="measures-of-central-tendency-mean-arithmetic-mean">Measures of central tendency: Mean (Arithmetic mean)</h3>
+<p>For <span class="math inline">\(\left\{x_i\right\}_{i=1}^{N}\)</span>: <span class="math display">\[\mu = \frac{\sum_{i = 1}^{N} x_{i}}{N}\]</span> is called the “population mean”.</p>
+<p>In addition, for <span class="math inline">\(\left\{x_i\right\}_{i=1}^{n}\)</span>: <span class="math display">\[\bar{x} = \frac{\sum_{i = 1}^{n} x_{i}}{n}\]</span> is called the ‘sample mean’</p>
+<p>Considering, <span class="math display">\[X: 1, 2, 3, 3, 3, 4, 4, 4, 5, 6, 7\]</span> where <span class="math inline">\(N=11\)</span>, the mean is calculated as:</p>
+<p><span class="math display">\[\begin{align*}
+    \mu &amp; = \frac{\sum_{i = 1}^{N} x_{i}}{N} \\
+    &amp; =\frac{1+2+3+3+3+4+4+4+5+6+7}{11}  \\
+    &amp; =3.81
+\end{align*}\]</span></p>
+<p>In another case for <span class="math inline">\(X\)</span>, suppose the last value, i.e., <span class="math inline">\(7\)</span>, is replaced by <span class="math inline">\(42\)</span>; let’s call this data series as <span class="math inline">\(X&#39;\)</span>: <span class="math display">\[X: 1, 2, 3, 3, 3, 4, 4, 4, 5, 6, 42\]</span> where <span class="math inline">\(N=11\)</span> again, the mean becomes:</p>
+<p><span class="math display">\[\begin{align*}
+    \mu &amp; = \frac{\sum_{i = 1}^{N} x_{i}}{N} \\
+    &amp; =\frac{1+2+3+3+3+4+4+4+5+6+42}{11} \\
+    &amp; =7
+\end{align*}\]</span></p>
+<p><strong>As this example suggests, mean (<span class="math inline">\(\mu\)</span>) is sensitive to outliers/extreme values. However, this sensitivity does not imply that <span class="math inline">\(\mu\)</span> is a meaningless or a useless measure. On the contrary, it is a fundamental measure with many good statistical properties, as we will see in the upcoming chapters.</strong></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Writing mathematics</strong><br />
+Good mathematical writing involves:</p>
+<ul>
+<li><p>Using a relevant &amp; consistent notation</p></li>
+<li><p>Flowing logically well the solution or proof steps</p></li>
+<li><p>Including verbal explanations &amp; necessary definitions between steps</p></li>
+<li><p>Putting things gravitationally, i.e., top to bottom</p></li>
+<li><p>Keeping only the essentials, removing everything redundant, avoiding scratch work to remain</p></li>
+</ul></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Working with grouped data</strong><br />
+In many situations, we the researchers are provided with a grouped summary of a data set, rather than the full data itself. Grouped data sets mostly come in the form of classes with their corresponding frequencies or relative frequencies, like in a histogram. Given population data of <span class="math inline">\(N\)</span> observations grouped into <span class="math inline">\(K\)</span> classes, with frequencies <span class="math inline">\(f_1, f_2, \ldots, f_K\)</span>, if the midpoints of these classes are <span class="math inline">\(m_1, m_2, \ldots, m_K\)</span>, then</p>
+<p><span class="math display">\[\mu = \frac{\sum_{i = 1}^{K} f_{i}m_{i}}{N}\]</span> can be written where</p>
+<p><span class="math display">\[\sum_{i = 1}^{K} f_i = N\]</span> Given sample data of n observations grouped into <span class="math inline">\(K\)</span> classes, with frequencies <span class="math inline">\(f_1, f_2, \ldots, f_K\)</span>, if the midpoints of these classes are <span class="math inline">\(m_1, m_2, \ldots, m_K\)</span>, then</p>
+<p><span class="math display">\[\bar{x} = \frac{\sum_{i = 1}^{K} f_{i}m_{i}}{n}\]</span> can be written where</p>
+<p><span class="math display">\[\sum_{i = 1}^{K} f_i = n\]</span></p></div></aside>
+<p>Consider,</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">X</th>
+<th style="text-align: center;">Frequency</th>
+<th style="text-align: center;">Relative frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([11,14)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4/20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([14,17)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4/20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([17,20)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3/20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([20,23)\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(7/20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\([23,26]\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2/20\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Using the midpoints and frequencies of classes:</p>
+<p><span class="math display">\[\begin{align*}
+    \mu &amp; =\frac{\frac{11+14}{2}\cdot4 + \frac{14+17}{2}\cdot4 + \frac{17+20}{2}\cdot3 + \frac{20+23}{2}\cdot7 + \frac{23+26}{2}\cdot2}{4+4+3+7+2} \\
+    &amp; =18.35
+\end{align*}\]</span></p>
+<p>is obtained.</p>
+<p>Equivalently, one may use the relative frequencies of classes to calculate the same:</p>
+<p><span class="math display">\[\begin{align*}
+    \mu &amp; =\frac{11+14}{2}\cdot\frac{4}{20} + \frac{14+17}{2}\cdot\frac{4}{20} + \frac{17+20}{2}\cdot\frac{3}{20} + \frac{20+23}{2}\cdot\frac{7}{20} + \frac{23+26}{2}\cdot\frac{2}{20} \\
+    &amp; =18.35
+\end{align*}\]</span></p>
+<h3 id="measures-of-central-tendency-percentiles-deciles-and-quartiles">Measures of central tendency: Percentiles, Deciles and Quartiles</h3>
+<p>The “p-th” percentile in a data series is the smallest value which is greater than <span class="math inline">\(p\)</span>% of observations. If there are <span class="math inline">\(N\)</span> observations, we find <span class="math display">\[\frac{p}{100}(N+1)th\]</span> ordered position and read the observation at this position as the <span class="math inline">\(p\)</span>-th percentile.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Order (sort) the observations in ascending order first. Without ordering data, you’ll not get correct results.</p></div></aside>
+<p>The “<span class="math inline">\(d\)</span>-th” decile in a data series is the smallest value which is greater than <span class="math inline">\(d\)</span> tenths of observations. The “<span class="math inline">\(q\)</span>-th” quartile in a data series is the smallest value which is greater than <span class="math inline">\(q\)</span> quarters of observations.</p>
+<p>While we imagine we are slicing our ordered data set into <span class="math inline">\(100\)</span> while finding percentiles, we slice it into <span class="math inline">\(10\)</span> while finding deciles, and we slice it into <span class="math inline">\(4\)</span> while finding quartiles.</p>
+<p>By definition <span class="math inline">\(P_{0} , Q_{0}, D_{0}\)</span> are equal to the minimum observation and <span class="math inline">\(P_{100} , Q_{4}, D_{10}\)</span> are equal to the maximum observation.</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td style="text-align: center;">0th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">0th decile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">0th quartile (<span class="math inline">\(Q_{0}\)</span>)</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">Minimum</td>
+</tr>
+<tr>
+<td style="text-align: center;">10th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">1st decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">20th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">2nd decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">25th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">1st quartile (<span class="math inline">\(Q_{1}\)</span>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">30th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">3rd decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">40th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">4th decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">50th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">5th decile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">2nd quartile (<span class="math inline">\(Q_{2}\)</span>)</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">Median</td>
+</tr>
+<tr>
+<td style="text-align: center;">60th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">6th decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">70th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">7th decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">75th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">3rd quartile (<span class="math inline">\(Q_{3}\)</span>)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">80th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">8th decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">90th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">9th decile</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr>
+<td style="text-align: center;">100th percentile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">10th decile</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">4th quartile (<span class="math inline">\(Q_{4}\)</span>)</td>
+<td style="text-align: center;"><span class="math inline">\(\rightarrow\)</span></td>
+<td style="text-align: center;">Maximum</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="measures-of-central-tendency-median">Measures of central tendency: Median</h3>
+<p>Among the many percentiles, “Median” has a special place. “Median” in a data series is the smallest value which is greater than <span class="math inline">\(50\)</span>% of observations. It simply divides a data series into two equally-likely halves. Numerically, median is nothing but <span class="math inline">\(Q_{2}, P_{50}, D_{5}\)</span>, which are all the same.</p>
+<p>Consider now a variable <span class="math inline">\(X\)</span>,</p>
+<div class="table-wrap"><table>
+<tbody>
+<tr>
+<td style="text-align: center;">1st</td>
+<td style="text-align: center;">2nd</td>
+<td style="text-align: center;">3rd</td>
+<td style="text-align: center;">4th</td>
+<td style="text-align: center;">5th</td>
+<td style="text-align: center;">6th</td>
+<td style="text-align: center;">7th</td>
+<td style="text-align: center;">8th</td>
+<td style="text-align: center;">9th</td>
+<td style="text-align: center;">10th</td>
+<td style="text-align: center;">11th</td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(34\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(55\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(89\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>To find, for instance, the 30th percentile of <span class="math inline">\(X\)</span> we calculate:</p>
+<p><span class="math display">\[\begin{align*}
+    \frac{p}{100}(N+1)th &amp; = \frac{30}{100}(11+1)th \\
+    &amp; =3.6th
+\end{align*}\]</span></p>
+<p>Then, we find the observation value in the 3.6th position of the ordered data series. As seen here, there may not be such a physical position in data. As an approximation, we take the value of <span class="math inline">\(X\)</span> in the 3rd position and add <span class="math inline">\(0.6\)</span> times the difference between the value in 4th position and the value in 3rd position, i.e.,</p>
+<p><span class="math display">\[\begin{align*}
+    P_{30} &amp; =2+(3-2)\cdot0.6 \\
+    &amp; =2.6
+\end{align*}\]</span> is our 30th percentile.</p>
+<p>To find the 80th percentile of <span class="math inline">\(X\)</span> we calculate:</p>
+<p><span class="math display">\[\begin{align*}
+    \frac{p}{100}(N+1)th &amp; = \frac{80}{100}(11+1)th \\
+    &amp; =9.6th
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    P_{80} &amp; =34+(55-34)\cdot0.6 \\
+    &amp; =46.6
+\end{align*}\]</span> So, <span class="math inline">\(46.6\)</span> is our 80th percentile.</p>
+<p>To find the Median, i.e., the 50th percentile of <span class="math inline">\(X\)</span> we calculate:</p>
+<p><span class="math display">\[\begin{align*}
+    \frac{p}{100}(N+1)th &amp; = \frac{50}{100}(11+1)th \\
+    &amp; =6th
+\end{align*}\]</span></p>
+<p>Without further calculations, <span class="math inline">\(8\)</span> is our Median.<br />
+Consider another data series:</p>
+<p><span class="math display">\[\begin{array}{ccccc}
+    2           &amp; 3  &amp; 4  &amp; 6  &amp; 7           \\
+    8           &amp; 9  &amp; 9  &amp; 10 &amp; 10          \\
+    11          &amp; 11 &amp; 11 &amp; 11 &amp; 13          \\
+    14          &amp; 18 &amp; 19 &amp; 19 &amp; \textbf{19} \\
+    \textbf{21} &amp; 21 &amp; 22 &amp; 22 &amp; 23          \\
+    23          &amp; 23 &amp; 24 &amp; 24 &amp; 24          \\
+    24          &amp; 25 &amp; 25 &amp; 25 &amp; 26          \\
+    26          &amp; 26 &amp; 26 &amp; 26 &amp; 49
+\end{array}\]</span></p>
+<p>Solve yourself to see that the Median is the 20.5th value of this data series and it is equal to <span class="math inline">\(20\)</span>.<br />
+Before moving forward, consider finally:</p>
+<p><span class="math display">\[\begin{array}{ccccccccccc}
+    Variable &amp; 1st &amp; 2nd &amp; 3rd &amp; 4th &amp; \textbf{5th} &amp; 6th &amp; 7th &amp; 8th &amp; 9th  &amp; \textbf{Mean}  \\
+    X    &amp; 1   &amp; 3   &amp; 6   &amp; 10  &amp; \textbf{15}  &amp; 21  &amp; 28  &amp; 36  &amp; 1000 &amp; \textbf{124.4} \\
+    X&#39;   &amp; 1   &amp; 3   &amp; 6   &amp; 10  &amp; \textbf{15}  &amp; 21  &amp; 28  &amp; 36  &amp; 45   &amp; \textbf{18.3}
+\end{array}\]</span></p>
+<p>Did you notice anything?</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Unlike the mean (<span class="math inline">\(\mu\)</span>), the Median (<span class="math inline">\(Q_2\)</span>) is not sensitive to outliers/extreme values. Equivalently we say, the Median is robust up to the presence of outliers/extreme values in a data series.</p></div></aside>
+<h3 id="where-is-my-data-five-number-summary">Where is my data? Five-number summary</h3>
+<p>When we give the five descriptive measures</p>
+<p><span class="math display">\[minimum \leq Q_{1} \leq median \leq Q_{3} \leq maximum\]</span> it is called a “five-number summary”. This is a somehow ancient and still useful tool to summarize data sets.<br />
+For a variable <span class="math inline">\(X\)</span> given as: <span class="math display">\[\begin{array}{ccccc}
+    2           &amp; 3  &amp; 4  &amp; 6  &amp; 7           \\
+    8           &amp; 9  &amp; 9  &amp; 10 &amp; 10          \\
+    11          &amp; 11 &amp; 11 &amp; 11 &amp; 13          \\
+    14          &amp; 18 &amp; 19 &amp; 19 &amp; \textbf{19} \\
+    \textbf{21} &amp; 21 &amp; 22 &amp; 22 &amp; 23          \\
+    23          &amp; 23 &amp; 24 &amp; 24 &amp; 24          \\
+    24          &amp; 25 &amp; 25 &amp; 25 &amp; 26          \\
+    26          &amp; 26 &amp; 26 &amp; 26 &amp; 49
+\end{array}\]</span> the five-number summary is <span class="math inline">\((2,10.25,20,24,49)\)</span>.<br />
+To make use of our knowledge gained up to this point, consider a data that is summarized with the following relative frequency o-give:</p>
+<p><img src="../assets/figures/ch01-describing-data-b82370012cabee.png" alt="image" /></p>
+<p>Based on the information above estimate the median, the mean, and the <span class="math inline">\(3\)</span>rd quartile.</p>
+<p>In order to reach a good solution, note that the median is the <span class="math inline">\(50\)</span>th percentile and the 3rd quartile is the <span class="math inline">\(75\)</span>th percentile. Under the assumption that data is uniformly distributed over each class interval, a relative cumulative frequency o-give gives information about the percentage of observations that takes a value less than or equal to a given number, we can use the o-give to estimate the median and the 3rd quartile using the o-give. On the graph we mark the points that correspond to <span class="math inline">\(50\)</span>% and <span class="math inline">\(75\)</span>%.</p>
+<p><img src="../assets/figures/ch01-describing-data-64246b90366a7b.png" alt="image" /></p>
+<p>From similarity of triangles we have: <span class="math display">\[\frac{m-40}{50-20} = \frac{60-40}{70-20}\]</span></p>
+<p>which yields <span class="math display">\[m = 40 + 30 \frac{20}{50} = 52\]</span> Similarly <span class="math display">\[\frac{v-60}{75-70} = \frac{80-60}{90-70}\]</span> yields <span class="math display">\[v = 60 + 5 \frac{20}{20} = 65\]</span></p>
+<p>We will use <span class="math inline">\(CM_l\)</span> to denote the class mark of the <span class="math inline">\(l\)</span>th class interval (the center of the <span class="math inline">\(l\)</span>th interval). We will use <span class="math inline">\(RF_l\)</span> to denote the relative frequency of the observations that takes values in the <span class="math inline">\(l\)</span>th class interval.</p>
+<p>The assumption of data being uniformly distributed over each class interval that the following formula yields a “reasonable” estimate for the mean: <span class="math display">\[RF_1 CM_1 + RF_2 CM_2 + RF_3 CM_3 + RF_4 CM_4 + RF_5 CM_5\]</span> Thus our estimate for the mean is <span class="math display">\[\begin{align*}
+    &amp; (0.2-0) \frac{0+40}{2} + (0.7-0.2) \frac{40+60}{2}             \\
+    &amp; \qquad + (0.9-0.7) \frac{60+80}{2} + (0.9-0.9)\frac{80+100}{2} \\
+    &amp; \qquad + (1.0-0.9) \frac{100+120}{2}                           \\
+    &amp; = 54
+\end{align*}\]</span></p>
+<h2 id="measures-of-dispersion">Measures of dispersion</h2>
+<p>Measures of dispersion or measures of variation indicate how ‘spread’ on the real number line our data series is. The four terms connotate:</p>
+<ul>
+<li><p>Dispersion</p></li>
+<li><p>Variation</p></li>
+<li><p>Spread</p></li>
+<li><p>Fluctuation</p></li>
+</ul>
+<p>Without properly assessing dispersion, the knowledge of location means only a little.</p>
+<h3 id="measures-of-dispersion-range">Measures of dispersion: Range</h3>
+<p><span class="math display">\[\operatorname{Range} = Largest obs - Smallest obs\]</span> or <span class="math display">\[\operatorname{Range} = Max - Min\]</span> Range measures the length of the interval on the real number line spanned by our data set.</p>
+<h3 id="measures-of-dispersion-interquartile-range">Measures of dispersion: Interquartile range</h3>
+<p>The interquartile range (IQR) is defined as: <span class="math display">\[\operatorname{IQR} = Q_{3} - Q_{1}\]</span> IQR measures the length of the interval on the real number line spanned by the central <span class="math inline">\(50\)</span>% our data set.</p>
+<h3 id="measures-of-dispersion-box-whisker-plots">Measures of dispersion: Box-Whisker plots</h3>
+<p>The five-number summary presented as a graph is called a Box-Whisker plot. Sometimes, near outliers and far outliers can also be added while constructing these plots.</p>
+<ul>
+<li><p>Outliers</p></li>
+<li><p>Near outliers</p></li>
+<li><p>Far outliers</p></li>
+</ul>
+<h3 id="measures-of-dispersion-variance">Measures of dispersion: Variance</h3>
+<p>For <span class="math inline">\(\left\{x_i\right\}_{i=1}^{N}\)</span>: <span class="math display">\[\sigma^{2} = \frac{\sum_{i = 1}^{N} (x_{i} - \mu)^2}{N}\]</span> is called the “population variance”, and for <span class="math inline">\(\left\{x_i\right\}_{i=1}^{n}\)</span>: <span class="math display">\[s^{2} = \frac{\sum_{i = 1}^{n} (x_{i} - \bar{x})^2}{n-1}\]</span> is called the ‘sample variance’</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><span class="math display">\[\sigma^2 = \frac{1}{N}\sum_{i = 1}^{N} x_{i}^2 - \mu^2\]</span> A practical way to calculate variance is to:</p>
+<ol>
+<li><p>Calculate the mean of squares: <span class="math inline">\(\frac{1}{N}\cdot\sum_{i = 1}^{N} x_{i}^2\)</span></p></li>
+<li><p>Calculate the square of mean: <span class="math inline">\(\mu^2=(\frac{1}{N}\cdot\sum_{i = 1}^{N} x_{i})^2\)</span></p></li>
+<li><p>Subtract the second from the first</p></li>
+</ol></div></aside>
+<p>Consider: <span class="math display">\[\begin{array}{ccccccc}
+    1 &amp; 3 &amp; 6 &amp; 10 &amp; 15 &amp; 21 &amp; 28
+\end{array}\]</span></p>
+<p>For this series, <span class="math inline">\(\mu=12\)</span> (calculate yourself) and the variance is calculated as follows:</p>
+<p><span class="math display">\[\begin{align*}
+    \sigma^{2} &amp; = \frac{\sum_{i = 1}^{N} (x_{i} - \mu)^2}{N}                                  \\
+    &amp; =\frac{(1-12)^2+(3-12)^2+(6-12)^2+(10-12)^2+(15-12)^2+(21-12)^2+(28-12)^2}{7} \\
+    &amp; =\frac{588}{7}                                                                \\
+    &amp; =84                                                                           \\
+\end{align*}\]</span></p>
+<p>A tabular approach may also be preferred:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i-\mu\)</span></th>
+<th style="text-align: center;"><span class="math inline">\((x_i-\mu)^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">-11</td>
+<td style="text-align: center;">121</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">-9</td>
+<td style="text-align: center;">81</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">-6</td>
+<td style="text-align: center;">36</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">-2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">81</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">16</td>
+<td style="text-align: center;">256</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">588</td>
+</tr>
+<tr>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(\sigma^{2}=588/7=84\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Finally, one may calculate the sum of squares as <span class="math inline">\(1596\)</span> and the mean as <span class="math inline">\(12\)</span>, and calculates the variance <span class="math inline">\(\sigma^2\)</span> as <span class="math inline">\(1596/7-12^2\)</span>, which is <span class="math inline">\(84\)</span>.</p>
+<h3 id="measures-of-dispersion-standard-deviation">Measures of dispersion: Standard deviation</h3>
+<p>For <span class="math inline">\(\left\{x_i\right\}_{i=1}^{N}\)</span>: <span class="math display">\[\sigma = \sqrt{\sigma^{2}} = \sqrt{\frac{\sum_{i = 1}^{N} (x_{i} - \mu)^2}{N}}\]</span> is called the “population standard deviation”, and for <span class="math inline">\(\left\{x_i\right\}_{i=1}^{n}\)</span>: <span class="math display">\[s = \sqrt{s^{2}} = \sqrt{\frac{\sum_{i = 1}^{n} (x_{i} - \bar{x})^2}{n-1}}\]</span> is called the ‘sample standard deviation’</p>
+<p>Consider the following data series:</p>
+<p><span class="math display">\[\begin{array}{cccccc}
+    11 &amp; 23 &amp; 58 &amp; 13 &amp; 21 &amp; 34 \\
+    55 &amp; 89 &amp; 14 &amp; 42 &amp; 33 &amp; 37 \\
+    76 &amp; 10 &amp; 98 &amp; 71 &amp; 59 &amp; 72 \\
+    58 &amp; 44 &amp; 18 &amp; 16 &amp; 76 &amp; 51 \\
+    9  &amp; 46 &amp; 17 &amp; 71 &amp; 12 &amp; 86 \\
+    57 &amp; 46 &amp; 36 &amp; 87 &amp; 50 &amp; 25 \\
+    12 &amp; 13 &amp; 93 &amp; 19 &amp; 64 &amp; 18 \\
+    31 &amp; 78 &amp; 11 &amp; 51 &amp; 42 &amp; 29
+\end{array}\]</span></p>
+<p>We are now asked to describe this data series, including its mean, five-number summary, range, interquartile range and variance. For ease in calculating the positional measures (quartiles here), it is a good practice to order the observations from the smallest to the largest, i.e., in ascending order:</p>
+<p><span class="math display">\[\begin{array}{cccccc}
+    9  &amp; 10 &amp; 11 &amp; 11 &amp; 12 &amp; 12 \\
+    13 &amp; 13 &amp; 14 &amp; 16 &amp; 17 &amp; 18 \\
+    18 &amp; 19 &amp; 21 &amp; 23 &amp; 25 &amp; 29 \\
+    31 &amp; 33 &amp; 34 &amp; 36 &amp; 37 &amp; 42 \\
+    42 &amp; 44 &amp; 46 &amp; 46 &amp; 50 &amp; 51 \\
+    51 &amp; 55 &amp; 57 &amp; 58 &amp; 58 &amp; 59 \\
+    64 &amp; 71 &amp; 71 &amp; 72 &amp; 76 &amp; 76 \\
+    78 &amp; 86 &amp; 87 &amp; 89 &amp; 93 &amp; 98
+\end{array}\]</span></p>
+<p>The following are then found:</p>
+<ul>
+<li><p><span class="math inline">\(N=48\)</span></p></li>
+<li><p><span class="math inline">\(Minimum=9\)</span></p></li>
+<li><p><span class="math inline">\(Maximum=98\)</span></p></li>
+<li><p><span class="math inline">\(\operatorname{Range}=Maximum-Minimum=98-9=89\)</span></p></li>
+<li><p><span class="math inline">\(\sum_{i = 1}^{N} x_{i}=2082\)</span>, so, <span class="math inline">\(\mu=2082/48=43.375\)</span></p></li>
+<li><p><span class="math inline">\(Q_2\)</span> is at the <span class="math inline">\((48+1)\cdot0.5=24.5th\)</span> position, <span class="math inline">\(Q_2=42\)</span></p></li>
+<li><p><span class="math inline">\(Q_1\)</span> is at the <span class="math inline">\((48+1)\cdot0.25=12.25th\)</span> position, <span class="math inline">\(Q_1=18\)</span></p></li>
+<li><p><span class="math inline">\(Q_3\)</span> is at the <span class="math inline">\((48+1)\cdot0.75=36.75th\)</span> position, <span class="math inline">\(Q_3=62.75\)</span></p></li>
+<li><p><span class="math inline">\((9,18,42,62.75,98)\)</span> is the five-number summary</p></li>
+</ul>
+<p>For the same data series (call it <span class="math inline">\(X\)</span>), the Box-Whisker plot looks like:</p>
+<p><img src="../assets/figures/ch01-describing-data-6b35b03a0f7ab7.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Working with grouped data</strong><br />
+Given population data of <span class="math inline">\(N\)</span> observations grouped into <span class="math inline">\(K\)</span> classes, with frequencies <span class="math inline">\(f_1, f_2, \ldots, f_K\)</span>, if the midpoints of these classes are <span class="math inline">\(m_1, m_2, \ldots, m_K\)</span>, then</p>
+<p><span class="math display">\[\mu = \frac{\sum_{i = 1}^{K} f_{i}m_{i}}{N}\]</span> <span class="math display">\[\sum_{i = 1}^{K} f_i = N\]</span> <span class="math display">\[\sigma^{2} = \frac{\sum_{i = 1}^{K} f_{i}(m_{i} - \mu)^2}{N}\]</span> Given sample data of <span class="math inline">\(n\)</span> observations grouped into <span class="math inline">\(K\)</span> classes, with frequencies <span class="math inline">\(f_1, f_2, \ldots, f_K\)</span>, if the midpoints of these classes are <span class="math inline">\(m_1, m_2, \ldots, m_K\)</span>, then</p>
+<p><span class="math display">\[\bar{x} = \frac{\sum_{i = 1}^{K} f_{i}m_{i}}{n}\]</span> <span class="math display">\[\sum_{i = 1}^{K} f_i = n\]</span> <span class="math display">\[s^{2} = \frac{\sum_{i = 1}^{K} f_{i}(m_{i} - \bar{x})^2}{n-1}\]</span></p></div></aside>
+<h3 id="measures-of-dispersion-coefficient-of-variation">Measures of dispersion: Coefficient of variation</h3>
+<p>Population coefficient of variation: <span class="math display">\[\operatorname{CV} = \frac{\sigma}{\mu}100\% \text{  if  } \mu \neq 0\]</span> Sample coefficient of variation: <span class="math display">\[\operatorname{CV} = \frac{s}{\bar{x}}100\% \text{  if  } \bar{x} \neq 0\]</span></p>
+<h2 id="measures-of-association-for-bivariate-data">Measures of association for bivariate data</h2>
+<p>When we deal with one variable in our analysis, it is a case with “univariate” data. When we are concerned with patterns of change of two variables together, it is a case involving “bivariate” data. In these lecture notes,</p>
+<p><span class="math inline">\(\left\{x_i\right\}_{i=1}^{n_X}\)</span> and <span class="math inline">\(\left\{x_i\right\}_{i=1}^{n_Y}\)</span></p>
+<p>indicate univariate data, but</p>
+<p><span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{n}\)</span></p>
+<p>indicate bivariate data.</p>
+<p>Notice that, bivariate data come in “pairs”, so one cannot change the correspondence between <span class="math inline">\(x\)</span>’s and <span class="math inline">\(y\)</span>’s.</p>
+<h3 id="measures-of-association-for-bivariate-data-covariance">Measures of association for bivariate data: Covariance</h3>
+<p>Covariance is a measure of the linear relationship between two variables. For <span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{N}\)</span>, <span class="math display">\[\operatorname{Cov}(x,y) = \sigma_{xy} = \frac{\sum_{i = 1}^{N} (x_i - \mu_{X})(y_i - \mu_{Y})}{N}\]</span> For <span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{n}\)</span>, <span class="math display">\[\operatorname{Cov}(x,y) = s_{xy} = \frac{\sum_{i = 1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{n-1}\]</span></p>
+<h3 id="measures-of-association-for-bivariate-data-correlation">Measures of association for bivariate data: Correlation</h3>
+<p>The correlation for <span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{N}\)</span> is given by <span class="math display">\[\rho_{xy} = \frac{\sigma_{xy}}{\sigma_x \sigma_y}\]</span> and for <span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{n}\)</span> <span class="math display">\[r_{xy} = \frac{s_{xy}}{s_x s_y}\]</span> When <span class="math inline">\(|r| \geq \frac{2}{\sqrt{n}}\)</span> we say the (linear) relationship is strong enough (or significant). Notice that it is always the case that</p>
+<p><span class="math inline">\(-1 \leq \rho_{xy} \leq 1\)</span></p>
+<p><span class="math inline">\(-1 \leq r_{xy} \leq 1\)</span></p>
+<h2 id="issues-of-unit-and-scale">Issues of unit and scale</h2>
+<p>Despite not paid enough attention by economists and business administration people, almost every data series comes with a unit and scale. For instance, if my income is <span class="math inline">\(TRY 96,000\)</span>, the unit is <span class="math inline">\(TRY\)</span> (international code for Turkish lira) and the scale is not explicitly said. If we write it as <span class="math inline">\(TRY 96K\)</span>, the unit is again <span class="math inline">\(TRY\)</span> and the scale is “thousands”, so <span class="math inline">\(96\)</span> means <span class="math inline">\(96,000\)</span> here.</p>
+<p>Consider <span class="math inline">\(\left\{(x_i,y_i)\right\}_{i=1}^{N}\)</span> where <span class="math inline">\(x\)</span> is the body weight in kilograms (kg) <span class="math inline">\(y\)</span> is the height in centimeters (cm). Then,</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Unit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu_{x}\)</span></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\mu_{y}\)</span></td>
+<td style="text-align: left;"><em>cm</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{x}^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(kg^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{x}\)</span></td>
+<td style="text-align: left;"><em>kg</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{y}^2\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(cm^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{x}\)</span></td>
+<td style="text-align: left;"><em>cm</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{CV}_{x} = \frac{\sigma_{x}}{\mu{x}}\)</span></td>
+<td style="text-align: left;"><em>Unitless</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{CV}_{y} = \frac{\sigma{y}}{\mu{y}}\)</span></td>
+<td style="text-align: left;"><em>Unitless</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{xy}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(kg.cm\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\rho_{xy}\)</span></td>
+<td style="text-align: left;"><em>Unitless</em></td>
+</tr>
+</tbody>
+</table></div>
+<p>Similarly, quartiles, deciles and percentiles of a variable have the same unit as the variable. Range of a variable has the same unit as the variable. Interquartile range of a variable has the same unit as the variable. As a rule of thumb, linear operators do not alter the units.</p>
+<p>Use of numerical scales is often a matter of practicality or convenience. Nobody likes to write <span class="math inline">\(123,000,000,000,000\)</span> (except politicians) instead of writing <span class="math inline">\(123\)</span> trillions or <span class="math inline">\(123.10^{12}\)</span>. One may need to learn two important practices of scaling numbers:</p>
+<ul>
+<li><p>Logarithmic scales</p></li>
+<li><p>Inverted scales</p></li>
+</ul>
+<p>In this edition, these are left to readers as individual study.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Consider a population with data values of:<br />
+<span class="math inline">\(5\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(3\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(4\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(4\)</span></p>
+<p>Compute the mean, range, standard deviation, median, and <span class="math inline">\(Q_1\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\mu=6\)</span>, <span class="math inline">\(\operatorname{Range} = \max - \min =7\)</span>, <span class="math inline">\(\sigma=2.61\)</span>, <span class="math inline">\(Q_{2}=5.5\)</span> and <span class="math inline">\(Q_{1}=3.75\)</span>.</p>
+</blockquote>
+<p>Find the mean, median, mode(s), variance, range, 1st quartile, and the 80th percentile of the data given below:<br />
+<span class="math inline">\(9\)</span>, <span class="math inline">\(13\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(7\)</span>, <span class="math inline">\(8\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(6\)</span>, <span class="math inline">\(9\)</span>, <span class="math inline">\(13\)</span>, <span class="math inline">\(13\)</span></p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\mu=9\)</span>, <span class="math inline">\(Q_{2}=8.5\)</span>, modes are <span class="math inline">\(6\)</span> and <span class="math inline">\(13\)</span>, <span class="math inline">\(\sigma^{2}=8\)</span>, <span class="math inline">\(\operatorname{Range}=7\)</span>, <span class="math inline">\(Q_{1}=6\)</span> and <span class="math inline">\(P_{80}=13\)</span>.</p>
+</blockquote>
+<p>A population has a range of R and it consists of two observations only. Calculate the variance of this data set.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(x_{1}\)</span> and <span class="math inline">\(x_{2}\)</span> are the only two observations, and <span class="math inline">\(x_{2}-x_{1}=R\)</span> is given (suppose <span class="math inline">\(x_{1}&lt;x_{2}\)</span>. Then <span class="math inline">\(x_{2}-\mu=R / 2\)</span> and <span class="math inline">\(x_{1}-\mu=-R / 2\)</span>. <span class="math display">\[\begin{align*}
+            \sigma^{2} &amp; =\frac{1}{2}\left[\left(x_{1}-\mu\right)^{2}+\left(x_{2}-\mu\right)^{2}\right] \\
+            &amp; =\frac{1}{2}\left[(-R / 2)^{2}+(R / 2)^{2}\right]                              \\
+            &amp; =\frac{1}{2} \cdot \frac{R^{2}}{2}                                             \\
+            \sigma^{2} &amp; =R^{2} / 4.
+\end{align*}\]</span></p>
+</blockquote>
+<p>A researcher argues that median equals the simple average of the first and third quartiles. By giving a numerical example, show that this is incorrect.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Find/make up your own example.</p>
+</blockquote>
+<p>Let <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> be any given real numbers. Let <span class="math inline">\(x_1, x_2, \ldots, x_N\)</span> and <span class="math inline">\(y_1, y_2, \ldots, y_N\)</span> be two data sets such that, for any <span class="math inline">\(i=1, 2, \ldots, N\)</span>, and <span class="math inline">\(y_i=ax_i+b\)</span>.</p>
+<div class="enumerate">
+<p>What is the relation between the mean of the y-values and the mean of x-values? What is the relation between the variance of the y-values and the variance of x-values?</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Needs some careful and patient elaboration.</p>
+<ol>
+<li><p><span class="math display">\[\begin{align*}
+                \mu_{y} &amp; =\frac{1}{N} \sum_{i=1}^{N} y_{i}            \\
+                &amp; =\frac{1}{N} \sum \left(a x_{i}+b\right)     \\
+                &amp; =\frac{1}{N} \sum a x_{i}+\frac{1}{N} \sum b \\
+                &amp; =a \frac{1}{N} \sum x_{i}+\frac{1}{N} N b    \\
+                &amp; =a \mu_{x}+b                                 \\
+                \mu_{y} &amp; =a \mu_{x}+b
+\end{align*}\]</span></p></li>
+<li><p><span class="math display">\[\begin{align*}
+                \sigma_{y}^{2} &amp; =\frac{1}{N} \sum_{i=1}^{N}\left(y_{i}-\mu_{y}\right)^{2} \\
+                &amp; =\frac{1}{N} \sum\left(a x_{i}+b-a \mu_{x}-b\right)^{2}   \\
+                &amp; =\frac{1}{N} a^{2} \sum\left(x_{i}-\mu_{x}\right)^{2}     \\
+                &amp; =a^{2} \frac{1}{N} \sum\left(x_{i}-\mu_{x}\right)^{2}     \\
+                &amp; =a^{2} \sigma_{x}^{2}                                     \\
+                \sigma_{y}^{2} &amp; =a^{2} \sigma_{x}^{2}
+\end{align*}\]</span></p></li>
+</ol>
+</blockquote>
+<p>Consider a bivariate data consisting of the 1st midterm and 2nd midterm grades of <span class="math inline">\(216\)</span> students. It is known that the 1st midterm grade of each student is <span class="math inline">\(8\)</span>% less than his 2nd midterm grade. If the mean of the 2nd midterm grades is <span class="math inline">\(64\)</span> and the variance is <span class="math inline">\(9\)</span> what can you say about the correlation coefficient of this data?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Without any calculations we can say it is 1. Why?</p>
+</blockquote>
+<p>If we remove a data point from a data series, variance decreases. True or false? Explain.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> For a logical statement to be true, it must be true without any exceptions. Consider first <span class="math inline">\(\left\{1,5,9\right\}\)</span> and second <span class="math inline">\(\left\{1,9\right\}\)</span>. Which set of values has a larger variance? What is your conclusion?</p>
+</blockquote>
+<p>When we multiply each point in a data series by the same factor, the variance increases. True or false? Explain.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Consider <span class="math inline">\(y_{i}=k x_{i}, i=1,2, \ldots, N\)</span>. You have seen before that <span class="math display">\[\sigma_{y}^{2}=k^{2} \sigma_{x}^{2}\]</span> Then, <span class="math inline">\(\sigma_{y}^{2}\)</span> is greater than <span class="math inline">\(\sigma_{x}^{2}\)</span> only when <span class="math inline">\(k^{2}&gt;1\)</span>, i.e., <span class="math inline">\(|k|&gt;1\)</span>. So, the given statement is false (as we are able to find a counter example).</p>
+</blockquote>
+<p>Below is the distribution of a variable <span class="math inline">\(X\)</span> based on a sample of <span class="math inline">\(40\)</span> observations. Compute the coefficient of variation.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">X</th>
+<th style="text-align: center;">Frequency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(10-14\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(15-19\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(20-24\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(u\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(25-29\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(30-34\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\mu=19\)</span>, <span class="math inline">\(\sigma^{2}=28.5\)</span> and <span class="math inline">\(\sigma=5.34\)</span>. So, <span class="math display">\[CV=\frac{\sigma}{\mu}=\frac{5.34}{19}=0.28\]</span></p>
+</blockquote>
+<p>Consider the two populations of bivariate data:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th colspan="2" style="text-align: center;">Population 1</th>
+<th colspan="2" style="text-align: center;">Population 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3.8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-4\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1.9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-5.8\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(-2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<div class="enumerate">
+<p>Find the covariance and correlation coefficient for each population. Plot the scatter plot for both populations. Standardize the <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> values in each population and plot the scatter plots for the standardized values.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>To find the covariance we first find the mean of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> values for both populations: <span class="math display">\[\begin{align*}
+                \mu_{1,x} &amp; = \frac{1}{5} \left( 2 + 6 + 10 + 4 + (-2)\right) = 4        \\
+                \mu_{1,y} &amp; = \frac{1}{5} \left( 2 + 3 + 4 + 2.5 + 1\right) = 2.5           \\
+                \mu_{2,x} &amp; = \frac{1}{5} \left( 2.9 + (-1) + (-1.9) + 4 + 6\right) = 2  \\
+                \mu_{2,y} &amp; = \frac{1}{5} \left( 3.8 + (-4) + (-5.8) + 6 +10 \right) = 2
+\end{align*}\]</span></p>
+<p>Thus <span class="math display">\[\begin{align*}
+                \operatorname{Cov}_1 &amp; = \frac{1}{5} \sum_{i=1}^5 (x_{1,i} - \mu_{1,x})(y_{1,i} - \mu_{1,y}) = 4                 \\
+                \operatorname{Cov}_2 &amp; = \frac{1}{5} \sum_{i=1}^5 (x_{2,i} - \mu_{2,x})(y_{2,i} - \mu_{2,y}) = 18.008 \approx 18 \\
+\end{align*}\]</span> To find the correlation coefficient we first find the variances: <span class="math display">\[\begin{align*}
+                \sigma_{1,x} &amp; = \frac{1}{5} \sum_{i=1}^5 (x_{1,i} - \mu_{1,x})^2 = 16                \\
+                \sigma_{1,y} &amp; = \frac{1}{5} \sum_{i=1}^5 (y_{1,i} - \mu_{1,y})^2 = 1                 \\
+                \sigma_{2,x} &amp; = \frac{1}{5} \sum_{i=1}^5 (x_{2,i} - \mu_{2,x})^2 = 9.006 \approx 9   \\
+                \sigma_{2,y} &amp; = \frac{1}{5} \sum_{i=1}^5 (y_{2,i} - \mu_{2,y})^2 = 36.016 \approx 36 \\
+\end{align*}\]</span> Thus <span class="math display">\[\begin{align*}
+                \rho_1 &amp; = \frac{\operatorname{Cov}_1}{\sigma_{1,x} \sigma_{1,y}} = \frac{4}{4 \cdot 1} = 1  \\
+                \rho_2 &amp; = \frac{\operatorname{Cov}_2}{\sigma_{2,x} \sigma_{2,y}} = \frac{18}{3 \cdot 6} = 1 \\
+\end{align*}\]</span></p></li>
+<li><p>Population <span class="math inline">\(1\)</span> is represented with a “x” and population <span class="math inline">\(2\)</span> with a “+” in the scatter plot below:</p>
+<p><img src="../assets/figures/ch01-describing-data-a27d3ae3b0ecda.png" alt="image" /></p></li>
+<li><p>Standardized values are obtained by subtracting the corresponding mean from each value and dividing the result by the standard deviation:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th colspan="2" style="text-align: center;">Population 1</th>
+<th colspan="2" style="text-align: center;">Population 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(y\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(-0.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-0.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1.3\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(0.6\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(-1.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(-1.5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1.3\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The standardized values are plotted below:</p>
+<p><img src="../assets/figures/ch01-describing-data-e7e395caf50ebc.png" alt="image" /></p>
+<p>Note that even though the original populations where on lines with different slope the standardized values are on a line with slope <span class="math inline">\(1\)</span>.</p></li>
+</ol>
+</blockquote>
+</blockquote>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p><strong>Picking the appropriate statistic or visual</strong></p>
+<ul>
+<li><p>Nominal data: Mode, Bar chart, Column chart</p></li>
+<li><p>Ordinal data: Median, Mode, Bar chart, Column chart</p></li>
+<li><p>Interval or Ratio data:</p>
+<ul>
+<li><p>To describe center: Mean, Median, Mode, (Midrange), (Geometric Mean), (Midhinge), Histogram, Box plot</p></li>
+<li><p>To describe variability: Range, <span class="math inline">\(\operatorname{IQR}\)</span>, Standard deviation, <span class="math inline">\(\operatorname{CV},(z\)</span>-values), Histogram, Box plot</p></li>
+<li><p>To describe shape: Mean vs Median, Skewness, (Kurtosis), Histogram, Box plot</p></li>
+</ul></li>
+</ul></div></aside>
+<h2 id="chebyshevs-theorem-chebyshevs-inequality">Chebyshev’s theorem (Chebyshev’s inequality)</h2>
+<p>For any data set with a mean of <span class="math inline">\(\mu\)</span> and variance of <span class="math inline">\(\sigma^{2}\)</span>, and any <span class="math inline">\(k&gt;1\)</span>, at least <span class="math display">\[\left(1-\frac{1}{k^2}\right)100\%\]</span> of the observations will take a value in the interval <span class="math inline">\([\mu-k\sigma,\mu+k\sigma]\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Consider a population with a mean of <span class="math inline">\(4\)</span> and variance of <span class="math inline">\(36\)</span>. Using Chebyshev’s theorem find an interval that contains at least <span class="math inline">\(70\)</span>% of the observations.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(\mu=4\)</span> and <span class="math inline">\(\sigma^{2}=36\)</span>, so <span class="math inline">\(\sigma=6\)</span>. <span class="math display">\[\begin{gather*}
+            \left(1-\frac{1}{k^{2}}\right) 100 \%=70 \% \\
+            1-\frac{1}{k^{2}}=0.70 \\
+            \frac{1}{k^{2}}=0.30 \\
+            k^{2}=\frac{1}{0.30} \\
+            k=1.83.
+\end{gather*}\]</span> So, the requested interval is: <span class="math display">\[\begin{align*}
+            {[\mu-k \sigma, \mu+k \sigma] } &amp; =[4-6(1.83), 4+6(1.83)] \\
+            &amp; =[-6.95,14.95]
+\end{align*}\]</span></p>
+</blockquote>
+<p>The monthly charges for credit card holders at a department store have a mean of $<span class="math inline">\(250\)</span> and a standard deviation of $<span class="math inline">\(100\)</span>. Use Chebyshev’s theorem to answer the following questions:</p>
+<div class="enumerate">
+<p>What can you say, for sure, about the percentage of card holders who will have monthly charges between $<span class="math inline">\(100\)</span> and $<span class="math inline">\(400\)</span>? Provide a range for the credit card charges that will include at least <span class="math inline">\(80\)</span>% of all credit card customers.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong></p>
+<ol>
+<li><p>Use the same approach. For the interval <span class="math inline">\([100,400]\)</span>, <span class="math inline">\(k=1.5\)</span>. Reveal why. Then, this interval contains at least <span class="math display">\[1-\frac{1}{1.5^{2}} \cdot 100 \%=(100-44) \%=56\%\]</span> of all observations.</p></li>
+<li><p><span class="math inline">\([26.4,473.6]\)</span> is the answer.</p></li>
+</ol>
+</blockquote>
+<p>In a stock exchange average return over a year turns out to be <span class="math inline">\(1\)</span>% with a standard deviation of <span class="math inline">\(2\)</span>%. Over the same year, average exam grade in a university is <span class="math inline">\(60\)</span> <em>points</em> with a standard deviation of <span class="math inline">\(24\)</span> <em>points</em>. Which one has a higher variability, the returns or the grades?</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math inline">\(CV\)</span> for returns is <span class="math inline">\(2 \% / 1 \%=2\)</span> and <span class="math inline">\(CV\)</span> for grades is <span class="math inline">\(24 points/60 points =0.4\)</span>. So, returns have a higher variability.</p>
+</blockquote>
+<p>When we replace a positive data value with its “additive inverse” in a data set, variance increases. Is this claim true or false? Either prove that it is true, or provide a counter example to show that it is false. Make sure you have used a formal mathematical notation.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Consider <span class="math inline">\(\left\{5,-7\right\}\)</span> and <span class="math inline">\(\left\{-5,-7\right\}\)</span>. Which pair of values has higher variance? Then, come up with a conclusion.</p>
+</blockquote>
+</blockquote>
+<h2 id="adding-and-multiplying-terms-over-an-index">Adding and multiplying terms over an index</h2>
+<p>If you’ve <span class="math inline">\(N\)</span> numbers <span class="math inline">\(x_1, x_2, \ldots, x_N\)</span>, the sum of these numbers, <span class="math inline">\(S\)</span>, is: <span class="math display">\[S = x_1 + x_2 + \cdots + x_N\]</span> In expressing sums like this, we always write the first two terms, then three periods, then the last term. A shorter way to write S is: <span class="math display">\[S = \sum_{i = 1}^{N} x_i\]</span> where <span class="math inline">\(i\)</span> is the index of <span class="math inline">\(x\)</span>, running from 1 to <span class="math inline">\(N\)</span>.</p>
+<p>Unless otherwise specified, <span class="math inline">\(i\)</span> increases by 1 every time, from 1 to <span class="math inline">\(N\)</span>. So, <span class="math inline">\(S = \sum_{i = 1}^{N} x_i\)</span> is read as “sum of <span class="math inline">\(x_i\)</span>, <span class="math inline">\(i\)</span> from 1 to <span class="math inline">\(N\)</span>”. This means,</p>
+<ul>
+<li><p>We’ll take <span class="math inline">\((i=1)\)</span>, <span class="math inline">\(x_1\)</span> first,</p></li>
+<li><p>take <span class="math inline">\((i=2)\)</span>: add <span class="math inline">\(x_2\)</span>,</p></li>
+<li><p>take <span class="math inline">\((i=3)\)</span>: add <span class="math inline">\(x_3\)</span></p></li>
+<li><p><span class="math inline">\(\vdots\)</span></p></li>
+<li><p>and taking the next <span class="math inline">\(x_i\)</span> each time, we’ll take <span class="math inline">\((i=N)\)</span> and add <span class="math inline">\(x_N\)</span> the last.</p></li>
+</ul>
+<p>For example, <span class="math display">\[S = \Sigma_{i = 1}^{4} x_i = \sum_{i = 1}^{4} x_i = \sum_{i = 1}^{i = 4} x_i = x_1 + x_2 + x_3 + x_4\]</span> If <span class="math inline">\(N\)</span> is a number well-known in a problem: <span class="math display">\[S = \sum x_i\]</span> is a valid expression and it means “consider all <span class="math inline">\(x_i\)</span>”,</p>
+<p>Notice that <span class="math display">\[\sum_{i = 1}^{N} = \left(\sum_{i = 1}^{N - 1}\right) + x_N = \left(\sum_{i = 1}^{N - 2}\right) + x_{N-1} + x_N\]</span> and so forth.</p>
+<p>In case we want to write <span class="math display">\[x_1 + x_3 + \cdots + x_{2k-1}\]</span> using our summation operator, we can write it as: <span class="math display">\[\sum_{i = 1}^{k} x_{2i-1}\]</span> As you’ve seen, wisely using i solves many problems.</p>
+<p>Consider: <span class="math display">\[S = 2\cdot x_1 + 2\cdot x_2 + \cdots + 2\cdot x_{N}\]</span> which is equivalent to <span class="math display">\[\sum_{i = 1}^{N} 2x_{i}\]</span> <span class="math inline">\(S\)</span>, then, can be written as <span class="math display">\[2\sum_{i = 1}^{N} x_{i}\]</span> So, if each number in the sequence <span class="math inline">\(x_1, x_2, \ldots, x_N\)</span> is multiplied by the same value which is not a function of <span class="math inline">\(i\)</span>, this value can be taken out of the summation sign <span class="math inline">\(\Sigma\)</span>.</p>
+<p>Consider: <span class="math display">\[S = x_1 + y_1 + x_2 + y_2 + \cdots + x_{N} + y_{N}\]</span> Notice that, this is the same thing as: <span class="math display">\[\sum_{i = 1}^{N} \left(x_{i} + y_{i}\right) = \sum_{i = 1}^{N} x_{i} + \sum_{i = 1}^{N} y_{i}\]</span> Consider: <span class="math display">\[S = \sum_{i = 1}^{N} x_{i} y_{i} = x_{1}y_1 + x_{2}y_{2} + \cdots + x_{N}y_{N}\]</span> Notice that, <span class="math display">\[S = \sum_{i = 1}^{N} x_{i} y_{i} \neq \left(\sum_{i = 1}^{N} x_{i}\right)\left(\sum_{i = 1}^{N} y_{i}\right)\]</span> Sum of the products is not equal to product of the sums. Expand (write long) the expressions to see why not.</p>
+<p>Consider: <span class="math display">\[S = x_1 + 2x_2 + 3x_3 + \cdots + Nx_N\]</span> How can we write this in short? <span class="math display">\[S = \sum_{i = 1}^{N} ix_{i}\]</span> Notice that: <span class="math display">\[S = \sum_{i = 1}^{N} ix_{i} \neq \left(\sum_{i = 1}^{N} i\right)\left(\sum_{i = 1}^{N} x_{i}\right)\]</span> Consider: <span class="math display">\[S = \sum_{i = 1}^{N} \left(x_{i}\bar{y} + y_{i}\bar{x}\right)\]</span> Since <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span> are not indexed with <span class="math inline">\(i\)</span>, the expression is equal to: <span class="math display">\[\bar{y} \sum_{i = 1}^{N} x_i + \bar{x} \sum_{i = 1}^{N} y_i\]</span> Consider: <span class="math display">\[\sum_{i = 1}^{N} x_{i}^2,\]</span> Notice that <span class="math display">\[\sum_{i = 1}^{N} x_{i}^2 \neq \left(\sum_{i = 1}^{N} x_i\right)^2\]</span> Sum of the squares is not equal to square of the sum.</p>
+<p>If you’ve <span class="math inline">\(N\)</span> numbers <span class="math inline">\(x_1, x_2, \ldots, x_N\)</span>, the product of these numbers, <span class="math inline">\(P\)</span>, is: <span class="math display">\[P = x_1 \cdot x_2 \cdots x_N\]</span> In expressing products like this, we always write the first two terms, then three periods, then the last term. A shorter way to write <span class="math inline">\(P\)</span> is: <span class="math display">\[P = \prod_{i = 1}^{N} x_i\]</span> where <span class="math inline">\(i\)</span> is the index of <span class="math inline">\(x\)</span>, running from 1 to <span class="math inline">\(N\)</span>.</p>
+<p>Consider: <span class="math display">\[P = \prod_{i = 1}^{N} i\]</span> What’s this?</p>
+<p>It is nothing but <span class="math inline">\(P = \prod_{i=1}^{N} x_i\)</span> with <span class="math inline">\(x_i=i\)</span>. So <span class="math inline">\(P\)</span> equals: <span class="math display">\[1\cdot 2\cdot 3\cdots N = N!\]</span> Regarding our future purposes, an important property to remember is: <span class="math display">\[ln\prod_{i = 1}^{N} x_i = \sum_{i = 1}^{N} ln x_i\]</span> as we’ll use while writing Likelihood functions in ECON <span class="math inline">\(222\)</span>.</p>
+<p>Finally, consider: <span class="math display">\[\sum_{i = 0}^{N}\binom{N}{i} x^{N-i}y^{i}\]</span> What’s this? Expand it to see:</p>
+<p><span class="math display">\[= \binom{N}{0} x^{N-0}y^{0} + \binom{N}{1} x^{N-1}y^{1} + \cdots + \binom{N}{N} x^{N-N}y^{N}\]</span> which is nothing but the binomial expansion</p>
+<p><span class="math inline">\((x+y)^N\)</span></p>
+<p>as we’ll use while studying the Binomial and Poisson distributions in ECON <span class="math inline">\(221\)</span>.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong></p>
+<p>Consider the expression for the population variance: <span class="math display">\[\sigma^2 = \frac{1}{N}\sum_{i = 1}^{N}\left(x_i - \mu \right)^2\]</span> and simplify it until you see: <span class="math display">\[\sigma^2 = \frac{1}{N}\sum_{i = 1}^{N} x_{i}^2 - \mu^2\]</span></p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math display">\[\begin{align*}
+            \sigma^{2} &amp; =\frac{1}{N} \sum_{i=1}^{N}\left(x_{i}-\mu\right)^{2}                           \\
+            &amp; =\frac{1}{N} \sum\left(x_{i}^{2}-2 \mu x_{i}+\mu^{2}\right)                     \\
+            &amp; =\frac{1}{N} \sum x_{i}^{2}-\frac{2 \mu}{N} \sum x_{i}+\frac{1}{N} \sum \mu^{2} \\
+            &amp; =\frac{1}{N} \sum x_{i}^{2}-2 \mu^{2}+\frac{1}{N} N \mu^{2}                     \\
+            \sigma^{2} &amp; =\frac{1}{N} \sum x_{i}^{2}-\mu^{2}.
+\end{align*}\]</span> So, variance can be calculated by subtracting ‘the square of the mean of observations’ from ‘the mean of squared observations’.</p>
+</blockquote>
+</blockquote>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="overview.html"><span>Previous</span><strong>Essence of These Lecture Notes</strong></a><a class="pager-link pager-link-next" href="ch02-probability-basics.html"><span>Next</span><strong>Probability basics</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

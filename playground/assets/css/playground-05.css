@@ -1,0 +1,91 @@
+@media (max-width: 900px) {
+  .hero,
+  .workspace,
+  .calculator-grid,
+  .galton-layout,
+  .simulation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    position: static;
+  }
+
+  .topbar {
+    align-items: center;
+    flex-direction: row;
+    padding: 0 14px;
+  }
+
+  .sidebar {
+    transform: translateX(-105%);
+  }
+
+  html[data-sidebar="open"] .sidebar {
+    transform: translateX(0);
+  }
+
+  .lab-search span {
+    display: none;
+  }
+
+  .lab-search input {
+    width: min(44vw, 220px);
+  }
+
+  .axis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .shell {
+    transform: none;
+  }
+}
+
+.blue-coefficients {
+  margin-top: 14px;
+}
+
+.blue-coeff-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  gap: 8px;
+  align-items: center;
+}
+
+.blue-metrics {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.blue-metric-label {
+  font-style: italic;
+  line-height: 1;
+}
+
+.blue-table-wrap {
+  max-height: 430px;
+  overflow: auto;
+}
+
+.simulations-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+@media (max-width: 1100px) {
+  .simulations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .simulations-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .blue-coeff-row,
+  .blue-metrics {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="en" data-active-page="ch09-linear-regression">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linear regression analysis - Lecture Notes in Probability and Statistics</title>
+  <script>
+    (() => {
+      try {
+        const cookie = document.cookie.match(/(?:^|;\s*)lecnotes-theme=(dark|light)/);
+        const theme = localStorage.getItem("lecnotes-theme") || localStorage.getItem("stat-lab-theme") || (cookie ? cookie[1] : "") || "light";
+        document.documentElement.dataset.theme = theme;
+        const sidebar = localStorage.getItem("lecnotes-sidebar-v2") || "open";
+        document.documentElement.dataset.sidebar = sidebar;
+      } catch (error) {
+        document.documentElement.dataset.theme = "light";
+        document.documentElement.dataset.sidebar = "closed";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/lecnotes-01.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-02.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-03.css">
+  <link rel="stylesheet" href="../assets/css/lecnotes-04.css">
+  <script defer src="../assets/js/mathjax-config.js"></script>
+  <script defer src="../assets/js/search-index.js"></script>
+  <script defer src="../assets/js/lecnotes.js"></script>
+  <script async id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="">
+  <header class="site-header">
+    <div class="site-primary">
+      <button class="icon-button menu-button" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">&#9776;</button>
+      <button class="icon-button theme-button" id="theme-toggle" type="button" aria-label="Toggle theme">&#9680;</button>
+      <a class="brand" href="../index.html"><span class="brand-cat" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M12.5 20.5 10.5 8l11 7.2a19.5 19.5 0 0 1 5 0L37.5 8l-2 12.5c2.2 2.1 3.5 5 3.5 8.4 0 7.4-6.3 12.6-15 12.6S9 36.3 9 28.9c0-3.4 1.3-6.3 3.5-8.4Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="3"/><circle cx="18.4" cy="27.1" r="1.9" fill="currentColor"/><circle cx="29.6" cy="27.1" r="1.9" fill="currentColor"/><path d="M21.4 33.2c1.8 1.5 3.4 1.5 5.2 0M24 29.7l-2.4 2.1h4.8L24 29.7ZM13.8 31.2h-5m5.4 4.1-4.4 2.2m24.4-6.3h5m-5.4 4.1 4.4 2.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg></span><span>Your Interactive Companion</span></a>
+    </div>
+    <div class="site-tools">
+      <a class="pdf-link" href="../assets/pdf/LecNotes.pdf" download>PDF</a>
+    </div>
+  </header>
+  <div class="site-frame">
+    <aside class="sidebar" id="sidebar">
+      <nav class="chapter-nav" aria-label="Lecture notes chapters">
+<a href="../index.html" data-page="index">Home</a>
+<a href="../chapters/overview.html" data-page="overview"><span>Ch. 0</span>Essence of These Lecture Notes</a>
+<a href="../chapters/ch01-describing-data.html" data-page="ch01-describing-data"><span>Ch. 1</span>Describing Data</a>
+<a href="../chapters/ch02-probability-basics.html" data-page="ch02-probability-basics"><span>Ch. 2</span>Probability Basics</a>
+<a href="../chapters/ch03-random-variables.html" data-page="ch03-random-variables"><span>Ch. 3</span>Random Variables</a>
+<a href="../chapters/ch05-sampling-distributions.html" data-page="ch05-sampling-distributions"><span>Ch. 5</span>Sampling Distributions</a>
+<a href="../chapters/ch06-point-estimators.html" data-page="ch06-point-estimators"><span>Ch. 6</span>Point Estimators</a>
+<a href="../chapters/ch07-confidence-intervals.html" data-page="ch07-confidence-intervals"><span>Ch. 7</span>Confidence Intervals</a>
+<a href="../chapters/ch08-hypothesis-testing.html" data-page="ch08-hypothesis-testing"><span>Ch. 8</span>Hypothesis Testing</a>
+<a href="../chapters/ch09-linear-regression.html" data-page="ch09-linear-regression"><span>Ch. 9</span>Linear Regression Analysis</a>
+<div class="course-nav-divider" role="separator" aria-label="Course related links"></div>
+<a href="../course/index.html" data-page="course">Course</a>
+<a href="../course/index.html#rules" data-page="course-learning">Learning, attendance, exams</a>
+<a href="../course/index.html#exam-rules" data-page="course-rules">Rules</a>
+<a href="../course/index.html#materials" data-page="course-materials">Course Material</a>
+<div class="course-nav-divider" role="separator" aria-label="Lab related links"></div>
+<a href="../playground/index.html" data-page="lab">Lab</a>
+<a href="../playground/index.html#distribution-map" data-page="lab-distributions">Distribution Map</a>
+<a href="../playground/index.html#inference" data-page="lab-inference">Confidence Intervals and Hypothesis Testing</a>
+<a href="../playground/index.html#regression-analysis" data-page="lab-regression">Regression Analysis</a>
+<a href="../playground/index.html#simulations" data-page="lab-simulations">Simulations</a>
+</nav>
+    </aside>
+    <main class="site-main">
+      
+    <article class="note-page">
+      <header class="note-page__header">
+        <p class="eyebrow">Chapter 9</p>
+        <h1>Linear regression analysis</h1>
+      </header>
+      <div class="content">
+        <p>In the previous chapters that served the whole ECON 221 and about a half of ECON 222, we studied the fundamentals of Probability theory and the key theory and toolset of Statistical inference. Remember that we focused solely on understanding statistical distributions and estimating the distributional parameters. In your future scientific, technical, professional practice, this body of knowledge will be quite fruitful.</p>
+<p>Now, we are ready to study the theoretical background and applied dimensions of the ’curve-fitting’ problem. To this end, in this chapter, we will consider the Linear Regression Models. Notice that what we will do here accounts for the first half of a traditionally designed ’Introductory Econometrics’ course.</p>
+<p>The term regression was coined by Francis Galton to describe a biological phenomenon. The phenomenon was that the heights of descendants of tall ancestors tend to regress down towards a normal average, which is also known as regression toward the mean. For Galton, regression had only this biological meaning. His work was later extended by Udny Yule and Karl Pearson, and later by Fisher (in a way to come closer to Gauss’s 1821 formulation of the problem). Once you have researched it, you will enjoy the history of this certain line of research.</p>
+<p>As being the main pillar of it, the ’regression analysis’ takes us to the rich analytical world of Econometrics. The literal meaning of the term econometrics (econo<span class="math inline">\(+\)</span>metrics) is ’measurement in economics’. Econometrics is ’the branch of economics concerned with the use of statistical methods in describing and quantifying economic systems’ (Oxford Dictionary). From a broader perspective, econometrics is a shared sub-field of Statistics (hence of Mathematics) and Economics. In that, our tools in Econometrics are those tools in Statistics as shaped and augmented by our knowledge of Economics. (One of the founders of the Econometrics Society, another pioneer of the field, Ragnar Frisch is credited with coining the term ’econometrics’.)</p>
+<p>Renowned academic Badi Baltagi says “An econometrician has to be a competent mathematician and statistician who is an economist by training. Fundamental knowledge of mathematics, statistics and economic theory are a necessary prerequisite for this field”.</p>
+<p>Our starting point is a scientific urge to find/formulate, measure and test the relationship between, say, two variables <span class="math inline">\(y\)</span> and <span class="math inline">\(x\)</span>. These variables may belong to natural sciences, social sciences or even to humanities; this is not something to mind. What matters often is that the linkage between our variables may not be (mostly is not) a perfect relationship like <span class="math inline">\(y=mx+n\)</span> (we prefer indeed a notation like <span class="math inline">\(y=\beta_0+\beta_1x\)</span>, where <span class="math inline">\(n\)</span> is <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(m\)</span> is <span class="math inline">\(\beta_1\)</span>). We rather observe there are deviations from a perfect relationship, as seen earlier in ECON 221. In that, actual <span class="math inline">\(y\)</span> values are connected to actual <span class="math inline">\(x\)</span> values through a relationship like <span class="math inline">\(y=\beta_0+\beta_1x+e\)</span> where <span class="math inline">\(e\)</span> stands for a sequence of statistical errors (disturbances).<br />
+<img src="../assets/figures/ch09-linear-regression-f1c6652378a495.png" alt="image" /></p>
+<p>The error sequence <span class="math inline">\(e\)</span> may stem from the random actions/choices of humans, unexpected shocks to socio-economic systems, misspecification of models, improper choices of mathematical functional forms or imprecision of the data. Note that, this picture is not specific to social sciences: in the natural science experiments there is a multiplicity of sources of uncertainty (hence of statistical errors or disturbances).</p>
+<p>Goals of econometrics, as we understand it, will be (1) to find the relation between variables <span class="math inline">\(y\)</span> and <span class="math inline">\(x\)</span>, encapsulated in <span class="math inline">\((\beta_0,\beta_1)\)</span>, (2) to validate and quantify theory and (3) forecasting.</p>
+<p><strong>Purpose of modeling and Simplicity</strong><br />
+Deferring a detailed discussion of it to class gatherings, we will say here that ’a model is a downsized yet realistic representation of reality’. An immediate analogy from architecture would be useful: on an architectural model of a building we see things ’only as needed’. While we may not see the doorknobs (depending on the scale) on a model, we see the proportionality of distances clearly. After all, the purpose of the model is to give a broad yet accurate idea of/about things.</p>
+<p>A similar idea applies in the other disciplines. In business models we do not see every tiny detail of the workplace or the manufacturing environment. In economic models we tend not to include all potential explanatory variables at once. We just try to remain ’accurate enough’.</p>
+<p>Using our models we can present our scientific grasp of the nature or universe or the society. Once the model is well-parametrized and quantified, we can develop forecasts of the future, or we can (depending on the type of our model) develop counterfactual and/or scenario analyses. Presenting a scientific view of ours and forecasting the future (while) are fairly pragmatic ends, a third use of a scientific model helps testing, validating/ invalidating theories, which calls for a more than pragmatic spirit. Regardless of the purposes cited, though, a model (any model) should display: a certain level of simplicity. Before proceeding, recall Albert Einstein saying "Everything should be made as simple as possible, but no simpler."</p>
+<p>In our practice of statistical/ econometric modeling, the ’principle of parsimony’ guides us. Equipped with a rich toolset of formal statistical tests and her judgmental skills, a good researcher tries to come up with an "as simple as possible but no simpler" model. Common sense says essentials will be included in while all the inessentials will be omitted from a model. Bad news is every researcher’s practice has a couple bumps as to improving a sense of such in practice. Good news is honest and hard work pays back.</p>
+<p>In Philosophy (and Science) there are several ’razors’ to shave away the redundancies in models (or in scientific explanations). Here we will maintain the Occam’s razor (or Ockham’s razor) attributed to William of Ockham, an English philosopher of the 13th-14th centuries. Occam’s razor is a principle of parsimony stating that among the explanations addressing the same thing, the simplest is to be picked! (William of Baskerville of the Name of the Rose by Umberto Eco is a tribute to William of Ockham) (Arthur Conan Doyle’s Sherlock Holmes once utters "When you have eliminated the impossible, whatever remains, however improbable, must be the truth")</p>
+<p>Occam’s razor reads in Latin as "<em>pluralitas non est ponenda sine necessitate</em>" which translates into English as "plurality should not be posited without necessity". The principle, so, calls for parsimony in ’deductive thinking’.</p>
+<p>Despite what we do in applied statistics/econometrics is not purely (maybe not at all) deductive thinking, we rather try to reach an inference to the best explanation via a formal sequence of estimations/tests/calculations. In this practice, Occam’s razor sheds some good light for us to see things clearly.</p>
+<p>In the world of project development you may hear the same principle as an acronym of ’KISS’. Referring to a model, KISS reads as ’Keep It Small and Simple’ or sometimes as ’Keep It Simple, Stupid’. (Search yourself for its relevance to the US Navy)</p>
+<p>In the remainder of this chapter, we will study/learn the theory of elementary econometrics, a rich enough toolset pertaining to it along with a selection of applied problems.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Refer to our in-class discussions to explain/discuss the following:</p>
+<div class="enumerate">
+<p>Occam’s razor Principle of parsimony ’Keep It Small and Simple’, i.e., KISS Purpose of modeling Come up with a synthesis of the terms/phrases referred to above.</p>
+</div>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Left as self-exercise.</p>
+</blockquote>
+</blockquote>
+<h2 id="overview-of-linear-models">Overview of linear models</h2>
+<p>Overview of linear models</p>
+<p>The specific meaning of linearity here is ’the linearity of a model in terms of (with respect to) its parameters. In that:</p>
+<p><span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+e\]</span></p>
+<p>is a linear model. So is</p>
+<p><span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}^{2}+\beta_{2} x_{2}^{3}+e\]</span></p>
+<p>However,</p>
+<p><span class="math display">\[y=\beta_{0}+\beta_{1}^{2} x_{1}+\beta_{1}\beta_{3} x_{2}+\beta_{3}x_{3}+e\]</span></p>
+<p>is not considered to be a linear model. Neither is</p>
+<p><span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+\beta_{1} \beta_{2} x_{3}+e .\]</span></p>
+<p>In your future practice, you will be able to settle this issue in a crystal clear fashion.</p>
+<p>Why do we resort to linear models? This is a very legitimate question once we observe a number of relationships in the nature and in societal life are, indeed, nonlinear (not linear). A straightforward answer reads as ’linear models are easy to use’. So, simplicity matters. Simplicity brings practicality to researchers, they are easy to compute, to interpret and to communicate. More importantly, as noted earlier, our linear regression models are linear with respect to their parameters while the independent variables of our models can be of any nonlinear form. All in all, one can establish/ form models that are nonlinear in their variables’ using ’models that are linear in their parameters’. The good thing about models that are linear in parameters is that such a structure allows us to use the tools of linear algebra effectively in our computations.</p>
+<p>Our curious nature often forces us to include many explanatory variables in a model: <span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+\cdots+\beta_{k} x_{k}\]</span></p>
+<p>However, a minimalist design is also possible: <span class="math display">\[y=\beta_{0}+\beta_{1} x\]</span></p>
+<p>Even this may be a good enough model (think when): <span class="math display">\[y=\beta_{0}\]</span></p>
+<p>The process of inference begins with the specification of an economic model. Then a statistical model describes the sampling process that we visualize was used to produce the sample data. See the structure below:</p>
+<p>Economic model: <span class="math display">\[y=\beta_{0}+\beta_{1} x\]</span></p>
+<p>Statistical model: <span class="math display">\[y=\beta_{0}+\beta_{1} x+e\]</span></p>
+<p>The random error term (<span class="math inline">\(e\)</span>) serves three main purposes:</p>
+<ol>
+<li><p><span class="math inline">\(e\)</span> captures the combined effect of all other influences other than <span class="math inline">\(x\)</span>. These other effects are assumed to be unobservable, otherwise they would be included in the model.</p></li>
+<li><p><span class="math inline">\(e\)</span> captures any approximation error that arises because of the linear functional form</p></li>
+<li><p><span class="math inline">\(e\)</span> captures any element of random behavior present in each individual observation.</p></li>
+</ol>
+<p>See the structures below:</p>
+<p><strong>Case 1: Unconditional model of mean</strong></p>
+<p>Economic model: <span class="math display">\[y=\beta_{0}\]</span></p>
+<p>Statistical model: <span class="math display">\[y=\beta_{0}+e\]</span></p>
+<p><strong>Case 2: Simple Linear model</strong></p>
+<p>Economic model: <span class="math display">\[y=\beta_{0}+\beta_{1} x\]</span></p>
+<p>Statistical model: <span class="math display">\[y=\beta_{0}+\beta_{1} x+e\]</span></p>
+<p><strong>Case 3: Multiple Linear model</strong></p>
+<p>Economic model: <span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+\cdots+\beta_{k} x_{k}\]</span></p>
+<p>Statistical model: <span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+\cdots+\beta_{k} x_{k}+e\]</span></p>
+<h2 id="transformations-and-functional-forms">Transformations and functional forms</h2>
+<p>Transformations and functional forms In economics and finance, like in other quantitative disciplines, we attribute a great deal of importance to measuring the impact of a change in one variable on one another. Considering <span class="math inline">\(y=f(x)\)</span> as a relationship between the variables <span class="math inline">\(y\)</span> (dependent) and <span class="math inline">\(x\)</span> (independent), the derivative <span class="math inline">\(d y / d x=f^{\prime}(x)\)</span> describes that impact. When we consider <span class="math inline">\(y=f\left(x_{1}, x_{2}, \ldots, x_{k}\right)\)</span>, the impact of an independent variable <span class="math inline">\(x_{i}\)</span> on the dependent variable <span class="math inline">\(y\)</span> is better described by the partial derivative <span class="math inline">\(\partial y / \partial x_{i}\)</span>. Having formed and estimated a proper statistical/ econometric model, then, a researcher gains a good grasp of issues embedded in the research problem at hand.</p>
+<p>Note that, as economists and finance specialists, we like to learn about a special class of impact measurements, namely the elasticities. Recall from your introductory economics classes that ’elasticity of <span class="math inline">\(y\)</span> with respect to <span class="math inline">\(x\)</span> is the percentage change in <span class="math inline">\(y\)</span> against a one percentage point change in <span class="math inline">\(x\)</span> ’. in formal terms:</p>
+<p><span class="math display">\[n_{y, x}=\frac{\% \Delta y}{\% \Delta x}=\frac{\frac{\Delta y}{y}}{\frac{\Delta x}{x}}=\frac{\Delta y}{\Delta x} \cdot \frac{x}{y}\]</span></p>
+<p>So, as long as we can estimate <span class="math inline">\(\Delta y / \Delta x\)</span>, we can come up with an estimate of <span class="math inline">\(\eta_{y, x}\)</span> by substituting appropriate values of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> into <span class="math inline">\(x / y\)</span>. We will see several examples as we progress through this chapter, where we will see estimating an elasticity is possible under a wide array of functional forms of <span class="math inline">\(f(\cdot)\)</span> in the expression <span class="math inline">\(y=f(x)\)</span>.</p>
+<p>One of the functional forms, i.e., the Log-Log form, yields elasticities directly as:</p>
+<p><span class="math display">\[\eta_{y, x}=\frac{\Delta \ln y}{\Delta \ln x} .\]</span></p>
+<p>We will discuss this topic further in our classes.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: Linear <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i}+e_{i}\]</span> Nonlinear form: <span class="math display">\[None\]</span> Impact at margin: <span class="math display">\[\frac{d y}{d x}=\beta_{1}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \cdot \frac{x}{y}=\beta_{1} \frac{x}{y}\]</span></p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: Reciprocal <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} \frac{1}{x_{i}}+e_{i}\]</span> Nonlinear form: <span class="math display">\[None\]</span> Impact at margin: <span class="math display">\[\frac{d y}{d x}=-\beta_{1} \frac{1}{x^{2}}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \cdot \frac{x}{y}=-\beta_{1} \cdot \frac{1}{x y}\]</span></p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: <span class="math inline">\(\log -\log\)</span> <span class="math display">\[\ln y_{i}=\beta_{0}+\beta_{1} \ln x_{i}+e_{i}\]</span> Nonlinear form: <span class="math display">\[y_{i}=\alpha x_{i}^{\beta_{1}} e^{e_{i}}\]</span> Impact at margin: <span class="math display">\[\frac{d y}{d x}=\beta_{1} \frac{y}{x}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \cdot \frac{x}{y}=\beta_{1}\]</span></p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: Log-Linear (exponential) <span class="math display">\[\ln y_{i}=\beta_{0}+\beta_{1} x_{i}+e_{i}\]</span> Nonlinear form: <span class="math display">\[y_{i}=e^{\beta_{0}+\beta_{1} x_{i}+e_{i}}\]</span> Impact at margin: <span class="math display">\[\beta_{1} y=\frac{d y}{d x}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \cdot \frac{x}{y}=\beta_{1} x\]</span></p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: Linear <span class="math inline">\(\log (\)</span> semilog <span class="math inline">\()\)</span> <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} \ln x_{i}+e_{i}\]</span> Nonlinear form: <span class="math display">\[e^{y_{i}}=e^{\beta_{0}+e_{i}} x_{i}^{\beta_{1}}\]</span> Impact at margin: <span class="math display">\[\frac{d y}{d x}=\beta_{1} \frac{1}{x}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \cdot \frac{x}{y}=\beta_{1} \frac{1}{y}\]</span></p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Functional form: Log-Inverse <span class="math display">\[\ln y_{i}=\beta_{0}-\beta_{1} \frac{1}{x_{i}}+e_{i}\]</span> Nonlinear form: <span class="math display">\[y_{i}=e^{\beta_{0}-\beta_{1} \frac{1}{x_{i}}+e_{i}}\]</span> Impact at margin: <span class="math display">\[\frac{d y}{d x}=\beta_{1} \frac{y}{x^{2}}\]</span> Elasticity: <span class="math display">\[\frac{d y}{d x} \frac{x}{y}=\beta_{1} \frac{1}{x}\]</span></p></div></aside>
+<h2 id="our-approach-to-teachinglearning">Our approach to teaching/learning</h2>
+<p>In the remainder of this chapter, we will maintain an approach which may slightly differ from the approaches of others. Sticking to this approach would facilitate better learning. Our approach folds out as:</p>
+<ul>
+<li><p>Depiction of an unconditional model of mean and the mechanics of estimation (without inference)</p></li>
+<li><p>Depiction of a Simple Linear Regression model and the mechanics of estimation (without inference)</p></li>
+<li><p>Depiction of a Multiple Linear Regression model and the mechanics of estimation (without inference)</p></li>
+<li><p>Goodness of fit of a model measured via <span class="math inline">\(R^{2}\)</span></p></li>
+<li><p>Handling statistical uncertainty: calculation of variances and covariances associated with a Multiple Linear Regression model</p></li>
+<li><p>Statistical inference</p></li>
+</ul>
+<p>Having a pitstop here, the sequence of topics above will provide us with a solid understanding of the mechanical workings of our linear regression universe.</p>
+<p>Once we have learned these, we will move to:</p>
+<ul>
+<li><p>Ideal econometric conditions: Gauss-Markov assumptions</p></li>
+</ul>
+<p>In many, maybe all, books Gauss-Markov assumptions are covered before other things. Though, our approach maintains a different pedagogical perspective. In that, we take into consideration the Gauss-Markov assumptions, which are crucial in econometric theory and practice, upon a clear view of the working environment. After that we will move to:</p>
+<ul>
+<li><p>Model specification</p></li>
+<li><p>Regression analysis at work</p></li>
+</ul>
+<p>Note that the above order of topics require us to stick to it without interruption or gaps for successful learning.<br />
+<strong>An artificial data set:</strong></p>
+<p>In our subsequent discussions we will be referring to the following data set frequently. While we can show a data set as an actual set (with proper mathematical notation) like:</p>
+<p><span class="math display">\[\begin{array}{cccccc}
+    \text{A=\{}(2,1),&amp;(2,3),&amp;(3,2),&amp;(3,3),&amp;(3,4),&amp;(5,3),\\
+    (5,4),&amp;(5,6),&amp;(8,5),&amp;(8,8),&amp;(10,6),&amp;(11,8),\\
+    (11,10),&amp;(12,8),&amp;(14,10),&amp;(15,11),&amp;(15,17),&amp;(16,13),\\
+    (19,15),&amp;(21,16),&amp;(23,18),&amp;(23,19),&amp;(23,20),&amp;(25,18),\\
+    (25,20),&amp;(26,21),&amp;(27,24),&amp;(28,21),&amp;(28,24),&amp;(28,25)\text{\}}
+\end{array}\]</span></p>
+<p>it may be more practical to use a tabular listing of the data. A tabular structure improves visibility and exposition:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Observation <span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\quad x_i \quad\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\quad y_i \quad\)</span></th>
+<th style="text-align: center;">Observation <span class="math inline">\(i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\quad x_i \quad\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(\quad y_i \quad\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(17\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(17\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(2\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(18\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(16\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(3\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(18\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(7\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(4\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(22\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(19\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(23\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(9\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(5\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(24\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(18\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(20\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(6\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(26\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(27\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(13\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(11\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(21\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(14\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(12\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(8\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(29\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(24\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><span class="math inline">\(15\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(14\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(10\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(30\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(28\)</span></td>
+<td style="text-align: center;"><span class="math inline">\(25\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="building-and-estimating-an-unconditional-model-of-mean-a-model-which-is-a-non-model">Building and estimating an Unconditional Model of Mean: A model which is a non-model</h2>
+<p>Consider a variable <span class="math inline">\(y\)</span> that is modeled as:</p>
+<p><span class="math display">\[y=\beta_{0}+e\]</span></p>
+<p>If we have a sample <span class="math inline">\(y_{1}, y_{2}, \ldots, y_{n}\)</span>, this relationship can also be written as</p>
+<p><span class="math display">\[y_{i}=\beta_{0}+e_{i}, i=1,2, \ldots, n\]</span></p>
+<p>It is clear that our model does not include any independent (explanatory) variables on the right hand side, <em>i.e.</em>, values of <span class="math inline">\(y\)</span> are scattered around <span class="math inline">\(\beta_{0}\)</span> (if they are not all accidentally equal to <span class="math inline">\(\beta_{0}\)</span> ).</p>
+<p>Supposing there are <span class="math inline">\(K\)</span> potential independent variables, <span class="math inline">\(x_{1}, x_{2}, \ldots, x_{k}\)</span>, that might explain <span class="math inline">\(y\)</span>, the unconditional model of mean can be viewed as:</p>
+<p><span class="math display">\[y_{i}=\beta_{0}+0 \cdot x_{1 i}+0 \cdot x_{2 i}+\cdots+0 \cdot x_{k i}+e_{i}\]</span></p>
+<p>where the researcher places zero weight on <span class="math inline">\(x_{1}, x_{2}, \ldots, x_{k}\)</span>. In that, this model of mean turns out to be the simplest possible model or more like a non-model. When we plot <span class="math inline">\(y_{i}\)</span> against one of the <span class="math inline">\(x\)</span>’s (say <span class="math inline">\(x_{ki}\)</span>), the model of mean is to appear as a horizontal line (as the model disregards <span class="math inline">\(x\)</span> ’s). This is simply the orange line displayed below (observe that across the orange line <span class="math inline">\(dy/dx=0\)</span>:<br />
+<img src="../assets/figures/ch09-linear-regression-a689bfbde82943.png" alt="image" /></p>
+<p>To estimate <span class="math inline">\(\beta_{0}\)</span> in <span class="math inline">\(y=\beta_{0}+e\)</span> we need two main ingredients:</p>
+<ul>
+<li><p>Data on <span class="math inline">\(y\)</span>, a set of <span class="math inline">\(n\)</span> observations <span class="math inline">\(y_{1}, y_{2}, \ldots, y_{n}\)</span> collected from the population <span class="math inline">\(y_{1}, y_{2}, \ldots, y_{N}\)</span>. Our <span class="math inline">\(n\)</span> observations as a whole is called a sample; recall from our discussions in earlier chapters that the sample should be randomly picked and large enough</p></li>
+<li><p>A formula to compute the desired numerical result; recall that this formula is called an estimator and the numerical result it yields is called an estimate, here <span class="math inline">\(\hat{\beta}_{0}\)</span>. Note that we need a method (rule, criterion) to derive our estimator (formula). Here, we will use ’Least squares’ as our method.</p></li>
+</ul>
+<p>Now, suppose our estimator is <span class="math inline">\(\hat{\beta}_{0}\)</span>. Then, the estimated values of <span class="math inline">\(y_{i}\)</span> (denoted as <span class="math inline">\(\hat{y}_{i}\)</span> ) are written as:</p>
+<p><span class="math display">\[\hat{y}_{i}=\hat{\beta}_{0}\]</span></p>
+<p>Actual values of <span class="math inline">\(y_i\)</span>, on the other hand, are:</p>
+<p><span class="math display">\[y_{i}=\hat{\beta}_{0}+\hat{e}_{i}\]</span></p>
+<p>equivalently</p>
+<p><span class="math display">\[y_{i}=\hat{y}_{i}+\hat{e}_{i}\]</span></p>
+<p>The difference between <span class="math inline">\(y_{i}\)</span> and <span class="math inline">\(\hat{y}_{i}\)</span> are the error terms:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \hat{e}_{i}=y_{i}-\hat{y}_{i} \\
+    &amp; \hat{e}_{i}=y_{i}-\hat{\beta}_{0}
+\end{align*}\]</span></p>
+<p>Consider the function <span class="math inline">\(S\)</span> :</p>
+<p><span class="math display">\[S=\sum_{i=1}^{n} \hat{e}_{i}^{2}=\sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}\right)^{2}\]</span></p>
+<p>The Least Squares method instructs us to minimize <span class="math inline">\(S\)</span> by optimally choosing <span class="math inline">\(\hat{\beta}_{0}\)</span> :</p>
+<p><span class="math display">\[\min_{\left\{\hat{\beta}_{0}\right\}} \sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}\right)^{2}\]</span></p>
+<p>The F.O.C. for this problem is:</p>
+<p><span class="math display">\[\frac{d S}{d \hat{\beta}_{0}}=\sum_{i=1}^{n} 2\left(y_{i}-\hat{\beta}_{0}\right)(-1)=0\]</span></p>
+<p>which is followed by:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}\right)=0 \\
+    &amp; \sum_{i=1}^{n} y_{i}-\sum_{i=1}^{n} \hat{\beta}_{0}=0 \\
+    &amp; \sum_{i=1}^{n} y_{i}-n \hat{\beta}_{0}=0
+\end{align*}\]</span></p>
+<p><span class="math display">\[\hat{\beta}_{0}=\frac{1}{n} \sum_{i=1}^{n} y_{i}=\bar{y}\]</span></p>
+<p>So, not surprisingly and as maybe called from our discussion of point estimators, the sample mean is the estimator of population mean. Namely, <span class="math inline">\(\hat{\beta}_{0}=\bar{y}\)</span> estimates <span class="math inline">\(y\)</span>.</p>
+<p>A note on the function <span class="math inline">\(S\)</span> may be useful here: As <span class="math inline">\(\hat{\beta}_{0}\)</span> is the estimated mean of <span class="math inline">\(y_{i}\)</span>, the function <span class="math inline">\(S\)</span> shows the variance of error terms multiplied by <span class="math inline">\(n\)</span>. This is good to keep in mind: the least squares estimator is a ’minimum variance estimator’ as we will formally discuss later. Statistical properties of the error terms <span class="math inline">\(e_{i}\)</span> will also be covered in detail.</p>
+<p>Returning to qualities of the sample mean <span class="math inline">\(\hat{\beta}_{0}=\bar{y}\)</span> as an estimator of population mean <span class="math inline">\(\beta_{0}\)</span>, one can be intellectually stunned by the beauty generated by simplicity. There are couple of things to mention:</p>
+<ul>
+<li><p>Representing a variable <span class="math inline">\(y\)</span> with its unconditional mean <span class="math inline">\(\left(\beta_{0}\right)\)</span> is a meaningful alternative only when there is no good explanatory variables <span class="math inline">\(\left(x_{1}, x_{2}, \ldots, x_{k}\right)\)</span> to model <span class="math inline">\(y\)</span></p></li>
+<li><p>In that the unconditional model of mean simply provides us with a descriptive statistic</p></li>
+<li><p>Still, the unconditional model of mean is very valuable to us as a ’non-model’. This is the model when no explanatory variables work and we use this model as a benchmark in assessing the statistical significance of other (nonempty) models in the subsequent sections.</p></li>
+</ul>
+<h2 id="building-and-estimating-a-simple-linear-regression-model">Building and estimating a Simple Linear Regression model</h2>
+<p>Consider a variable <span class="math inline">\(y\)</span> which we believe is explained by another variable <span class="math inline">\(x\)</span> via a linear relationship like:</p>
+<p><span class="math display">\[y=\beta_{0}+\beta_{1} x+e\]</span></p>
+<p>in this expression,</p>
+<ul>
+<li><p><span class="math inline">\(\beta_0\)</span> stands for the autonomous / unconditional component of <span class="math inline">\(y\)</span></p></li>
+<li><p><span class="math inline">\(\beta_{1} x\)</span> stands for the part of <span class="math inline">\(y\)</span> attributable to <span class="math inline">\(x\)</span>; depending on the sign of <span class="math inline">\(\beta_{1}\)</span>, an increase in <span class="math inline">\(x\)</span> may induce an increase or a decrease in <span class="math inline">\(y\)</span></p></li>
+<li><p>A case of <span class="math inline">\(\beta_{1}=0\)</span> corresponds to our unconditional model of mean</p></li>
+</ul>
+<p>Below, the green line is a good candidate to be a Simple Linear regression line:<br />
+<img src="../assets/figures/ch09-linear-regression-0bc4c0f7cb8418.png" alt="image" /></p>
+<p>Notice that we need to estimate two parameters <span class="math inline">\(\beta_{0}\)</span> and <span class="math inline">\(\beta_{1}\)</span> this time. The Least squares method is again applicable. Let us go over its steps below:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \hat{y}_{i}=\hat{\beta}_{0}+\hat{\beta}_{1} x_{i} \\
+    &amp; y_{i}=\hat{\beta}_{0}+\hat{\beta}_{1} x_{i}+\hat{e}_{i} \\
+    &amp; \hat{e}_{i}=y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; S=\sum_{i=1}^{n} \hat{e}_{i}^{2}=\sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right)^{2} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \min_{\left\{\hat{\beta}_{0}, \hat{\beta}_{1}\right\}} \sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right)^{2} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \frac{\partial S}{\partial \hat{\beta}_{0}}=\sum_{i=1}^{n} 2\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right)(-1)=0 \\
+    &amp; \frac{\partial S}{\partial \hat{\beta}_{1}}=\sum_{i=1}^{n} 2\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right)\left(-x_{i}\right)=0 \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right)=0 \\
+    &amp; \sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i}\right) x_{i}=0
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \sum y_{i}-n \hat{\beta}_{0}-\left(\sum x_{i}\right) \hat{\beta}_{1}=0 \\
+    &amp; \sum x_{i} y_{i}-\left(\sum x_{i}\right) \hat{\beta}_{0}-\left(\sum x_{i}^{2}\right) \hat{\beta}_{1}=0 \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; n \hat{\beta}_{0}+\left(\sum x_{i}\right) \hat{\beta}_{1}=\sum y_{i} \\
+    &amp; \left(\sum x_{i}\right) \hat{\beta}_{0}+\left(\sum x_{i}^{2}\right) \hat{\beta}_{1}=\sum x_{i} y_{i} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \frac{n \sum x_{i}^{2}}{\sum x_{i}} \hat{\beta}_{0}+\left(\sum x_{i}^{2}\right) \hat{\beta}_{1}=\frac{\sum x_{i}^{2} \sum y_{i}}{\sum x_{i}} \\
+    &amp; \left(\sum x_{i}\right) \hat{\beta}_{0}+\left(\sum x_{i}^{2}\right) \hat{\beta}_{1}=\sum x_{i} y_{i} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \left(\frac{n \sum x_{i}^{2}}{\sum x_{i}}-\sum x_{i}\right) \hat{\beta}_{0}=\frac{\sum x_{i}^{2} \sum y_{i}}{\sum x_{i}}-\sum x_{i} y_{i} \\
+    &amp; \left(\frac{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}}{\sum x_{i}}\right) \hat{\beta}_{0}=\frac{\sum x_{i}^{2} \sum y_{i}-\sum x_{i} \sum x_{i} y_{i}}{\sum x_{i}} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \hat{\beta}_{0}=\frac{\sum x_{i}^{2} \sum y_{i}-\sum x_{i} \sum x_{i} y_{i}}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \sum y_{i}-n \hat{\beta}_{0}-\left(\sum x_{i}\right) \hat{\beta}_{1}=0 \\
+    &amp; n \hat{\beta}_{0}=\sum y_{i}-\left(\sum x_{i}\right) \hat{\beta}_{1}=0 \\
+    &amp; \hat{\beta}_{0}=\bar{y}-\bar{x} \hat{\beta}_{1} \\
+    &amp; \hat{\beta}_{0}=\bar{y}-\hat{\beta}_{1} \bar{x}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \sum x_{i} y_{i}-\left(\sum x_{i}\right)\left(\bar{y}-\hat{\beta}_{1} \bar{x}\right)-\left(\sum x_{i}^{2}\right) \hat{\beta}_{1}=0 \\
+    &amp; \sum x_{i} y_{i}-\bar{y} \sum x_{i}+\hat{\beta}_{1} \bar{x} \sum x_{i}-\hat{\beta}_{1} \sum x_{i}^{2}=0 \\
+    &amp; \frac{\sum x_{i} y_{i}}{n}-\bar{y} \frac{\sum x_{i}}{n}+\hat{\beta}_{1} \bar{x} \frac{\sum x_{i}}{n}-\hat{\beta}_{1} \frac{\sum x_{i}^{2}}{n}=0 \\
+    &amp; \frac{\sum x_{i} y_{i}}{n}-\bar{x} \bar{y}+\hat{\beta}_{1} \bar{x}^{2}-\hat{\beta}_{1} \frac{\sum x_{i}^{2}}{n}=0 \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1}=&amp;\frac{\frac{\sum x_{i} y_{i}}{n}-\bar{x} \bar{y}}{\bar{x}^{2}-\frac{\sum x_{i}^{2}}{n}}\\
+    =&amp;\frac{n \sum x_{i} y_{i}-n^{2} \bar{x} \bar{y}}{n^{2} \bar{x}^{2}-n \sum x_{i}^{2}} \\
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1}=&amp;\frac{n \sum x_{i} y_{i}-\sum x_{i} \sum y_{i}}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}}
+\end{align*}\]</span></p>
+<p>Now, reconsider that <span class="math inline">\(\hat{\beta}_{0}=\bar{y}-\hat{\beta}_{1} \bar{x}\)</span> and that <span class="math inline">\(\sum x_{i} y_{i}-\hat{\beta}_{0} \sum x_{i}-\hat{\beta}_{1}\sum x_{i}^{2}=0\)</span>. Substituting the first one into the second:</p>
+<p><span class="math display">\[\begin{align*}
+    \sum x_{i}y_{i}-\sum x_{i} \bar{y}+\hat{\beta}_{1} \sum x_{i} \bar{x}-\hat{\beta}_{1} \sum x_{i}^{2}=&amp;0\\
+    \hat{\beta}_{1}\left(\sum x_{i}^{2}-\sum x_{i} \bar{x}\right)=&amp;\sum x_{i}\left(y_{i}-\bar{y}\right) \\
+    \hat{\beta}_{1}\sum x_{i}\left(x_{i}-\bar{x}\right)=&amp;\sum x_{i}\left(y_{i}-\bar{y}\right)\\
+    \hat{\beta}_{1}=&amp;\frac{\sum x_{i}\left(y_{i}-\bar{y}\right)}{\sum x_{i}\left(x_{i}-\bar{x}\right)}\\
+\end{align*}\]</span></p>
+<p>Now notice the following:</p>
+<p><span class="math display">\[\begin{align*}
+    \sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)=\sum\left(x_{i}-\bar{x}\right)y_{i}=\sum\left(y_{i}-\bar{y}\right) x_{i}
+\end{align*}\]</span></p>
+<p>as,</p>
+<p><span class="math display">\[\begin{align*}
+    \sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)=\sum\left(x_{i}-\bar{x}\right) y_{i}-\bar{y}\underbrace{\sum\left(x_{i}-\bar{x}\right)}_{0}=\sum\left(y_{i}-\bar{y}\right) x_{i}-\bar{x}\underbrace{\sum\left(y_{i}-\bar{y}\right)}_{0}
+\end{align*}\]</span></p>
+<p>and, as the sum of the deviations from the mean is zero, i.e.,</p>
+<p><span class="math display">\[\sum\left(x_{i}-\bar{x}\right)=\sum x_{i}-\sum \bar{x}=\sum x_{i}-n \bar{x}=0\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\sum\left(y_{i}-\bar{y}\right)=\sum y_{i}-\sum \bar{y}=\sum y_{i}-n \bar{y}=0\]</span></p>
+<p>The same logic applies in:</p>
+<p><span class="math display">\[\begin{align*}
+    \sum\left(x_{i}-\bar{x}\right)^{2}=&amp;\sum\left(x_{i}-\bar{x}\right)\left(x_{i}-\bar{x}\right)\\
+    =&amp;\sum\left(x_{i}-\bar{x}\right) x_{i}-\bar{x}\underbrace{\sum\left(x_{i}-\bar{x}\right)}_{0}
+\end{align*}\]</span></p>
+<p>At the end, the above-driven expression for <span class="math inline">\(\hat{\beta}_{1}\)</span>, i.e.,</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1}=&amp;\frac{\sum x_{i}\left(y_{i}-\bar{y}\right)}{\sum x_{i}\left(x_{i}-\bar{x}\right)}\\
+\end{align*}\]</span></p>
+<p>can be rewritten as:</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1}=&amp;\frac{\sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)}{\sum\left(x_{i}-\bar{x}\right)^{2}}
+\end{align*}\]</span></p>
+<p>so, can be written as:</p>
+<p><span class="math display">\[\hat{\beta}_{1}=\frac{\frac{1}{n} \sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)}{\frac{1}{n} \sum\left(x_{i}-\bar{x}\right)^{2}}=\frac{Cov(x,y)}{\operatorname{Var}\left(x\right)}\]</span></p>
+<p>To sum up, our Least Squares estimators <span class="math inline">\(\hat{\beta}_{0}\)</span> and <span class="math inline">\(\hat{\beta}_{1}\)</span> for the model parameters <span class="math inline">\(\beta_0\)</span> and <span class="math inline">\(\beta_1\)</span> are found to be:</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1}=&amp;\frac{\sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)}{\sum\left(x_{i}-\bar{x}\right)^{2}}=\frac{Cov(x,y)}{\operatorname{Var}\left(x\right)}
+\end{align*}\]</span></p>
+<p>and</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{0}=\bar{y}-\hat{\beta}_{1} \bar{x}
+\end{align*}\]</span></p>
+<p>In the graph given below, try to observe why the green line is superior to others in representing our data:<br />
+<img src="../assets/figures/ch09-linear-regression-d05c43aaf6ed3f.png" alt="image" /></p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Assumptions of the Simple Linear regression model</p>
+<p>[SLR1.] The value of <span class="math inline">\(y\)</span>, for each value of <span class="math inline">\(x\)</span>, is <span class="math display">\[y=\beta_{0}+\beta_{1} x+e\]</span></p>
+<p>[SLR2.] The average value of the random error <span class="math inline">\(e\)</span> is <span class="math inline">\(\operatorname{E}\!\left(e\right)=0\)</span> since we assume that <span class="math display">\[\operatorname{E}\!\left(y\right)=\beta_{0}+\beta_{1} x\]</span></p>
+<p>[SLR3.] The variance of the random error <span class="math inline">\(e\)</span> is <span class="math display">\[\operatorname{Var}\left(e\right)=\sigma^{2}=\operatorname{Var}\left(y\right)\]</span></p>
+<p>[SLR4.] The covariance between any pair of random errors, <span class="math inline">\(e_{i}\)</span> and <span class="math inline">\(e_{j}\)</span> is <span class="math display">\[Cov\left(e_{i}, e_{j}\right)=Cov\left(y_{i}, y_{j}\right)=0,\quad i\neq j\]</span></p>
+<p>[SLR5.] The variable <span class="math inline">\(x\)</span> is not random and must take at least two different values.</p>
+<p>[SLR6.] The values of <span class="math inline">\(e\)</span> are normally distributed about their mean <span class="math display">\[e \sim \operatorname{Normal}(0,\sigma^{2})\]</span></p></div></aside>
+<h2 id="building-and-estimating-a-multiple-linear-regression-model-an-increase-in-dimensionality">Building and estimating a Multiple Linear Regression model: An increase in dimensionality</h2>
+<p>Consider <span class="math display">\[y=\beta_{0}+\beta_{1} x_{1}+\beta_{2} x_{2}+\cdots+\beta_{K} x_{K}+e\]</span> where</p>
+<ul>
+<li><p><span class="math inline">\(\beta_0\)</span> stands for the autonomous/ unconditional component of <span class="math inline">\(y\)</span></p></li>
+<li><p>Each <span class="math inline">\(\beta_{j} x_{j}\)</span> stands for the part of <span class="math inline">\(y\)</span> attributable to <span class="math inline">\(x_{j}\)</span>, sign of <span class="math inline">\(\beta_{j}\)</span> determining the impact of <span class="math inline">\(x_{j}\)</span> on <span class="math inline">\(y\)</span>. <span class="math inline">\((j=1,2, \ldots, K)\)</span></p></li>
+<li><p>Note again, a case of <span class="math inline">\(\beta_{1}=\beta_{2}=\ldots=\beta_{K}=0\)</span> corresponds to our unconditional model of mean</p></li>
+</ul>
+<p><span class="math display">\[\begin{align*}
+    &amp; \hat{y}_{i}=\hat{\beta}_{0}+\hat{\beta}_{1} x_{i 1}+\hat{\beta}_{2} x_{i 2}+\cdots+\hat{\beta}_{K} x_{i K} \\
+    &amp; y_{i}=\hat{\beta}_{0}+\hat{\beta}_{1} x_{i 1}+\hat{\beta}_{2} x_{i 2}+\cdots+\hat{\beta}_{K} x_{i K}+\hat{e}_{i} \\
+    &amp; \hat{e}_{i}=y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1} \cdots-\hat{\beta}_{K} x_{i K}
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; S=\sum_{i=1}^{n} \hat{e}_{i}^{2}=\sum_{i=1}^{n}\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right)^{2} \\
+    &amp; \left\{\hat{\beta}_{0}, \hat{\beta}_{1}, \cdots, \hat{\beta}_{K}\right\}
+\end{align*}\]</span></p>
+<p>As before, this minimization problem will give us <span class="math inline">\(\hat{\beta}_{0}, \hat{\beta}_{1}, \ldots, \hat{\beta}_{K}\)</span>, <em>i.e.</em>, the estimators of <span class="math inline">\(\beta_0\)</span>, <span class="math inline">\(\beta_1, \ldots, \beta_K\)</span>.</p>
+<p>For future ease, let us restate our Multiple Linear model using matrix notation. To do this, let us first write our model equation for every single observation (for each <span class="math inline">\(i=1,2, \ldots, n\)</span>): <span class="math display">\[\begin{align*}
+    &amp; y_{1}=\beta_{0}+\beta_{1} x_{11}+\beta_{2} x_{12}+\cdots+\beta_{K} x_{1 K}+e_{1} \\
+    &amp; y_{2}=\beta_{0}+\beta_{1} x_{21}+\beta_{2} x_{22}+\cdots+\beta_{K} x_{2 K}+e_{2} \\
+    &amp; \quad \quad \quad \cdots \quad \quad \quad \cdots \quad \quad \quad \cdots \\
+    &amp; y_{n}=\beta_{0}+\beta_{1} x_{n 1}+\beta_{2} x_{n 2}+\cdots+\beta_{K} x_{n K}+e_{n}
+\end{align*}\]</span></p>
+<p>In matrix notation: <span class="math display">\[\underbrace{\left[\begin{array}{c}
+        y_{1} \\ y_{2} \\ \vdots \\ \vdots \\ y_{n} \end{array}\right]}_{y_{(n\times1)}}= \underbrace{\left[\begin{array}{ccccc} 1 &amp; x_{11} &amp; x_{12} &amp; \cdots &amp; x_{1K} \\
+        1 &amp; x_{21} &amp; x_{22} &amp; &amp; x_{2K} \\ \vdots &amp; &amp; &amp; &amp; \\ 1 &amp; x_{n1} &amp; x_{n2} &amp; \cdots &amp; x_{nK} \end{array}\right]}_{X_{(n\times(K+1))}} \underbrace{\left[\begin{array}{c} \beta_{0} \\ \beta_{1}  \\ \vdots \\ \beta_{K} \end{array}\right]}_{\beta_{((K+1)\times 1)}}+ \underbrace{\left[\begin{array}{c}
+        e_{1} \\ e_{2} \\ \vdots \\ \vdots \\ e_{n} \end{array}\right]}_{e_{(n\times1)}}\]</span> can be written. Then, <span class="math display">\[y=X \beta+e\]</span></p>
+<p>It is also possible to write each explanatory variable as a separate vector like: <span class="math display">\[x_{0}=\left[\begin{array}{l}
+    1 \\ 1 \\ 1 \\ \vdots \\ 1 \end{array}\right], x_{1}=\left[\begin{array}{c}
+    x_{11} \\ x_{21} \\ \vdots \\ \vdots \\ x_{n 1} \end{array}\right], \ldots, x_{K}=\left[\begin{array}{c}
+    x_{1 K} \\ x_{2 K} \\ \vdots \\ \vdots \\ x_{n K} \end{array}\right]\]</span> so the model looks like: <span class="math display">\[y=x_{0} \beta_{0}+x_{1} \beta_{1}+\cdots+x_{K} \beta_{K}+e\]</span></p>
+<p>When the matrix expression <span class="math inline">\(y=X \beta+e\)</span> is maintained, the function <span class="math inline">\(S\)</span> becomes <span class="math display">\[S=e^{\prime} e\]</span> where <span class="math inline">\(e^{\prime}\)</span> is the transpose of <span class="math inline">\(e\)</span>.</p>
+<p>Returning to our minimization problem written in classical notation, the following first order conditions are written: <span class="math display">\[\begin{align*}
+    &amp; \frac{\partial S}{\partial \hat{\beta}_{0}}=\sum_{i=1}^{n}-2\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1} \cdots-\hat{\beta}_{K} x_{i K}\right)=0 \\
+    &amp; \frac{\partial S}{\partial \hat{\beta}_{1}}=\sum_{i=1}^{n}-2\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right) x_{i 1}=0 \\
+    &amp; \quad \quad \quad \cdots \quad \quad \quad \cdots \quad \quad \quad \cdots \\&amp; \frac{\partial S}{\partial \hat{\beta}_{K}}=\sum_{i=1}^{n}-2\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right) x_{i K}=0
+\end{align*}\]</span></p>
+<p>Simplifying a little: <span class="math display">\[\begin{align*}
+    &amp; \sum\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right)=0 \\
+    &amp; \sum\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right) x_{i 1}=0 \\
+    &amp; \quad \quad \quad \cdots \quad \quad \quad \cdots \quad \quad \quad \cdots \\
+    &amp; \sum\left(y_{i}-\hat{\beta}_{0}-\hat{\beta}_{1} x_{i 1}-\cdots-\hat{\beta}_{K} x_{i K}\right) x_{i K}=0
+\end{align*}\]</span></p>
+<p>Reorganizing the terms: <span class="math display">\[\begin{gathered}
+    n \hat{\beta}_{0}+\sum x_{i 1} \hat{\beta}_{1}+\cdots+\sum x_{i K} \hat{\beta}_{K}=\sum y_{i} \\
+    \sum x_{i 1} \hat{\beta}_{0}+\sum x_{i 1}^{2} \hat{\beta}_{1}+\cdots+\sum x_{i 1} x_{i K} \hat{\beta}_{K}=\sum x_{i 1} y_{i} \\
+    \quad \quad \quad \cdots \quad \quad \quad \cdots \quad \quad \quad \cdots \\
+    \sum x_{i K} \hat{\beta}_{0}+\sum x_{i 1} x_{i K} \hat{\beta}_{1}+\cdots+\sum x_{i K}^{2} \hat{\beta}_{k}=\sum x_{i K} y_{i}
+\end{gathered}\]</span></p>
+<p>Notice that this last set of equations can be written as: <span class="math display">\[\left[\begin{array}{cccc}
+    n &amp; \sum x_{i 1} &amp; \cdots &amp; \sum x_{i K} \\
+    \sum x_{i 1} &amp; \sum x_{i 1}^{2} &amp; &amp; \sum x_{i 1} x_{i K} \\
+    \vdots &amp; &amp; &amp; \\
+    \Sigma x_{i K} &amp; \sum x_{i 1} x_{i K} &amp; \cdots &amp; \sum x_{i K}^{2}
+\end{array}\right]\left[\begin{array}{c}
+    \hat{\beta}_{0} \\
+    \hat{\beta}_{1} \\
+    \vdots \\
+    \vdots \\
+    \hat{\beta}_{K}
+\end{array}\right]=\left[\begin{array}{c}
+    \Sigma y_{i} \\
+    \Sigma x_{i 1} y_{i} \\
+    \\
+    \\
+    x_{i K} y_{i}
+\end{array}\right]\]</span></p>
+<p>In terms of our earlier definitions of <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> as well as <span class="math inline">\(\beta\)</span>; what we have obtained is <span class="math display">\[X^{\prime} X \hat{\beta}=X^{\prime} y\]</span></p>
+<p>So, <span class="math display">\[\hat{\beta}=\left(X^{\prime} X\right)^{-1} X^{\prime} y\]</span></p>
+<p>Solves our minimization problem and <span class="math inline">\(\hat{\beta}=\left[\hat{\beta}_{0}, \hat{\beta}_{1}, \hat{\beta}_{2}, \cdots ,\hat{\beta}_{K}\right]^{\prime}\)</span> contains our parameter estimates.</p>
+<blockquote class="note-block">
+<p><strong>Exercise.</strong> Reconsider the Simple Linear model <span class="math inline">\(y=\beta_{0}+\beta_{1} x+e\)</span> and show that the <span class="math inline">\(\hat{\beta}=\left(X^{\prime} X\right)^{-1} X^{\prime} y\)</span> works in estimating <span class="math inline">\(\beta_{0}\)</span> and <span class="math inline">\(\beta_{1}\)</span> (<em>i.e.</em>, while finding <span class="math inline">\(\hat{\beta}_{0}\)</span> and <span class="math inline">\(\hat{\beta}_{1}\)</span> ).</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> <span class="math display">\[\begin{align*}
+            &amp; X^{\prime} X=\left[\begin{array}{cc}
+                n &amp; \Sigma x_{i} \\
+                \Sigma x_{i} &amp; \Sigma x_{i}^{2}
+            \end{array}\right] \\
+            &amp; X^{\prime} y=\left[\begin{array}{l}
+                \sum y_{i} \\
+                \sum x_{i} y_{i}
+            \end{array}\right] \\
+            &amp; \left(X^{\prime} X\right)^{-1}=\frac{1}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}} \left[\begin{array}{cc}
+                \sum x_{i}^{2} &amp; -\Sigma x_{i} \\
+                -\Sigma x_{i} &amp; n
+            \end{array}\right]
+\end{align*}\]</span></p>
+<p>So, <span class="math display">\[\hat{\beta}=\frac{1}{n \sum x_{i}^{2}-\left(\Sigma x_{i}\right)^{2}}\left[\begin{array}{cc}
+            \Sigma x_{i}^{2} &amp; -\Sigma x_{i} \\
+            -\Sigma x_{i} &amp; n
+        \end{array}\right]\left[\begin{array}{c}
+            \Sigma y_{i} \\
+            \Sigma x_{i} y_{i}
+        \end{array}\right]\]</span></p>
+<p>So, <span class="math display">\[\begin{align*}
+            &amp; \hat{\beta}_{0}=\frac{\sum x_{i}^{2} \sum y_{i}-\sum x_{i} \sum x_{i} y_{i}}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}} \\
+            &amp; \hat{\beta}_{1}=\frac{-\sum x_{i} \sum y_{i}+n \sum x_{i} y_{i}}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}}=\frac{n \sum x_{i} y_{i}-\sum x_{i} \sum y_{i}}{n \sum x_{i}^{2}-\left(\sum x_{i}\right)^{2}}
+\end{align*}\]</span></p>
+<p>Checking back our earlier solution, we verify that <span class="math inline">\(\hat{\beta}=\left(X^{\prime} X\right)^{-1} X^{\prime} y\)</span> works well.</p>
+</blockquote>
+<p>Question: Write and solve the Least squares estimation problem for <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+e_{i}\]</span> that is, a model with a constant term <span class="math inline">\(\left(\beta_{0}\right)\)</span> and two explanatory variables.</p>
+<blockquote class="note-block">
+<p><strong>Solution.</strong> Solution: Left as self-study.</p>
+</blockquote>
+</blockquote>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>As you have noticed, we used/devised the term <span class="math inline">\(\left(X^{\prime} X\right)^{-1}\)</span> in solving our estimation problem: Think about what ensures the invertibility of <span class="math inline">\(X^{\prime} X\)</span>? In your future learning and practice this will be a central technical issue to address many times.</p></div></aside>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Assumptions of the Multiple Linear regression model</p>
+<p>[MLR1.] <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\cdots+\beta_{k} x_{i k}+e_{i}\]</span></p>
+<p>[MLR2.] <span class="math display">\[\operatorname{E}\!\left(y_{i}\right)=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\cdots+\beta_{k} x_{i k} \Longleftrightarrow \operatorname{E}\!\left(e_{i}\right)=0\]</span></p>
+<p>[MLR3.] <span class="math display">\[\operatorname{Var}\left(y_{i}\right)=\operatorname{Var}\left(e_{i}\right)=\sigma^{2}\]</span></p>
+<p>[MLR4.] <span class="math display">\[Cov\left(y_{i}, y_{j}\right)=Cov\left(e_{i}, e_{j}\right)=0,\quad i\neq j\]</span></p>
+<p>[MLR5.] The values of <span class="math inline">\(x_{i k}\)</span> are not random and are not exact linear functions of other explanatory variables.</p>
+<p>[MLR6.] <span class="math display">\[y_{i} \sim \operatorname{Normal}\left(\beta_{0}+\beta_{1} x_{i 1}+\cdots+\beta_{K} x_{i K}, \sigma^{2}\right) \Leftrightarrow e_{i} \sim \operatorname{Normal}(0, \sigma^{2})\]</span></p></div></aside>
+<h2 id="goodness-of-fit">Goodness of fit</h2>
+<p>Suppose we have the following model:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; y_{i}=\overbrace{\hat{\beta}_{0}+\hat{\beta}_{1} x_{i}}^{\hat{y}_{i}}+e_{i}=\hat{y}_{i}+e_{i} \\
+\end{align*}\]</span></p>
+<p>Observe that <span class="math display">\[\begin{align*}
+    &amp; y_{i}-\bar{y}=\hat{y}_{i}-\bar{y}+e_{i} \\
+\end{align*}\]</span></p>
+<p>and consider the quantity <span class="math inline">\(\sum\left(y_{i}-\bar{y}\right)^{2}\)</span>: This quantity is called ’Total Sum of Squares’. In what follows, we decompose it into other useful quantities:</p>
+<p><span class="math display">\[\begin{align*}
+    \sum\left(y_{i}-\bar{y}\right)^{2}=&amp;\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}+2\sum\left(\hat{y}_{i}-\bar{y}\right)e_{i}+\sum e_{i}^{2}\\
+\end{align*}\]</span></p>
+<p>Reordering the terms in the last expression:</p>
+<p><span class="math display">\[\begin{align*}
+    \sum\left(y_{i}-\bar{y}\right)^{2}=&amp;\sum(\hat{y}_{i}-\bar{y}+e_{i})^2\\
+    =&amp;\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}+\sum e_{i}^{2}+2\underbrace{\sum\left(\hat{y}_{i}-\bar{y}\right)e_{i}}_{0}\\
+    \sum\left(y_{i}-\bar{y}\right)^{2}=&amp;\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}+\sum e_{i}^{2}\\
+\end{align*}\]</span></p>
+<p>is obtained. In this expression,</p>
+<p><span class="math display">\[\begin{align*}
+    \underbrace{\sum\left(y_{i}-\bar{y}\right)^{2}}_{TSS}=&amp;\underbrace{\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}}_{ESS}+\underbrace{\sum e_{i}^{2}}_{RSS}\\
+\end{align*}\]</span></p>
+<p><span class="math inline">\(TSS\)</span>, <span class="math inline">\(ESS\)</span> and <span class="math inline">\(RSS\)</span> stand for:</p>
+<ul>
+<li><p><span class="math inline">\(TSS\)</span>: Total Sum of Squares</p></li>
+<li><p><span class="math inline">\(ESS\)</span>: Explained Sum of Squares</p></li>
+<li><p><span class="math inline">\(RSS\)</span>: Residual Sum of Squares</p></li>
+</ul>
+<p>Notice that the Total Sum of Squares <span class="math inline">\(\sum\left(y_{i}-\bar{y}\right)^{2}\)</span> is nothing but the variance of <span class="math inline">\(y\)</span> multiplied by <span class="math inline">\(n\)</span> :</p>
+<p><span class="math display">\[TSS=\sum\left(y_{i}-\bar{y}\right)^{2}=n\left(\frac{1}{n} \sum\left(y_{i}-\bar{y}\right)^{2}\right)\]</span></p>
+<p>Explained Sum of Squares <span class="math inline">\(\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}\)</span> measures the sum of squared deviations of our estimated values of <span class="math inline">\(y\)</span> (namely <span class="math inline">\(\hat{y}_{i}\)</span> ) from <span class="math inline">\(\bar{y}\)</span> (namely the unconditional mean of our dependent variable <span class="math inline">\(y\)</span> ). As <span class="math inline">\(\hat{y}_{i}\)</span> values are implied by our model’s explanatory variables <span class="math inline">\(\left(x_{1}, x_{2}, \ldots, x_{K}\right)\)</span>, the <span class="math inline">\(ESS\)</span> measures the portion of <span class="math inline">\(TSS\)</span> that we explained. Residual Sum of Squares, then, measures the portion of <span class="math inline">\(TSS\)</span> that could not be explained. The Coefficient of Determination <span class="math inline">\(R^{2}\)</span> is the fraction of variation in <span class="math inline">\(y\)</span> explained by our knowledge of <span class="math inline">\(x\)</span>: <span class="math display">\[\begin{align*}
+    R^{2}=\frac{ESS}{TSS}=&amp;\frac{\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}}{\sum\left(y_{i}-\bar{y}\right)^{2}}\\
+    =&amp;1-\frac{RSS}{TSS} \\
+    =&amp;1-\frac{\sum \hat{e}_{i}^{2}}{\sum\left(y_{i}-\bar{y}\right)^{2}}
+\end{align*}\]</span></p>
+<p>Note that, if the model does not have a constant term (that is <span class="math inline">\(\beta_{0}\)</span> is omitted), then the measure <span class="math inline">\(R^{2}\)</span> is not appropriate anymore. When the constant term is omitted, <span class="math display">\[\sum\left(y_{i}-\bar{y}\right)^{2} \neq \sum\left(\hat{y}_{i}-\bar{y}\right)^{2}+\sum e_{i}^{2}\]</span></p>
+<p>A bad habit of <span class="math inline">\(R^{2}\)</span> is that it tends to somehow increase upon the inclusion of additional explanatory variables (in fact, when their t-statistics exceed <span class="math inline">\(1\)</span> in absolute value: we will see in subsequent sections) in a model. Does this mean we should continue adding more and more explanatory variables to our model ’just to push up <span class="math inline">\(R^{2}\)</span>’? The answer is quite the opposite: we must see the inclusion of more variables as a cost (after all we want to come up with a parsimonious model). Then, we need to balance the benefits of more explanatory variables (enhanced <span class="math inline">\(ESS\)</span>) with the cost of including them.</p>
+<p>The Adjusted Coefficient of Determination <span class="math inline">\(\left(\bar{R}^{2}\right)\)</span> serves that purpose: <span class="math display">\[\bar{R}^{2}=1-\frac{RSS /(n-K-1)}{TSS/(n-1)}\]</span></p>
+<p>Notice that: <span class="math display">\[\bar{R}^{2}=1-\left(1-R^{2}\right)\left(\frac{n-1}{n-K-1}\right)\]</span></p>
+<p>Also keep in mind that neither <span class="math inline">\(R^{2}\)</span> nor <span class="math inline">\(\bar{R}^{2}\)</span> has a statistical distribution. So, they are not directly and formally testable. Though, a simple arithmetic reorganization of <span class="math inline">\(\bar{R}^{2}\)</span> resembles an <span class="math inline">\(F\)</span> test score (test statistic) as we will consider very soon.</p>
+<h2 id="handling-statistical-uncertainty-calculation-of-variances-and-covariances-associated-with-a-multiple-linear-regression-model">Handling statistical uncertainty: calculation of variances and covariances associated with a Multiple Linear Regression model</h2>
+<p>As stated before in "Our approach to teaching/learning’, up to here we maintained a naive and mechanical view of the Linear Regression modeling. In that, we deliberately, avoided calculations and discussions of the measures of dispersion or co-dispersion associated with our models. Now, it is the time to turn to reality. After all, <span class="math inline">\(e_{i}\)</span> sequence has a certain statistical distribution, so does <span class="math inline">\(y_{i}\)</span>. As we will formally study under the heading of ’Ideal econometric conditions: Gauss-Markov assumptions’, the <span class="math inline">\(e_{i}\)</span> terms have: <span class="math display">\[e_{i} \sim \operatorname{Normal}(0, \sigma^{2})\]</span> that is, a Normal (Gaussian) distribution with a mean of zero (<span class="math inline">\(0\)</span>) and constant (and preferably finite) variance.</p>
+<p>As a consequence <span class="math inline">\(y_i\)</span> values have: <span class="math display">\[y_{i} \sim \operatorname{Normal}(\beta_{0}+\beta_{1} x_{1}+\cdots+\beta_{K} x_{K}, \sigma^{2})\]</span></p>
+<p>Intuitively, the mean of <span class="math inline">\(y_{i}\)</span> depends on (is conditional on) <span class="math inline">\(x_{1}, x_{2}, \ldots, x_{K}\)</span> (along with their parameters); while variance of <span class="math inline">\(y\)</span> simply mimics that of <span class="math inline">\(e\)</span> (by the very construction of our analytical framework).</p>
+<p>The key thing to understand now is the variability of our parameter estimates: once they are obtained from a stochastic/ random data set, it is natural/ trivial to expect each of our estimators to have a nonzero variance and each pair of our estimators to have a covariance.</p>
+<p>We devote this section to some rigorous treatment of what we call a ’variance-covariance’ matrix.</p>
+<p>Let us begin from <span class="math inline">\(e \sim \operatorname{Normal}(0, \sigma^{2})\)</span>. Once we assume the error terms to have a Normal distribution with a mean of zero (<span class="math inline">\(0\)</span>) and a variance of <span class="math inline">\(\sigma^{2}\)</span>, we may proceed to the following <strong>Q&amp;A</strong> style mathematical elaboration:</p>
+<p><strong>Q</strong>: Do we know the value of <span class="math inline">\(\sigma^{2}\)</span> ?</p>
+<p><strong>A</strong>: No, it belongs to the population of <span class="math inline">\(e_i\)</span>’s. But, we only have a sample of <span class="math inline">\(e_{i}\)</span> ’s, namely <span class="math inline">\(\hat{e}_{i}\)</span> ’s.</p>
+<p><strong>Q</strong>: Can we use those <span class="math inline">\(\hat{e}_{i}\)</span> ’s to estimate <span class="math inline">\(\sigma^{2}\)</span>, that is to obtain <span class="math inline">\(\hat{\sigma}^{2}\)</span> ?</p>
+<p><strong>A</strong>: Yes, the formula for <span class="math inline">\(\hat{\sigma}^{2}\)</span> is: <span class="math display">\[\hat{\sigma}^{2}=\frac{\sum \hat{e}_{i}^{2}}{n-(K+1)}\]</span></p>
+<p><strong>Q</strong>: can we express <span class="math inline">\(\hat{\sigma}^{2}\)</span> using matrix notation?</p>
+<p><strong>A</strong>: Yes, the expression is: <span class="math display">\[\hat{\sigma}^{2}=\frac{\hat{e}^{\prime} \hat{e}}{n-(K+1)}=\frac{(y-X \beta)^{\prime}(y-X \beta)}{n-(K+1)}\]</span></p>
+<p><strong>Q</strong>: What about the <span class="math inline">\(Cov\left(\hat{\beta}_{i}, \hat{\beta}_{j}\right)\)</span> values, can we calculate them?</p>
+<p><strong>A</strong>: Sure, in matrix notation, <span class="math display">\[Cov(\hat{\beta})=\operatorname{E}\!\left((\hat{\beta}-\beta)(\hat{\beta}-\beta)^{\prime}\right)=\sigma^{2}\left(X^{\prime} X\right)^{-1}\]</span></p>
+<p><strong>Q</strong>: What about the distribution of <span class="math inline">\(\hat{\beta}\)</span> ?</p>
+<p><strong>A</strong>: <span class="math display">\[\hat{\beta} \sim \operatorname{Normal}(\beta, \sigma^{2}\left(X^{\prime} X)^{-1}\right)\]</span></p>
+<p><strong>Q</strong>: What does this mean?</p>
+<p><strong>A</strong>: First, each parameter estimate is unbiased, <span class="math inline">\(\operatorname{E}\!\left(\hat{\beta}\right)=\beta\)</span>. Second, the variances are ruled by <span class="math inline">\(\sigma^{2}\left(X^{\prime}X\right)^{-1}\)</span>.</p>
+<p><strong>Q</strong>: How is the structure of the variance-covariance matrix?</p>
+<p><strong>A</strong>: <span class="math display">\[\begin{align*}
+    \operatorname{Cov}(\hat{\beta})
+    &amp;= \operatorname{E}\!\left((\hat{\beta}-\beta)\left(\hat{\beta}-\beta\right)^{\prime}\right) \\
+    &amp;=\left[\begin{array}{ccc}
+        \operatorname{Var}\left(\hat{\beta}_{0}\right) Cov\left(\hat{\beta}_{0}, \hat{\beta}_{1}\right) &amp; \cdots &amp; Cov\left(\hat{\beta}_{0}, \hat{\beta}_{K}\right) \\
+        Cov\left(\hat{\beta}_{0}, \hat{\beta}_{1}\right) \operatorname{Var}\left(\hat{\beta}_{1}\right) &amp; \cdots &amp; Cov\left(\hat{\beta}_{1}, \hat{\beta}_{K}\right) \\
+        \quad \cdots \quad &amp; \quad \cdots \quad &amp; \quad \cdots \quad \\
+        Cov\left(\hat{\beta}_{0}, \hat{\beta}_{K}\right) Cov\left(\hat{\beta}_{1}, \hat{\beta}_{K}\right) &amp; \cdots &amp; \operatorname{Var}\left(\hat{\beta}_{K}\right)
+    \end{array}\right]
+\end{align*}\]</span></p>
+<p><span class="math display">\[\begin{align*}
+    &amp; =\left[\begin{array}{cccc}
+        E\left(\hat{\beta}_{0}-\beta_{0}\right)^{2} &amp; E\left(\hat{\beta}_{0}-\beta_{0}\right)\left(\hat{\beta}_{1}-\beta_{1}\right) &amp; \cdots &amp; E\left(\hat{\beta}_{0}-\beta_{0}\right)\left(\hat{\beta}_{K}-\beta_{K}\right) \\
+        E\left(\hat{\beta}_{0}-\beta_{0}\right)\left(\hat{\beta}_{1}-\beta_{1}\right) &amp; E\left(\hat{\beta}_{1}-\beta_{1}\right)^{2} &amp; \cdots &amp; E\left(\hat{\beta}_{1}-\beta_{1}\right)\left(\hat{\beta}_{K}-\beta_{K}\right) \\
+        &amp; &amp; &amp; \\
+        E\left(\hat{\beta}_{0}-\beta_{0}\right)\left(\hat{\beta}_{K}-\beta_{K}\right) &amp; E\left(\hat{\beta}_{1}-\beta_{1}\right)\left(\hat{\beta}_{K}-\beta_{K}\right) &amp; \cdots &amp; E\left(\hat{\beta}_{K}-\beta_{K}\right)^{2}
+    \end{array}\right] \\
+    &amp; =\sigma^{2}\left(X^{\prime} X\right)^{-1}=\sigma^{2}\left[\begin{array}{cccc}
+        n &amp; \sum x_{i 1} &amp; \cdots &amp; \Sigma_{x_{i K}} \\
+        \Sigma x_{i 1} &amp; \Sigma x_{i 1}^{2} &amp; \cdots &amp; \Sigma_{x_{i 1} x_{i K}} \\
+        \vdots &amp; &amp; &amp; \\
+        \Sigma x_{i K} &amp; \Sigma x_{i 1} x_{i K} &amp; \cdots &amp; \Sigma x_{i K}^{2}
+    \end{array}\right]^{-1}
+\end{align*}\]</span></p>
+<p><strong>Q</strong>: But, we do not know the value of <span class="math inline">\(\sigma^{2}\)</span>?</p>
+<p><strong>A</strong>: Then, substitute <span class="math inline">\(\hat{\sigma}^{2}\)</span> for it: <span class="math display">\[\hat{\operatorname{Cov}}(\beta)=\hat{\sigma}^{2}\left(X^{\prime} X\right)^{-1}\]</span></p>
+<p><strong>Q</strong>: Does that mean we will be using the estimated values of variances and covariances?</p>
+<p><strong>A</strong>: Sure. This is what we have been doing since the beginning of our ECON 222 journey.</p>
+<p><strong>Q</strong>: Are we now ready to dive into the fascinating world of statistical inference over our estimated models?</p>
+<p><strong>A</strong>: Very much, indeed.</p>
+<p><strong>Q</strong>: Are you an AI?</p>
+<p><strong>A</strong>: No. Are you?</p>
+<h2 id="statistical-inference">Statistical inference</h2>
+<p>We have studied/learned up to this point:</p>
+<ul>
+<li><p>Probability basics and a rich-enough collection of well-known statistical distributions</p></li>
+<li><p>Point estimators of distributional parameters, and the fundamentals of statistical inference (confidence intervals and hypothesis testing)</p></li>
+<li><p>Structure, formation and estimation of Simple Linear Regression and Multiple Linear Regression models</p></li>
+</ul>
+<p>Now, we are ready to place our estimated models under some serious scrutiny. Using the inferential tools that we learned, we will evaluate, test and scientifically question our regression models.</p>
+<p>In a bold fashion, we can say that what we did up to here (i.e., estimating regression models) is no more than the half of the job. To have the job actually done, we need to delve into the following tasks:</p>
+<ol>
+<li><p>Estimating confidence intervals for individual model parameters <span class="math inline">\(\beta_{i}\)</span></p></li>
+<li><p>Estimating confidence intervals for linear combinations of (more than one) model parameters</p></li>
+<li><p>Conducting hypothesis tests for individual model parameters <span class="math inline">\(\beta_{i}\)</span></p></li>
+<li><p>Conducting hypothesis tests for linear combinations of (more than one) model parameters</p></li>
+<li><p>Conducting hypothesis tests for all of our model parameters at once</p></li>
+<li><p>Conducting hypothesis tests for specific subsets of our model parameters at once</p></li>
+</ol>
+<p>Now, let us give examples to each category of tasks listed above. To do this, suppose we have the following economic model: <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}\]</span></p>
+<p>Recall that, this is our model written for the population and we turn it into a statistical model (written again for the population) by introducing the statistical error (disturbance, sometimes ’shock’) terms: <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}\]</span> where <span class="math inline">\(e_i \sim \operatorname{Normal}(0, \sigma^{2})\)</span>. As you know well now, we do not know the true values (population values of <span class="math inline">\(\beta_j\)</span> ’s). So, we will estimate the model using a sample of <span class="math inline">\(n\)</span> observations and the Least Squares technique.</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}, \\
+    &amp; \qquad i=1,2, \ldots, n, e_{i} \sim \operatorname{Normal}\left(0, \sigma^{2}\right)
+\end{align*}\]</span></p>
+<p>Provided that everything goes well on the paper and in the computer, we will end up with a rich set of estimates:</p>
+<ul>
+<li><p>Estimates of model parameters: <span class="math inline">\(\hat{\beta}_{0}\)</span>, <span class="math inline">\(\hat{\beta}_{1}\)</span>, <span class="math inline">\(\hat{\beta}_{2}\)</span>, <span class="math inline">\(\hat{\beta}_{3}\)</span>, <span class="math inline">\(\hat{\beta}_{4}\)</span></p></li>
+<li><p>Estimated sequence of the dependent variable: <span class="math inline">\(\hat{y}_{i}\)</span></p></li>
+<li><p>Estimated sequence of error terms: <span class="math inline">\(\hat{e}_{i}\)</span></p></li>
+<li><p>Estimated model variance: <span class="math display">\[\hat{\sigma}^{2}=\frac{\hat{e}^{\prime} \hat{e}}{n-(K+1)} \quad \left(\text{here, }\frac{\hat{e}^{\prime} \hat{e}}{n-5}\right)\]</span></p></li>
+<li><p>Estimated "variance-covariance matrix: <span class="math display">\[\hat{Cov}(\beta)=\hat{\sigma}^{2}\left(X^{\prime} X\right)^{-1}\]</span></p></li>
+</ul>
+<p>Now, suppose the following claims and/or questions come from an academic/ technical colleague. (Needless to say, even when there is no criticizing colleague around, we need to put these claims on our own and heavily test our models):</p>
+<ol>
+<li><p>Is <span class="math inline">\(0.4\)</span> a viable value for <span class="math inline">\(\beta_{1}\)</span>, with respect to a <span class="math inline">\(95 \%\)</span> confidence interval of <span class="math inline">\(\beta_{1}\)</span> ?</p></li>
+<li><p>Is <span class="math inline">\(0.7\)</span> a viable value for <span class="math inline">\(\beta_{1}+\beta_{2}\)</span>, with respect to a <span class="math inline">\(95 \%\)</span> confidence interval of <span class="math inline">\(\beta_{1}+\beta_{2}\)</span> ?</p></li>
+<li><p>Is <span class="math inline">\(\beta_{3}\)</span> equal zero or not; how do we know <span class="math inline">\(x_{3}\)</span> is an important/significant explanatory variable?</p></li>
+<li><p>Is <span class="math inline">\(\beta_{3}+\beta_{4}\)</span> equal one or not?</p></li>
+<li><p>Is <span class="math inline">\(\beta_{1}=\beta_{2}=\beta_{3}=\beta_{4}=0\)</span>; how do we know our explanatory variables <span class="math inline">\(x_{1}, x_{2}, x_{3}\)</span> and <span class="math inline">\(x_{4}\)</span> matter as a whole?</p></li>
+<li><p>Is <span class="math inline">\(\beta_{1}=\beta_{2}=0\)</span>; how do we know the explanatory variables <span class="math inline">\(x_{1}\)</span> and <span class="math inline">\(x_{2}\)</span> matter together?</p></li>
+</ol>
+<p>Our road map to assess these questions begins with formulating these questions/claims in some formal notation:</p>
+<p>Following the same order as above:</p>
+<ol>
+<li><p>We will calculate a <span class="math inline">\(95 \%\)</span> C.I. for <span class="math inline">\(\beta_{1}\)</span> and will check if <span class="math inline">\(0.4\)</span> belongs to the calculated interval. This is simply done as: <span class="math display">\[\operatorname{P}\!\left(\hat{\beta}_{1}-t_{c} \operatorname{se}\left(\hat{\beta}_{1}\right) \leq \beta_{1} \leq \hat{\beta}_{1}+t_{c} \operatorname{se}\left(\hat{\beta}_{1}\right)\right)=1-\alpha\]</span></p></li>
+<li><p>We will calculate a <span class="math inline">\(95 \%\)</span> C.I. for <span class="math inline">\(\beta_{1}+\beta_{2}\)</span> and will check if <span class="math inline">\(0.7\)</span> belongs to the calculated interval. <span class="math display">\[\operatorname{P}\!\left(\hat{\beta}_{1}+\hat{\beta}_{2}-t_{c} \operatorname{se}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right) \leq \beta_{1}+\beta_{2} \leq \hat{\beta}_{1}+\hat{\beta}_{2}+t_{c} \operatorname{se}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)\right)=1-\alpha\]</span> Here, we apparently need to calculate <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)\)</span>. Using our knowledge from ECON 221: <span class="math display">\[\operatorname{Var}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)=\operatorname{Var}\left(\hat{\beta}_{1}\right)+2Cov(\hat{\beta}_{1},\hat{\beta}_{2})+\operatorname{Var}\left(\hat{\beta}_{2}\right)\]</span> where <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}\right)\)</span>, <span class="math inline">\(Cov(\hat{\beta}_{1},\hat{\beta}_{2})\)</span> and <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{2}\right)\)</span> are straightforwardly obtained during the estimation of the model. Once <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)\)</span> is at hand, <span class="math inline">\(se(\hat{\beta}_{1}+\hat{\beta}_{2})=\sqrt{\operatorname{Var}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)}\)</span> yields the required standard error.</p></li>
+<li><p>We will conduct the test <span class="math display">\[\begin{align*}
+        &amp; H_{0}: \beta_{3}=0 \\
+        &amp; H_{1}: \beta_{3} \neq 0
+\end{align*}\]</span> Distribution of the test statistic: <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}-\beta_{3}}{\sqrt{\operatorname{Var}\left(\hat{\beta}_{3}\right)}} \sim t_{(n-K-1)}
+\end{align*}\]</span> Calculation of the test statistic: <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}-\beta_{3}^{0}}{\operatorname{se}\left(\hat{\beta}_{3}\right)} \sim t_{(n-K-1)} \\
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}-0}{\operatorname{se}\left(\hat{\beta}_{3}\right)} \sim t_{(n-K-1)} \\
+\end{align*}\]</span></p></li>
+<li><p>We will conduct the test <span class="math display">\[\begin{align*}
+        &amp; H_{0}: \beta_{3}+\beta_{4}=1 \\
+        &amp; H_{1}: \beta_{3}+\beta_{4} \neq 1
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}+\hat{\beta}_{4}-(\beta_{3}+\beta_{4})}{\sqrt{\operatorname{Var}\left(\hat{\beta}_{3}+\hat{\beta}_{4}\right)}} \sim t_{(n-K-1)}
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}+\hat{\beta}_{4}-(\beta_{3}+\beta_{4})^{0}}{\operatorname{se}\left(\hat{\beta}_{3}+\hat{\beta}_{4}\right)} \sim t_{(n-K-1)} \\
+\end{align*}\]</span> <span class="math display">\[\begin{align*}
+        &amp; \frac{\hat{\beta}_{3}+\hat{\beta}_{4}-1}{\operatorname{se}\left(\hat{\beta}_{3}+\hat{\beta}_{4}\right)} \sim t_{(n-K-1)} \\
+\end{align*}\]</span> <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{3}+\hat{\beta}_{4}\right)\)</span> will be treated as outlined above for the case of <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}+\hat{\beta}_{2}\right)\)</span>. Note that this test can also be conducted as an <span class="math inline">\(F\)</span> test, as we will cover in our class discussions.</p></li>
+<li><p>We will conduct the test <span class="math display">\[\begin{array}{ll}
+        H_{0}: &amp; \beta_{1}=\beta_{2}=\beta_{3}=\beta_{4}=0 \\
+        H_{1}: &amp; \exists \beta_{i} \neq 0
+    \end{array}\]</span> Total sum of squares <span class="math inline">\(TSS\)</span> being <span class="math inline">\(\sum\left(y_{i}-\bar{y}\right)^{2}\)</span>, explained sum of squares <span class="math inline">\(ESS\)</span> being <span class="math inline">\(\sum\left(\hat{y}_{i}-\bar{y}\right)^{2}\)</span> and residual sum of squares <span class="math inline">\(RSS\)</span> being <span class="math inline">\(\sum\hat{e}_{i}^{2}\)</span>: <span class="math display">\[\frac{(TSS-RSS)/K}{RSS/(n-K-1)} \sim F_{(K, n-K-1)}\]</span></p></li>
+<li><p>We will conduct the test <span class="math display">\[\begin{align*}
+        H_{0}:&amp; \beta_{1}=\beta_{2}=0 \\
+        H_{1}:&amp; \beta_{1} \neq 0 \text{ or } \beta_{2} \neq 0
+\end{align*}\]</span> <span class="math inline">\(J\)</span> being the number of joint hypotheses, <span class="math inline">\(RSS_R\)</span> being the <span class="math inline">\(RSS\)</span> for the restricted model and <span class="math inline">\(RSS_U\)</span> being the <span class="math inline">\(RSS\)</span> for the unrestricted model: <span class="math display">\[\frac{\left(RSS_{R}-RSS_{U}\right)/J}{RSS_{U}/(n-K-1)} \sim F_{(J,n-K-1)}\]</span> Note / clarify again that <span class="math inline">\(RSS_{U}\)</span> is the <span class="math inline">\(RSS\)</span> value of the unrestricted, i.e., full model, which is: <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}\]</span> where, <span class="math inline">\(RSS_{R}\)</span> is the <span class="math inline">\(RSS\)</span> value of the restricted model, which is: <span class="math display">\[y_{i}=\beta_{0}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}\]</span> equivalently of: <span class="math display">\[y_{i}=\beta_{0}+0\cdot x_{i 1}+0\cdot x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}\]</span></p>
+<p>Returning to our previous hypothesis test: <span class="math display">\[\begin{array}{ll}
+        H_{0}: &amp; \beta_{1}=\beta_{2}=\beta_{3}=\beta_{4}=0 \\
+        H_{1}: &amp; \exists \beta_{i} \neq 0
+    \end{array}\]</span> you will notice that the restricted model is: <span class="math display">\[y_{i}=\beta_{0}+e_{i}\]</span> or <span class="math display">\[y_{i}=\beta_{0}+0\cdot x_{i 1}+0\cdot x_{i 2}+0\cdot x_{i 3}+0\cdot x_{i 4}+e_{i}\]</span> against the unrestricted (full) model of: <span class="math display">\[y_{i}=\beta_{0}+\beta_{1} x_{i 1}+\beta_{2} x_{i 2}+\beta_{3} x_{i 3}+\beta_{4} x_{i 4}+e_{i}\]</span> Herein, <span class="math inline">\(RSS_{R}\)</span> becomes the <span class="math inline">\(TSS\)</span> of the full model (verify yourself), <span class="math inline">\(RSS_{U}\)</span> becomes the <span class="math inline">\(RSS\)</span> of the full model (should be trivial) and <span class="math inline">\(J\)</span> becomes <span class="math inline">\(K\)</span>. Then, the equivalence between <span class="math display">\[\frac{\left(RSS_{R}-RSS_{U}\right)/J}{RSS_{U}/(n-K-1)}\sim F_{(J,n-K-1)}\]</span> and <span class="math display">\[\frac{(TSS-RSS)/K}{RSS/(n-K-1)}\sim F_{(K,n-K-1)}\]</span> becomes apparent.</p></li>
+</ol>
+<p>We will now use a model estimated on a computer to exemplify each of the cases above:<br />
+<strong>[To be distributed as a handout]</strong></p>
+<h2 id="essence-of-the-gauss-markov-assumptions">Essence of the Gauss-Markov assumptions</h2>
+<p>Having studied the mechanical aspects of Linear Regression models, now it is the time to establish the conditions under which a linear regression model is viable with workable results. As we often call it ’ideal econometric conditions’, the Gauss-Markov assumptions level the field for us. If a model abides by these assumptions, i.e., if a model has been formed so as to hold the Gauss-Markov assumptions, then it is a good econometric model.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>Gauss-Markov assumptions</p>
+<ol>
+<li><p>Linearity in parameters: The derivative of the <span class="math inline">\(y\)</span> with respect to the parameters should not be a function of the parameters. Analytical solutions for the parameter estimates (coefficients) require this assumption and without it one needs numerical methods to solve for coefficients.</p></li>
+<li><p>Random sampling (non-stochastic <span class="math inline">\(x\)</span>): The sample should be so randomly picked from the population that it is representative of the population. This has two advantages</p>
+<ul>
+<li><p>The results we get from the sample can be generalized to the whole population</p></li>
+<li><p>Our knowledge of <span class="math inline">\(x\)</span> about the population can be applied in the sample so it is as if you know the sample <span class="math inline">\(x\)</span> too.</p></li>
+</ul></li>
+<li><p>Variation in <span class="math inline">\(x\)</span>: Econometrics analyzes how <span class="math inline">\(y\)</span> changes with respect to <span class="math inline">\(x\)</span>; for this <span class="math inline">\(x\)</span> needs to change.</p></li>
+<li><p>Exogeneity: <span class="math inline">\(\operatorname{E}\!\left(e \mid x\right)=\operatorname{E}\!\left(e\right)=0\)</span>. Knowledge of <span class="math inline">\(x\)</span> does not improve expectation of <span class="math inline">\(e\)</span> as they will be independent of each other.</p></li>
+<li><p>The shocks to each observation are coming from the same distribution independently and identically: <span class="math inline">\(\operatorname{Var}\left(e_i\right)=\sigma^{2} \text{,} \quad \forall i\)</span> and <span class="math inline">\(Cov(e_i,e_j)=0 \text{,} \quad \forall i \neq j\)</span></p></li>
+<li><p><span class="math inline">\(e_i \sim \operatorname{Normal}(0, \sigma^{2}) \Rightarrow y_{i} \sim \operatorname{Normal}(\beta_{0}+\beta_{1} x_{i}, \sigma^{2})\)</span></p></li>
+</ol></div></aside>
+<p>Now we can review how good is our LS estimator under these conditions. Consider the Simple Linear regression model <span class="math inline">\(y_{i}=\beta_{0}+\beta_{1} x_{i}+e_{i}\)</span> and consider the Gauss-Markov assumptions. Let us now try to see how good is our LS estimator under these assumptions. Recall that <span class="math inline">\(\hat{\beta}_{1}\)</span> is:</p>
+<p><span class="math display">\[\hat{\beta}_{1}=\frac{\sum\left(x_{i}-\bar{x}\right)\left(y_{i}-\bar{y}\right)}{\sum\left(x_{i}-\bar{x}\right)^{2}}\]</span></p>
+<p>which can also be written as:</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1} &amp; =\frac{\sum\left(x_{i}-\bar{x}\right) y_{i}}{\sum\left(x_{i}-\bar{x}\right) x_{i}} \\
+    &amp; =\frac{\sum\left(x_{i}-\bar{x}\right)\left(\beta_{0}+\beta_{1} x_{i}+e_{i}\right)}{\sum\left(x_{i}-\bar{x}\right) x_{i}} \\
+    &amp; =\frac{\beta_{0} \sum\left(x_{i}-\bar{x}\right)+\beta_{1} \sum\left(x_{i}-\bar{x}\right) x_{i}+\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right) x_{i}}
+\end{align*}\]</span></p>
+<p>As <span class="math inline">\(\sum\left(x_{i}-\bar{x}\right)=0\)</span> (shown before), the expression becomes:</p>
+<p><span class="math display">\[\begin{align*}
+    \hat{\beta}_{1} &amp; =\beta_{1}+\frac{\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right) x_{i}} \\
+    &amp; =\beta_{1}+\frac{\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right)^{2}}
+\end{align*}\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+    E\left(\hat{\beta}_{1} \mid x\right) &amp; =E\left(\left.\beta_{1}+\frac{\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right)^{2}} \right\rvert\, x\right) \\
+    &amp; =\beta_{1}+E\left(\left.\frac{\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right)^{2}} \right\rvert\, x\right) \\
+    &amp; =\beta_{1}+\frac{\sum\left(x_{i}-\bar{x}\right) E\left(e_{i} \mid x\right)}{\sum\left(x_{i}-\bar{x}\right)^{2}}
+\end{align*}\]</span></p>
+<p>can be written since our <span class="math inline">\(x\)</span> (independent variable, explanatory variable) is non-stochastic.</p>
+<p>We also know by the Gauss-Markov assumptions that <span class="math inline">\(E\left(e_{i} \mid x\right)=0\)</span>, i.e., our knowledge of <span class="math inline">\(x\)</span> does not improve expectation of <span class="math inline">\(e\)</span>. So,</p>
+<p><span class="math display">\[E\left(\hat{\beta}_{1} \mid x\right)=\beta_{1}\]</span></p>
+<p>equivalently saying <span class="math inline">\(\hat{\beta}_{1}\)</span> is an unbiased estimator of <span class="math inline">\(\beta_{1}\)</span>.</p>
+<p>What about <span class="math inline">\(E\left(\hat{\beta}_{0} \mid x\right)\)</span> ?</p>
+<p><span class="math display">\[\begin{align*}
+    y_{i} &amp; =\beta_{0}+\beta_{1} x_{i}+e_{i} \rightarrow \bar{y}=\beta_{0}+\beta_{1} \bar{x}+\bar{e} \\
+    \hat{\beta}_{0} &amp; =\bar{y}-\hat{\beta}_{1} \bar{x} \\
+    &amp; =\beta_{0}+\beta_{1} \bar{x}+\bar{e}-\hat{\beta}_{1} \bar{x} \\
+    &amp; =\beta_{0}-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e}
+\end{align*}\]</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\begin{align*}
+    E\left(\hat{\beta}_{0} \mid x\right) &amp; =E\left(\beta_{0}-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e} \mid x\right) \\
+    &amp; =\beta_{0}-\bar{x} \underbrace{E\left(\left(\hat{\beta}_{1}-\beta_{1}\right) \mid x\right)}_{0}+\underbrace{E\left(\left.\frac{\sum e_{i}}{n} \right\rvert\, x\right)}_{0}
+\end{align*}\]</span></p>
+<p>So,</p>
+<p><span class="math display">\[E\left(\hat{\beta}_{0} \mid x\right)=\beta_{0}\]</span></p>
+<p>equivalently saying <span class="math inline">\(\hat{\beta}_{0}\)</span> is an unbiased estimator of <span class="math inline">\(\beta_{0}\)</span>.</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(\hat{\beta}_{1}\right) &amp; =\operatorname{E}\!\left((\hat{\beta}_{1}-\underbrace{E\left(\hat{\beta}_{1}\right.}_{\beta_{1}}))^{2}\right) \\
+    &amp; =E\left(\left(\frac{\sum\left(x_{i}-\bar{x}\right) e_{i}}{\sum\left(x_{i}-\bar{x}\right)^{2}}\right)^{2}\right)
+\end{align*}\]</span></p>
+<p>Expanding the expression and rearranging its terms:</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{Var}\left(\hat{\beta}_{1}\right)=E\left(\left.\frac{\sum\left(x_{i}-\bar{x}\right)^{2} e_{i}^{2}+\sum\sum\left(x_{i}-\bar{x}\right)\left(x_{j}-\bar{x}\right) e_{i} e_{j}}{\left(\sum\left(x_{i}-\bar{x}\right)^{2}\right)^{2}} \right\rvert\, x\right) \\
+    &amp; =\frac{\sum\left(x_{i}-\bar{x}\right)^{2} E\left(e_{i}^{2} \mid x\right)+\sum \sum\left(x_{i}-\bar{x}\right)\left(x_{j}-\bar{x}\right) E\left(e_{i} e_{j} \mid x\right)}{\left(\sum\left(x_{i}-\bar{x}\right)^{2}\right)^{2}}
+\end{align*}\]</span></p>
+<p>As <span class="math inline">\(E\left(e_{i}^{2} \mid x\right)=\sigma^{2}\)</span> and <span class="math inline">\(E\left(e_{i} e_{j} \mid x\right)=0\)</span>,</p>
+<p><span class="math display">\[\operatorname{Var}\left(\hat{\beta}_{1}\right)=\frac{\sigma^{2} \sum\left(x_{i}-\bar{x}\right)^{2}}{\left(\sum\left(x_{i}-\bar{x}\right)^{2}\right)^{2}}=\frac{\sigma^{2}}{\sum\left(x_{i}-\bar{x}\right)^{2}}=\frac{\sigma^{2}}{n \operatorname{Var}\left(x\right)}\]</span></p>
+<p>This expression is a Noise/Signal (i.e., a noise-to-signal) ratio expression.</p>
+<p>Examining</p>
+<p><span class="math display">\[\operatorname{Var}\left(\hat{\beta}_{1}\right)=\frac{\sigma^{2}}{n \operatorname{Var}\left(x\right)}\]</span></p>
+<p>We see that, to decrease <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}\right)\)</span>, a larger sample size <span class="math inline">\(n\)</span>, a larger <span class="math inline">\(\operatorname{Var}\left(x\right)\)</span> and a smaller <span class="math inline">\(\sigma^{2}\)</span> would help. Among these, the researcher’s choice of the sample data affects <span class="math inline">\(n\)</span> and <span class="math inline">\(\operatorname{Var}\left(x\right)\)</span>. <span class="math inline">\(\sigma^{2}\)</span>, on the other hand, is out of the researcher’s reach.</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{Var}\left(\hat{\beta}_{0}\right)=E\left(\left(\hat{\beta}_{0}-E\left(\hat{\beta}_{0}\right)^{2}\right)\right. \\
+    As \hat{\beta}_{0} &amp; =\beta_{0}-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e}: \\
+    \operatorname{Var}\left(\hat{\beta}_{0}\right) &amp; =E\left(\left(\beta_{0}-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e}-E\left(\hat{\beta}_{0}\right)^{2}\right)\right. \\
+    &amp; =E\left(\left(\beta_{0}-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e}-\beta_{0}\right)^{2}\right) \\
+    &amp; =E\left(\left(-\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{x}+\bar{e}\right)^{2}\right) \\
+    &amp; =\bar{x}^{2} E\left(\hat{\beta}_{1}-\beta_{1}\right)^{2}+E\left(\bar{e}^{2}\right)-2 \bar{x} E\left(\left(\hat{\beta}_{1}-\beta_{1}\right) \bar{e}\right)
+\end{align*}\]</span></p>
+<p>To simplify this expression observe/elaborate:</p>
+<p>(1)</p>
+<p><span class="math display">\[E\left(\hat{\beta}_{1}-\beta_{1}\right)^{2}=\operatorname{Var}\left(\hat{\beta}_{1}\right)\]</span></p>
+<p>(2)</p>
+<p><span class="math display">\[\begin{align*}
+    E\left(e^{2}\right)=E\left(\frac{\sum e_{i}}{n}\right)^{2} &amp; =\frac{1}{n^{2}} E\left(\sum e_{i}\right)^{2} \\
+    &amp; =\frac{1}{n^{2}}(E\left(\sum e_{i}^{2}\right)+\underbrace{E\left(\sum e_{i} e_{j}\right.}_{0})) \\
+    &amp; =\frac{E\left(\sum e_{i}^{2}\right)}{n^{2}} \\
+    &amp; =\frac{n \sigma^{2}}{n^{2}} \\
+    &amp; =\frac{\sigma^{2}}{n}
+\end{align*}\]</span></p>
+<p>(3) <span class="math inline">\(E\left(\hat{\beta}_{1}-\beta_{1}\right)\operatorname{E}\!\left(\bar{e}\right)=0\)</span></p>
+<p>Then,</p>
+<p><span class="math display">\[\operatorname{Var}\left(\hat{\beta}_{0}\right)=\frac{\bar{x}^{2} \sigma^{2}}{\sum\left(x_{i}-\bar{x}\right)^{2}}+\frac{\sigma^{2}}{n}\]</span> is reached. Rearranging:</p>
+<p><span class="math display">\[\begin{align*}
+    \operatorname{Var}\left(\hat{\beta}_{0}\right) &amp; =\frac{\sigma^{2}\left(n \bar{x}^{2}+\sum\left(x_{i}-\bar{x}\right)^{2}\right)}{n \sum\left(x_{i}-\bar{x}\right)^{2}} \\
+    &amp; =\frac{\sigma^{2}}{n \sum\left(x_{i}-\bar{x}\right)^{2}}\left(n \bar{x}^{2}+\sum x_{i}^{2}-2 \bar{x} \sum x_{i}+\sum \bar{x}^{2}\right) \\
+    &amp; =\frac{\sigma^{2}}{n \sum\left(x_{i}-\bar{x}\right)^{2}}\left(n x^{2}+\sum x_{i}^{2}-2 n \bar{x}^{2}+n x^{2}\right) \\
+    \operatorname{Var}\left(\hat{\beta}_{0}\right) &amp; =\sigma^{2}\left(\frac{\sum x_{i}^{2}}{n \sum\left(x_{i}-\bar{x}\right)^{2}}\right)
+\end{align*}\]</span></p>
+<p>is obtained.</p>
+<p><span class="math display">\[\begin{align*}
+    &amp; \operatorname{Var}\left(\hat{\beta}_{0}\right)=\sigma^{2}\left(\frac{\sum x_{i}^{2}}{n \sum\left(x_{i}-\bar{x}\right)^{2}}\right) \\
+    &amp; \operatorname{Var}\left(\hat{\beta}_{1}\right)=\frac{\sigma^{2}}{\sum\left(x_{i}-\bar{x}\right)^{2}} \\
+    &amp; \operatorname{Cov}\left(\hat{\beta}_{0}, \hat{\beta}_{1}\right)=\sigma^{-2}\left(\frac{-\bar{x}}{\sum\left(x_{i}-\bar{x}\right)^{2}}\right)
+\end{align*}\]</span></p>
+<p>(1) The larger the value of <span class="math inline">\(\sigma^{2}\)</span> the larger will be the variances of the estimators.</p>
+<p>(2) <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{1}\right)\)</span> will be smaller, the larger the value of <span class="math inline">\(\sum\left(x_{i}-\bar{x}\right)^{2}\)</span>. This is also true for <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{0}\right)\)</span>, but it is less evident as <span class="math inline">\(\sum x_{i}^{2}\)</span> appears in the numerator of <span class="math inline">\(\operatorname{Var}\left(\hat{\beta}_{0}\right)\)</span> expression.</p>
+<p>(3) Because the number of terms in <span class="math inline">\(\sum\left(x_{i}-\bar{x}\right)^{2}\)</span> increases in <span class="math inline">\(n\)</span> (sample size), an increase in <span class="math inline">\(n\)</span> generally leads to an increase in precision.</p>
+<h2 id="model-specification">Model Specification</h2>
+<p>There are two main approaches to model specification:</p>
+<ul>
+<li><p>Starting out small, with one or few explanatory variables; retaining statistically significant ones and expanding the variables when needed</p></li>
+<li><p>Starting out large and throwing out insignificant variables to reach the true model.</p></li>
+</ul>
+<p>Regarding either of the approaches, we need a good methodological basis. The material of the section entitled ’Statistical inference’, luckily, provides us with the toolset to establish that. The task of model specification involves a systematic sequence of hypothesis tests and evaluation of models with respect to some <em>ad hoc</em> criteria. While the <span class="math inline">\(t\)</span> tests and <span class="math inline">\(F\)</span> tests equip us to assess our models, <span class="math inline">\(R^{2}, \bar{R}^{2}\)</span>, <span class="math inline">\(AIC, BIC\)</span> (or <span class="math inline">\(SIC\)</span>) and <span class="math inline">\(HQ\)</span> information criteria further strengthen our hand to come up with parsimonious model specifications.</p>
+<p><strong>Akaike Information Criterion:</strong></p>
+<p><span class="math display">\[AIC=\ln (\sigma^{2})+\frac{2 k}{n}\]</span></p>
+<p><strong>Bayesian Information Criterion</strong> or <strong>Schwarz Information Criterion</strong> or <strong>Schwarz Criterion</strong> or <strong>Schwarz-Bayesian Criterion:</strong></p>
+<p><span class="math display">\[BIC=SIC=SC=SBC=\ln (\sigma^{2})+\frac{k\ln n}{n}\]</span></p>
+<p><strong>Hannan-Quinn Criterion:</strong> <span class="math display">\[HQ=\ln (\sigma^{2})+\frac{k\ln (\ln (n))}{n}\]</span></p>
+<p>Among the rival models, the ones with lower information criterion values are preferable to others. Therein, it is a good practice to use the same sample size while comparing models via information criteria.</p>
+<aside class="nutshell-block"><div class="nutshell-title">In a nutshell</div><div class="nutshell-content"><p>As of this point, we have a sufficient knowledge base to proceed to our first econometric practice. In what follows through the lecture notes, we mobilize our statistical knowledge on field. Note that some new formulations and/or theoretical elements can be introduced if a need arises.</p></div></aside>
+<h2 id="regression-analysis-at-work">Regression analysis at work</h2>
+<p>In this section we will put our theoretical knowledge into practice. The modeling exercises that we will consider maintain a manageable pedagogical standard, they are somehow downsized and sometimes oversimplified. Yet, they are designed to deliver the intended message of the chapter with regard to applied statistical/ econometric research.</p>
+<p>The cases we will consider are as follows:</p>
+<ul>
+<li><p><strong>Case 01</strong> State public expenditures in the US: A public finance model (Economics)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>U.S. Department of Commerce, Bureau of the Census, Government Finances in 1960, Census of Population, 1960, Census of Manufactures, 1958, Statistical Abstract of the United States, 1961.</p></li>
+<li><p>U.S. Department of Agriculture, Agricultural Statistics, 1961.</p></li>
+<li><p>U.S. Department of the Interior, Minerals Yearbook, 1960.</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>EX: Per capita state and local public expenditures (USD)</p></li>
+<li><p>ECAB: Economic ability index, in which income, retail sales, and the value of output (manufactures, mineral, and agricultural) per capita are equally weighted.</p></li>
+<li><p>MET: Percentage of population living in standard metropolitan areas</p></li>
+<li><p>GROW: Percent change in population, 1950-1960</p></li>
+<li><p>YOUNG: Percent of population aged 5-19 years</p></li>
+<li><p>OLD: Percent of population over 65 years of age</p></li>
+<li><p>WEST: Western state (1) or not (0)</p></li>
+</ol></li>
+<li><p><strong>Case 02</strong> Home prices in Albuquerque: what determines home prices? (Economics, Real estate, Business)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>Albuquerque Board of Realtors</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>PRICE: Selling price (USD, hundreds)</p></li>
+<li><p>SQFT: Square feet of living space</p></li>
+<li><p>AGE: Age of home (years)</p></li>
+<li><p>FEATS: Number out of 11 features (dishwasher, refrigerator, microwave, disposer, washer, intercom, skylight(s), compactor, dryer, handicap fit, cable TV access</p></li>
+<li><p>NE: Located in northeast sector of city (1) or not (0)</p></li>
+<li><p>COR: Corner location (1) or not (0)</p></li>
+<li><p>TAX: Annual taxes (USD)</p></li>
+</ol></li>
+<li><p><strong>Case 03</strong> Taste of cheese: An assessment of subjective scores (Product development, Business)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>Moore, David S., and George P. McCabe (1989). Introduction to the Practice of Statistics.</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>TASTE: Subjective taste test score, obtained by combining the scores of several tasters</p></li>
+<li><p>ACETIC: Natural log of concentration of acetic acid</p></li>
+<li><p>H2S: Natural log of concentration of hydrogen sulfide</p></li>
+<li><p>LACTIC: Concentration of lactic acid</p></li>
+</ol></li>
+<li><p><strong>Case 04</strong> Consumption of soft drinks: Practicing categorical determinants (Consumer research)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>Artificial data - Eray Yucel</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>GENDER (0: male, 1: female)</p></li>
+<li><p>URBAN: 1 for urban, 0 for rural</p></li>
+<li><p>RURAL: 1 for rural, 0 for urban</p></li>
+<li><p>AGE</p></li>
+<li><p>INCOME (TL)</p></li>
+<li><p>CONS2: consumption of soft drinks per month</p></li>
+</ol></li>
+<li><p><strong>Case 05</strong> A promotion for soda consumers: The Linear Probability Model - simple and still useful (Business)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>Artificial data - Eray Yucel</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>INCOME2</p></li>
+<li><p>U: 1 for Urban, 0 for Rural</p></li>
+<li><p>F: 1 for Female, 0 for Male</p></li>
+<li><p>W: 1 for Working, 0 for Non-working</p></li>
+<li><p>SODA: Monthly soda consumption (bottles)</p></li>
+<li><p>SODA20: 1 if SODA is at least 20</p></li>
+</ol></li>
+<li><p><strong>Case 06</strong> A demonstration of the effect of omitted variables (Simpson’s paradox)</p>
+<p>Data reference:</p>
+<ul>
+<li><p>Artificial data - Eray Yucel</p></li>
+<li><p>Authorization: for educational use</p></li>
+</ul>
+<p>Variables:</p>
+<ol>
+<li><p>Y</p></li>
+<li><p>X</p></li>
+<li><p>D1, D2, D3</p></li>
+</ol></li>
+</ul>
+<p>While these cases are being examined, we will concurrently be learning the use of ’<strong>Dummy variables</strong>’ in an embedded fashion: The theoretical knowledge needed will be provided when/as necessary.<br />
+<strong>Cross-section versus Time series data</strong></p>
+<p>Our choice of theoretical exposition in ECON 222 maintained/kept cross-section data at a central position. In that, we often referred to our observations <span class="math inline">\(y_{i}, x_{i 1}, x_{i 2}, \ldots, x_{i K}\)</span> using the observation index ’ <span class="math inline">\(i\)</span> ’. When this is the case, note that there is no natural ordering of observations. For example, writing the USA’s inflation rate in Row 2 of a data file, while we write the UK’s inflation rate in Row 7 for the same year and ’switching their rows’ do not yield different results.</p>
+<p>Time series data, on the other hand, do have a natural ordering of observations, merely by the definition of time: before comes before now, now comes before tomorrow, so tomorrow comes after both. This underlines the importance of time as the primary key of our dataset when analyzing time series data and especially when we do it via dynamic models. Indifference/silence of this book, ECON 221 and ECON 222 about time series notation and data was of course intentional from a pedagogical viewpoint. Once you proceed to ECON 301 and ECON 302 (Econometrics sequence) be prepared to replace ’ <span class="math inline">\(i\)</span> ’ with ’ <span class="math inline">\(t\)</span> ’ as your new (and naturally ordered, <span class="math inline">\(t=1,2,\cdots,T\)</span>) observation index. Note that, all our formulations are rock solid / robust up to this change.</p>
+<p>In the set of cases/exercises of this section, we make use of cross-section data sets.<br />
+<strong>NOTICE: Until a proper typeset is prepared, the cases/exercises of this section will be handled using Handouts. These Handouts will follow and summarize what is to be done in class lectures and they are available through the “Handouts” link under https://sites.google.com/view/erayyucel/probability-and-statistics. To have the latest available material and stay informed, keep a keen eye on this page.</strong><br />
+</p>
+<h2 id="frisch-waugh-lovell-theorem-fwl-theorem">Frisch-Waugh-Lovell theorem (FWL theorem)</h2>
+<p>FWL theorem shows how to decompose a regression of <span class="math inline">\(y\)</span> on a set of variables <span class="math inline">\(x\)</span> into two pieces. If we divide <span class="math inline">\(x\)</span> into two sets of variables <span class="math inline">\(x_{1}\)</span> and <span class="math inline">\(x_{2}\)</span> and regress <span class="math inline">\(y\)</span> on <span class="math inline">\(x_{1}\)</span> and <span class="math inline">\(x_{2}\)</span>, the coefficient estimates on <span class="math inline">\(x_{2}\)</span> can also be obtained through the following steps:</p>
+<ol>
+<li><p>Regress all variables in <span class="math inline">\(x_{2}\)</span> on <span class="math inline">\(x_{1}\)</span> and take the residuals.</p></li>
+<li><p>Regress <span class="math inline">\(y\)</span> on <span class="math inline">\(x_{1}\)</span> and take the residuals.</p></li>
+<li><p>Regress the residuals from step <span class="math inline">\(2\)</span> on the residuals from step <span class="math inline">\(1\)</span>.</p></li>
+</ol>
+<p>To demonstrate what the FWL theorem says, consider our Case02, Home prices, again:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th colspan="2" style="text-align: left;">Dependent Variable: LP</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Variable</td>
+<td style="text-align: right;">Coefficient</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t-Statistic</td>
+<td style="text-align: right;">Prob.</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;"><span class="math inline">\(0.652384\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.350431\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(1.861662\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0655\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">LS</td>
+<td style="text-align: right;"><span class="math inline">\(0.521313\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.085217\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(6.117444\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0000\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">LT</td>
+<td style="text-align: right;"><span class="math inline">\(0.368324\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.065693\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.606762\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0000\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>In <code>case02.wf1</code>, page <code>case02s2</code>, we have the regression equation <span class="math display">\[LP = \beta_{0} + \beta_{1}LS + \beta_{2}LT + e\]</span> estimated as above. So, <span class="math display">\[\begin{align*}
+    \hat{\beta}_{0} &amp;= 0.6523 \\
+    \hat{\beta}_{1} &amp;= 0.5213 \\
+    \hat{\beta}_{2} &amp;= 0.3683
+\end{align*}\]</span></p>
+<p>Focus on <span class="math inline">\(\hat{\beta}_{2}=0.3683\)</span>, <em>i.e.</em>, the coefficient estimate of taxes, <span class="math inline">\(LT\)</span>.</p>
+<p>As to our application of the FWL theorem, <span class="math display">\[\begin{align*}
+    x     &amp;= \left\{LS,LT\right\} \\
+    x_{1} &amp;= \left\{LS\right\} \\
+    x_{2} &amp;= \left\{LT\right\}
+\end{align*}\]</span> and <span class="math inline">\(y=LP\)</span>.</p>
+<p>First, regress <span class="math inline">\(x_{2}\)</span> on <span class="math inline">\(x_{1}\)</span>, that is, regress <span class="math inline">\(LT\)</span> on <span class="math inline">\(LS\)</span>, extract the residuals, and name them <code>E_LT_ON_LS</code>. You can view this series in <code>case02.wf1</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th colspan="2" style="text-align: left;">Dependent Variable: LT</th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Variable</td>
+<td style="text-align: right;">Coefficient</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t-Statistic</td>
+<td style="text-align: right;">Prob.</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;"><span class="math inline">\(-1.473070\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.500340\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(-2.944136\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0040\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;">LS</td>
+<td style="text-align: right;"><span class="math inline">\(1.095477\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.067801\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(16.15724\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0000\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Second, regress <span class="math inline">\(y\)</span> on <span class="math inline">\(x_{1}\)</span>, that is, regress <span class="math inline">\(LP\)</span> on <span class="math inline">\(LS\)</span>, extract the residuals, and name them <code>E_LP_ON_LS</code>. You can view this series in <code>case02.wf1</code>.</p>
+<p>Finally, regress <code>E_LP_ON_LS</code> on <code>E_LT_ON_LS</code> and obtain the coefficient estimate for <code>E_LT_ON_LS</code> as <span class="math inline">\(0.3683\)</span>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th colspan="3" style="text-align: left;">Dependent Variable: <code>E_LP_ON_LS</code></th>
+<th style="text-align: center;"></th>
+<th style="text-align: center;"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Variable</td>
+<td style="text-align: right;">Coefficient</td>
+<td style="text-align: right;">Std. Error</td>
+<td style="text-align: right;">t-Statistic</td>
+<td style="text-align: right;">Prob.</td>
+</tr>
+<tr>
+<td style="text-align: center;">C</td>
+<td style="text-align: right;"><span class="math inline">\(0.007499\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.013445\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.557758\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.5782\)</span></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>E_LT_ON_LS</code></td>
+<td style="text-align: right;"><span class="math inline">\(0.368324\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.065399\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(5.631914\)</span></td>
+<td style="text-align: right;"><span class="math inline">\(0.0000\)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Notice that the coefficient estimate of <span class="math inline">\(LT\)</span> in the very first regression is identical with the coefficient estimate of <code>E_LT_ON_LS</code> in the final regression.</p>
+<p>This is how the FWL theorem functions.</p>
+      </div>
+      <nav class="pager" aria-label="Chapter navigation">
+        <a class="pager-link" href="ch08-hypothesis-testing.html"><span>Previous</span><strong>Hypothesis testing</strong></a>
+      </nav>
+    </article>
+    
+    </main>
+  </div>
+</body>
+</html>

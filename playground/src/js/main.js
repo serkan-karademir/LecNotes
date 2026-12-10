@@ -1,0 +1,51 @@
+
+import { initTheme } from "./theme.js";
+import { initLabSearch } from "./search.js";
+import { drawToolVisuals } from "./tool-visuals.js";
+import { initDistribution } from "./distribution-page.js";
+import { initCltSimulation } from "./clt.js";
+import { initLlnSimulation } from "./lln.js";
+import { initBlueSimulation } from "./blue.js";
+import { initRegressionBasics } from "./regression.js";
+import { initTableEnlarge } from "./table-enlarge.js";
+import { initGaltonBoard } from "./galton.js";
+import { initFiniteSampling } from "./finite-sampling.js";
+import { initBayesSimulation, initRandomNumbers } from "./bayes-rng.js";
+import { initGermanTank } from "./german-tank.js";
+import { initBinomialPoisson, initBirthdayParadox } from "./binomial-birthday.js";
+import { initElectionDisclosure } from "./election.js";
+import { initMontyHall } from "./monty.js";
+import { initAirplaneSeat } from "./airplane-seat.js";
+import { initWorkbook } from "./workbook-page.js";
+import { initReferenceTables } from "./reference-tables.js";
+import { initConfidenceIntervals, initHypothesisTests } from "./cases.js";
+import { initLookupCalculator } from "./lookup.js";
+
+
+initTheme();
+initLabSearch();
+drawToolVisuals();
+document.addEventListener("lab-theme-change", drawToolVisuals);
+
+const page = document.body.dataset.page;
+if (page === "distribution") initDistribution();
+if (page === "clt") initCltSimulation();
+if (page === "lln") initLlnSimulation();
+if (page === "blue") initBlueSimulation();
+if (page === "regression-basics" || page === "regression-case") initRegressionBasics();
+if (page === "galton") initGaltonBoard();
+if (page === "finite-sampling") initFiniteSampling();
+if (page === "bayes") initBayesSimulation();
+if (page === "random-numbers") initRandomNumbers();
+if (page === "german-tank") initGermanTank();
+if (page === "binomial-poisson") initBinomialPoisson();
+if (page === "birthday") initBirthdayParadox();
+if (page === "election-disclosure") initElectionDisclosure();
+if (page === "monty") initMontyHall();
+if (page === "airplane-seat") initAirplaneSeat();
+if (page === "ci") initConfidenceIntervals();
+if (page === "ht") initHypothesisTests();
+if (page === "lookup") initLookupCalculator();
+if (page === "tables") initReferenceTables();
+initWorkbook();
+initTableEnlarge();
