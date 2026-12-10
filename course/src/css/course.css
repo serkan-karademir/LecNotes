@@ -580,3 +580,13 @@ h3 {
     width: min(60vw, 260px);
   }
 }
+
+/* Keep page content clear of the open sidebar so it cannot sit on top of links. */
+@media (min-width: 861px) {
+  html[data-sidebar="open"] .course-shell,
+  html[data-sidebar="open"] .course-footer {
+    width: min(var(--content-width), calc(100vw - 330px));
+    margin-left: max(308px, calc((100vw - var(--content-width)) / 2));
+    margin-right: auto;
+  }
+}
